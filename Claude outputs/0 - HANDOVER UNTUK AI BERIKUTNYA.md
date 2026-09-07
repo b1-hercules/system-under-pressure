@@ -100,6 +100,18 @@ Rombakan pertama (teal, kotak rounded datar, ala dashboard SaaS) **ditolak user*
 --crit:#FF5D5D        koral — bahaya/kerumunan/ditolak
 ```
 
+### Identitas Visual (Default Dark Mode & Soft Pastel Palette)
+- **Default Dark Mode:** Selalu gunakan latar belakang netral gelap `#090D12` / `#0F1720` (tidak ada pergantian mode terang yang silau atau perubahan background mendadak dari beat ke beat).
+- **Palet Warna Pastel Lembut (Eye-Friendly):**
+  - `--void: #090D12` (dasar netral gelap)
+  - `--panel: #0F1720` / `--panel-2: #141E28` (panel gelap konsisten)
+  - `--ink: #E4ECF0` / `--ink-2: #91A3B0` / `--ink-3: #5A6E7C` (teks berkontras lembut)
+  - `--pulse: #88D4C0` (soft pastel mint)
+  - `--ours: #E6C594` (soft pastel sand/amber)
+  - `--net: #8DA9C4` (soft pastel slate blue)
+  - `--dev: #B8A1D9` (soft pastel lavender)
+  - `--crit: #E58B8B` / `--crit-dark: #261618` (soft pastel rose / dark crimson)
+
 ### Tipografi (sudah final, JANGAN kembali ke Archivo/teal)
 - **Big Shoulders Display** 700/800/900 — kalimat kunci besar di layar (gothic kondensasi industrial)
 - **IBM Plex Mono** 500/600 — angka, label node, data
@@ -137,6 +149,13 @@ Bug yang pernah terjadi karena menyatukan kedua jam ini: seluruh animasi beku sa
 ### Cara bikin file standalone yang bisa diklik langsung
 File sumber untuk Artifact tool TIDAK punya `<!doctype>/<head>/<body>` (ditambah otomatis saat publish). Untuk file yang bisa dibuka langsung dari folder (dobel klik), bungkus manual: potong di penanda pembuka konten (misal `<div class="wrap">`), semua sebelum itu (title/link font/style) masuk `<head>`, sisanya masuk `<body>`, tambah reset kecil (`color-scheme:dark`, margin 0, viewport meta). Pola pembungkusnya sederhana — cari-ganti string, bukan library.
 
+### Struktur Folder & Pengorganisasian
+Setiap sesi disimpan di folder terpisah di dalam `Claude outputs/`:
+- `Claude outputs/SESI 01/`
+- `Claude outputs/SESI 02/`
+- `Claude outputs/SESI 03/` ... dst.
+Dokumen umum/kurikulum (`0 - HANDOVER UNTUK AI BERIKUTNYA.md`, `00 - KURIKULUM SYSTEM UNDER PRESSURE.md`) tetap berada di root `Claude outputs/`.
+
 ### Verifikasi sebelum kirim ke user (WAJIB, jangan lewati)
 Chromium + Playwright ada di container cloud (`/opt/pw-browsers/chromium` — **jangan** jalankan `playwright install`, sudah terpasang). Sebelum mengirim grafis baru ke user:
 1. Buka file via `file://` di Playwright, pasang listener `pageerror` dan `console` (error).
@@ -150,17 +169,18 @@ Bug nyata yang pernah lolos sampai hampir terkirim: variabel yang dipakai di lua
 
 ## 6. Status file per sesi saat ini
 
-| File | Status |
-|---|---|
-| `00 - KURIKULUM SYSTEM UNDER PRESSURE.md` | **Final, 28 sesi — sudah direnumbering (2026-09-07).** Lihat bagian 3 untuk peta lengkap dan daftar apa yang baru. |
-| `SESI 01 - Satu User, Satu Server.md` | Final (dokumen lengkap 7 bagian). Ada koreksi tabel waktu yang sudah diperbaiki (rentang dilebarkan supaya total maksimum = 1.400 ms, konsisten dengan pembuka) |
-| `SESI 01 - BEAT SHEET (narasi + grafis).md` | Final — versi 332 kata / 2:47 / 7 beat, SUDAH mengikuti keputusan final (bagian 2.3) |
-| `SESI 01 - SHORT 9-16 (Ke Mana 1,4 Detik Pergi).html` | **Final dan terkini** — sudah pakai identitas visual monitor tanda-vital (bagian 5), arsitektur lerp, sudah diverifikasi Playwright. **Jadikan ini contoh acuan untuk semua sesi berikutnya.** |
-| `SESI 01 - GRAFIS (Ke Mana 1,4 Detik Pergi).html` | **⚠️ USANG — sisa dari sebelum keputusan final 2.3.** Layout desktop lama, teal, bukan 9:16. Boleh dihapus atau diabaikan; jangan dijadikan acuan. |
-| `SESI 16 - GRAFIS (Pods Naik, DB Tumbang).html` | **⚠️ NOMOR SUDAH DIGANTI dari "SESI 13" ke "SESI 16" (2026-09-07) mengikuti renumbering kurikulum** — file yang sama, cuma nama file dan judul internalnya yang sudah disesuaikan. **Masih PERLU DIBANGUN ULANG SEPENUHNYA** secara visual — masih layout desktop, masih palet teal lama, masih arsitektur animasi lama (belum lerp). Dokumen lengkap dan beat sheet untuk sesi ini **belum ada sama sekali**, baru grafisnya saja. Model matematika yang sudah divalidasi dan boleh dipakai ulang: Universal Scalability Law `X(n) = λn / (1 + σ(n−1) + κn(n−1))` dengan λ=125, σ=0.02, κ=0.0004 (puncak kapasitas ≈50 koneksi), 20 koneksi/pod, DB max 300, SQL proxy cap 50. Contoh angka: 60 pod tanpa proxy → 75% ditolak, 875 tps; dengan proxy → 2.111 tps tanpa error. |
-| `_tools/bootstrap-video-use.sh` | Lihat bagian 7 |
-
-**Semua sesi selain Sesi 1 dan Sesi 16 (dokumen+beat sheet, cuma grafis untuk 16): belum dikerjakan sama sekali** — termasuk 4 sesi yang baru ditambahkan (7, 14, 15, 23). Gunakan penomoran BARU (28 sesi, lihat bagian 3) untuk semua produksi selanjutnya, jangan penomoran lama.
+| Sesi | File Terbuat | Status |
+|---|---|---|
+| **Kurikulum** | `00 - KURIKULUM SYSTEM UNDER PRESSURE.md` | **Final, 28 sesi — sudah direnumbering (2026-09-07).** |
+| **Sesi 01** | `SESI 01 - Satu User, Satu Server.md`<br>`SESI 01 - BEAT SHEET (narasi + grafis).md`<br>`SESI 01 - SHORT 9-16 (Ke Mana 1,4 Detik Pergi).html` | **100% Selesai & Terverifikasi Playwright** |
+| **Sesi 02** | `SESI 02 - Ke Mana Waktu Pergi.md`<br>`SESI 02 - BEAT SHEET (narasi + grafis).md`<br>`SESI 02 - SHORT 9-16 (Ke Mana Waktu Pergi).html` | **100% Selesai & Terverifikasi Playwright** |
+| **Sesi 03** | `SESI 03 - Antrean Tidak Pernah Bohong.md`<br>`SESI 03 - BEAT SHEET (narasi + grafis).md`<br>`SESI 03 - SHORT 9-16 (Antrean Tidak Pernah Bohong).html` | **100% Selesai & Terverifikasi Playwright** |
+| **Sesi 04** | `SESI 04 - Tiga Angka yang Sering Tertukar.md`<br>`SESI 04 - BEAT SHEET (narasi + grafis).md`<br>`SESI 04 - SHORT 9-16 (Tiga Angka yang Sering Tertukar).html` | **100% Selesai & Terverifikasi Playwright** |
+| **Sesi 05** | `SESI 05 - Yang Sebenarnya Habis.md`<br>`SESI 05 - BEAT SHEET (narasi + grafis).md`<br>`SESI 05 - SHORT 9-16 (Yang Sebenarnya Habis).html` | **100% Selesai & Terverifikasi Playwright** |
+| **Sesi 06** | `SESI 06 - Hukum yang Membatasi Segalanya.md`<br>`SESI 06 - BEAT SHEET (narasi + grafis).md`<br>`SESI 06 - SHORT 9-16 (Hukum yang Membatasi Segalanya).html` | **100% Selesai & Terverifikasi Playwright** (Level 0 Tuntas!) |
+| **Sesi 07** | `SESI 07 - Server yang Kamu Pesan, Bukan yang Kamu Dapat.md`<br>`SESI 07 - BEAT SHEET (narasi + grafis).md`<br>`SESI 07 - SHORT 9-16 (Server yang Kamu Pesan).html` | **100% Selesai & Terverifikasi Playwright** (Level 1 Pembuka) |
+| **Sesi 16** | `SESI 16 - GRAFIS (Pods Naik, DB Tumbang).html` | **⚠️ Perlu dirombak total** ke visual 9:16 dark mode monitor. MD & Beat Sheet belum dibuat. |
+| **Sesi Lain** | Sesi 08–15, 17–28 | Menunggu giliran produksi. |
 
 ---
 

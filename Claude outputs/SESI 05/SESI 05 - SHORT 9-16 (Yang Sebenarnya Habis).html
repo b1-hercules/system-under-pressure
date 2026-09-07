@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SESI 05 — SHORT 9:16 (Yang Sebenarnya Habis)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#090D12; --panel:#0F1720; --panel-2:#141E28;
+    --ink:#E4ECF0; --ink-2:#91A3B0; --ink-3:#5A6E7C;
+    --line:#1C2936; --line-strong:#2B3D4F;
+    --pulse:#6EB8A6; --pulse-dim:#24443D;
+    --ours:#D4B78A; --net:#7993A8; --dev:#A894C4; 
+    --crit:#C97373; --crit-dark:#241618; --crit-line:#4D272A;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#05070A;color:var(--ink);font-family:"IBM Plex Sans",sans-serif;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  
+  .stage{position:relative;width:100%;height:100%;max-width:540px;max-height:960px;aspect-ratio:9/16;background:var(--void);box-shadow:0 0 40px rgba(0,0,0,0.8);display:flex;flex-direction:column;overflow:hidden}
+  
+  /* Mode Fullscreen / Render murni 1080x1920 edge-to-edge */
+  body.render-mode .stage, .stage:fullscreen{max-width:none;max-height:none;width:100vw;height:100vh;box-shadow:none}
+  body.render-mode .controls{display:none}
+  
+  canvas{width:100%;height:100%;display:block;touch-action:none}
+  
+  .controls{position:absolute;bottom:12px;left:12px;right:12px;display:flex;flex-direction:column;gap:8px;z-index:20;background:rgba(15,23,32,0.92);border:1px solid var(--line-strong);padding:10px 14px;border-radius:12px;backdrop-filter:blur(8px)}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .beats{display:flex;gap:4px;flex:1}
+  .bt{flex:1;height:6px;border:none;border-radius:3px;background:var(--line-strong);cursor:pointer;padding:0;transition:background .2s}
+  .bt[aria-current="true"]{background:var(--pulse)}
+  .bt:hover{background:var(--ink-2)}
+  
+  button.ctrl{background:var(--panel-2);border:1px solid var(--line-strong);color:var(--ink);padding:6px 12px;border-radius:6px;font-family:"IBM Plex Mono",monospace;font-size:12px;cursor:pointer;transition:border-color .15s}
+  button.ctrl:hover{border-color:var(--pulse);color:var(--ink)}
+  button.ctrl[aria-pressed="true"]{border-color:var(--crit);color:var(--crit)}
+  
+  .meta{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-2);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .meta b{color:var(--ink)}
+  
+  .prog{width:100%;height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+  .bar{height:100%;width:0%;background:var(--pulse);transition:width .1s linear}
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <canvas id="cv"></canvas>
+  <div class="controls">
+    <div class="prog"><div class="bar" id="progbar"></div></div>
+    <div class="row">
+      <div class="beats" id="beats"></div>
+      <span class="meta" id="elapsed">0:00</span>
+    </div>
+    <div class="row">
+      <button class="ctrl" id="prev">◄</button>
+      <button class="ctrl" id="play">▶ Putar</button>
+      <button class="ctrl" id="next">►</button>
+      <button class="ctrl" id="safe" aria-pressed="false">Area Aman</button>
+      <button class="ctrl" id="full">Full</button>
+    </div>
+    <p class="meta" id="meta">Beat 1 / 7 — <b>CPU HANYA 15% · SISTEM LUMPUH?</b></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var VW=1080, VH=1920;
+
+  var BEATS = [
+    {punch: 'CPU HANYA 15%\nSISTEM LUMPUH?', sub: 'CPU Dingin (Hijau) tapi Transaksi Timeout Masal', dur: 22, mode: 'cpu_cold'},
+    {punch: 'LEMARI ENAM\nLACI SISTEM', sub: 'Sistem lumpuh jika SATU laci kosong melompong', dur: 25, mode: 'six_drawers'},
+    {punch: 'JEBAKAN FILE\nDESCRIPTOR LIMIT', sub: 'Batas 1024 FD habis oleh 3.000 koneksi masuk', dur: 27, mode: 'fd_exhaust'},
+    {punch: 'KOLAM KONEKSI\n& THREAD POOL', sub: 'Semua thread tersangkut menunggu respon database', dur: 24, mode: 'pool_saturation'},
+    {punch: 'I/O WAIT &\nGC PAUSE', sub: 'CPU 100% palsu saat disk antre atau memory freeze', dur: 26, mode: 'iowait_gc'},
+    {punch: 'JANGAN CUMA\nPANTAU CPU & RAM', sub: 'Audit menyeluruh 6 laci di setiap uji beban', dur: 24, mode: 'checklist_audit'},
+    {punch: 'MENGGANDAKAN\nMESIN: SESI 06', sub: 'Kenapa tambah server malah bikin kapasitas anjlok?', dur: 20, mode: 'cliffhanger'}
+  ];
+  var TOTALDUR = BEATS.reduce(function(a,b){return a+b.dur;}, 0);
+
+  var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  var beat = 0, playing = false, bt = 0, last = 0, C = {}, sc = 1, safe = false;
+  var at = 0;
+  var particles = [];
+
+  for(var i=0; i<30; i++){
+    particles.push({
+      x: Math.random()*VW,
+      y: Math.random()*VH,
+      r: Math.random()*2+1,
+      vx: (Math.random()-0.5)*12,
+      vy: (Math.random()-0.5)*12,
+      alpha: Math.random()*0.3+0.1
+    });
+  }
+
+  function readColors(){
+    var s = getComputedStyle(document.documentElement);
+    ['ink','ink-2','ink-3','line','line-strong','pulse','pulse-dim','ours','net','dev','crit','crit-dark','crit-line','panel','panel-2','void'].forEach(function(k){
+      C[k] = s.getPropertyValue('--'+k).trim();
+    });
+  }
+
+  function resize(){
+    var r = cv.parentNode.getBoundingClientRect();
+    var d = Math.min(window.devicePixelRatio||1, 2);
+    cv.width = Math.round(r.width*d); cv.height = Math.round(r.height*d);
+    sc = (r.width*d)/VW;
+    ctx.setTransform(sc,0,0,sc,0,0);
+  }
+
+  function rr(x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+    ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+    ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath();
+  }
+
+  function T(s,x,y,col,size,align,fam,weight){
+    ctx.font = (weight||'600')+' '+size+'px '+(fam||'"IBM Plex Mono",monospace');
+    ctx.fillStyle = col; ctx.textAlign = align||'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(s,x,y);
+  }
+
+  function render(dt){
+    at += dt;
+    if(playing){
+      bt += dt;
+      var curBeatDur = BEATS[beat].dur;
+      var beatStart = BEATS.slice(0,beat).reduce(function(a,b){return a+b.dur;},0);
+      if(bt >= beatStart + curBeatDur){
+        if(beat < BEATS.length - 1){ setBeat(beat + 1); }
+        else { playing = false; updateUI(); }
+      }
+    }
+
+    var B = BEATS[beat];
+
+    ctx.fillStyle = C['void'];
+    ctx.fillRect(0, 0, VW, VH);
+
+    // Subtle Grid lines
+    ctx.strokeStyle = C['line'];
+    ctx.lineWidth = 1;
+    var gs = 60;
+    for(var gx=0; gx<VW; gx+=gs){
+      ctx.beginPath(); ctx.moveTo(gx,0); ctx.lineTo(gx,VH); ctx.stroke();
+    }
+    for(var gy=0; gy<VH; gy+=gs){
+      ctx.beginPath(); ctx.moveTo(0,gy); ctx.lineTo(VW,gy); ctx.stroke();
+    }
+
+    // Ambient Particles
+    particles.forEach(function(p){
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      if(p.x < 0) p.x += VW; if(p.x > VW) p.x -= VW;
+      if(p.y < 0) p.y += VH; if(p.y > VH) p.y -= VH;
+      ctx.fillStyle = C['pulse'];
+      ctx.globalAlpha = p.alpha * (0.4 + 0.6*Math.sin(at*2 + p.x));
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
+    });
+    ctx.globalAlpha = 1.0;
+
+    // Scanline
+    var scanY = (at * 100) % VH;
+    ctx.strokeStyle = C['line-strong'];
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, scanY); ctx.lineTo(VW, scanY); ctx.stroke();
+
+    // Frame Header / Reticle
+    rr(50, 60, VW-100, 100, 12);
+    ctx.fillStyle = C['panel']; ctx.fill();
+    ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
+    T('SYSTEM UNDER PRESSURE', VW/2, 95, C['pulse'], 28, 'center', '"IBM Plex Mono"', '600');
+    T('RESOURCE SATURATION MONITOR', VW/2, 130, C['ink-3'], 18, 'center', '"IBM Plex Mono"', '500');
+
+    // Punch & Subtitle text
+    var lines = B.punch.split('\n');
+    ctx.font = '800 64px "Big Shoulders Display", sans-serif';
+    ctx.fillStyle = C['ink'];
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    var startY = 240;
+    lines.forEach(function(l, idx){
+      ctx.fillText(l, VW/2, startY + idx*68);
+    });
+
+    T(B.sub, VW/2, startY + lines.length*68 + 10, C['pulse'], 26, 'center', '"IBM Plex Sans"', '500');
+
+    // Main Visual Area
+    drawVisualArea(B, dt);
+
+    // TikTok Safe Overlay
+    if(safe){
+      ctx.strokeStyle = C['crit-line']; ctx.lineWidth = 2; ctx.setLineDash([8, 8]);
+      ctx.strokeRect(0, 130, VW-165, VH-460);
+      ctx.setLineDash([]);
+      T('AREA AMAN TIKTOK / SHORTS', VW/2 - 80, VH-180, C['crit'], 24, 'center', '"IBM Plex Mono"', '600');
+    }
+  }
+
+  function drawVisualArea(B, dt){
+    var mode = B.mode;
+
+    if(mode === 'cpu_cold'){
+      // Skenario CPU 15% vs Error 504 (Dark Theme, Bright Outlines)
+      rr(80, 560, VW-160, 800, 16);
+      ctx.fillStyle = C['panel-2']; ctx.fill();
+      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
+
+      T('ANOMALI SISTEM: MONITORING VS REALITA', VW/2, 610, C['ink-2'], 22, 'center', '"IBM Plex Mono"', '600');
+
+      // Left Box: CPU Gauge (Adem)
+      rr(120, 670, (VW-280)/2, 280, 14);
+      ctx.fillStyle = C['panel']; ctx.fill();
+      ctx.strokeStyle = C['pulse']; ctx.lineWidth = 2; ctx.stroke();
+
+      T('CPU USAGE', 120 + (VW-280)/4, 715, C['pulse'], 20, 'center', '"IBM Plex Mono"', '600');
+      T('15%', 120 + (VW-280)/4, 790, C['ink'], 64, 'center', '"Big Shoulders Display"', '800');
+      T('STATUS: SANGAT DINGIN', 120 + (VW-280)/4, 860, C['pulse'], 18, 'center', '"IBM Plex Mono"', '600');
+      T('Kapasitas prosesor lega', 120 + (VW-280)/4, 900, C['ink-3'], 16, 'center', '"IBM Plex Sans"', '400');
+
+      // Right Box: User Errors (Hancur)
+      rr(120 + (VW-280)/2 + 40, 670, (VW-280)/2, 280, 14);
+      ctx.fillStyle = C['crit-dark']; ctx.fill();
+      ctx.strokeStyle = C['crit']; ctx.lineWidth = 2; ctx.stroke();
+
+      T('USER REQUESTS', 120 + (VW-280)*0.75 + 40, 715, C['crit'], 20, 'center', '"IBM Plex Mono"', '600');
+      T('HTTP 504', 120 + (VW-280)*0.75 + 40, 790, C['crit'], 48, 'center', '"Big Shoulders Display"', '800');
+      T('GATEWAY TIMEOUT', 120 + (VW-280)*0.75 + 40, 860, C['crit'], 18, 'center', '"IBM Plex Mono"', '600');
+      T('Ribuan transaksi gugur', 120 + (VW-280)*0.75 + 40, 900, C['ink-2'], 16, 'center', '"IBM Plex Sans"', '400');
+
+      // Mystery Box
+      rr(120, 990, VW-240, 330, 14);
+      ctx.fillStyle = C['panel']; ctx.fill();
+      ctx.strokeStyle = C['ours']; ctx.lineWidth = 2; ctx.stroke();
+
+      T('KENAPA BISA BEGITU?', VW/2, 1040, C['ours'], 24, 'center', '"IBM Plex Mono"', '700');
+      T('Karena CPU bukan satu-satunya sumber daya.', VW/2, 1100, C['ink'], 22, 'center', '"IBM Plex Sans"', '500');
+      T('Server memiliki 6 laci kritis di level kernel OS.', VW/2, 1150, C['ink-2'], 20, 'center', '"IBM Plex Sans"', '400');
+      T('Satu laci kosong = Seluruh sistem mogok bekerja.', VW/2, 1220, C['crit'], 22, 'center', '"IBM Plex Mono"', '600');
+    }
+    else if(mode === 'six_drawers'){
+      // 6 Drawers Grid
+      rr(80, 560, VW-160, 800, 16);
+      ctx.fillStyle = C['panel-2']; ctx.fill();
+      ctx.strokeStyle = C['pulse']; ctx.lineWidth = 2; ctx.stroke();
+
+      T('ENAM LACI SUMBER DAYA SERVER', VW/2, 610, C['pulse'], 22, 'center', '"IBM Plex Mono"', '600');
+
+      var drawers = [
+        {name: '1. CPU CORE', val: 'Instruksi Logika', stat: '15% (Lega)', c: C['pulse']},
+        {name: '2. MEMORY RAM', val: 'Buffer Data & Heap', stat: '40% (Lega)', c: C['pulse']},
+        {name: '3. DISK I/O (IOPS)', val: 'Antrean Tulis Log', stat: '30% (Lega)', c: C['ours']},
+        {name: '4. NETWORK PPS', val: 'Bandwidth & Kartu', stat: '25% (Lega)', c: C['net']},
+        {name: '5. FILE DESCRIPTOR', val: 'Batas Soket / Berkas', stat: '100% (HABIS!)', c: C['crit']},
+        {name: '6. CONNECTION POOL', val: 'Koneksi ke Database', stat: '100% (TERKUNCI)', c: C['crit']}
+      ];
+
+      drawers.forEach(function(d, idx){
+        var col = idx % 2, row = Math.floor(idx / 2);
+        var dx = 120 + col * ((VW - 280)/2 + 40);
+        var dy = 660 + row * 190;
+        var dw = (VW - 280)/2, dh = 165;
+
+        rr(dx, dy, dw, dh, 12);
+        ctx.fillStyle = (d.c === C['crit']) ? C['crit-dark'] : C['panel']; ctx.fill();
+        ctx.strokeStyle = d.c; ctx.lineWidth = 2; ctx.stroke();
+
+        T(d.name, dx + dw/2, dy + 35, d.c, 18, 'center', '"IBM Plex Mono"', '600');
+        T(d.val, dx + dw/2, dy + 75, C['ink-2'], 16, 'center', '"IBM Plex Sans"', '400');
+        T(d.stat, dx + dw/2, dy + 125, (d.c === C['crit'])?C['crit']:C['ink'], 20, 'center', '"IBM Plex Mono"', '700');
+      });
+
+      // Bottom Note
+      rr(120, 1250, VW-240, 80, 10);
+      ctx.fillStyle = C['panel']; ctx.fill();
+      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
+      T('HANYA BUTUH 1 LACI KOSONG UNTUK MEMATIKAN SISTEM', VW/2, 1290, C['ours'], 18, 'center', '"IBM Plex Mono"', '600');
+    }
+    else if(mode === 'fd_exhaust'){
+      // File Descriptor Exhaustion Card
+      rr(80, 560, VW-160, 800, 16);
+      ctx.fillStyle = C['panel-2']; ctx.fill();
+      ctx.strokeStyle = C['crit-line']; ctx.lineWidth = 2; ctx.stroke();
+
+      T('LACI 5: FILE DESCRIPTOR (FD) LIMIT', VW/2, 610, C['crit'], 22, 'center', '"IBM Plex Mono"', '600');
+
+      // FD Bar
+      rr(120, 670, VW-240, 200, 14);
+      ctx.fillStyle = C['crit-dark']; ctx.fill();
+      ctx.strokeStyle = C['crit']; ctx.lineWidth = 2; ctx.stroke();
+
+      T('STATUS SOCKET: 1.024 / 1.024 (PENUH 100%)', VW/2, 720, C['crit'], 22, 'center', '"IBM Plex Mono"', '700');
+      T('Error: "java.io.IOException: Too many open files"', VW/2, 780, C['ink'], 18, 'center', '"IBM Plex Mono"', '600');
+      T('Default OS Linux: ulimit -n = 1024', VW/2, 825, C['ink-3'], 16, 'center', '"IBM Plex Mono"', '400');
+
+      // Traffic vs Gate
+      rr(120, 900, VW-240, 240, 14);
+      ctx.fillStyle = C['panel']; ctx.fill();
+      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
+
+      T('BEBAN MASUK: 3.000 REQUEST / DETIK', VW/2, 950, C['ours'], 22, 'center', '"IBM Plex Mono"', '600');
+      T('➔ 1.024 request pertama memegang soket', VW/2, 1010, C['ink-2'], 18, 'center', '"IBM Plex Sans"', '400');
+      T('➔ 1.976 request berikutnya langsung ditolak kernel', VW/2, 1060, C['crit'], 18, 'center', '"IBM Plex Sans"', '600');
+
+      // Fix Box
+      rr(120, 1170, VW-240, 150, 14);
+      ctx.fillStyle = C['panel']; ctx.fill();
+      ctx.strokeStyle = C['pulse']; ctx.lineWidth = 2; ctx.stroke();
+      T('SOLUSI PRAKTIS DI PRODUCTION:', VW/2, 1215, C['pulse'], 20, 'center', '"IBM Plex Mono"', '600');
+      T('Naikkan batas OS: ulimit -n 65535 sebelum load test', VW/2, 1270, C['ink'], 20, 'center', '"IBM Plex Mono"', '600');
+    }
+    else if(mode === 'pool_saturation'){
+      // DB Connection & Thread Pool Saturation
+      rr(80, 560, VW-160, 800, 16);
+      ctx.fillStyle = C['panel-2']; ctx.fill();
+      ctx.strokeStyle = C['ours']; ctx.lineWidth = 2; ctx.stroke();
+
+      T('LACI 6: CONNECTION POOL SATURATION', VW/2, 610, C['ours'], 22, 'center', '"IBM Plex Mono"', '600');
+
+      // DB Pool Diagram
+      rr(120, 670, VW-240, 260, 14);
+      ctx.fillStyle = C['panel']; ctx.fill();
+      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
+
+      T('DATABASE POOL (MAX: 50 KONEKSI)', VW/2, 715, C['ink-2'], 22, 'center', '"IBM Plex Mono"', '600');
+      T('50 / 50 SIBUK TERKUNCI', VW/2, 780, C['crit'], 40, 'center', '"IBM Plex Mono"', '700');
+      T('50 Worker Thread sedang menunggu query 2.500ms', VW/2, 840, C['ink-3'], 18, 'center', '"IBM Plex Sans"', '400');
+      T('Request ke-51 sampai ke-500 masuk antrean beku', VW/2, 885, C['crit'], 18, 'center', '"IBM Plex Sans"', '600');
+
+      // Thread Exhaustion Chain
+      rr(120, 960, VW-240, 360, 14);
+      ctx.fillStyle = C['crit-dark']; ctx.fill();
+      ctx.strokeStyle = C['crit-line']; ctx.lineWidth = 2; ctx.stroke();
+
+      T('EFEK DOMINO KE APLIKASI WEB', VW/2, 1010, C['crit'], 22, 'center', '"IBM Plex Mono"', '700');
+      T('1. DB Connection Pool Habis', VW/2, 1070, C['ink'], 20, 'center', '"IBM Plex Mono"', '500');
+      T('➔ 2. Tomcat / Puma Worker Threads Terkunci', VW/2, 1125, C['ours'], 20, 'center', '"IBM Plex Mono"', '500');
+      T('➔ 3. Socket Accept Queue Kernel Meluber', VW/2, 1180, C['crit'], 20, 'center', '"IBM Plex Mono"', '500');
+      T('➔ 4. Load Balancer Melempar HTTP 504 Timeout', VW/2, 1235, C['crit'], 20, 'center', '"IBM Plex Mono"', '700');
+    }
+    else if(mode === 'iowait_gc'){
+      // I/O Wait & GC Pause Card
+      rr(80, 560, VW-160, 800, 16);
+      ctx.fillStyle = C['panel-2']; ctx.fill();
+      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
+
+      T('JEBAKAN %IOWAIT & GC PAUSE', VW/2, 610, C['ink-2'], 22, 'center', '"IBM Plex Mono"', '600');
+
+      // Box 1: IOWait
+      rr(120, 670, VW-240, 240, 14);
+      ctx.fillStyle = C['panel']; ctx.fill();
+      ctx.strokeStyle = C['ours']; ctx.lineWidth = 2; ctx.stroke();
+
+      T('1. CPU %IOWAIT (MENUNGGU DISK)', VW/2, 715, C['ours'], 22, 'center', '"IBM Plex Mono"', '600');
+      T('CPU tampak 100%, tapi bukan karena komputasi.', VW/2, 770, C['ink-2'], 18, 'center', '"IBM Plex Sans"', '400');
+      T('Core prosesor menganggur menunggu piringan disk.', VW/2, 810, C['ink-3'], 18, 'center', '"IBM Plex Sans"', '400');
+      T('Solusi: Upgrade NVMe SSD / Kurangi Logging Debug', VW/2, 860, C['pulse'], 18, 'center', '"IBM Plex Mono"', '600');
+
+      // Box 2: GC Pause
+      rr(120, 940, VW-240, 240, 14);
+      ctx.fillStyle = C['crit-dark']; ctx.fill();
+      ctx.strokeStyle = C['crit']; ctx.lineWidth = 2; ctx.stroke();
+
+      T('2. GC "STOP-THE-WORLD" PAUSE', VW/2, 985, C['crit'], 22, 'center', '"IBM Plex Mono"', '600');
+      T('Runtime Java membekukan semua thread aplikasi', VW/2, 1040, C['ink-2'], 18, 'center', '"IBM Plex Sans"', '400');
+      T('selama 800ms - 2.000ms untuk bersih-bersih heap.', VW/2, 1080, C['ink-3'], 18, 'center', '"IBM Plex Sans"', '400');
+      T('Selama GC berjalan: tidak ada request yang diproses!', VW/2, 1130, C['crit'], 18, 'center', '"IBM Plex Mono"', '700');
+
+      // Tip
+      rr(120, 1210, VW-240, 110, 12);
+      ctx.fillStyle = C['panel']; ctx.fill();
+      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
+      T('Pantau metrik `jvm.gc.pause` dan `%iowait` di APM', VW/2, 1265, C['ink'], 18, 'center', '"IBM Plex Mono"', '600');
+    }
+    else if(mode === 'checklist_audit'){
+      // 6 Drawer Checklist Audit
+      rr(80, 560, VW-160, 800, 16);
+      ctx.fillStyle = C['panel-2']; ctx.fill();
+      ctx.strokeStyle = C['pulse']; ctx.lineWidth = 2; ctx.stroke();
+
+      T('CHECKLIST AUDIT 6 LACI TESTER', VW/2, 610, C['pulse'], 22, 'center', '"IBM Plex Mono"', '600');
+
+      var list = [
+        '1. File Descriptors (ulimit -n): Cek apakah cukup besar',
+        '2. Connection Pool DB: Ukur active vs idle connections',
+        '3. Thread Pool: Pantau busy worker threads vs queue',
+        '4. Storage IOPS / %iowait: Pastikan disk tidak tersumbat',
+        '5. Memory GC Pause: Log pause time di p99 < 100ms',
+        '6. Ephemeral Ports: Waspadai socket TIME_WAIT berlebih'
+      ];
+
+      list.forEach(function(item, idx){
+        var ly = 665 + idx * 95;
+        rr(120, ly, VW-240, 78, 10);
+        ctx.fillStyle = C['panel']; ctx.fill();
+        ctx.strokeStyle = (idx<3)?C['pulse']:C['ours']; ctx.lineWidth = 1.5; ctx.stroke();
+
+        T(item, 150, ly + 39, C['ink'], 18, 'left', '"IBM Plex Mono"', '500');
+      });
+
+      // Bottom
+      rr(120, 1250, VW-240, 80, 10);
+      ctx.fillStyle = C['panel-2']; ctx.fill();
+      ctx.strokeStyle = C['pulse']; ctx.lineWidth = 2; ctx.stroke();
+      T('UJI BEBAN PROFESIONAL MEMERIKSA KEENAMNYA', VW/2, 1290, C['pulse'], 18, 'center', '"IBM Plex Mono"', '600');
+    }
+    else if(mode === 'cliffhanger'){
+      // Sesi 06 Teaser: Universal Scalability Law (USL)
+      rr(80, 560, VW-160, 800, 16);
+      ctx.fillStyle = C['panel-2']; ctx.fill();
+      ctx.strokeStyle = C['ours']; ctx.lineWidth = 2; ctx.stroke();
+
+      T('MENGGANDAKAN SERVER: SESI 06', VW/2, 610, C['ours'], 22, 'center', '"IBM Plex Mono"', '600');
+
+      // USL Curve Canvas Diagram
+      var ax = 160, ay = 1100, aw = VW - 320, ah = 400;
+      ctx.beginPath(); ctx.moveTo(ax, ay - ah); ctx.lineTo(ax, ay); ctx.lineTo(ax + aw, ay);
+      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 2; ctx.stroke();
+
+      T('Jumlah Server (Nodes)', ax + aw/2, ay + 45, C['ink-3'], 18, 'center', '"IBM Plex Mono"', '500');
+      T('Kapasitas Sistem', ax - 45, ay - ah/2, C['ink-3'], 18, 'center', '"IBM Plex Mono"', '500');
+
+      // Ideal Linear Line
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax + aw*0.8, ay - ah*0.9);
+      ctx.strokeStyle = C['ink-3']; ctx.lineWidth = 2; ctx.setLineDash([6,6]); ctx.stroke();
+      ctx.setLineDash([]);
+      T('Ideal Linear (Harapan)', ax + aw*0.6, ay - ah*0.95, C['ink-3'], 16, 'center', '"IBM Plex Mono"', '400');
+
+      // Real USL Curve (peaks and declines)
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.quadraticCurveTo(ax + aw*0.4, ay - ah*0.75, ax + aw*0.6, ay - ah*0.65);
+      ctx.quadraticCurveTo(ax + aw*0.8, ay - ah*0.5, ax + aw, ay - ah*0.1);
+      ctx.strokeStyle = C['crit']; ctx.lineWidth = 4; ctx.stroke();
+
+      T('REALITA: UNIVERSAL SCALABILITY LAW', ax + aw*0.6, ay - ah*0.75, C['crit'], 18, 'center', '"IBM Plex Mono"', '600');
+
+      // Callout
+      rr(120, 1180, VW-240, 140, 14);
+      ctx.fillStyle = C['panel']; ctx.fill();
+      ctx.strokeStyle = C['ours']; ctx.lineWidth = 2; ctx.stroke();
+      T('KENAPA TAMBAH SERVER JUSTRU BIKIN ANJLOK?', VW/2, 1225, C['ours'], 22, 'center', '"IBM Plex Mono"', '600');
+      T('Sesi 06: Hukum yang Membatasi Segalanya', VW/2, 1275, C['ink-2'], 20, 'center', '"IBM Plex Sans"', '400');
+    }
+  }
+
+  function drawMetricCard(x, y, w, h, title, val, color, note){
+    rr(x, y, w, h, 12);
+    ctx.fillStyle = C['panel']; ctx.fill();
+    ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
+
+    T(title, x + w/2, y + 35, C['ink-3'], 16, 'center', '"IBM Plex Mono"', '500');
+    T(val, x + w/2, y + 85, color, 30, 'center', '"IBM Plex Mono"', '600');
+    T(note, x + w/2, y + 130, C['ink-2'], 16, 'center', '"IBM Plex Sans"', '400');
+  }
+
+  function setBeat(idx){
+    beat = Math.max(0, Math.min(BEATS.length-1, idx));
+    var beatStart = BEATS.slice(0,beat).reduce(function(a,b){return a+b.dur;},0);
+    bt = beatStart;
+    updateUI();
+  }
+
+  function updateUI(){
+    document.getElementById('play').textContent = playing ? '⏸ Jeda' : '▶ Putar';
+    document.getElementById('meta').innerHTML = 'Beat ' + (beat+1) + ' / ' + BEATS.length + ' — <b>' + BEATS[beat].sub + '</b>';
+
+    var curSec = Math.floor(bt);
+    var mins = Math.floor(curSec/60), secs = curSec%60;
+    document.getElementById('elapsed').textContent = mins + ':' + (secs<10?'0':'') + secs;
+
+    var pct = (bt / TOTALDUR) * 100;
+    document.getElementById('progbar').style.width = Math.min(100, pct) + '%';
+
+    var btns = document.querySelectorAll('.bt');
+    btns.forEach(function(b, i){
+      b.setAttribute('aria-current', i === beat ? 'true' : 'false');
+    });
+  }
+
+  function setupBeatsUI(){
+    var container = document.getElementById('beats');
+    container.innerHTML = '';
+    BEATS.forEach(function(_, i){
+      var btn = document.createElement('button');
+      btn.className = 'bt';
+      btn.setAttribute('aria-label', 'Lompat ke beat ' + (i+1));
+      btn.onclick = function(){ setBeat(i); };
+      container.appendChild(btn);
+    });
+  }
+
+  document.getElementById('play').onclick = function(){ playing = !playing; updateUI(); };
+  document.getElementById('prev').onclick = function(){ setBeat(beat - 1); };
+  document.getElementById('next').onclick = function(){ setBeat(beat + 1); };
+  document.getElementById('safe').onclick = function(){
+    safe = !safe;
+    this.setAttribute('aria-pressed', safe ? 'true' : 'false');
+  };
+  document.getElementById('full').onclick = function(){
+    var f = cv.parentNode;
+    if(!document.fullscreenElement){ f.requestFullscreen().catch(function(){}); }
+    else{ document.exitFullscreen().catch(function(){}); }
+  };
+
+  window.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowLeft') setBeat(beat - 1);
+    if(e.key === 'ArrowRight') setBeat(beat + 1);
+    if(e.key === ' ') { playing = !playing; updateUI(); e.preventDefault(); }
+  });
+
+  window.addEventListener('resize', function(){ readColors(); resize(); });
+
+  function loop(timestamp){
+    if(!last) last = timestamp;
+    var dt = Math.min((timestamp - last)/1000, 0.1);
+    last = timestamp;
+
+    render(dt);
+    if(playing) updateUI();
+    requestAnimationFrame(loop);
+  }
+
+  window.__render = render;
+  window.__setBeat = setBeat;
+  window.__BEATS = BEATS;
+
+  readColors();
+  resize();
+  setupBeatsUI();
+  setBeat(0);
+  requestAnimationFrame(loop);
+
+})();
+</script>
+</body>
+</html>

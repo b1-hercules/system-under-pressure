@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{color-scheme:dark}
+  html,body{margin:0;padding:0}
+  body{font:14px/1.5 system-ui,-apple-system,sans-serif}
+  img{max-width:100%}
+  [hidden]{display:none!important}
+</style>
+<title>Ke Mana 1,4 Detik Pergi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Dunia visual tunggal, disengaja: layar monitor tanda-vital, gelap total.
+     Tidak ada cabang mode terang — seperti layar oscilloscope sungguhan. */
+  :root{
+    --void:#070B10; --panel:#0C131B; --panel-2:#111A23;
+    --ink:#EAF4F3; --ink-2:#8FA5AA; --ink-3:#53707A;
+    --line:#1B2731; --line-strong:#2A3B47;
+    --pulse:#7FF4D2; --pulse-dim:#1E5E52;
+    --ours:#FFB454; --net:#5B84A3; --dev:#B392FF; --crit:#FF5D5D;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box}
+  html,body{background:var(--void)}
+  body{color:var(--ink);font-family:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;line-height:1.5}
+  .wrap{max-width:960px;margin:0 auto;padding:20px 16px 42px;display:flex;flex-direction:column;align-items:center;gap:13px}
+
+  .top{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--pulse);font-weight:600;margin:0}
+  .eyebrow b{color:var(--ink-3);font-weight:600}
+  .dur{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+  .frame{position:relative;aspect-ratio:9/16;height:min(78vh,820px);max-width:100%;
+         border-radius:18px;overflow:hidden;border:1px solid var(--line-strong);
+         box-shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 20px 60px -20px rgba(0,0,0,.8);
+         background:var(--void)}
+  .frame canvas{display:block;width:100%;height:100%}
+
+  .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;width:100%}
+  button{font-family:"IBM Plex Sans",sans-serif;font-size:13px;font-weight:500;padding:9px 15px;border-radius:9px;cursor:pointer;
+         border:1px solid var(--line-strong);background:var(--panel);color:var(--ink-2);transition:border-color .15s,color .15s}
+  button:hover{border-color:var(--pulse);color:var(--ink)}
+  button:focus-visible{outline:2px solid var(--pulse);outline-offset:2px}
+  button.pri{background:var(--pulse);border-color:var(--pulse);color:#04211B;font-weight:600}
+  button.pri:hover{color:#04211B}
+  button[aria-pressed="true"]{border-color:var(--crit);color:var(--crit)}
+
+  .prog{width:100%;height:3px;border-radius:2px;background:var(--panel);overflow:hidden}
+  .prog i{display:block;height:100%;background:var(--pulse);width:0;box-shadow:0 0 8px var(--pulse)}
+
+  .beats{display:flex;gap:4px;width:100%}
+  .bt{flex:1;height:3px;border-radius:2px;background:var(--line-strong);border:0;padding:0;cursor:pointer;opacity:.5;transition:opacity .2s}
+  .bt[aria-current="true"]{opacity:1;background:var(--pulse)}
+
+  .meta{font-size:12.5px;color:var(--ink-3);text-align:center;max-width:60ch}
+  .meta b{color:var(--ink-2);font-weight:500}
+  kbd{font-family:"IBM Plex Mono",monospace;font-size:11px;background:var(--panel);border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:4px;padding:1px 5px;color:var(--ink-2)}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <p class="eyebrow">System Under Pressure <b>·</b> Sesi 01 <b>·</b> monitor 9:16</p>
+    <span class="dur"><span id="elapsed">0:00</span> / 2:47</span>
+  </div>
+
+  <div class="frame"><canvas id="cv" aria-label="Monitor animasi: satu request berjalan sebagai denyut cahaya dari ponsel ke pusat data, dengan anggaran waktu ditampilkan sebagai jalur bergelombang"></canvas></div>
+
+  <div class="prog"><i id="progbar"></i></div>
+  <div class="beats" id="beats"></div>
+
+  <div class="ctl">
+    <button id="play" class="pri">▶ Putar</button>
+    <button id="prev">←</button>
+    <button id="next">→</button>
+    <button id="safe" aria-pressed="false">Area aman TikTok</button>
+    <button id="full">Layar penuh</button>
+  </div>
+
+  <p class="meta" id="meta">Beat 1 / 7 — <b>Sistem benar-benar kosong</b></p>
+  <p class="meta">Merekam: <kbd>Layar penuh</kbd> lalu rekam layar. Nyalakan <kbd>Area aman</kbd> sekali sebelum merekam untuk memastikan tidak ada yang tertutup caption dan tombol TikTok.</p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var VW=1080, VH=1920;
+
+  // ---------- data anggaran waktu (sama seperti naskah) ----------
+  var SEG=[
+    {k:'dns', ms:150, own:'net'}, {k:'tcp', ms:120, own:'net'},
+    {k:'tls', ms:260, own:'net'}, {k:'up',  ms:120, own:'net'},
+    {k:'web', ms:5,   own:'ours'},{k:'app', ms:10,  own:'ours'},
+    {k:'db',  ms:15,  own:'ours'},{k:'down',ms:320, own:'net'},
+    {k:'render',ms:400,own:'dev'}
+  ];
+  var UP=['dns','tcp','tls','up'], MINE=['web','app','db'];
+  var HUE={net:'--net',ours:'--ours',dev:'--dev'};
+
+  var BEATS=[
+    {punch:'SATU ORANG.\nSISTEM KOSONG.', sub:'', clock:0,  show:[],                    dur:21, scale:1400, stage:0},
+    {punch:'SERVER BELUM\nLIHAT APA PUN', sub:'DNS · TCP · TLS', clock:530, show:UP.slice(0,3), dur:25, scale:1400, stage:1},
+    {punch:'KERJA KITA:\n30 MILIDETIK',   sub:'web · app · database', clock:680, show:UP.concat(MINE), dur:25, scale:1400, stage:2},
+    {punch:'SELESAI',                     sub:'1.400 milidetik', clock:1400, show:'all', dur:19, scale:1400, stage:3},
+    {punch:'DUA PERSEN',                  sub:'sisanya bukan milik kita', clock:1400, show:'all', dur:27, scale:1400, stage:3, focus:true, zoom:true},
+    {punch:'OPTIMASI\nTIDAK TERASA',      sub:'query 15 → 3 ms', clock:1383, show:'all', dur:25, scale:1400, stage:3, cmp:true},
+    {punch:'500 ORANG?',                  sub:'dari mana 2.600 ms tambahan?', clock:4000, show:'all', dur:25, scale:4000, stage:3, gap:true, crowd:true}
+  ];
+  var TOTALDUR=BEATS.reduce(function(a,b){return a+b.dur;},0);
+
+  var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+  var beat=0, playing=false, bt=0, last=0, C={}, sc=1, safe=false;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var anim=!reduced;
+  var at=0;                         // jam ambient — berjalan terus, tidak pernah berhenti
+  var trail=[], ripples=[], prevLeg=0, textFade=1, prevPunch='', prevSub='';
+
+  function readColors(){
+    var s=getComputedStyle(document.documentElement);
+    ['ink','ink-2','ink-3','line','line-strong','pulse','pulse-dim','ours','net','dev','crit','panel','panel-2'].forEach(function(k){
+      C[k]=s.getPropertyValue('--'+k).trim();
+    });
+  }
+  function resize(){
+    var r=cv.parentNode.getBoundingClientRect();
+    var d=Math.min(window.devicePixelRatio||1,2);
+    cv.width=Math.round(r.width*d); cv.height=Math.round(r.height*d);
+    sc=(r.width*d)/VW;
+    ctx.setTransform(sc,0,0,sc,0,0);
+  }
+  function lerp(a,b,t){return a+(b-a)*t;}
+  function smooth(cur,tgt,dt,rate){ return lerp(cur,tgt,1-Math.exp(-rate*dt)); }
+  function osc(t,sp){ return 0.5+0.5*Math.sin(t*sp); }
+  function rr(x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+    ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+    ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
+  }
+  function T(s,x,y,col,size,align,fam,weight){
+    ctx.font=(weight||'600')+' '+size+'px '+(fam||'"IBM Plex Mono",ui-monospace,monospace');
+    ctx.fillStyle=col; ctx.textAlign=align||'center'; ctx.textBaseline='middle'; ctx.fillText(s,x,y);
+  }
+  function fmt(n){ return Math.round(n).toLocaleString('id-ID'); }
+  function shownSet(B){ return B.show==='all'?SEG.map(function(s){return s.k;}):B.show; }
+
+  // ---------- geometri: layar vertikal ----------
+  var PH ={x:540,y:500,w:118,h:196};
+  var DNS={x:230,y:664,w:168,h:60};
+  var DCF={x:96, y:840,w:888,h:340};              // bingkai reticle "data center"
+  var BOX=[{x:270,y:1046,l:'WEB'},{x:540,y:1046,l:'APP'},{x:810,y:1046,l:'DB'}];
+  var BAR={x:70,y:1372,w:940,h:78};
+
+  // ---------- partikel ambient: selalu bergerak, tak peduli beat/pause ----------
+  var particles=[];
+  (function seedParticles(){
+    for(var i=0;i<42;i++) particles.push({
+      x:Math.random()*VW, y:Math.random()*VH, r:0.8+Math.random()*1.6,
+      spd:6+Math.random()*10, ph:Math.random()*6.283, sparkle:Math.random()<0.16
+    });
+  })();
+
+  // ---------- state yang mengalir (lerp) menuju target tiap frame ----------
+  var S={clock:0, scale:1400, seg:{}, focus:0, zoom:0, cmp:0, gap:0, crowd:0, dbShrink:0, reticle:1};
+  SEG.forEach(function(s){ S.seg[s.k]=0; });
+
+  function ripple(x,y,color,size,life){
+    ripples.push({x:x,y:y,born:at,color:color,size:size||70,life:life||0.9});
+    if(ripples.length>10) ripples.shift();
+  }
+
+  // ---------- lintasan pejalan per beat ----------
+  function legsFor(b){
+    var Pbot={x:PH.x,y:PH.y+PH.h/2}, DCtop={x:540,y:DCF.y};
+    if(b===1) return [[Pbot,DCtop,.62],[DCtop,Pbot,.62]];
+    if(b===2) return [[Pbot,DCtop,.5],[DCtop,BOX[0],.24],[BOX[0],BOX[1],.2],[BOX[1],BOX[2],.2],[BOX[2],BOX[1],.2]];
+    if(b===3) return [[BOX[1],DCtop,.24],[DCtop,Pbot,.62]];
+    return null;
+  }
+
+  function draw(ts){
+    if(!last) last=ts;
+    var dt=Math.min(0.05,(ts-last)/1000); last=ts;
+    at+=dt;
+    if(playing && !reduced){
+      bt+=dt;
+      if(bt>=BEATS[beat].dur){
+        if(beat<BEATS.length-1){ setBeat(beat+1); } else { playing=false; bt=BEATS[beat].dur; syncUI(); }
+      }
+    }
+    var B=BEATS[beat];
+
+    // ---- lerp state menuju target beat saat ini ----
+    S.clock=smooth(S.clock,B.clock,dt,3.2);
+    S.scale=smooth(S.scale,B.scale,dt,3.2);
+    var shown=shownSet(B);
+    SEG.forEach(function(s){ S.seg[s.k]=smooth(S.seg[s.k], shown.indexOf(s.k)>=0?s.ms:0, dt, 5); });
+    S.focus=smooth(S.focus,B.focus?1:0,dt,4);
+    S.zoom =smooth(S.zoom, B.zoom ?1:0,dt,4);
+    S.cmp  =smooth(S.cmp,  B.cmp  ?1:0,dt,4);
+    S.gap  =smooth(S.gap,  B.gap  ?1:0,dt,4);
+    S.crowd=smooth(S.crowd,B.crowd?1:0,dt,3.5);
+
+    if(textFade<1) textFade=Math.min(1,textFade+dt/0.38);
+
+    render(B,dt);
+    requestAnimationFrame(draw);
+  }
+
+  function render(B,dt){
+    var b=beat;
+    ctx.clearRect(0,0,VW,VH);
+
+    // ---- fond: vignette radial + grid halus ----
+    var g=ctx.createRadialGradient(540,860,120,540,860,1200);
+    g.addColorStop(0,'#0B141C'); g.addColorStop(1,C['panel']==='#0C131B'?'#050810':'#050810');
+    ctx.fillStyle=g; ctx.fillRect(0,0,VW,VH);
+
+    ctx.strokeStyle=C['line']; ctx.lineWidth=1; ctx.globalAlpha=.55;
+    for(var gx=0;gx<=VW;gx+=60){ ctx.beginPath(); ctx.moveTo(gx,0); ctx.lineTo(gx,VH); ctx.stroke(); }
+    for(var gy=0;gy<=VH;gy+=60){ ctx.beginPath(); ctx.moveTo(0,gy); ctx.lineTo(VW,gy); ctx.stroke(); }
+    ctx.globalAlpha=1;
+
+    // ---- scanline lembut yang selalu menyapu ----
+    if(anim){
+      var sy=((at*230)%(VH+300))-150;
+      var sg=ctx.createLinearGradient(0,sy-90,0,sy+90);
+      sg.addColorStop(0,'rgba(127,244,210,0)'); sg.addColorStop(.5,'rgba(127,244,210,.05)'); sg.addColorStop(1,'rgba(127,244,210,0)');
+      ctx.fillStyle=sg; ctx.fillRect(0,sy-90,VW,180);
+    }
+
+    // ---- partikel ambient (dust data) ----
+    particles.forEach(function(p){
+      var y=(p.y - (anim?at*p.spd:0)) % VH; if(y<0) y+=VH;
+      var tw=0.25+0.55*osc(at,1.1+p.ph%1);
+      ctx.globalAlpha=(p.sparkle?0.55:0.22)*tw;
+      ctx.fillStyle=p.sparkle?C['pulse']:C['ink-3'];
+      ctx.beginPath(); ctx.arc(p.x,y,p.r,0,6.2832); ctx.fill();
+    });
+    ctx.globalAlpha=1;
+
+    // ---- kalkulasi lintasan pejalan (dibutuhkan sebelum menyalakan node) ----
+    var LEGS=legsFor(b), legIdx=-1, dotP=null;
+    if(LEGS){
+      var ltot=0,z; for(z=0;z<LEGS.length;z++) ltot+=LEGS[z][2];
+      var lu=anim?(at%ltot):ltot*0.5, lac=0, lp=0;
+      for(z=0;z<LEGS.length;z++){ if(lu<lac+LEGS[z][2]){legIdx=z;lp=(lu-lac)/LEGS[z][2];break;} lac+=LEGS[z][2]; }
+      if(legIdx<0){legIdx=LEGS.length-1;lp=1;}
+      if(legIdx!==prevLeg){
+        var arrivedAt=LEGS[legIdx<prevLeg?LEGS.length-1:legIdx][1];
+        // hanya beri ripple bila memang baru saja tiba (loncat maju satu leg, atau loop ulang)
+        var justArrived = (legIdx===prevLeg+1) || (legIdx===0 && prevLeg===LEGS.length-1);
+        if(justArrived){
+          var arrPt = legIdx===0? LEGS[LEGS.length-1][1] : LEGS[legIdx-1][1];
+          ripple(arrPt.x,arrPt.y, (legIdx===0&&b===3)?C['pulse']:C['pulse'], 60, 0.8);
+        }
+        prevLeg=legIdx;
+      }
+      var LA=LEGS[legIdx][0], LB=LEGS[legIdx][1];
+      dotP={x:lerp(LA.x,LB.x,lp), y:lerp(LA.y,LB.y,lp)};
+    } else { prevLeg=0; }
+
+    // idle heartbeat ping saat beat 0
+    if(b===0 && anim){
+      var cyc=at%2.3;
+      if(cyc<dt+0.001) ripple(PH.x,PH.y,C['pulse'],90,1.1);
+    }
+
+    // ---- garis edar vertikal (jejak sirkuit) ----
+    ctx.strokeStyle=C['line-strong']; ctx.lineWidth=2;
+    ctx.setLineDash([2,10]); ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(540,PH.y+PH.h/2); ctx.lineTo(540,DCF.y); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // sisa kehangatan jalur setelah dilalui (flow shimmer redup, terus-menerus dari beat>=1)
+    if(b>=1 && anim){
+      ctx.strokeStyle=C['pulse']; ctx.lineWidth=3; ctx.globalAlpha=.10+.06*osc(at,2.4);
+      ctx.beginPath(); ctx.moveTo(540,PH.y+PH.h/2); ctx.lineTo(540,DCF.y); ctx.stroke();
+      ctx.globalAlpha=1;
+    }
+
+    // ---- DNS node ----
+    var dnsOn=B.stage>=1;
+    drawNode(DNS.x,DNS.y,DNS.w,DNS.h,10,'DNS',20,dnsOn?1:0.12,C['net']);
+
+    // ---- bingkai reticle data center (bernapas pelan, selalu hidup) ----
+    var breathe=anim?osc(at,1.4)*4:0;
+    ctx.strokeStyle=C['line-strong']; ctx.lineWidth=1.5; ctx.globalAlpha=.85;
+    rr(DCF.x-breathe,DCF.y-breathe,DCF.w+breathe*2,DCF.h+breathe*2,20); ctx.stroke(); ctx.globalAlpha=1;
+    drawBracket(DCF.x-breathe,DCF.y-breathe,26); drawBracket(DCF.x+DCF.w+breathe,DCF.y-breathe,26,1);
+    drawBracket(DCF.x-breathe,DCF.y+DCF.h+breathe,26,0,1); drawBracket(DCF.x+DCF.w+breathe,DCF.y+DCF.h+breathe,26,1,1);
+    T('PUSAT DATA',540,DCF.y+DCF.h-26,C['ink-3'],22,'center','"IBM Plex Mono",monospace','600');
+
+    // ---- kotak server: menyala berurutan mengikuti pejalan pada beat 2 ----
+    var lit=[B.stage>=3,B.stage>=3,B.stage>=3];
+    if(b===2) lit=[legIdx>=1, legIdx>=2, legIdx>=3];
+    var dbShrink=(b===5)?(0.74+0.26*osc(at,1.3)):1;
+    for(var j=0;j<3;j++){
+      var b2=BOX[j], s2=(j===2)?dbShrink:1;
+      var glow = (b===4&&anim)? 0.18+0.32*osc(at,2.0):0;
+      drawNode(b2.x-95*s2,b2.y-64*s2,190*s2,128*s2,14,b2.l,30*s2, lit[j]?1:0.12, C['ours'], glow);
+    }
+    if(b===5) T('15 → 3 ms',BOX[2].x,BOX[2].y+112,C['pulse'],26,'center');
+    else if(B.stage>=2) T('30 MS',540,DCF.y-38,C['ours'],24,'center','"IBM Plex Mono",monospace','600');
+
+    // ---- ponsel ----
+    var phoneHit = (b===0)||(B.stage>=3);
+    ctx.save();
+    if(phoneHit){ ctx.shadowColor=C['pulse']; ctx.shadowBlur=26; }
+    ctx.strokeStyle=phoneHit?C['pulse']:C['line-strong']; ctx.lineWidth=2.5;
+    ctx.fillStyle=C['panel-2'];
+    rr(PH.x-PH.w/2,PH.y-PH.h/2,PH.w,PH.h,20); ctx.fill(); ctx.stroke();
+    ctx.restore();
+    // layar ponsel
+    var scr = (b===0)? 0.55+0.45*osc(at,1.6) : (B.stage>=3?1:0.25);
+    ctx.fillStyle=C['pulse']; ctx.globalAlpha=0.12+0.18*scr;
+    rr(PH.x-PH.w/2+14,PH.y-PH.h/2+16,PH.w-28,PH.h-32,10); ctx.fill(); ctx.globalAlpha=1;
+    if(B.stage>=3) T('\u2713',PH.x,PH.y,C['pulse'],34,'center','"IBM Plex Mono",monospace','600');
+    T(b>=6?'× 500':'PAK ANDI', PH.x, PH.y+PH.h/2+34, b>=6?C['crit']:C['ink-3'], b>=6?24:20,'center','"IBM Plex Mono",monospace','600');
+
+    // ---- pejalan: inti cahaya + ekor + halo ----
+    if(dotP){
+      if(anim){
+        trail.push({x:dotP.x,y:dotP.y}); if(trail.length>20) trail.shift();
+        ctx.save(); ctx.globalCompositeOperation='lighter';
+        for(var q=0;q<trail.length;q++){
+          var f=q/trail.length;
+          ctx.globalAlpha=f*0.5; ctx.fillStyle=C['pulse'];
+          ctx.beginPath(); ctx.arc(trail[q].x,trail[q].y,2+f*10,0,6.2832); ctx.fill();
+        }
+        ctx.restore();
+      }
+      ctx.save(); ctx.shadowColor=C['pulse']; ctx.shadowBlur=34;
+      ctx.fillStyle=C['pulse'];
+      ctx.beginPath(); ctx.arc(dotP.x,dotP.y,14,0,6.2832); ctx.fill();
+      ctx.restore();
+    }
+
+    // ---- ripple: node yang baru saja "berdenyut" ----
+    ripples=ripples.filter(function(r){ return (at-r.born)<r.life; });
+    ripples.forEach(function(r){
+      var p2=(at-r.born)/r.life;
+      ctx.strokeStyle=r.color; ctx.lineWidth=3; ctx.globalAlpha=(1-p2)*0.7;
+      ctx.beginPath(); ctx.arc(r.x,r.y,8+p2*r.size,0,6.2832); ctx.stroke();
+    });
+    ctx.globalAlpha=1;
+
+    // ---- kerumunan beat 7: banyak pejalan menuju pusat data ----
+    if(S.crowd>0.02){
+      ctx.save(); ctx.globalAlpha=S.crowd;
+      ctx.fillStyle=C['crit'];
+      for(var m=0;m<24;m++){
+        var jx=anim?Math.sin(at*3+m)*3:0, jy=anim?Math.cos(at*2.6+m*1.7)*3:0;
+        ctx.globalAlpha=S.crowd*0.55;
+        ctx.beginPath(); ctx.arc(PH.x-150+(m%6)*60+jx, PH.y-140+Math.floor(m/6)*54+jy,8,0,6.2832); ctx.fill();
+      }
+      ctx.globalCompositeOperation='lighter';
+      for(var n=0;n<16;n++){
+        var ph=anim?((at*.5)+n/16)%1:(n/16);
+        ctx.globalAlpha=S.crowd*(0.35+0.3*Math.sin(ph*3.1416));
+        ctx.fillStyle=C['crit'];
+        var yA2=PH.y+PH.h/2, yB2=DCF.y;
+        ctx.beginPath(); ctx.arc(540+Math.sin(n*2.3+ph*3)*140, lerp(yA2,yB2,ph), 7,0,6.2832); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // ---- kalimat kunci (crossfade) ----
+    var lines=(B.punch||'').split('\n');
+    var y0=lines.length>1?176:214;
+    ctx.save(); ctx.globalAlpha=textFade;
+    for(var i=0;i<lines.length;i++)
+      T(lines[i],540,y0+i*76,C['ink'],64,'center','"Big Shoulders Display",sans-serif','800');
+    if(B.sub) T(B.sub,540,350,C['ink-3'],28,'center','"IBM Plex Mono",monospace','500');
+    ctx.restore();
+
+    // ---- angka besar (mengalir, tak pernah loncat) ----
+    var cs=fmt(S.clock);
+    ctx.save();
+    if(B.gap){ ctx.shadowColor=C['crit']; ctx.shadowBlur=22; }
+    T(cs,540,1256,B.gap?C['crit']:C['ink'],104,'center','"IBM Plex Mono",monospace','600');
+    ctx.restore();
+    T('ms',540+ctx.measureText(cs).width/2+30,1274,C['ink-3'],30,'left','"IBM Plex Mono",monospace','500');
+
+    // ---- jalur bergelombang (anggaran waktu) ----
+    ctx.fillStyle=C['panel']; rr(BAR.x,BAR.y,BAR.w,BAR.h,12); ctx.fill();
+    var cx=BAR.x, oursX=null, oursW=0, scale=Math.max(S.scale,1);
+    SEG.forEach(function(sdef){
+      var v=S.seg[sdef.k], w=(v/scale)*BAR.w; if(w<=0.01) return;
+      var isOurs=(sdef.own==='ours');
+      ctx.globalAlpha = (S.focus>0.02 && !isOurs) ? lerp(1,0.14,S.focus) : 1;
+      ctx.fillStyle=C[sdef.own];
+      ctx.fillRect(cx,BAR.y,w,BAR.h);
+      if(isOurs){ if(oursX===null) oursX=cx; oursW+=w; }
+      cx+=w;
+    });
+    ctx.globalAlpha=1;
+    if(S.gap>0.02){
+      var gw=(2600/scale)*BAR.w*S.gap;
+      ctx.save(); ctx.beginPath(); ctx.rect(cx,BAR.y,gw,BAR.h); ctx.clip();
+      ctx.strokeStyle=C['crit']; ctx.lineWidth=6; ctx.globalAlpha=.7*S.gap;
+      for(var d2=-BAR.h;d2<gw+BAR.h;d2+=24){ ctx.beginPath(); ctx.moveTo(cx+d2,BAR.y+BAR.h); ctx.lineTo(cx+d2+BAR.h,BAR.y); ctx.stroke(); }
+      ctx.restore(); ctx.globalAlpha=1;
+      T('?',cx+gw/2,BAR.y+BAR.h/2,C['crit'],44,'center');
+    }
+    // sapuan berkilau di ujung aktif
+    if(anim && cx>BAR.x+2){
+      var shimmerX=cx-6;
+      var sg2=ctx.createLinearGradient(shimmerX-14,0,shimmerX+14,0);
+      sg2.addColorStop(0,'rgba(234,244,243,0)'); sg2.addColorStop(.5,'rgba(234,244,243,.5)'); sg2.addColorStop(1,'rgba(234,244,243,0)');
+      ctx.fillStyle=sg2; ctx.fillRect(shimmerX-14,BAR.y,28,BAR.h);
+    }
+    ctx.strokeStyle=C['line-strong']; ctx.lineWidth=1.5; rr(BAR.x,BAR.y,BAR.w,BAR.h,12); ctx.stroke();
+
+    // ---- kaca pembesar (beat: Dua Persen) ----
+    if(S.zoom>0.02 && oursX!==null){
+      ctx.save(); ctx.globalAlpha=S.zoom;
+      var zx=540, zy=1508, zw=290, zh=84, F=8;
+      ctx.strokeStyle=C['ours']; ctx.lineWidth=2; ctx.globalAlpha=.5*S.zoom;
+      ctx.beginPath(); ctx.moveTo(oursX,BAR.y+BAR.h); ctx.lineTo(zx-zw/2,zy-zh/2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(oursX+oursW,BAR.y+BAR.h); ctx.lineTo(zx+zw/2,zy-zh/2); ctx.stroke();
+      ctx.globalAlpha=S.zoom;
+      ctx.fillStyle=C['panel']; rr(zx-zw/2,zy-zh/2,zw,zh,10); ctx.fill();
+      ctx.fillStyle=C['ours']; ctx.fillRect(zx-oursW*F/2,zy-zh/2,oursW*F,zh);
+      ctx.strokeStyle=C['ours']; ctx.lineWidth=2; rr(zx-zw/2,zy-zh/2,zw,zh,10); ctx.stroke();
+      T('30 MS',zx,zy+zh/2+28,C['ours'],26,'center','"IBM Plex Mono",monospace','600');
+      ctx.restore();
+    }
+
+    // ---- perbandingan (beat: Optimasi) ----
+    if(S.cmp>0.02){
+      ctx.save(); ctx.globalAlpha=S.cmp;
+      [[null,'SEKARANG',C['ink-3']],[{db:3,app:5},'SESUDAH',C['pulse']]].forEach(function(row,ri){
+        var yr=1470+ri*52;
+        T(row[1],BAR.x,yr+16,row[2],20,'left','"IBM Plex Mono",monospace','600');
+        var xx=BAR.x+186;
+        SEG.forEach(function(sd){
+          var v=(row[0]&&row[0][sd.k]!==undefined)?row[0][sd.k]:sd.ms;
+          var w=(v/1400)*(BAR.w-186);
+          ctx.fillStyle=C[sd.own]; ctx.fillRect(xx,yr,w,32); xx+=w;
+        });
+      });
+      ctx.restore();
+    }
+
+    // ---- panduan area aman TikTok ----
+    if(safe){
+      ctx.fillStyle=C['crit']; ctx.globalAlpha=.14;
+      ctx.fillRect(0,0,VW,130); ctx.fillRect(0,VH-330,VW,330); ctx.fillRect(VW-165,330,165,VH-660);
+      ctx.globalAlpha=.6; ctx.strokeStyle=C['crit']; ctx.lineWidth=2.5; ctx.setLineDash([12,9]);
+      ctx.strokeRect(0,130,VW,VH-460); ctx.setLineDash([]); ctx.globalAlpha=1;
+      T('AREA TERTUTUP UI TIKTOK / SHORTS',540,70,C['crit'],22,'center','"IBM Plex Mono",monospace','600');
+    }
+  }
+
+  function drawNode(x,y,w,h,r,label,size,litAmt,color,extraGlow){
+    ctx.save();
+    if(litAmt>0.05){ ctx.shadowColor=color; ctx.shadowBlur=14+litAmt*16+(extraGlow||0)*30; }
+    ctx.fillStyle=C['panel-2']; rr(x,y,w,h,r); ctx.fill();
+    // isi terang menyatu naik sesuai litAmt
+    ctx.globalAlpha=litAmt;
+    ctx.fillStyle=color; rr(x,y,w,h,r); ctx.fill();
+    ctx.globalAlpha=1;
+    ctx.strokeStyle=color; ctx.lineWidth=2; ctx.globalAlpha=Math.max(.35,litAmt);
+    rr(x,y,w,h,r); ctx.stroke(); ctx.globalAlpha=1;
+    ctx.restore();
+    T(label,x+w/2,y+h/2,litAmt>0.5?'#041310':C['ink-2'],size,'center','"IBM Plex Mono",monospace','600');
+  }
+  function drawBracket(x,y,len,flipX,flipY){
+    ctx.strokeStyle=C['ink-3']; ctx.lineWidth=2.5; ctx.globalAlpha=.6;
+    var dx=flipX?-1:1, dy=flipY?-1:1;
+    ctx.beginPath(); ctx.moveTo(x,y+len*dy); ctx.lineTo(x,y); ctx.lineTo(x+len*dx,y); ctx.stroke();
+    ctx.globalAlpha=1;
+  }
+
+  // ---------- kontrol & sinkronisasi UI ----------
+  var beatsEl=document.getElementById('beats');
+  BEATS.forEach(function(B,i){
+    var d=document.createElement('button');
+    d.className='bt'; d.setAttribute('aria-label','Beat '+(i+1)+': '+B.punch.replace('\n',' '));
+    d.addEventListener('click',function(){ setBeat(i); });
+    beatsEl.appendChild(d);
+  });
+  function fmtTime(s){ var m=Math.floor(s/60); return m+':'+String(Math.floor(s%60)).padStart(2,'0'); }
+  function setBeat(i){
+    prevPunch=BEATS[beat].punch; prevSub=BEATS[beat].sub;
+    beat=i; bt=0; textFade=0; trail.length=0; prevLeg=0;
+    syncUI();
+  }
+  function syncUI(){
+    var done=0; for(var i=0;i<beat;i++) done+=BEATS[i].dur;
+    var el=done+Math.min(bt,BEATS[beat].dur);
+    document.getElementById('elapsed').textContent=fmtTime(el);
+    document.getElementById('progbar').style.width=(el/TOTALDUR*100)+'%';
+    document.getElementById('meta').innerHTML='Beat '+(beat+1)+' / 7 — <b>'+BEATS[beat].punch.replace('\n',' ')+'</b>'+
+      (BEATS[beat].sub?' · '+BEATS[beat].sub:'');
+    Array.prototype.forEach.call(beatsEl.children,function(b,i){ b.setAttribute('aria-current',i===beat?'true':'false'); });
+    document.getElementById('prev').disabled=(beat===0);
+    document.getElementById('next').disabled=(beat===BEATS.length-1);
+  }
+  setInterval(function(){ if(playing) syncUI(); },250);
+  var playBtn=document.getElementById('play');
+  playBtn.addEventListener('click',function(){
+    if(beat===BEATS.length-1 && bt>=BEATS[beat].dur-0.05){ setBeat(0); }
+    playing=!playing; playBtn.textContent=playing?'❚❚ Jeda':'▶ Putar'; last=0; syncUI();
+  });
+  function go(n){ var ni=Math.max(0,Math.min(BEATS.length-1,beat+n)); if(ni!==beat) setBeat(ni); }
+  document.getElementById('next').addEventListener('click',function(){go(1);});
+  document.getElementById('prev').addEventListener('click',function(){go(-1);});
+  document.getElementById('safe').addEventListener('click',function(){
+    safe=!safe; this.setAttribute('aria-pressed',safe?'true':'false');
+  });
+  document.getElementById('full').addEventListener('click',function(){
+    var f=document.querySelector('.frame');
+    if(document.fullscreenElement) document.exitFullscreen();
+    else if(f.requestFullscreen) f.requestFullscreen();
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter')) return;
+    if(e.key===' '){e.preventDefault();playBtn.click();}
+    if(e.key==='ArrowRight'){e.preventDefault();go(1);}
+    if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}
+  });
+  window.addEventListener('resize',resize);
+  document.addEventListener('fullscreenchange',function(){ setTimeout(resize,60); });
+
+  readColors(); resize(); syncUI(); requestAnimationFrame(draw);
+})();
+</script>
+
+</body>
+</html>

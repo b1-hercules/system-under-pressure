@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{color-scheme:dark}
+  html,body{margin:0;padding:0}
+  body{font:14px/1.5 system-ui,-apple-system,sans-serif}
+  img{max-width:100%}
+  [hidden]{display:none!important}
+</style>
+<title>Ke Mana 1,4 Detik Pergi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --bg:#EEF2F6; --surface:#FFFFFF; --surface-2:#E3EAF1; --sunken:#F6F9FC;
+    --ink:#111A24; --ink-2:#48586A; --ink-3:#7A8899;
+    --line:#CFD9E4; --line-strong:#AEBCCB;
+    --flow:#0E7F94; --net:#8FA3B5; --dev:#B4A28C; --ours:#0E7F94;
+    --crit:#B93A36; --ok:#237A52;
+    --shadow:0 1px 2px rgba(17,26,36,.06),0 8px 24px -12px rgba(17,26,36,.18);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#0E1319; --surface:#151D26; --surface-2:#1D2732; --sunken:#111821;
+      --ink:#E7EDF4; --ink-2:#A2B1C1; --ink-3:#6C7B8B;
+      --line:#26313D; --line-strong:#3A4857;
+      --flow:#3FB5CC; --net:#5C7186; --dev:#8A7B67; --ours:#3FB5CC;
+      --crit:#E4635D; --ok:#4FB37C;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0E1319; --surface:#151D26; --surface-2:#1D2732; --sunken:#111821;
+    --ink:#E7EDF4; --ink-2:#A2B1C1; --ink-3:#6C7B8B;
+    --line:#26313D; --line-strong:#3A4857;
+    --flow:#3FB5CC; --net:#5C7186; --dev:#8A7B67; --ours:#3FB5CC;
+    --crit:#E4635D; --ok:#4FB37C;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7);
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:24px 20px 56px;display:flex;flex-direction:column;gap:16px}
+
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--flow);margin:0 0 6px;font-weight:600}
+  h1{font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(27px,4.4vw,40px);line-height:1.05;letter-spacing:-.025em;margin:0;text-wrap:balance}
+
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+  .stage{overflow:hidden}
+  canvas{display:block;width:100%;height:auto}
+
+  .beatbar{display:flex;align-items:center;gap:14px;padding:13px 18px;flex-wrap:wrap}
+  .beatno{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:600;white-space:nowrap}
+  .beattitle{font-family:Archivo,sans-serif;font-weight:600;font-size:17px;letter-spacing:-.01em;flex:1;min-width:180px}
+  .dots{display:flex;gap:5px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--line-strong);border:0;padding:0;cursor:pointer;transition:transform .2s,background .2s}
+  .dot[aria-current="true"]{background:var(--flow);transform:scale(1.35)}
+  button{font-family:"IBM Plex Sans",sans-serif;font-size:13.5px;font-weight:500;padding:8px 14px;border-radius:8px;cursor:pointer;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink)}
+  button:hover{border-color:var(--flow)}
+  button:focus-visible{outline:2px solid var(--flow);outline-offset:2px}
+  button:disabled{opacity:.4;cursor:default}
+
+  .timepanel{padding:18px 20px 20px}
+  .thead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:11px;gap:12px;flex-wrap:wrap}
+  .tlabel{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+  .tclock{font-family:"IBM Plex Mono",monospace;font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .tclock small{font-size:14px;color:var(--ink-3);font-weight:400}
+
+  .bar{display:flex;height:42px;border-radius:7px;overflow:hidden;background:var(--sunken);border:1px solid var(--line)}
+  .seg{transition:flex-grow .7s cubic-bezier(.34,1.2,.4,1),opacity .4s;flex-grow:0;flex-basis:0;min-width:0}
+  .seg.net{background:var(--net)} .seg.ours{background:var(--ours)} .seg.dev{background:var(--dev)}
+  .seg.gap{background:repeating-linear-gradient(45deg,var(--crit),var(--crit) 5px,transparent 5px,transparent 10px);border-left:2px solid var(--crit)}
+  .bar.focus .seg.net,.bar.focus .seg.dev{opacity:.18}
+  @keyframes pop{0%{filter:brightness(2.1) saturate(1.4)}100%{filter:none}}
+  .seg.pop{animation:pop .85s ease-out}
+  @keyframes breathe{0%,100%{opacity:1}50%{opacity:.62}}
+  .bar.focus .seg.ours{animation:breathe 2.4s ease-in-out infinite}
+
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--ink-2)}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .sw{width:11px;height:11px;border-radius:3px;flex:none}
+
+  .callout{margin-top:14px;padding:12px 16px;border-left:3px solid var(--flow);background:var(--sunken);border-radius:0 9px 9px 0;font-size:15px;color:var(--ink-2);transition:border-color .3s}
+  .callout b{color:var(--ink);font-weight:600}
+  .callout.big b{font-family:"IBM Plex Mono",monospace;font-size:19px}
+  .callout.warn{border-left-color:var(--crit)}
+  .callout.good{border-left-color:var(--ok)}
+
+  .cmp{margin-top:14px;display:none;flex-direction:column;gap:9px}
+  .cmp.show{display:flex}
+  .cmprow{display:flex;align-items:center;gap:12px}
+  .cmprow .nm{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-3);width:82px;flex:none;text-transform:uppercase;letter-spacing:.08em}
+  .cmpbar{flex:1;display:flex;height:24px;border-radius:5px;overflow:hidden;background:var(--sunken);border:1px solid var(--line)}
+  .cmprow .ms{font-family:"IBM Plex Mono",monospace;font-size:13px;font-variant-numeric:tabular-nums;width:74px;text-align:right;flex:none}
+
+  .hint{font-size:12.5px;color:var(--ink-3);text-align:center}
+  kbd{font-family:"IBM Plex Mono",monospace;font-size:11.5px;background:var(--surface-2);border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:4px;padding:1px 5px}
+  @media (prefers-reduced-motion:reduce){.seg,.callout,.dot{transition:none}.seg.pop,.bar.focus .seg.ours{animation:none}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">System Under Pressure · Sesi 01</p>
+    <h1>Ke Mana 1,4 Detik Pergi</h1>
+  </header>
+
+  <div class="panel stage"><canvas id="cv" aria-label="Diagram animasi perjalanan satu request dari ponsel ke data center dan kembali"></canvas></div>
+
+  <div class="panel beatbar">
+    <span class="beatno" id="bno">Beat 1 / 8</span>
+    <span class="beattitle" id="btitle">Satu orang, satu sistem kosong</span>
+    <span class="dots" id="dots"></span>
+    <button id="prev">← Mundur</button>
+    <button id="next">Maju →</button>
+  </div>
+
+  <div class="panel timepanel">
+    <div class="thead">
+      <span class="tlabel">Waktu terpakai</span>
+      <span class="tclock"><span id="clock">0</span><small> ms</small></span>
+    </div>
+    <div class="bar" id="bar"></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--net)"></i>Jaringan &amp; operator</span>
+      <span><i class="sw" style="background:var(--ours)"></i>Kode &amp; data kita</span>
+      <span><i class="sw" style="background:var(--dev)"></i>Perangkat user</span>
+    </div>
+    <div class="cmp" id="cmp">
+      <div class="cmprow"><span class="nm">Sekarang</span><span class="cmpbar" id="cmpA"></span><span class="ms">1.400 ms</span></div>
+      <div class="cmprow"><span class="nm">Sesudah</span><span class="cmpbar" id="cmpB"></span><span class="ms">1.383 ms</span></div>
+    </div>
+    <div class="callout" id="callout">Sistem benar-benar kosong. Satu pengguna, satu server, tidak ada antrean sama sekali.</div>
+  </div>
+
+  <p class="hint">Tekan <kbd>spasi</kbd> atau <kbd>→</kbd> untuk maju · <kbd>←</kbd> untuk mundur</p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var SEG=[
+    {k:'dns',   t:'DNS',              ms:150, own:'net'},
+    {k:'tcp',   t:'TCP handshake',    ms:120, own:'net'},
+    {k:'tls',   t:'TLS handshake',    ms:260, own:'net'},
+    {k:'up',    t:'Request naik',     ms:120, own:'net'},
+    {k:'web',   t:'Web server',       ms:5,   own:'ours'},
+    {k:'app',   t:'Aplikasi',         ms:10,  own:'ours'},
+    {k:'db',    t:'Database',         ms:15,  own:'ours'},
+    {k:'down',  t:'Respons pulang',   ms:320, own:'net'},
+    {k:'render',t:'Ponsel menggambar',ms:400, own:'dev'}
+  ];
+
+  var BEATS=[
+    {title:'Satu orang, satu sistem kosong', show:[], clock:0,
+     note:'Sistem benar-benar kosong. Satu pengguna, satu server, tidak ada antrean sama sekali.', cls:''},
+    {title:'Mencari alamat, mengetuk pintu', show:['dns','tcp'], clock:270,
+     note:'Bertanya <b>di mana rumahnya</b>, lalu menyapa tiga kali sebelum satu byte pun dikirim.', cls:''},
+    {title:'Bertukar kunci', show:['dns','tcp','tls'], clock:530,
+     note:'<b>530 milidetik habis — dan aplikasi kita belum melihat apa pun.</b> Belum satu baris kode kita yang berjalan.', cls:'big'},
+    {title:'Di dalam data center', show:['dns','tcp','tls','up','web','app','db'], clock:680,
+     note:'Seluruh pekerjaan kita — web server, aplikasi, database — hanya <b>30 ms</b>. Itu tiga garis tipis di tengah batang.', cls:'big'},
+    {title:'Pulang, lalu menggambar', show:'all', clock:1400,
+     note:'Selesai. <b>1.400 ms</b>. Sekarang batangnya utuh — mari lihat siapa memiliki bagian yang mana.', cls:''},
+    {title:'Dua persen', show:'all', clock:1400, focus:true,
+     note:'Yang benar-benar kita kendalikan: <b>30 ms dari 1.400 ms — dua persen.</b> Sisanya milik jaringan, operator, dan ponsel Pak Andi.', cls:'big good'},
+    {title:'Bagaimana jika kita optimasi?', show:'all', clock:1383, cmp:true,
+     note:'Query dipangkas 15 → 3 ms, CPU digandakan. Hemat <b>17 ms</b>. Pak Andi tidak akan merasakan apa pun.', cls:'warn'},
+    {title:'Lalu bagaimana kalau ramai?', show:'all', clock:4000, gap:true,
+     note:'500 orang, detik yang sama. Tidak ada satu tahap pun yang jadi lebih lambat. <b>Jadi dari mana 2.600 ms tambahan itu?</b>', cls:'warn big'}
+  ];
+
+  var beat=0, cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+  var W=0,H=0,dpr=1,C={},t0=0,trail=[];
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var anim=!reduced;
+
+  function readColors(){
+    var s=getComputedStyle(document.documentElement);
+    ['ink','ink-2','ink-3','line','line-strong','flow','net','dev','ours','crit','ok','surface','sunken','surface-2'].forEach(function(k){
+      C[k]=s.getPropertyValue('--'+k).trim();
+    });
+  }
+  function resize(){
+    var w=cv.parentNode.clientWidth, h=Math.max(250,Math.min(360,Math.round(w*0.36)));
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr); cv.style.height=h+'px';
+    W=w; H=h; ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function pts(){
+    return {P:{x:W*0.11,y:H*0.56}, D:{x:W*0.30,y:H*0.20}, S:{x:W*0.62,y:H*0.56},
+            Wb:{x:W*0.685,y:H*0.56}, A:{x:W*0.79,y:H*0.56}, B:{x:W*0.895,y:H*0.56}};
+  }
+  function legsFor(b){
+    var p=pts();
+    if(b===1) return [[p.P,p.D,.5],[p.D,p.P,.5],[p.P,p.S,.6],[p.S,p.P,.6],[p.P,p.S,.6]];
+    if(b===2) return [[p.P,p.S,.7],[p.S,p.P,.7],[p.P,p.S,.7],[p.S,p.P,.7]];
+    if(b===3) return [[p.P,p.S,.8],[p.S,p.Wb,.25],[p.Wb,p.A,.25],[p.A,p.B,.25],[p.B,p.A,.25]];
+    if(b===4) return [[p.A,p.S,.3],[p.S,p.P,.8]];
+    return null;
+  }
+  function rr(x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+    ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+    ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
+  }
+  function txt(s,x,y,col,size,align,weight){
+    ctx.font=(weight||'600')+' '+(size||11)+'px "IBM Plex Mono",ui-monospace,monospace';
+    ctx.fillStyle=col;ctx.textAlign=align||'center';ctx.textBaseline='middle';ctx.fillText(s,x,y);
+  }
+  function osc(el,speed){ return 0.5+0.5*Math.sin(el*speed); }
+
+  function draw(ts){
+    if(!t0) t0=ts;
+    var el=(ts-t0)/1000;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle=C['surface']; ctx.fillRect(0,0,W,H);
+    var p=pts(), b=beat;
+
+    ctx.fillStyle=C['sunken']; ctx.fillRect(W*0.19,H*0.30,W*0.40,H*0.52);
+    txt('JARINGAN SELULER', W*0.39, H*0.865, C['ink-3'], 10.5);
+
+    ctx.strokeStyle=C['line-strong']; ctx.lineWidth=1.5; ctx.setLineDash([5,4]);
+    rr(W*0.635,H*0.30,W*0.315,H*0.52,10); ctx.stroke(); ctx.setLineDash([]);
+    txt('DATA CENTER', W*0.7925, H*0.865, C['ink-3'], 10.5);
+
+    // ---- current leg (drives sequential lighting) ----
+    var legs=legsFor(b), legIdx=-1, dotXY=null;
+    if(legs){
+      var tot=0,j; for(j=0;j<legs.length;j++) tot+=legs[j][2];
+      var u=anim?(el%tot):tot*0.55, acc=0, lp=0;
+      for(j=0;j<legs.length;j++){ if(u<acc+legs[j][2]){legIdx=j;lp=(u-acc)/legs[j][2];break;} acc+=legs[j][2]; }
+      if(legIdx<0){legIdx=legs.length-1;lp=1;}
+      var L=legs[legIdx];
+      dotXY={x:L[0].x+(L[1].x-L[0].x)*lp, y:L[0].y+(L[1].y-L[0].y)*lp, a:L[0], b:L[1]};
+    }
+
+    // ---- DNS ----
+    var dnsOn = b>=1;
+    var dnsPulse = (b===1 && legIdx<=1 && anim) ? 0.45*osc(el,7) : 0;
+    ctx.fillStyle=dnsOn?C['net']:C['sunken']; ctx.strokeStyle=C['line-strong']; ctx.lineWidth=1.4;
+    ctx.globalAlpha=1-dnsPulse*0.5;
+    rr(p.D.x-30,p.D.y-15,60,30,7); ctx.fill(); ctx.stroke(); ctx.globalAlpha=1;
+    txt('DNS',p.D.x,p.D.y,dnsOn?C['surface']:C['ink-3'],11);
+
+    // ---- phone: idle breathing + tap ripple on beat 1 ----
+    if(b===0 && anim){
+      var rip=(el%2.6)/2.6;
+      ctx.strokeStyle=C['flow']; ctx.lineWidth=2; ctx.globalAlpha=(1-rip)*0.55;
+      ctx.beginPath(); ctx.arc(p.P.x,p.P.y,18+rip*62,0,6.2832); ctx.stroke(); ctx.globalAlpha=1;
+    }
+    var phoneGlow=(b===0)||(b>=4);
+    ctx.fillStyle=phoneGlow?C['flow']:C['surface-2'];
+    ctx.globalAlpha=(b===0&&anim)?0.72+0.28*osc(el,1.8):1;
+    ctx.strokeStyle=C['line-strong']; ctx.lineWidth=1.6;
+    rr(p.P.x-24,p.P.y-42,48,84,9); ctx.fill(); ctx.stroke(); ctx.globalAlpha=1;
+    if(b>=4) txt('\u2713',p.P.x,p.P.y,C['surface'],15);
+    txt(b>=7?'× 500':'PAK ANDI', p.P.x, p.P.y+58, b>=7?C['crit']:C['ink-2'], b>=7?13:10.5);
+
+    // ---- server boxes: light in sequence as the dot arrives ----
+    var lit=[b>3, b>3, b>3];
+    if(b===3){ lit=[legIdx>=1, legIdx>=2, legIdx>=3]; }
+    if(b===4){ lit=[true,true,true]; }
+    var boxes=[[p.Wb,'WEB'],[p.A,'APP'],[p.B,'DB']];
+    for(var i=0;i<boxes.length;i++){
+      var on=lit[i], bx=boxes[i][0];
+      var sc=1;
+      if(b===6 && i===2 && anim) sc=0.74+0.26*osc(el,1.3);          // DB mengecil: "query dioptimasi"
+      var gw=60*sc, gh=52*sc;
+      if(b===5 && anim){                                             // beat "Dua persen": denyut halus
+        var g=osc(el,2.0);
+        ctx.strokeStyle=C['ours']; ctx.lineWidth=2; ctx.globalAlpha=0.16+0.34*g;
+        rr(bx.x-gw/2-6-g*4, bx.y-gh/2-6-g*4, gw+12+g*8, gh+12+g*8, 11); ctx.stroke(); ctx.globalAlpha=1;
+      }
+      ctx.fillStyle=on?C['ours']:C['sunken'];
+      ctx.strokeStyle=C['line-strong']; ctx.lineWidth=1.4;
+      rr(bx.x-gw/2,bx.y-gh/2,gw,gh,8); ctx.fill(); ctx.stroke();
+      txt(boxes[i][1],bx.x,bx.y,on?C['surface']:C['ink-3'],10.5*sc);
+    }
+    if(b===6) txt('15 → 3 ms', p.B.x, p.B.y+42, C['ok'], 11);
+    else if(b>=3) txt('30 ms', W*0.7925, H*0.245, C['ours'], 12);
+
+    // ---- travelling dot with comet trail ----
+    if(dotXY){
+      ctx.strokeStyle=C['flow']; ctx.lineWidth=(b===2)?3:1.5; ctx.globalAlpha=.3;
+      ctx.beginPath(); ctx.moveTo(dotXY.a.x,dotXY.a.y); ctx.lineTo(dotXY.b.x,dotXY.b.y); ctx.stroke();
+      if(b===2){ ctx.globalAlpha=.18; ctx.beginPath(); ctx.moveTo(dotXY.a.x,dotXY.a.y-6); ctx.lineTo(dotXY.b.x,dotXY.b.y-6); ctx.stroke(); }
+      ctx.globalAlpha=1;
+      if(anim){
+        trail.push({x:dotXY.x,y:dotXY.y});
+        if(trail.length>16) trail.shift();
+        for(var q=0;q<trail.length;q++){
+          var f=q/trail.length;
+          ctx.globalAlpha=f*0.5; ctx.fillStyle=C['flow'];
+          ctx.beginPath(); ctx.arc(trail[q].x,trail[q].y,1+f*3.6,0,6.2832); ctx.fill();
+        }
+        ctx.globalAlpha=1;
+      }
+      ctx.fillStyle=C['flow'];
+      ctx.beginPath(); ctx.arc(dotXY.x,dotXY.y,5,0,6.2832); ctx.fill();
+      ctx.globalAlpha=.22;
+      ctx.beginPath(); ctx.arc(dotXY.x,dotXY.y,9+(anim?osc(el,9)*3:0),0,6.2832); ctx.fill();
+      ctx.globalAlpha=1;
+    } else { trail.length=0; }
+
+    // ---- beat 8: kerumunan + arus padat ----
+    if(b===7){
+      ctx.fillStyle=C['crit'];
+      for(var m=0;m<26;m++){
+        var jx=anim?Math.sin(el*3+m)*1.6:0, jy=anim?Math.cos(el*2.6+m*1.7)*1.6:0;
+        ctx.globalAlpha=.5;
+        ctx.beginPath(); ctx.arc(p.P.x-38+(m%5)*19+jx, p.P.y-52+Math.floor(m/5)*21+jy, 3.4,0,6.2832); ctx.fill();
+      }
+      ctx.globalAlpha=1;
+      for(var n=0;n<16;n++){
+        var ph=anim?((el*0.42)+n/16)%1:(n/16);
+        ctx.globalAlpha=.42+.3*Math.sin(ph*3.14);
+        ctx.fillStyle=C['crit'];
+        ctx.beginPath();
+        ctx.arc(p.P.x+(p.S.x-p.P.x)*ph, p.P.y+Math.sin(n*2.3+ph*2)*26, 3,0,6.2832); ctx.fill();
+      }
+      ctx.globalAlpha=1;
+      txt('?', W*0.40, H*0.50, C['crit'], 48+(anim?osc(el,1.6)*7:0));
+    }
+    requestAnimationFrame(draw);
+  }
+
+  // ---- time bar ----
+  var bar=document.getElementById('bar'), shown={};
+  SEG.forEach(function(s){
+    var d=document.createElement('span');
+    d.className='seg '+s.own; d.id='sg-'+s.k; d.title=s.t+' — '+s.ms+' ms';
+    bar.appendChild(d); shown[s.k]=false;
+  });
+  var gapEl=document.createElement('span');
+  gapEl.className='seg gap'; gapEl.id='sg-gap'; gapEl.title='2.600 ms — dari mana?';
+  bar.appendChild(gapEl);
+
+  function fillCmp(el,mods){
+    el.innerHTML='';
+    SEG.forEach(function(s){
+      var v=(mods&&mods[s.k]!==undefined)?mods[s.k]:s.ms;
+      var d=document.createElement('span');
+      d.className='seg '+s.own; d.style.flexGrow=v; el.appendChild(d);
+    });
+  }
+
+  function render(){
+    var B=BEATS[beat];
+    document.getElementById('bno').textContent='Beat '+(beat+1)+' / 8';
+    document.getElementById('btitle').textContent=B.title;
+    document.getElementById('clock').textContent=B.clock.toLocaleString('id-ID');
+
+    SEG.forEach(function(s){
+      var on=(B.show==='all')||(B.show.indexOf(s.k)>=0), d=document.getElementById('sg-'+s.k);
+      d.style.flexGrow = on ? s.ms : 0;
+      if(on && !shown[s.k] && !reduced){ d.classList.remove('pop'); void d.offsetWidth; d.classList.add('pop'); }
+      shown[s.k]=on;
+    });
+    gapEl.style.flexGrow = B.gap ? 2600 : 0;
+    gapEl.style.borderLeftWidth = B.gap ? '2px' : '0';
+    bar.className='bar'+(B.focus?' focus':'');
+
+    var c=document.getElementById('callout');
+    c.className='callout '+(B.cls||''); c.innerHTML=B.note;
+
+    var cmp=document.getElementById('cmp');
+    if(B.cmp){ cmp.classList.add('show'); fillCmp(document.getElementById('cmpA'),null);
+               fillCmp(document.getElementById('cmpB'),{db:3,app:5}); }
+    else cmp.classList.remove('show');
+
+    document.getElementById('prev').disabled=(beat===0);
+    document.getElementById('next').disabled=(beat===BEATS.length-1);
+    Array.prototype.forEach.call(document.querySelectorAll('.dot'),function(d,i){
+      d.setAttribute('aria-current', i===beat?'true':'false');
+    });
+    t0=0; trail.length=0;
+  }
+
+  var dotsEl=document.getElementById('dots');
+  BEATS.forEach(function(B,i){
+    var d=document.createElement('button');
+    d.className='dot'; d.setAttribute('aria-label','Beat '+(i+1)+': '+B.title);
+    d.addEventListener('click',function(){ beat=i; render(); });
+    dotsEl.appendChild(d);
+  });
+  function go(n){ beat=Math.max(0,Math.min(BEATS.length-1,beat+n)); render(); }
+  document.getElementById('next').addEventListener('click',function(){go(1);});
+  document.getElementById('prev').addEventListener('click',function(){go(-1);});
+  document.addEventListener('keydown',function(e){
+    if(e.target.tagName==='BUTTON'&&e.key===' ') return;
+    if(e.key===' '||e.key==='ArrowRight'){e.preventDefault();go(1);}
+    if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}
+  });
+  window.addEventListener('resize',resize);
+  var mq=window.matchMedia('(prefers-color-scheme: dark)');
+  (mq.addEventListener?mq.addEventListener.bind(mq,'change'):mq.addListener.bind(mq))(readColors);
+
+  readColors(); resize(); render(); requestAnimationFrame(draw);
+})();
+</script>
+
+</body>
+</html>

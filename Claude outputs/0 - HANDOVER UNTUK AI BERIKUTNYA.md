@@ -1,0 +1,199 @@
+# Handover — SYSTEM UNDER PRESSURE
+
+**Untuk:** AI berikutnya yang melanjutkan proyek ini
+**Dari:** sesi sebelumnya (percakapan berjalan 2026-09-04 s/d 2026-09-07)
+**Baca dokumen ini duluan, sebelum membuka file lain di folder ini.** Kalau ada yang bertentangan antara dokumen ini dan asumsi Anda sendiri, dokumen ini yang menang — ini rangkuman dari semua keputusan yang sudah diambil user, termasuk yang membatalkan keputusan sebelumnya.
+
+---
+
+## 1. Apa proyek ini, dan untuk siapa
+
+User (iqbal) memimpin tim **performance tester** di sebuah perusahaan. Masalahnya konkret: timnya membaca dokumen desain sistem produksi perusahaan sendiri, tapi knowledge-nya belum rata — sebagian tidak paham kegunaan HAProxy, Redis, reverse proxy, SQL proxy, CQRS, Envoy, dst. Tujuannya bikin **seri pembelajaran dari nol sampai lanjutan**, sehingga tim itu bisa buka design doc dan langsung paham kenapa tiap komponen ada di situ.
+
+**Yang eksplisit TIDAK diminta:** implementasi, koding, tutorial hands-on. Ini murni pembelajaran konsep dan cara berpikir.
+
+**Prinsip inti kurikulum (jangan dilanggar):** setiap komponen (Redis, HAProxy, dst) diperkenalkan sebagai **jawaban dari rasa sakit yang sudah dirasakan pembaca**, bukan sebagai istilah yang didefinisikan duluan. Contoh: Redis baru disebut namanya di Sesi 11, setelah pembaca sudah merasakan sendiri masalah session hilang waktu server di-scale. Tema besar berulang: sistem tumbang bukan karena komponen terlemah, tapi karena komponen kuat diperkuat lalu memindahkan tekanan ke komponen lain yang tidak ikut diperkuat ("bottleneck shifting") — lihat Sesi 13.
+
+---
+
+## 2. Riwayat keputusan bentuk output — BACA URUTANNYA, keputusan terakhir yang berlaku
+
+Bentuk output ini **berubah dua kali** sepanjang percakapan. AI berikutnya harus pakai keputusan TERAKHIR (bagian 2.3), bukan yang di tengah.
+
+**2.1 — Keputusan awal:** dokumen bacaan lengkap per sesi, ~24 sesi, format markdown, 1 sesi/minggu.
+
+**2.2 — Revisi pertama:** ditambah 2 output per sesi — *beat sheet* (naskah voice over + isyarat grafis) dan *grafis interaktif* (layout desktop, landscape-ish, dibawakan dengan tombol maju/mundur manual). Target durasi 5–6 menit, ~800 kata. **INI SUDAH TIDAK BERLAKU LAGI.**
+
+**2.3 — KEPUTUSAN FINAL (yang berlaku sekarang):** user ingin seluruh seri jadi **video penjelasan di bawah 3 menit**, untuk diunggah ke **YouTube Shorts dan TikTok**. Konsekuensinya:
+- Semua grafis **wajib rasio 9:16 vertikal**, teks di layar seminimal mungkin (maksimal 4–5 kata per beat, ukuran besar).
+- Naskah dipangkas jadi **330–400 kata** (±2:30–2:50 pada kecepatan bicara ±145 kata/menit bahasa Indonesia). JANGAN lebih dari 3 menit — itu batas keras Shorts.
+- Karena naskah sependek itu, **template 7-bagian tidak muat di video.** Videonya cuma bawa: skenario → mekanisme → solusi naif yang gagal → cliffhanger. Bagian "Nama resminya" (istilah design doc), "Di dunia kita" (konteks sistem produksi sungguhan), dan "Lensa performance tester" **pindah seluruhnya ke dokumen lengkap**, dan video menyebut dokumen itu di akhir sebagai ajakan pendalaman.
+- Dokumen bacaan lengkap (dari 2.1) **tetap dipertahankan**, statusnya jadi "untuk tim yang mau mendalami", bukan lagi sumber utama yang dibaca semua orang.
+- Judul unggahan pakai angka yang melawan intuisi (misal *"Aplikasimu cuma 2% dari waktu tunggu pengguna"*), bukan judul materi ("Sesi 01: ..."). Nomor seri masuk ke deskripsi, bukan judul. Tiga detik pertama harus langsung isi, tanpa intro/perkenalan.
+
+**Belum diputuskan user:** apakah live-classroom (dibawakan langsung dengan tombol manual) masih dibutuhkan sebagai output terpisah, atau grafis 9:16 yang sama dipakai untuk live juga. Sejauh ini grafis 9:16 punya dua mode navigasi (auto-play untuk rekaman, panah kiri/kanan untuk manual) — jadi satu file melayani dua kebutuhan itu. Jangan bikin versi desktop terpisah lagi kecuali user minta eksplisit.
+
+---
+
+## 3. Struktur kurikulum
+
+**Status saat ini (2026-09-07, DIPERBARUI): 28 sesi, 4 level.** Ada draf lengkap di `00 - KURIKULUM SYSTEM UNDER PRESSURE.md` — sudah direnumbering, ini yang berlaku sekarang.
+
+| Level | Judul | Sesi | Pertanyaan besar |
+|---|---|---|---|
+| 0 | Membaca Tekanan | 1–6 | Apa yang sebenarnya habis ketika sistem "lambat"? |
+| 1 | Menggandakan Mesin | 7–15 | Apa harga dari kata "banyak server"? (bare metal/VM/container, HAProxy, L4/L7, reverse proxy, Redis sebagai session store, HA, GTM/LTM/co-location, OCP/Kubernetes) |
+| 2 | Database adalah Leher Botol | 16–21 | Kenapa menambah pods justru membunuh sistem? (SQL proxy, read replica, Redis cache, sharding, CQRS) |
+| 3 | Sistem yang Saling Bergantung | 22–28 | Bagaimana ratusan layanan gagal bersamaan? (ESB/API gateway, REST/gRPC/GraphQL, Envoy/service mesh, retry storm, Kafka/RabbitMQ, observability) |
+
+**✅ LUBANG KURIKULUM YANG SEMPAT DICATAT DI VERSI SEBELUMNYA — SUDAH DIPUTUSKAN USER (2026-09-07):**
+- Kafka: sudah ada (sekarang Sesi 26).
+- RabbitMQ: **diputuskan** — dikontraskan di dalam Sesi 26 (broker vs log), bukan sesi terpisah. Sudah masuk ke draf kurikulum.
+- OCP/OpenShift/Kubernetes: **usul 2-sesi diterima user**, plus diperluas — bukan cuma 2 sesi. Sekarang ada **3 sesi baru** di Level 1: Sesi 7 (bare metal/VM/container/overcommit), Sesi 14 (GTM/LTM/co-location/availability zone — ini permintaan baru yang tidak ada di draf sebelumnya), dan Sesi 15 (OCP/Kubernetes: ReplicaSet, HPA, requests/limits, probe).
+- **Permintaan baru lain yang sudah masuk ke draf:** REST vs gRPC vs GraphQL — sekarang Sesi 23 di Level 3, ditempatkan tepat setelah "Ketika Layanan Dipecah" karena bahas bagaimana layanan-layanan yang baru dipecah itu benar-benar saling bicara.
+- Horizontal scaling vs vertical scaling: user sempat minta ini ditambahkan lagi — **sudah ada sejak awal** di Sesi 8 (dulu Sesi 7, "Membesarkan atau Memperbanyak"). Tidak dibuatkan sesi baru; kalau user masih merasa kurang dalam, tanyakan apakah Sesi 8 perlu diperdalam.
+
+**Karena Level 1 tumbuh dari 6 jadi 9 sesi, SEMUA nomor sesi dari Level 2 dan Level 3 lama ikut bergeser +3** (lalu Level 3 bergeser +1 lagi karena sisipan Sesi 23). Contoh penting: Sesi 13 lama ("Pods Naik, Database Tumbang") **sekarang Sesi 16**. File `SESI 13 - GRAFIS (Pods Naik, DB Tumbang).html` sudah di-rename jadi `SESI 16 - GRAFIS (Pods Naik, DB Tumbang).html` — kalau ada referensi lama ke "Sesi 13" di percakapan atau catatan, itu sekarang Sesi 16.
+
+Isi lengkap (skenario, mekanisme, istilah) untuk 4 sesi baru (7, 14, 15, 23) **sudah ditulis di level capsule/peta**, tapi **belum ada dokumen lengkap 7-bagian, beat sheet, atau grafis** untuk sesi-sesi itu — sama seperti sesi lain yang belum diproduksi penuh.
+
+---
+
+## 4. Format output per sesi (3 file, semua di folder ini)
+
+```
+SESI NN - <judul>.md                          ← dokumen lengkap (7 bagian, sumber pendalaman)
+SESI NN - BEAT SHEET (narasi + grafis).md     ← naskah voice over 330-400 kata, dipecah per beat
+SESI NN - SHORT 9-16 (<judul grafis>).html    ← grafis vertikal, standalone, INI yang dipublikasikan sbg Artifact juga
+```
+
+**Dokumen lengkap** — template 7 bagian: (1) Bayangkan jika, (2) Apa yang sebenarnya terjadi, (3) Bagaimana jika kita coba... (solusi naif yang gagal), (4) Nama resminya, (5) Di dunia kita, (6) Lensa performance tester, (7) Pertanyaan untuk ronde berikutnya (cliffhanger ke sesi selanjutnya).
+
+**Beat sheet** — aturan penulisan naskah lisan itu beda dari dokumen:
+- Kalimat pendek, tanpa tanda kurung/tabel/catatan kaki — itu alat baca, bukan alat dengar.
+- Angka ditulis cara diucapkan: "lima ratus tiga puluh milidetik", bukan "530 ms".
+- Pengulangan itu KELEBIHAN di lisan (pendengar tidak bisa mundur baca ulang) — poin penting disebut dua kali dengan kalimat berbeda.
+- Setiap beat catat: teks yang tampil di layar (≤5 kata), narasi persis, dan durasi dalam detik.
+- 6–8 beat per sesi biasanya pas untuk 330–400 kata.
+
+**Grafis 9:16** — lihat bagian 5 untuk detail visual & teknis lengkap.
+
+---
+
+## 5. Identitas visual (SUDAH DIROMBAK TOTAL 2026-09-04 — pakai versi ini, bukan yang lama)
+
+Rombakan pertama (teal, kotak rounded datar, ala dashboard SaaS) **ditolak user** karena "masih sama" dan generik. Versi finalnya:
+
+### Konsep
+**Layar monitor tanda-vital / oscilloscope** — gelap total, disengaja, satu dunia visual tanpa mode terang (sah menurut skill artifact-design: desain yang komit ke satu suasana boleh single-theme). Groundingnya dari subjek: performance tester = orang yang membaca instrumen; latency = sinyal yang berjalan, diukur dalam milidetik.
+
+### Palet warna (dark-only, sudah final)
+```
+--void:#070B10        latar dasar
+--panel:#0C131B       --panel-2:#111A23     permukaan panel/node
+--ink:#EAF4F3         --ink-2:#8FA5AA       --ink-3:#53707A      teks
+--line:#1B2731        --line-strong:#2A3B47  garis
+--pulse:#7FF4D2       mint-cyan — REQUEST YANG BERJALAN (warna hero animasi)
+--ours:#FFB454        amber — KODE & DATA KITA (warna hero argumen, "2% ini")
+--net:#5B84A3         biru redup — segmen jaringan/operator
+--dev:#B392FF         ungu — segmen perangkat/device
+--crit:#FF5D5D        koral — bahaya/kerumunan/ditolak
+```
+
+### Tipografi (sudah final, JANGAN kembali ke Archivo/teal)
+- **Big Shoulders Display** 700/800/900 — kalimat kunci besar di layar (gothic kondensasi industrial)
+- **IBM Plex Mono** 500/600 — angka, label node, data
+- **IBM Plex Sans** 400/500/600 — kontrol UI di luar frame (tombol, caption)
+- Semua dari Google Fonts via `<link>`, bukan @font-face custom.
+
+### Arsitektur animasi — INI YANG PALING PENTING, jangan diulang kesalahannya
+Bug pertama yang ditemukan user: animasi terasa "manual" walau sudah bergerak. Akar masalahnya arsitektur, bukan kurang animasi — nilai di-set instan (`value = beatIsX ? A : B`) alih-alih mengalir.
+
+**Pola wajib dipakai:** setiap nilai visual (posisi menyala, lebar segmen, opacity fokus, skala elemen) punya `current` dan `target`. Tiap frame: `current = lerp_exponential(current, target, dt, rate)` — bukan pernah di-assign langsung. Efeknya seluruh transisi otomatis mengalir dengan inersia, tanpa perlu menganimasikan satu-satu.
+
+```js
+function smooth(cur, target, dt, rate){ return cur + (target-cur)*(1-Math.exp(-rate*dt)); }
+```
+
+**Dua jam terpisah — WAJIB, jangan digabung:**
+- `at` (ambient time) — bertambah SETIAP frame tanpa syarat, termasuk saat dijeda/manual. Dipakai untuk partikel, scanline, breathing/denyut, osilasi. Ini yang membuat layar tidak pernah "mati" walau user sedang bicara panjang di satu beat.
+- `bt` (playback time) — hanya bertambah saat auto-play aktif. Dipakai untuk auto-advance ke beat berikutnya.
+
+Bug yang pernah terjadi karena menyatukan kedua jam ini: seluruh animasi beku saat dijeda — persis kondisi waktu dibawakan live manual dengan tombol panah. Kalau AI berikutnya menulis ulang dari nol, JANGAN ulangi ini — pisahkan sejak awal.
+
+### Makna gerakan (konsistensi lintas sesi — pertahankan encoding ini)
+- **1 titik cahaya dengan ekor komet** (pakai `globalCompositeOperation='lighter'` untuk efek glow aditif) = **satu request yang sedang berjalan**. BUKAN koneksi, bukan user. Kalau nanti perlu menggambarkan koneksi (state tetap, bukan request lewat), pakai encoding lain (garis/pipa statis), jangan titik bergerak — supaya tidak tertukar makna antar sesi.
+- **Titik pulang-pergi (round trip)** = WAJIB untuk handshake/DNS/TLS. Ini sempat jadi bug — titik digambar satu arah padahal narasinya "saling menyapa tiga kali". Handshake itu mahal justru KARENA bolak-balik; animasi satu arah menghapus alasannya.
+- **Node menyala berurutan mengikuti titik lewat** = urutan pemrosesan.
+- **Ripple/cincin di sebuah node** = event-driven — muncul TEPAT saat titik tiba (dideteksi lewat perubahan index leg lintasan), bukan timer independen yang kebetulan sinkron.
+- **Partikel ambient (~40 titik debu melayang) + scanline yang menyapu terus + reticle/bingkai yang "bernapas" pelan (sin wave kecil)** = lapisan hidup yang jalan terus dari jam `at`, terlepas dari beat atau status play. Ini yang menjawab keluhan "grafis mati saat idle".
+- **Kerumunan (beat banyak user)** = banyak partikel bergetar di sekitar sumber + arus titik warna bahaya (`--crit`) mengalir menuju tujuan.
+
+### Kanvas dan area aman
+- Kanvas virtual **1080×1920**, semua elemen (termasuk teks) digambar di `<canvas>`, discale via `ctx.setTransform`. Bingkai halaman `aspect-ratio:9/16` = persis yang direkam layar.
+- **Area aman TikTok/Shorts** (jangan taruh isi penting di sini): atas 130px, bawah 330px (caption+tombol platform), kanan 165px (tombol like/share). Ada tombol toggle "Area aman" di grafisnya untuk mengecek visual sebelum merekam.
+- Auto-play (untuk rekam) DAN navigasi manual panah kiri/kanan (untuk live) — dua-duanya wajib ada di setiap grafis baru.
+
+### Cara bikin file standalone yang bisa diklik langsung
+File sumber untuk Artifact tool TIDAK punya `<!doctype>/<head>/<body>` (ditambah otomatis saat publish). Untuk file yang bisa dibuka langsung dari folder (dobel klik), bungkus manual: potong di penanda pembuka konten (misal `<div class="wrap">`), semua sebelum itu (title/link font/style) masuk `<head>`, sisanya masuk `<body>`, tambah reset kecil (`color-scheme:dark`, margin 0, viewport meta). Pola pembungkusnya sederhana — cari-ganti string, bukan library.
+
+### Verifikasi sebelum kirim ke user (WAJIB, jangan lewati)
+Chromium + Playwright ada di container cloud (`/opt/pw-browsers/chromium` — **jangan** jalankan `playwright install`, sudah terpasang). Sebelum mengirim grafis baru ke user:
+1. Buka file via `file://` di Playwright, pasang listener `pageerror` dan `console` (error).
+2. Klik semua beat satu-satu, screenshot tiap satu.
+3. **Ambil 2 screenshot kondisi idle berjarak ~500ms tanpa play** — harus BEDA secara piksel. Kalau identik, berarti jam ambient tidak jalan (bug fatal, animasi beku).
+4. Baru setelah bersih dari error dan ambient terbukti hidup, publish + kirim.
+
+Bug nyata yang pernah lolos sampai hampir terkirim: variabel yang dipakai di luar cakupannya (`ReferenceError: b is not defined`) yang membuat SELURUH render gagal total dan layar kosong — tidak kelihatan dari membaca kode, hanya kelihatan dari menjalankannya sungguhan di browser. **Jangan asumsikan kode benar hanya karena tidak ada typo yang kelihatan — selalu jalankan.**
+
+---
+
+## 6. Status file per sesi saat ini
+
+| File | Status |
+|---|---|
+| `00 - KURIKULUM SYSTEM UNDER PRESSURE.md` | **Final, 28 sesi — sudah direnumbering (2026-09-07).** Lihat bagian 3 untuk peta lengkap dan daftar apa yang baru. |
+| `SESI 01 - Satu User, Satu Server.md` | Final (dokumen lengkap 7 bagian). Ada koreksi tabel waktu yang sudah diperbaiki (rentang dilebarkan supaya total maksimum = 1.400 ms, konsisten dengan pembuka) |
+| `SESI 01 - BEAT SHEET (narasi + grafis).md` | Final — versi 332 kata / 2:47 / 7 beat, SUDAH mengikuti keputusan final (bagian 2.3) |
+| `SESI 01 - SHORT 9-16 (Ke Mana 1,4 Detik Pergi).html` | **Final dan terkini** — sudah pakai identitas visual monitor tanda-vital (bagian 5), arsitektur lerp, sudah diverifikasi Playwright. **Jadikan ini contoh acuan untuk semua sesi berikutnya.** |
+| `SESI 01 - GRAFIS (Ke Mana 1,4 Detik Pergi).html` | **⚠️ USANG — sisa dari sebelum keputusan final 2.3.** Layout desktop lama, teal, bukan 9:16. Boleh dihapus atau diabaikan; jangan dijadikan acuan. |
+| `SESI 16 - GRAFIS (Pods Naik, DB Tumbang).html` | **⚠️ NOMOR SUDAH DIGANTI dari "SESI 13" ke "SESI 16" (2026-09-07) mengikuti renumbering kurikulum** — file yang sama, cuma nama file dan judul internalnya yang sudah disesuaikan. **Masih PERLU DIBANGUN ULANG SEPENUHNYA** secara visual — masih layout desktop, masih palet teal lama, masih arsitektur animasi lama (belum lerp). Dokumen lengkap dan beat sheet untuk sesi ini **belum ada sama sekali**, baru grafisnya saja. Model matematika yang sudah divalidasi dan boleh dipakai ulang: Universal Scalability Law `X(n) = λn / (1 + σ(n−1) + κn(n−1))` dengan λ=125, σ=0.02, κ=0.0004 (puncak kapasitas ≈50 koneksi), 20 koneksi/pod, DB max 300, SQL proxy cap 50. Contoh angka: 60 pod tanpa proxy → 75% ditolak, 875 tps; dengan proxy → 2.111 tps tanpa error. |
+| `_tools/bootstrap-video-use.sh` | Lihat bagian 7 |
+
+**Semua sesi selain Sesi 1 dan Sesi 16 (dokumen+beat sheet, cuma grafis untuk 16): belum dikerjakan sama sekali** — termasuk 4 sesi yang baru ditambahkan (7, 14, 15, 23). Gunakan penomoran BARU (28 sesi, lihat bagian 3) untuk semua produksi selanjutnya, jangan penomoran lama.
+
+---
+
+## 7. Tool terpasang: video-use (untuk edit rekaman, BUKAN untuk bikin grafis animasi)
+
+Kalau nanti user mulai merekam rekaman asli (dirinya bicara + layar), ada editor video terpasang di **komputer user** (bukan container cloud) di `$HOME/Developer/video-use` (clone dari github.com/browser-use/video-use). VM sesi user itu **hilang tiap sesi baru** — karena itu ada script bootstrap idempoten di `D:\SYSTEM UNDER PRESSURE\_tools\bootstrap-video-use.sh` yang harus dijalankan di awal tiap sesi baru sebelum pakai video-use:
+
+```bash
+bash "$HOME/mnt/SYSTEM UNDER PRESSURE/_tools/bootstrap-video-use.sh"
+```
+
+Script ini clone/pull repo, bikin venv, pasang numpy+pillow+requests (bukan librosa/matplotlib penuh seperti di `pyproject.toml` — helper-nya ternyata cuma butuh 3 paket itu), dan menyalin API key ElevenLabs dari lokasi persisten kalau sudah ada.
+
+**⚠️ API key ElevenLabs BELUM DIBERIKAN user.** Kalau user mulai minta transkripsi rekaman, minta key-nya sekali (elevenlabs.io/app/settings/api-keys), simpan ke `_tools/video-use-credentials.env` (bukan langsung ke repo, karena repo hilang tiap sesi). Jangan pernah menjalankan transkripsi tanpa diminta — itu memotong kredit berbayar.
+
+**Jebakan yang sudah ditemukan:** folder yang di-mount dari disk Windows (`D:\...`) tidak bisa dipakai operasi git (`clone` gagal di file lock `.git/config`). Repo HARUS ada di `$HOME/Developer`, bukan di dalam `mnt/`.
+
+Catatan penting: video-use itu **editor footage rekaman kamera**, bukan alat bikin animasi seperti grafis 9:16 di atas. Animasi dibangun manual sebagai HTML/canvas (bagian 5), bukan lewat video-use.
+
+---
+
+## 8. Pertanyaan yang harus ditanyakan ke user di awal, sebelum lanjut produksi
+
+1. ~~Hasil review kurikulum dari user~~ — **SELESAI (2026-09-07).** User sudah mereview dan menambahkan: GTM/LTM/co-location/zone, REST vs gRPC vs GraphQL, RabbitMQ (dikontraskan di Sesi 26), dan mengonfirmasi usul OCP/container. Hasilnya sudah masuk ke `00 - KURIKULUM SYSTEM UNDER PRESSURE.md` (28 sesi). Tidak perlu ditanyakan lagi kecuali user membuka topik baru.
+2. ~~Apakah usul tambah 2 sesi (OCP/VM) diterima?~~ — **SELESAI**, diterima dan diperluas jadi 3 sesi baru di Level 1 (lihat bagian 3).
+3. Prioritas berikutnya: lanjut Sesi 2, atau bangun ulang Sesi 16 (dulu 13) dulu supaya konsisten dengan identitas visual final? **Atau** mulai tulis dokumen/beat sheet/grafis untuk salah satu dari 4 sesi baru (7, 14, 15, 23)? — ini yang masih perlu ditanyakan.
+4. Apakah key ElevenLabs sudah mau diberikan (kalau rekaman sudah mau dimulai)?
+
+---
+
+## 9. Catatan gaya komunikasi dengan user
+
+- User selalu berbahasa Indonesia, dan mengharapkan respons dalam Bahasa Indonesia natural (bukan formal kaku).
+- User memberi kritik langsung dan spesifik ("masih sama", "apa animasinya, titik bergerak yang menggambarkan koneksi kah?") — dia menguji pemahaman, bukan basa-basi. Jawab pertanyaan itu presisi, baru lanjut kerjakan perbaikan.
+- User menghargai transparansi soal bug yang ditemukan sendiri, bukan diklaim "sudah sempurna". Pola yang berhasil di sesi ini: tunjukkan apa yang salah, buktikan dengan cara terukur (pixel-diff, angka dari model), baru klaim beres.
+- Semua file kerja disimpan ke folder `D:\SYSTEM UNDER PRESSURE\` di komputer user (bukan hanya dikirim di chat) — pola: `Artifact` publish (untuk versi bisa-dibagikan) → `SendUserFile` → `device_commit_files` ke folder yang sama.

@@ -533,39 +533,44 @@
       ctx.fillStyle = C['panel-2']; ctx.fill();
       ctx.strokeStyle = C['pulse']; ctx.lineWidth = 2; ctx.stroke();
 
-      T('MILESTONE: LEVEL 0 TUNTAS!', VW/2, 610, C['pulse'], 22, 'center', '"IBM Plex Mono"', '700');
+      T('MILESTONE: LEVEL 0 TUNTAS!', VW/2, 605, C['pulse'], 22, 'center', '"IBM Plex Mono"', '700');
 
-      // Completed Level 0 Box
-      rr(120, 660, VW-240, 240, 14);
+      // Completed Level 0 Box (2-column layout for 6 items)
+      rr(120, 645, VW-240, 255, 14);
       ctx.fillStyle = C['panel']; ctx.fill();
       ctx.strokeStyle = C['pulse']; ctx.lineWidth = 2; ctx.stroke();
 
-      T('LEVEL 0: MEMBACA TEKANAN (SELESAI)', VW/2, 705, C['pulse'], 20, 'center', '"IBM Plex Mono"', '700');
-      T('✓ Sesi 01: Ke Mana 1,4 Detik Pergi', 160, 755, C['ink-2'], 16, 'left', '"IBM Plex Mono"', '500');
-      T('✓ Sesi 02: Ke Mana Waktu Pergi', 160, 795, C['ink-2'], 16, 'left', '"IBM Plex Mono"', '500');
-      T('✓ Sesi 03: Antrean Tidak Pernah Bohong', 160, 835, C['ink-2'], 16, 'left', '"IBM Plex Mono"', '500');
-      T('✓ Sesi 04: Tiga Angka Sering Tertukar', 160, 875, C['ink-2'], 16, 'left', '"IBM Plex Mono"', '500');
-      T('✓ Sesi 05: Yang Sebenarnya Habis', 160, 915, C['ink-2'], 16, 'left', '"IBM Plex Mono"', '500');
-      T('✓ Sesi 06: Hukum Pembatas Segalanya', 160, 955, C['pulse'], 16, 'left', '"IBM Plex Mono"', '700');
+      T('LEVEL 0: MEMBACA TEKANAN (SELESAI)', VW/2, 685, C['pulse'], 20, 'center', '"IBM Plex Mono"', '700');
+      
+      // Column 1
+      T('✓ Sesi 01: Ke Mana 1,4 Detik Pergi', 150, 735, C['ink-2'], 16, 'left', '"IBM Plex Mono"', '500');
+      T('✓ Sesi 02: Ke Mana Waktu Pergi', 150, 785, C['ink-2'], 16, 'left', '"IBM Plex Mono"', '500');
+      T('✓ Sesi 03: Antrean Tak Pernah Bohong', 150, 835, C['ink-2'], 16, 'left', '"IBM Plex Mono"', '500');
+      
+      // Column 2
+      T('✓ Sesi 04: 3 Angka Sering Tertukar', 545, 735, C['ink-2'], 16, 'left', '"IBM Plex Mono"', '500');
+      T('✓ Sesi 05: Yang Sebenarnya Habis', 545, 785, C['ink-2'], 16, 'left', '"IBM Plex Mono"', '500');
+      T('✓ Sesi 06: Hukum Batas Segalanya', 545, 835, C['pulse'], 16, 'left', '"IBM Plex Mono"', '700');
 
       // Gateway Portal to Level 1
-      rr(120, 925, VW-240, 280, 14);
+      rr(120, 925, VW-240, 230, 14);
       ctx.fillStyle = C['panel']; ctx.fill();
       ctx.strokeStyle = C['ours']; ctx.lineWidth = 2; ctx.stroke();
 
-      T('SELAMAT DATANG DI LEVEL 1', VW/2, 975, C['ours'], 24, 'center', '"Big Shoulders Display"', '800');
-      T('MENGGANDAKAN MESIN (SESI 07 - 15)', VW/2, 1025, C['ink'], 20, 'center', '"IBM Plex Mono"', '600');
+      T('SELAMAT DATANG DI LEVEL 1', VW/2, 970, C['ours'], 24, 'center', '"Big Shoulders Display"', '800');
+      T('MENGGANDAKAN MESIN (SESI 07 - 15)', VW/2, 1015, C['ink'], 20, 'center', '"IBM Plex Mono"', '600');
 
-      T('Sebelum menggandakan server...', VW/2, 1085, C['ink-3'], 18, 'center', '"IBM Plex Sans"', '400');
-      T('Apa sebenarnya yang kamu beli saat menyewa 1 server?', VW/2, 1125, C['ours'], 19, 'center', '"IBM Plex Sans"', '500');
+      T('Sebelum menggandakan server...', VW/2, 1065, C['ink-3'], 18, 'center', '"IBM Plex Sans"', '400');
+      T('Apa sebenarnya yang kamu beli saat menyewa 1 server?', VW/2, 1105, C['ours'], 19, 'center', '"IBM Plex Sans"', '500');
 
       // Next Episode Teaser
-      rr(120, 1225, VW-240, 115, 12);
+      rr(120, 1180, VW-240, 155, 12);
       ctx.fillStyle = C['crit-dark']; ctx.fill();
       ctx.strokeStyle = C['crit-line']; ctx.lineWidth = 2; ctx.stroke();
 
-      T('SESI 07 TEASER:', VW/2, 1260, C['crit'], 18, 'center', '"IBM Plex Mono"', '700');
-      T('Server yang Kamu Pesan, Bukan yang Kamu Dapat', VW/2, 1300, C['ink'], 19, 'center', '"IBM Plex Mono"', '600');
+      T('SESI 07 TEASER:', VW/2, 1215, C['crit'], 18, 'center', '"IBM Plex Mono"', '700');
+      T('Server yang Kamu Pesan, Bukan yang Kamu Dapat', VW/2, 1260, C['ink'], 22, 'center', '"Big Shoulders Display"', '800');
+      T('Bare Metal vs VM Hypervisor vs Container & Overcommit', VW/2, 1298, C['ink-3'], 15, 'center', '"IBM Plex Sans"', '400');
     }
   }
 

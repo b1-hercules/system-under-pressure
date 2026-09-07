@@ -24,9 +24,13 @@ Bentuk output ini **berubah dua kali** sepanjang percakapan. AI berikutnya harus
 
 **2.2 — Revisi pertama:** ditambah 2 output per sesi — *beat sheet* (naskah voice over + isyarat grafis) dan *grafis interaktif* (layout desktop, landscape-ish, dibawakan dengan tombol maju/mundur manual). Target durasi 5–6 menit, ~800 kata. **INI SUDAH TIDAK BERLAKU LAGI.**
 
-**2.3 — KEPUTUSAN FINAL (yang berlaku sekarang):** user ingin seluruh seri jadi **video penjelasan di bawah 3 menit**, untuk diunggah ke **YouTube Shorts dan TikTok**. Konsekuensinya:
-- Semua grafis **wajib rasio 9:16 vertikal**, teks di layar seminimal mungkin (maksimal 4–5 kata per beat, ukuran besar).
-- Naskah dipangkas jadi **330–400 kata** (±2:30–2:50 pada kecepatan bicara ±145 kata/menit bahasa Indonesia). JANGAN lebih dari 3 menit — itu batas keras Shorts.
+2.3 — KEPUTUSAN FINAL (yang berlaku sekarang):** user ingin seluruh seri jadi **video penjelasan di bawah 3 menit**, untuk diunggah ke **YouTube Shorts dan TikTok**. Konsekuensinya:
+- Ikuti **`00 - PEDOMAN VISUAL SCREEN.md`** secara ketat:
+  - Layar murni visual, meteran, indikator gerak, dan angka besar.
+  - **DILARANG** menaruh paragraf penjelas, kotak definisi, atau slide teks di layar canvas. Detail logika 100% dibawakan oleh Voiceover.
+  - Teks di layar maksimal 3–4 kata (headline/punchline besar) + angka metrik raksasa.
+- Semua grafis **wajib rasio 9:16 vertikal (1080x1920)**.
+- Naskah berdurasi 2–3 menit (330–400 kata) dipertahankan utuh untuk narasi voiceover.
 - Karena naskah sependek itu, **template 7-bagian tidak muat di video.** Videonya cuma bawa: skenario → mekanisme → solusi naif yang gagal → cliffhanger. Bagian "Nama resminya" (istilah design doc), "Di dunia kita" (konteks sistem produksi sungguhan), dan "Lensa performance tester" **pindah seluruhnya ke dokumen lengkap**, dan video menyebut dokumen itu di akhir sebagai ajakan pendalaman.
 - Dokumen bacaan lengkap (dari 2.1) **tetap dipertahankan**, statusnya jadi "untuk tim yang mau mendalami", bukan lagi sumber utama yang dibaca semua orang.
 - Judul unggahan pakai angka yang melawan intuisi (misal *"Aplikasimu cuma 2% dari waktu tunggu pengguna"*), bukan judul materi ("Sesi 01: ..."). Nomor seri masuk ke deskripsi, bukan judul. Tiga detik pertama harus langsung isi, tanpa intro/perkenalan.

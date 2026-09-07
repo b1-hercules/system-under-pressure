@@ -39,6 +39,11 @@
          background:var(--void)}
   .frame canvas{display:block;width:100%;height:100%}
 
+  /* Mode Fullscreen / Render murni 1080x1920 edge-to-edge */
+  body.render-mode .wrap{max-width:none;padding:0;margin:0;width:100vw;height:100vh}
+  body.render-mode .top, body.render-mode .prog, body.render-mode .beats, body.render-mode .ctl, body.render-mode .meta{display:none}
+  body.render-mode .frame, .frame:fullscreen{max-width:none;height:100vh;width:100vw;border-radius:0;border:none;box-shadow:none}
+
   .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;width:100%}
   button{font-family:"IBM Plex Sans",sans-serif;font-size:13px;font-weight:500;padding:9px 15px;border-radius:9px;cursor:pointer;
          border:1px solid var(--line-strong);background:var(--panel);color:var(--ink-2);transition:border-color .15s,color .15s}
@@ -183,9 +188,7 @@
     return null;
   }
 
-  function draw(ts){
-    if(!last) last=ts;
-    var dt=Math.min(0.05,(ts-last)/1000); last=ts;
+  function step(dt){
     at+=dt;
     if(playing && !reduced){
       bt+=dt;
@@ -209,6 +212,12 @@
     if(textFade<1) textFade=Math.min(1,textFade+dt/0.38);
 
     render(B,dt);
+  }
+
+  function draw(ts){
+    if(!last) last=ts;
+    var dt=Math.min(0.05,(ts-last)/1000); last=ts;
+    step(dt);
     requestAnimationFrame(draw);
   }
 
@@ -528,6 +537,12 @@
   });
   window.addEventListener('resize',resize);
   document.addEventListener('fullscreenchange',function(){ setTimeout(resize,60); });
+
+  window.__step = step;
+  window.__setBeat = setBeat;
+  window.__BEATS = BEATS;
+  window.__setPlaying = function(p){ playing = p; };
+  window.__setBt = function(val){ bt = val; };
 
   readColors(); resize(); syncUI(); requestAnimationFrame(draw);
 })();

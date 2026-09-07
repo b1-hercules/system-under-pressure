@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icon Catalog — System Under Pressure</title>
+<style>
+  body{margin:0;background:#090D12;color:#E4ECF0;font-family:monospace;display:flex;flex-direction:column;align-items:center;padding:20px}
+  canvas{background:#0F1720;border:1px solid #2B3D4F;border-radius:12px;box-shadow:0 0 30px rgba(0,0,0,0.8)}
+</style>
+</head>
+<body>
+<h2>System Under Pressure — Native Vector Icons (1080x1920 preview)</h2>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<script>
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+
+const PALETTE = {
+  void: '#090D12',
+  panel: '#0F1720',
+  line: '#2B3D4F',
+  mint: '#6EB8A6',
+  amber: '#D4B78A',
+  slate: '#7993A8',
+  rose: '#C97373',
+  ink: '#E4ECF0',
+  dim: '#5A6E7C'
+};
+
+// Vector Icon Suite (Pure Canvas Path Drawing)
+const ICONS = {
+  // User / Client
+  user(ctx, x, y, s, color) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = s * 0.08;
+    ctx.lineCap = 'round';
+    // Head
+    ctx.beginPath();
+    ctx.arc(x, y - s * 0.22, s * 0.22, 0, Math.PI * 2);
+    ctx.stroke();
+    // Body / Shoulders
+    ctx.beginPath();
+    ctx.arc(x, y + s * 0.45, s * 0.38, Math.PI * 1.15, Math.PI * 1.85);
+    ctx.stroke();
+    ctx.restore();
+  },
+
+  // Mobile Device / Smartphone
+  phone(ctx, x, y, s, color, glow = false) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = s * 0.08;
+    if (glow) { ctx.shadowColor = color; ctx.shadowBlur = s * 0.4; }
+    // Outer body
+    const w = s * 0.55, h = s * 0.9, r = s * 0.12;
+    ctx.beginPath();
+    ctx.roundRect(x - w / 2, y - h / 2, w, h, r);
+    ctx.stroke();
+    // Screen inner
+    ctx.fillStyle = 'rgba(110, 184, 166, 0.15)';
+    ctx.beginPath();
+    ctx.roundRect(x - w / 2 + s * 0.06, y - h / 2 + s * 0.08, w - s * 0.12, h - s * 0.22, r * 0.5);
+    ctx.fill();
+    // Home dash
+    ctx.beginPath();
+    ctx.moveTo(x - s * 0.1, y + h / 2 - s * 0.07);
+    ctx.lineTo(x + s * 0.1, y + h / 2 - s * 0.07);
+    ctx.stroke();
+    ctx.restore();
+  },
+
+  // Server Rack / Blade
+  server(ctx, x, y, s, color, glow = false) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = s * 0.08;
+    if (glow) { ctx.shadowColor = color; ctx.shadowBlur = s * 0.35; }
+    const w = s * 0.85, h = s * 0.75, r = s * 0.08;
+    ctx.beginPath();
+    ctx.roundRect(x - w / 2, y - h / 2, w, h, r);
+    ctx.stroke();
+    // 3 blade slots
+    for (let i = 0; i < 3; i++) {
+      const by = y - h / 2 + (i + 0.5) * (h / 3);
+      ctx.beginPath();
+      ctx.moveTo(x - w / 2 + s * 0.1, by);
+      ctx.lineTo(x + w / 2 - s * 0.25, by);
+      ctx.stroke();
+      // LED dot
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(x + w / 2 - s * 0.12, by, s * 0.04, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  },
+
+  // Database (Stacked Cylinders)
+  database(ctx, x, y, s, color, glow = false) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = s * 0.08;
+    if (glow) { ctx.shadowColor = color; ctx.shadowBlur = s * 0.35; }
+    const rx = s * 0.42, ry = s * 0.14, h = s * 0.7;
+    // Top ellipse
+    ctx.beginPath();
+    ctx.ellipse(x, y - h / 2 + ry, rx, ry, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    // Mid curve
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI);
+    ctx.stroke();
+    // Bottom curve
+    ctx.beginPath();
+    ctx.ellipse(x, y + h / 2 - ry, rx, ry, 0, 0, Math.PI);
+    ctx.stroke();
+    // Side vertical walls
+    ctx.beginPath();
+    ctx.moveTo(x - rx, y - h / 2 + ry);
+    ctx.lineTo(x - rx, y + h / 2 - ry);
+    ctx.moveTo(x + rx, y - h / 2 + ry);
+    ctx.lineTo(x + rx, y + h / 2 - ry);
+    ctx.stroke();
+    ctx.restore();
+  },
+
+  // CPU Chip
+  cpu(ctx, x, y, s, color, glow = false) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = s * 0.08;
+    if (glow) { ctx.shadowColor = color; ctx.shadowBlur = s * 0.35; }
+    const w = s * 0.6, r = s * 0.08;
+    // Main chip body
+    ctx.beginPath();
+    ctx.roundRect(x - w / 2, y - w / 2, w, w, r);
+    ctx.stroke();
+    // Inner core
+    ctx.fillStyle = 'rgba(212, 183, 138, 0.2)';
+    ctx.beginPath();
+    ctx.roundRect(x - w * 0.3, y - w * 0.3, w * 0.6, w * 0.6, r * 0.5);
+    ctx.fill();
+    ctx.stroke();
+    // Pins around
+    const pinLen = s * 0.12;
+    ctx.lineWidth = s * 0.06;
+    for (let i = -1; i <= 1; i++) {
+      const off = i * (w * 0.28);
+      // Top pins
+      ctx.beginPath(); ctx.moveTo(x + off, y - w / 2); ctx.lineTo(x + off, y - w / 2 - pinLen); ctx.stroke();
+      // Bottom pins
+      ctx.beginPath(); ctx.moveTo(x + off, y + w / 2); ctx.lineTo(x + off, y + w / 2 + pinLen); ctx.stroke();
+      // Left pins
+      ctx.beginPath(); ctx.moveTo(x - w / 2, y + off); ctx.lineTo(x - w / 2 - pinLen, y + off); ctx.stroke();
+      // Right pins
+      ctx.beginPath(); ctx.moveTo(x + w / 2, y + off); ctx.lineTo(x + w / 2 + pinLen, y + off); ctx.stroke();
+    }
+    ctx.restore();
+  },
+
+  // RAM / Memory Stick
+  ram(ctx, x, y, s, color) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = s * 0.08;
+    const w = s * 0.85, h = s * 0.35, r = s * 0.05;
+    ctx.beginPath();
+    ctx.roundRect(x - w / 2, y - h / 2, w, h, r);
+    ctx.stroke();
+    // Memory chips on stick
+    ctx.fillStyle = color;
+    for (let i = 0; i < 4; i++) {
+      const cx = x - w * 0.35 + i * (w * 0.23);
+      ctx.fillRect(cx - s * 0.07, y - h * 0.28, s * 0.14, h * 0.56);
+    }
+    // Bottom golden connectors
+    ctx.fillStyle = PALETTE.amber;
+    for (let j = 0; j < 6; j++) {
+      if (j === 3) continue; // notch in center
+      const px = x - w * 0.38 + j * (w * 0.15);
+      ctx.fillRect(px - s * 0.04, y + h / 2, s * 0.08, s * 0.06);
+    }
+    ctx.restore();
+  },
+
+  // DNS / Globe / Network Satellite
+  globe(ctx, x, y, s, color) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = s * 0.08;
+    const r = s * 0.4;
+    // Outer circle
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.stroke();
+    // Longitude ellipse
+    ctx.beginPath();
+    ctx.ellipse(x, y, r * 0.45, r, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    // Latitude line
+    ctx.beginPath();
+    ctx.moveTo(x - r, y);
+    ctx.lineTo(x + r, y);
+    ctx.stroke();
+    ctx.restore();
+  },
+
+  // Speedometer / Gauge
+  gauge(ctx, x, y, s, color, val = 0.75) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = s * 0.09;
+    const r = s * 0.4;
+    ctx.beginPath();
+    ctx.arc(x, y + s * 0.1, r, Math.PI * 0.8, Math.PI * 2.2);
+    ctx.stroke();
+    // Needle
+    const angle = Math.PI * 0.8 + val * (Math.PI * 1.4);
+    ctx.lineWidth = s * 0.06;
+    ctx.strokeStyle = PALETTE.rose;
+    ctx.beginPath();
+    ctx.moveTo(x, y + s * 0.1);
+    ctx.lineTo(x + Math.cos(angle) * (r * 0.75), y + s * 0.1 + Math.sin(angle) * (r * 0.75));
+    ctx.stroke();
+    // Center pin
+    ctx.fillStyle = PALETTE.ink;
+    ctx.beginPath();
+    ctx.arc(x, y + s * 0.1, s * 0.06, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  },
+
+  // Queue / Buffer (Horizontal conveyor pipeline)
+  queue(ctx, x, y, s, color) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = s * 0.08;
+    const w = s * 0.85, h = s * 0.45, r = s * 0.08;
+    ctx.beginPath();
+    ctx.roundRect(x - w / 2, y - h / 2, w, h, r);
+    ctx.stroke();
+    // Items in queue
+    for (let i = 0; i < 3; i++) {
+      const ix = x - w * 0.28 + i * (w * 0.28);
+      ctx.fillStyle = i === 0 ? PALETTE.rose : color;
+      ctx.beginPath();
+      ctx.roundRect(ix - s * 0.09, y - h * 0.25, s * 0.18, h * 0.5, s * 0.04);
+      ctx.fill();
+    }
+    ctx.restore();
+  },
+
+  // Lock / Security / Encryption
+  lock(ctx, x, y, s, color) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = s * 0.08;
+    const w = s * 0.6, h = s * 0.45, r = s * 0.08;
+    // Lock body
+    ctx.beginPath();
+    ctx.roundRect(x - w / 2, y - h * 0.1, w, h, r);
+    ctx.stroke();
+    // Shackle
+    ctx.beginPath();
+    ctx.arc(x, y - h * 0.1, w * 0.3, Math.PI, 0);
+    ctx.stroke();
+    // Keyhole
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y + h * 0.1, s * 0.05, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  },
+
+  // Warning / Danger / Bottleneck
+  warning(ctx, x, y, s, color) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = s * 0.08;
+    ctx.lineJoin = 'round';
+    // Triangle
+    ctx.beginPath();
+    ctx.moveTo(x, y - s * 0.42);
+    ctx.lineTo(x + s * 0.45, y + s * 0.38);
+    ctx.lineTo(x - s * 0.45, y + s * 0.38);
+    ctx.closePath();
+    ctx.stroke();
+    // Exclamation mark
+    ctx.beginPath();
+    ctx.moveTo(x, y - s * 0.15);
+    ctx.lineTo(x, y + s * 0.1);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x, y + s * 0.24, s * 0.04, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  },
+
+  // Container / Docker Box
+  container(ctx, x, y, s, color) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = s * 0.08;
+    const w = s * 0.8, h = s * 0.6, r = s * 0.06;
+    ctx.beginPath();
+    ctx.roundRect(x - w / 2, y - h / 2, w, h, r);
+    ctx.stroke();
+    // Container vertical ribs
+    ctx.lineWidth = s * 0.05;
+    for (let i = -2; i <= 2; i++) {
+      const rx = x + i * (w * 0.15);
+      ctx.beginPath();
+      ctx.moveTo(rx, y - h / 2 + s * 0.06);
+      ctx.lineTo(rx, y + h / 2 - s * 0.06);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+};
+
+// Render Grid Showcase
+const items = [
+  { name: 'user', fn: ICONS.user, color: PALETTE.mint },
+  { name: 'phone', fn: ICONS.phone, color: PALETTE.mint, glow: true },
+  { name: 'globe (DNS)', fn: ICONS.globe, color: PALETTE.slate },
+  { name: 'server', fn: ICONS.server, color: PALETTE.amber, glow: true },
+  { name: 'database', fn: ICONS.database, color: PALETTE.amber, glow: true },
+  { name: 'cpu chip', fn: ICONS.cpu, color: PALETTE.amber, glow: true },
+  { name: 'ram memory', fn: ICONS.ram, color: PALETTE.mint },
+  { name: 'gauge', fn: ICONS.gauge, color: PALETTE.mint },
+  { name: 'queue', fn: ICONS.queue, color: PALETTE.rose },
+  { name: 'lock (TLS)', fn: ICONS.lock, color: PALETTE.mint },
+  { name: 'warning', fn: ICONS.warning, color: PALETTE.rose },
+  { name: 'container', fn: ICONS.container, color: PALETTE.slate }
+];
+
+ctx.fillStyle = '#090D12';
+ctx.fillRect(0, 0, 1080, 1920);
+
+// Header
+ctx.fillStyle = PALETTE.ink;
+ctx.font = '700 48px "IBM Plex Mono", monospace';
+ctx.textAlign = 'center';
+ctx.fillText('SYSTEM UNDER PRESSURE', 540, 140);
+ctx.fillStyle = PALETTE.dim;
+ctx.font = '500 28px "IBM Plex Mono", monospace';
+ctx.fillText('NATIVE VECTOR ICON SUITE (100% CANVAS PATHS)', 540, 190);
+
+// Draw grid 3 x 4
+const cols = 3;
+items.forEach((it, idx) => {
+  const c = idx % cols;
+  const r = Math.floor(idx / cols);
+  const cx = 200 + c * 340;
+  const cy = 340 + r * 340;
+
+  // Box panel
+  ctx.fillStyle = PALETTE.panel;
+  ctx.strokeStyle = PALETTE.line;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(cx - 140, cy - 140, 280, 280, 16);
+  ctx.fill();
+  ctx.stroke();
+
+  // Draw Icon
+  it.fn(ctx, cx, cy - 20, 130, it.color, it.glow);
+
+  // Label
+  ctx.fillStyle = PALETTE.ink;
+  ctx.font = '600 24px "IBM Plex Mono", monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText(it.name.toUpperCase(), cx, cy + 95);
+});
+</script>
+</body>
+</html>

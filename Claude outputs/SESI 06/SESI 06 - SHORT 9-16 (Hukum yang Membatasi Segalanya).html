@@ -22,7 +22,6 @@
   
   .stage{position:relative;width:100%;height:100%;max-width:540px;max-height:960px;aspect-ratio:9/16;background:var(--void);box-shadow:0 0 40px rgba(0,0,0,0.8);display:flex;flex-direction:column;overflow:hidden}
   
-  /* Mode Fullscreen / Render murni 1080x1920 edge-to-edge */
   body.render-mode .stage, .stage:fullscreen{max-width:none;max-height:none;width:100vw;height:100vh;box-shadow:none}
   body.render-mode .controls{display:none}
   
@@ -63,56 +62,81 @@
       <button class="ctrl" id="safe" aria-pressed="false">Area Aman</button>
       <button class="ctrl" id="full">Full</button>
     </div>
-    <p class="meta" id="meta">Beat 1 / 7 — <b>TAMBAH SERVER · KAPASITAS ANJLOK?</b></p>
+    <p class="meta" id="meta">Beat 1 / 7 — <b>HUKUM FISIKA SISTEM</b></p>
   </div>
 </div>
 
 <script>
 (function(){
   "use strict";
-  var VW=1080, VH=1920;
+  var VW = 1080, VH = 1920;
 
   var BEATS = [
-    {punch: 'TAMBAH SERVER\nKAPASITAS ANJLOK?', sub: 'Paradoks: Tambah 40 Server Bikin Sistem Lebih Lambat', dur: 22, mode: 'paradox'},
-    {punch: 'MUSUH PERTAMA:\nHUKUM AMDAHL', sub: 'Porsi Serial 5% Membatasi Kecepatan Maksimal 20x', dur: 25, mode: 'amdahl'},
-    {punch: 'MUSUH KEDUA:\nBIAYA GOSIP KAPPA', sub: 'Coherency Penalty: Komunikasi Kuadratik N(N-1)/2', dur: 27, mode: 'coherency'},
-    {punch: 'UNIVERSAL\nSCALABILITY LAW', sub: 'Model USL Dr. Neil Gunther: Contention + Coherency', dur: 25, mode: 'usl_formula'},
-    {punch: 'TITIK PUNCAK &\nSKALABILITAS MUNDUR', sub: 'Zona Berbahaya: Menambah Mesin Aktif Merusak Kinerja', dur: 24, mode: 'peak_retrograde'},
-    {punch: 'LENSA TESTER:\nUKUR SEBELUM SEWA', sub: 'Regresi Nilai Sigma & Kappa dari Uji Beban 2, 4, 8 Node', dur: 24, mode: 'tester_lens'},
-    {punch: 'LEVEL 0 SELESAI\nMENUJU LEVEL 1', sub: 'Pondasi Selesai · Sesi 07: Server Yang Sebenarnya Kamu Beli', dur: 21, mode: 'level_gateway'}
+    { punch: 'DITAMBAH 100 SERVER,\nTAPI TETAP LELET', sub: 'DUA MUSUH UTAMA SCALING', dur: 22, nodes: 4, speedup: 3.8, mode: 'intro' },
+    { punch: 'MUSUH 1: AMDAHL\nFRAKSI SERIAL (5%)', sub: 'BATAS MAKSIMAL 20× SPEEDUP', dur: 25, nodes: 20, speedup: 10.2, mode: 'amdahl' },
+    { punch: 'MUSUH 2: GUNTHER\nBIAYA GOSIP NODE', sub: 'COHERENCY PENALTY (κ)', dur: 26, nodes: 40, speedup: 14.5, mode: 'coherency' },
+    { punch: 'KURVA USL:\nMAKIN BANYAK, MAKIN ANJLOK', sub: 'UNIVERSAL SCALABILITY LAW', dur: 25, nodes: 64, speedup: 8.0, mode: 'usl_curve' },
+    { punch: 'TITIK BALIK (N*):\nPUNCAK KAPASITAS', sub: 'OPTIMALISASI JUMLAH NODE', dur: 25, nodes: 28, speedup: 18.5, mode: 'peak_node' },
+    { punch: 'LEVEL 0 TAMAT:\nMEMBACA TEKANAN', sub: '6 SESI FONDASI SELESAI', dur: 24, nodes: 1, speedup: 1.0, mode: 'level_gateway' },
+    { punch: 'LEVEL 1:\nMENGGANDAKAN MESIN', sub: 'TEASER SESI 07', dur: 22, nodes: 1, speedup: 1.0, mode: 'cliffhanger' }
   ];
-  var TOTALDUR = BEATS.reduce(function(a,b){return a+b.dur;}, 0);
+
+  var TOTALDUR = BEATS.reduce(function(a, b){ return a + b.dur; }, 0);
 
   var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
-  var beat = 0, playing = false, bt = 0, last = 0, C = {}, sc = 1, safe = false;
-  var at = 0;
-  var particles = [];
+  var beat = 0, playing = false, bt = 0, last = 0, at = 0, safe = false;
+  var textFade = 1, sc = 1;
+  var curNodes = 4, curSpeedup = 3.8;
 
-  for(var i=0; i<32; i++){
-    particles.push({
-      x: Math.random()*VW,
-      y: Math.random()*VH,
-      r: Math.random()*2+1,
-      vx: (Math.random()-0.5)*12,
-      vy: (Math.random()-0.5)*12,
-      alpha: Math.random()*0.3+0.1
-    });
-  }
+  var PALETTE = {
+    void: '#090D12', panel: '#0F1720', panel2: '#141E28',
+    ink: '#E4ECF0', ink2: '#91A3B0', ink3: '#5A6E7C',
+    line: '#1C2936', lineStrong: '#2B3D4F',
+    pulse: '#6EB8A6', pulseDim: '#24443D',
+    ours: '#D4B78A', net: '#7993A8', dev: '#A894C4',
+    crit: '#C97373', critDark: '#241618', critLine: '#4D272A'
+  };
 
-  function readColors(){
-    var s = getComputedStyle(document.documentElement);
-    ['ink','ink-2','ink-3','line','line-strong','pulse','pulse-dim','ours','net','dev','crit','crit-dark','crit-line','panel','panel-2','void'].forEach(function(k){
-      C[k] = s.getPropertyValue('--'+k).trim();
-    });
-  }
-
-  function resize(){
-    var r = cv.parentNode.getBoundingClientRect();
-    var d = Math.min(window.devicePixelRatio||1, 2);
-    cv.width = Math.round(r.width*d); cv.height = Math.round(r.height*d);
-    sc = (r.width*d)/VW;
-    ctx.setTransform(sc,0,0,sc,0,0);
-  }
+  // ---------- Native Vector Icon Suite ----------
+  var ICONS = {
+    server: function(ctx, x, y, s, col, glow){
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s * 0.08;
+      if(glow){ ctx.shadowColor = col; ctx.shadowBlur = s * 0.4; }
+      var w = s * 0.85, h = s * 0.75, r = s * 0.08;
+      ctx.beginPath(); ctx.roundRect(x - w/2, y - h/2, w, h, r); ctx.stroke();
+      for(var i = 0; i < 3; i++){
+        var by = y - h/2 + (i + 0.5) * (h/3);
+        ctx.beginPath(); ctx.moveTo(x - w/2 + s * 0.1, by); ctx.lineTo(x + w/2 - s * 0.25, by); ctx.stroke();
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x + w/2 - s * 0.12, by, s * 0.04, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    },
+    lock: function(ctx, x, y, s, col){
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s * 0.08;
+      var w = s * 0.7, h = s * 0.5, r = s * 0.08;
+      ctx.beginPath(); ctx.roundRect(x - w/2, y - h * 0.1, w, h, r); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y - h * 0.1, s * 0.22, Math.PI, 0); ctx.stroke();
+      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y + h * 0.12, s * 0.06, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    },
+    warning: function(ctx, x, y, s, col){
+      ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = s * 0.08; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(x, y - s * 0.42); ctx.lineTo(x + s * 0.45, y + s * 0.38); ctx.lineTo(x - s * 0.45, y + s * 0.38); ctx.closePath(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x, y - s * 0.15); ctx.lineTo(x, y + s * 0.1); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y + s * 0.24, s * 0.04, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    },
+    gauge: function(ctx, x, y, s, col, val){
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s * 0.09;
+      var r = s * 0.4;
+      ctx.beginPath(); ctx.arc(x, y + s * 0.1, r, Math.PI * 0.8, Math.PI * 2.2); ctx.stroke();
+      var angle = Math.PI * 0.8 + (val || 0.75) * (Math.PI * 1.4);
+      ctx.lineWidth = s * 0.06; ctx.strokeStyle = PALETTE.crit;
+      ctx.beginPath(); ctx.moveTo(x, y + s * 0.1); ctx.lineTo(x + Math.cos(angle) * (r * 0.75), y + s * 0.1 + Math.sin(angle) * (r * 0.75)); ctx.stroke();
+      ctx.fillStyle = PALETTE.ink; ctx.beginPath(); ctx.arc(x, y + s * 0.1, s * 0.06, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+  };
 
   function rr(x,y,w,h,r){
     ctx.beginPath();
@@ -121,531 +145,352 @@
     ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
     ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath();
   }
-
   function T(s,x,y,col,size,align,fam,weight){
     ctx.font = (weight||'600')+' '+size+'px '+(fam||'"IBM Plex Mono",monospace');
-    ctx.fillStyle = col; ctx.textAlign = align||'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(s,x,y);
+    ctx.fillStyle = col; ctx.textAlign = align||'center'; ctx.textBaseline = 'middle'; ctx.fillText(s,x,y);
+  }
+  function lerp(a,b,t){ return a+(b-a)*t; }
+  function smooth(cur,tgt,dt,rate){ return lerp(cur,tgt,1-Math.exp(-rate*dt)); }
+
+  function resize(){
+    var r = cv.parentNode.getBoundingClientRect();
+    var d = Math.min(window.devicePixelRatio||1, 2);
+    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+    sc = (r.width * d) / VW;
+    ctx.setTransform(sc, 0, 0, sc, 0, 0);
   }
 
-  // Universal Scalability Law Calculation
-  function usl(n, sigma, kappa){
-    return n / (1 + sigma * (n - 1) + kappa * n * (n - 1));
-  }
-
-  function render(dt){
+  function step(dt){
     at += dt;
     if(playing){
       bt += dt;
-      var curBeatDur = BEATS[beat].dur;
-      var beatStart = BEATS.slice(0,beat).reduce(function(a,b){return a+b.dur;},0);
-      if(bt >= beatStart + curBeatDur){
+      if(bt >= BEATS[beat].dur){
         if(beat < BEATS.length - 1){ setBeat(beat + 1); }
-        else { playing = false; updateUI(); }
+        else { playing = false; bt = BEATS[beat].dur; syncUI(); }
       }
     }
+    if(textFade < 1) textFade = Math.min(1, textFade + dt / 0.35);
 
     var B = BEATS[beat];
+    curNodes = smooth(curNodes, B.nodes, dt, 8);
+    curSpeedup = smooth(curSpeedup, B.speedup, dt, 8);
 
-    ctx.fillStyle = C['void'];
-    ctx.fillRect(0, 0, VW, VH);
+    render(B, dt);
+  }
 
-    // Subtle Grid lines
-    ctx.strokeStyle = C['line'];
-    ctx.lineWidth = 1;
-    var gs = 60;
-    for(var gx=0; gx<VW; gx+=gs){
-      ctx.beginPath(); ctx.moveTo(gx,0); ctx.lineTo(gx,VH); ctx.stroke();
-    }
-    for(var gy=0; gy<VH; gy+=gs){
-      ctx.beginPath(); ctx.moveTo(0,gy); ctx.lineTo(VW,gy); ctx.stroke();
-    }
+  function draw(ts){
+    if(!last) last = ts;
+    var dt = Math.min(0.05, (ts - last) / 1000);
+    last = ts;
+    step(dt);
+    requestAnimationFrame(draw);
+  }
 
-    // Ambient Particles
-    particles.forEach(function(p){
-      p.x += p.vx * dt; p.y += p.vy * dt;
-      if(p.x < 0) p.x += VW; if(p.x > VW) p.x -= VW;
-      if(p.y < 0) p.y += VH; if(p.y > VH) p.y -= VH;
-      ctx.fillStyle = C['pulse'];
-      ctx.globalAlpha = p.alpha * (0.4 + 0.6*Math.sin(at*2 + p.x));
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
-    });
-    ctx.globalAlpha = 1.0;
+  function render(B, dt){
+    ctx.clearRect(0, 0, VW, VH);
+
+    // 1. Dark Void Background
+    var g = ctx.createRadialGradient(540, 860, 120, 540, 860, 1100);
+    g.addColorStop(0, '#0E1722'); g.addColorStop(1, PALETTE.void);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
+
+    // Grid
+    ctx.strokeStyle = PALETTE.line; ctx.lineWidth = 1; ctx.globalAlpha = 0.45;
+    for(var gx = 0; gx <= VW; gx += 60){ ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, VH); ctx.stroke(); }
+    for(var gy = 0; gy <= VH; gy += 60){ ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(VW, gy); ctx.stroke(); }
+    ctx.globalAlpha = 1;
 
     // Scanline
-    var scanY = (at * 100) % VH;
-    ctx.strokeStyle = C['line-strong'];
-    ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(0, scanY); ctx.lineTo(VW, scanY); ctx.stroke();
+    var sy = ((at * 200) % (VH + 200)) - 100;
+    var sg = ctx.createLinearGradient(0, sy - 80, 0, sy + 80);
+    sg.addColorStop(0, 'rgba(110,184,166,0)'); sg.addColorStop(0.5, 'rgba(110,184,166,0.04)'); sg.addColorStop(1, 'rgba(110,184,166,0)');
+    ctx.fillStyle = sg; ctx.fillRect(0, sy - 80, VW, 160);
 
-    // Frame Header / Reticle
-    rr(50, 60, VW-100, 100, 12);
-    ctx.fillStyle = C['panel']; ctx.fill();
-    ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
-    T('SYSTEM UNDER PRESSURE', VW/2, 95, C['pulse'], 28, 'center', '"IBM Plex Mono"', '600');
-    T('SCALABILITY LIMITS & USL MODEL', VW/2, 130, C['ink-3'], 18, 'center', '"IBM Plex Mono"', '500');
+    // 2. Punchline Header
+    var lines = (B.punch || '').split('\n');
+    var y0 = lines.length > 1 ? 210 : 250;
+    ctx.save(); ctx.globalAlpha = textFade;
+    for(var i = 0; i < lines.length; i++){
+      T(lines[i], 540, y0 + i * 78, PALETTE.ink, 66, 'center', '"Big Shoulders Display",sans-serif', '800');
+    }
+    if(B.sub) T(B.sub, 540, y0 + lines.length * 78 + 14, PALETTE.ink3, 26, 'center', '"IBM Plex Mono",monospace', '600');
+    ctx.restore();
 
-    // Punch & Subtitle text
-    var lines = B.punch.split('\n');
-    ctx.font = '800 64px "Big Shoulders Display", sans-serif';
-    ctx.fillStyle = C['ink'];
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    var startY = 240;
-    lines.forEach(function(l, idx){
-      ctx.fillText(l, VW/2, startY + idx*68);
+    // 3. Shared Metric Strip
+    var cardY = 560, cardH = 130, cardW = (VW - 200) / 2;
+    drawTopCard(80, cardY, cardW, cardH, 'JUMLAH SERVER', Math.round(curNodes) + ' NODE', PALETTE.pulse, ICONS.server);
+    drawTopCard(80 + cardW + 40, cardY, cardW, cardH, 'SPEEDUP SYSTEM', curSpeedup.toFixed(1) + '×', PALETTE.ours, ICONS.gauge);
+
+    // 4. Mode-Specific Visualizations
+    if(B.mode === 'intro'){
+      drawIntro(dt);
+    } else if(B.mode === 'amdahl'){
+      drawAmdahl(dt);
+    } else if(B.mode === 'coherency'){
+      drawCoherency(dt);
+    } else if(B.mode === 'usl_curve'){
+      drawUslCurve(dt);
+    } else if(B.mode === 'peak_node'){
+      drawPeakNode(dt);
+    } else if(B.mode === 'level_gateway'){
+      drawLevelGateway(dt);
+    } else if(B.mode === 'cliffhanger'){
+      drawCliffhanger(dt);
+    }
+
+    // 5. Safe zone
+    if(safe){
+      ctx.fillStyle = PALETTE.crit; ctx.globalAlpha = 0.12;
+      ctx.fillRect(0, 0, VW, 180); ctx.fillRect(0, VH - 400, VW, 400); ctx.fillRect(VW - 160, 180, 160, VH - 580);
+      ctx.globalAlpha = 0.6; ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 2.5; ctx.setLineDash([12, 8]);
+      ctx.strokeRect(100, 180, VW - 260, VH - 580); ctx.setLineDash([]); ctx.globalAlpha = 1;
+      T('AREA TERTUTUP UI TIKTOK / SHORTS', 540, 90, PALETTE.crit, 22, 'center', '"IBM Plex Mono",monospace', '600');
+    }
+  }
+
+  function drawTopCard(x, y, w, h, title, val, col, iconFn){
+    ctx.fillStyle = PALETTE.panel; rr(x, y, w, h, 14); ctx.fill();
+    ctx.strokeStyle = col; ctx.lineWidth = 2; rr(x, y, w, h, 14); ctx.stroke();
+    if(iconFn) iconFn(ctx, x + w/2, y + 38, 42, col);
+    T(title, x + w/2, y + 78, col, 18, 'center', '"IBM Plex Mono",monospace', '700');
+    T(val, x + w/2, y + 108, PALETTE.ink, 22, 'center', '"IBM Plex Mono",monospace', '700');
+  }
+
+  // --- Intro Mode ---
+  function drawIntro(dt){
+    var py = 730;
+    rr(80, py, VW - 160, 690, 16);
+    ctx.fillStyle = PALETTE.panel; ctx.fill();
+    ctx.strokeStyle = PALETTE.pulse; ctx.lineWidth = 2.5; ctx.stroke();
+
+    // 2 Big Problem Cards
+    rr(120, py + 60, VW - 240, 260, 14);
+    ctx.fillStyle = PALETTE.panel2; ctx.fill();
+    ctx.strokeStyle = PALETTE.ours; ctx.lineWidth = 2; ctx.stroke();
+    ICONS.lock(ctx, 210, py + 190, 90, PALETTE.ours);
+    T('MUSUH 1: SERIAL LOCK (σ)', 570, py + 145, PALETTE.ours, 24, 'center', '"IBM Plex Mono",monospace', '800');
+    T('HUKUM AMDAHL', 570, py + 225, PALETTE.ink, 48, 'center', '"Big Shoulders Display",sans-serif', '900');
+
+    rr(120, py + 360, VW - 240, 260, 14);
+    ctx.fillStyle = PALETTE.critDark; ctx.fill();
+    ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 2; ctx.stroke();
+    ICONS.warning(ctx, 210, py + 490, 90, PALETTE.crit);
+    T('MUSUH 2: CROSSTALK (κ)', 570, py + 445, PALETTE.crit, 24, 'center', '"IBM Plex Mono",monospace', '800');
+    T('COHERENCY PENALTY', 570, py + 525, PALETTE.crit, 48, 'center', '"Big Shoulders Display",sans-serif', '900');
+  }
+
+  // --- Amdahl Mode ---
+  function drawAmdahl(dt){
+    var py = 730;
+    rr(80, py, VW - 160, 690, 16);
+    ctx.fillStyle = PALETTE.panel; ctx.fill();
+    ctx.strokeStyle = PALETTE.ours; ctx.lineWidth = 2.5; ctx.stroke();
+
+    T('HUKUM AMDAHL: BATAS SERIAL', 540, py + 60, PALETTE.ours, 24, 'center', '"IBM Plex Mono",monospace', '700');
+
+    // Split Bar
+    var bx = 140, by = py + 120, bw = VW - 280, bh = 60;
+    var pw = bw * 0.85, sw = bw * 0.15;
+    ctx.fillStyle = PALETTE.pulse; ctx.fillRect(bx, by, pw, bh);
+    ctx.fillStyle = PALETTE.crit; ctx.fillRect(bx + pw, by, sw, bh);
+
+    T('95% PARALEL', bx + pw/2, by + bh/2, PALETTE.void, 20, 'center', '"IBM Plex Mono",monospace', '800');
+    T('5% SERIAL', bx + pw + sw/2, by + bh/2, PALETTE.ink, 14, 'center', '"IBM Plex Mono",monospace', '800');
+
+    // Giant Speedup Cap
+    rr(120, py + 230, VW - 240, 400, 14);
+    ctx.fillStyle = PALETTE.panel2; ctx.fill();
+    ctx.strokeStyle = PALETTE.lineStrong; ctx.lineWidth = 2; ctx.stroke();
+
+    T('DENGAN 1.000 SERVER SEKALIPUN:', 540, py + 300, PALETTE.ink3, 22, 'center', '"IBM Plex Mono",monospace', '600');
+    T('SPEEDUP MENTOK DI', 540, py + 370, PALETTE.ours, 28, 'center', '"IBM Plex Mono",monospace', '700');
+    T('20.0×', 540, py + 480, PALETTE.crit, 110, 'center', '"Big Shoulders Display",sans-serif', '900');
+  }
+
+  // --- Coherency Crosstalk Mesh ---
+  function drawCoherency(dt){
+    var py = 730;
+    rr(80, py, VW - 160, 690, 16);
+    ctx.fillStyle = PALETTE.panel; ctx.fill();
+    ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 2.5; ctx.stroke();
+
+    T('COHERENCY: GOSIP ANTAR-NODE', 540, py + 60, PALETTE.crit, 24, 'center', '"IBM Plex Mono",monospace', '700');
+
+    // Circular Mesh
+    var numNodes = 10, cx = 540, cy = py + 300, cr = 140;
+    var coords = [];
+    for(var i = 0; i < numNodes; i++){
+      var ang = (i / numNodes) * Math.PI * 2 + at * 0.15;
+      coords.push({ x: cx + Math.cos(ang) * cr, y: cy + Math.sin(ang) * cr });
+    }
+
+    ctx.strokeStyle = PALETTE.critLine; ctx.lineWidth = 1;
+    for(var a = 0; a < numNodes; a++){
+      for(var b = a + 1; b < numNodes; b++){
+        ctx.beginPath(); ctx.moveTo(coords[a].x, coords[a].y); ctx.lineTo(coords[b].x, coords[b].y); ctx.stroke();
+      }
+    }
+
+    coords.forEach(function(c){
+      ctx.fillStyle = PALETTE.panel; ctx.strokeStyle = PALETTE.pulse; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(c.x, c.y, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     });
 
-    T(B.sub, VW/2, startY + lines.length*68 + 10, C['pulse'], 26, 'center', '"IBM Plex Sans"', '500');
+    rr(120, py + 480, VW - 240, 160, 14);
+    ctx.fillStyle = PALETTE.critDark; ctx.fill();
+    ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 2; ctx.stroke();
+    T('40 NODE = 780 JALUR SINKRONISASI!', 540, py + 560, PALETTE.crit, 24, 'center', '"IBM Plex Mono",monospace', '800');
+  }
 
-    // Main Visual Area
-    drawVisualArea(B, dt);
+  // --- USL Curve ---
+  function drawUslCurve(dt){
+    var py = 730;
+    rr(80, py, VW - 160, 690, 16);
+    ctx.fillStyle = PALETTE.panel; ctx.fill();
+    ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 2.5; ctx.stroke();
 
-    // TikTok Safe Overlay
-    if(safe){
-      ctx.strokeStyle = C['crit-line']; ctx.lineWidth = 2; ctx.setLineDash([8, 8]);
-      ctx.strokeRect(0, 130, VW-165, VH-460);
-      ctx.setLineDash([]);
-      T('AREA AMAN TIKTOK / SHORTS', VW/2 - 80, VH-180, C['crit'], 24, 'center', '"IBM Plex Mono"', '600');
+    var ax = 160, ay = py + 560, aw = VW - 320, ah = 440;
+    ctx.beginPath(); ctx.moveTo(ax, ay - ah); ctx.lineTo(ax, ay); ctx.lineTo(ax + aw, ay);
+    ctx.strokeStyle = PALETTE.lineStrong; ctx.lineWidth = 2.5; ctx.stroke();
+
+    T('Jumlah Node (N)', ax + aw/2, ay + 45, PALETTE.ink3, 20, 'center', '"IBM Plex Mono",monospace', '600');
+
+    // USL Curve
+    ctx.beginPath(); ctx.moveTo(ax, ay);
+    for(var n = 1; n <= 64; n++){
+      var speedup = n / (1 + 0.05 * (n - 1) + 0.002 * n * (n - 1));
+      var px = ax + (n / 64) * aw;
+      var pyc = ay - (speedup / 22) * ah;
+      ctx.lineTo(px, pyc);
+    }
+    ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 4; ctx.stroke();
+
+    // Peak marker
+    var pNode = 28, pSpeed = 18.5;
+    var pkx = ax + (pNode / 64) * aw, pky = ay - (pSpeed / 22) * ah;
+    ctx.fillStyle = PALETTE.pulse; ctx.beginPath(); ctx.arc(pkx, pky, 10, 0, Math.PI * 2); ctx.fill();
+    T('PUNCAK N* = 28 NODE', pkx, pky - 30, PALETTE.pulse, 22, 'center', '"IBM Plex Mono",monospace', '800');
+  }
+
+  // --- Peak Node Focus ---
+  function drawPeakNode(dt){
+    var py = 730;
+    rr(80, py, VW - 160, 690, 16);
+    ctx.fillStyle = PALETTE.panel; ctx.fill();
+    ctx.strokeStyle = PALETTE.pulse; ctx.lineWidth = 2.5; ctx.stroke();
+
+    ICONS.gauge(ctx, 540, py + 180, 180, PALETTE.pulse, 0.85);
+    T('TITIK BALIK: N* = 28 NODE', 540, py + 330, PALETTE.pulse, 32, 'center', '"IBM Plex Mono",monospace', '800');
+
+    rr(120, py + 400, VW - 240, 220, 14);
+    ctx.fillStyle = PALETTE.panel2; ctx.fill();
+    ctx.strokeStyle = PALETTE.ours; ctx.lineWidth = 2; ctx.stroke();
+    T('TAMBAH NODE KE-29 DST:', 540, py + 470, PALETTE.ours, 24, 'center', '"IBM Plex Mono",monospace', '700');
+    T('THROUGHPUT MALAH ANJLOK', 540, py + 550, PALETTE.crit, 44, 'center', '"Big Shoulders Display",sans-serif', '900');
+  }
+
+  // --- Level 0 Gateway Screen ---
+  function drawLevelGateway(dt){
+    var py = 730;
+    rr(80, py, VW - 160, 690, 16);
+    ctx.fillStyle = PALETTE.panel; ctx.fill();
+    ctx.strokeStyle = PALETTE.pulse; ctx.lineWidth = 2.5; ctx.stroke();
+
+    T('LEVEL 0: MEMBACA TEKANAN (SELESAI)', 540, py + 55, PALETTE.pulse, 24, 'center', '"IBM Plex Mono",monospace', '800');
+
+    var sessions = [
+      'SESI 01: KE MANA 1,4 DETIK PERGI',
+      'SESI 02: KE MANA WAKTU PERGI',
+      'SESI 03: ANTREAN TIDAK PERNAH BOHONG',
+      'SESI 04: TIGA ANGKA YANG SERING TERTUKAR',
+      'SESI 05: YANG SEBENARNYA HABIS',
+      'SESI 06: HUKUM YANG MEMBATASI SEGALANYA'
+    ];
+
+    for(var i = 0; i < 6; i++){
+      var sy = py + 95 + i * 90;
+      rr(110, sy, VW - 220, 75, 10);
+      ctx.fillStyle = PALETTE.panel2; ctx.fill();
+      ctx.strokeStyle = PALETTE.pulse; ctx.lineWidth = 1.5; ctx.stroke();
+
+      T('✔ ' + sessions[i], 140, sy + 38, PALETTE.ink, 18, 'left', '"IBM Plex Mono",monospace', '600');
     }
   }
 
-  function drawVisualArea(B, dt){
-    var mode = B.mode;
-
-    if(mode === 'paradox'){
-      // Skenario Tambah Server: 10 -> 20 -> 40 Server
-      rr(80, 560, VW-160, 810, 16);
-      ctx.fillStyle = C['panel-2']; ctx.fill();
-      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
-
-      T('EKSPERIMEN SCALE OUT: 10 ➔ 20 ➔ 40 NODE', VW/2, 610, C['ink-2'], 22, 'center', '"IBM Plex Mono"', '600');
-
-      var stages = [
-        {title: 'FASE 1: SEWA 10 SERVER', scale: '1 Node ➔ 10 Node', result: 'Kapasitas Naik 8.0x', note: 'Sangat Memuaskan & Efisien', c: C['pulse'], bg: C['panel']},
-        {title: 'FASE 2: SEWA 20 SERVER', scale: '10 Node ➔ 20 Node', result: 'Kapasitas Hanya Naik +40%', note: 'Diminishing Returns Mulai Terasa', c: C['ours'], bg: C['panel']},
-        {title: 'FASE 3: SEWA 40 SERVER', scale: '20 Node ➔ 40 Node', result: 'KAPASITAS ANJLOK -30%!', note: 'Sistem Lebih Lambat dari 20 Node', c: C['crit'], bg: C['crit-dark']}
-      ];
-
-      stages.forEach(function(st, idx){
-        var sy = 660 + idx * 175;
-        rr(120, sy, VW-240, 150, 12);
-        ctx.fillStyle = st.bg; ctx.fill();
-        ctx.strokeStyle = st.c; ctx.lineWidth = 2; ctx.stroke();
-
-        T(st.title, 150, sy + 35, st.c, 18, 'left', '"IBM Plex Mono"', '700');
-        T(st.scale, VW - 150, sy + 35, C['ink-3'], 16, 'right', '"IBM Plex Mono"', '500');
-        T(st.result, 150, sy + 80, st.c, 26, 'left', '"Big Shoulders Display"', '800');
-        T(st.note, 150, sy + 118, C['ink-2'], 16, 'left', '"IBM Plex Sans"', '400');
-      });
-
-      // Big Question Box
-      rr(120, 1205, VW-240, 135, 12);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['ours']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('PERTANYAAN BESAR:', VW/2, 1245, C['ours'], 20, 'center', '"IBM Plex Mono"', '700');
-      T('Kenapa menambah 40 server justru membuat sistem mogok?', VW/2, 1295, C['ink'], 20, 'center', '"IBM Plex Sans"', '500');
-    }
-    else if(mode === 'amdahl'){
-      // Musuh 1: Amdahl's Law (Serial Fraction)
-      rr(80, 560, VW-160, 810, 16);
-      ctx.fillStyle = C['panel-2']; ctx.fill();
-      ctx.strokeStyle = C['ours']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('HUKUM AMDAHL: BATAS FRAKSI SERIAL (σ)', VW/2, 610, C['ours'], 22, 'center', '"IBM Plex Mono"', '600');
-
-      // Formula Card
-      rr(120, 660, VW-240, 130, 12);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
-      T('Speedup(N) = 1 / [ σ + (1 - σ)/N ]', VW/2, 705, C['pulse'], 24, 'center', '"IBM Plex Mono"', '700');
-      T('Maksimal Speedup Saat N ➔ ∞ adalah 1 / σ', VW/2, 750, C['ink-2'], 18, 'center', '"IBM Plex Sans"', '400');
-
-      // Visual Bar: 95% Parallel vs 5% Serial
-      rr(120, 815, VW-240, 240, 14);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
-
-      T('KOMPOSISI PEKERJAAN SISTEM', VW/2, 855, C['ink-2'], 18, 'center', '"IBM Plex Mono"', '600');
-
-      // The Split Bar
-      var barX = 160, barY = 895, barW = VW - 320, barH = 50;
-      var serialW = barW * 0.15; // amplified for visibility
-      var parallelW = barW - serialW;
-
-      // Parallel portion
-      ctx.fillStyle = C['pulse-dim'];
-      ctx.fillRect(barX, barY, parallelW, barH);
-      ctx.strokeStyle = C['pulse']; ctx.lineWidth = 2;
-      ctx.strokeRect(barX, barY, parallelW, barH);
-
-      // Serial portion
-      ctx.fillStyle = C['crit-dark'];
-      ctx.fillRect(barX + parallelW, barY, serialW, barH);
-      ctx.strokeStyle = C['crit']; ctx.lineWidth = 2;
-      ctx.strokeRect(barX + parallelW, barY, serialW, barH);
-
-      T('95% PARALEL (Bisa dibagi ke N server)', barX + parallelW/2, barY + 25, C['pulse'], 16, 'center', '"IBM Plex Mono"', '600');
-      T('5% SERIAL', barX + parallelW + serialW/2, barY + 25, C['crit'], 14, 'center', '"IBM Plex Mono"', '700');
-
-      T('Contoh Serial: Row Lock DB, Sequence Number, Shared Log Write', VW/2, 980, C['ink-3'], 16, 'center', '"IBM Plex Sans"', '400');
-      T('Meskipun disewa 1.000 Server: Kecepatan Mentok di 20x!', VW/2, 1015, C['crit'], 20, 'center', '"IBM Plex Mono"', '700');
-
-      // Summary Card
-      rr(120, 1080, VW-240, 260, 14);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
-
-      T('DAMPAK FRAKSI SERIAL (σ = 5%)', VW/2, 1125, C['ink-2'], 20, 'center', '"IBM Plex Mono"', '600');
-      T('• 10 Server  ➔  Speedup: 6.89x', 160, 1175, C['ink'], 18, 'left', '"IBM Plex Mono"', '500');
-      T('• 20 Server  ➔  Speedup: 10.25x (Mulai melambat)', 160, 1220, C['ours'], 18, 'left', '"IBM Plex Mono"', '500');
-      T('• 100 Server ➔  Speedup: 16.80x (Jauh dari 100x)', 160, 1265, C['crit'], 18, 'left', '"IBM Plex Mono"', '500');
-      T('• ∞ Server   ➔  Speedup: 20.00x (Batas Absolut)', 160, 1310, C['crit'], 18, 'left', '"IBM Plex Mono"', '700');
-    }
-    else if(mode === 'coherency'){
-      // Musuh 2: Coherency Penalty (Kappa)
-      rr(80, 560, VW-160, 810, 16);
-      ctx.fillStyle = C['panel-2']; ctx.fill();
-      ctx.strokeStyle = C['crit']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('COHERENCY PENALTY (κ): BIAYA GOSIP ANTAR-NODE', VW/2, 610, C['crit'], 22, 'center', '"IBM Plex Mono"', '600');
-
-      // Interactive Node Mesh
-      rr(120, 660, VW-240, 420, 14);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
-
-      T('KOMUNIKASI MELEDAK: N(N-1)/2 JALUR', VW/2, 705, C['ours'], 20, 'center', '"IBM Plex Mono"', '600');
-
-      // Draw circular ring of nodes
-      var numNodes = 12;
-      var centerX = VW/2, centerY = 860, radius = 110;
-      var nodeCoords = [];
-
-      for(var ni=0; ni<numNodes; ni++){
-        var ang = (ni / numNodes) * Math.PI * 2 + at * 0.15;
-        nodeCoords.push({
-          x: centerX + Math.cos(ang) * radius,
-          y: centerY + Math.sin(ang) * radius
-        });
-      }
-
-      // Draw interconnected crosstalk lines
-      ctx.strokeStyle = C['crit-line'];
-      ctx.lineWidth = 1;
-      for(var na=0; na<numNodes; na++){
-        for(var nb=na+1; nb<numNodes; nb++){
-          ctx.beginPath();
-          ctx.moveTo(nodeCoords[na].x, nodeCoords[na].y);
-          ctx.lineTo(nodeCoords[nb].x, nodeCoords[nb].y);
-          ctx.stroke();
-        }
-      }
-
-      // Pulsing communication packets
-      var pulseNodeA = Math.floor((at * 4) % numNodes);
-      var pulseNodeB = (pulseNodeA + 5) % numNodes;
-      ctx.strokeStyle = C['crit'];
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(nodeCoords[pulseNodeA].x, nodeCoords[pulseNodeA].y);
-      ctx.lineTo(nodeCoords[pulseNodeB].x, nodeCoords[pulseNodeB].y);
-      ctx.stroke();
-
-      // Draw node circles
-      nodeCoords.forEach(function(nc, nidx){
-        ctx.fillStyle = (nidx === pulseNodeA || nidx === pulseNodeB) ? C['crit'] : C['panel-2'];
-        ctx.strokeStyle = C['pulse'];
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(nc.x, nc.y, 10, 0, Math.PI*2); ctx.fill(); ctx.stroke();
-      });
-
-      T('40 Node = 780 Jalur Sinkronisasi Saling Berkabar!', VW/2, 1030, C['crit'], 18, 'center', '"IBM Plex Mono"', '700');
-
-      // What is Crosstalk Card
-      rr(120, 1100, VW-240, 240, 14);
-      ctx.fillStyle = C['crit-dark']; ctx.fill();
-      ctx.strokeStyle = C['crit-line']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('SUMBER UTAMA BIAYA GOSIP (κ):', VW/2, 1145, C['crit'], 20, 'center', '"IBM Plex Mono"', '700');
-      T('1. Cache Invalidation across clusters', 160, 1195, C['ink'], 18, 'left', '"IBM Plex Mono"', '500');
-      T('2. Distributed Lock Consensus (Raft/Paxos)', 160, 1240, C['ink'], 18, 'left', '"IBM Plex Mono"', '500');
-      T('3. Database Replication & 2-Phase Commits', 160, 1285, C['ink'], 18, 'left', '"IBM Plex Mono"', '500');
-    }
-    else if(mode === 'usl_formula'){
-      // Universal Scalability Law Formula & Curves
-      rr(80, 560, VW-160, 810, 16);
-      ctx.fillStyle = C['panel-2']; ctx.fill();
-      ctx.strokeStyle = C['pulse']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('UNIVERSAL SCALABILITY LAW (GUNTHER USL)', VW/2, 610, C['pulse'], 22, 'center', '"IBM Plex Mono"', '600');
-
-      // Big Formula Box
-      rr(120, 660, VW-240, 160, 14);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['pulse']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('C(N) = N / [ 1 + σ(N - 1) + κN(N - 1) ]', VW/2, 715, C['ink'], 28, 'center', '"IBM Plex Mono"', '700');
-      T('N = Jumlah Node · σ = Contention · κ = Coherency', VW/2, 775, C['ours'], 18, 'center', '"IBM Plex Mono"', '600');
-
-      // Graph Comparison: Linear vs Amdahl vs USL
-      rr(120, 840, VW-240, 500, 14);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
-
-      T('KURVA KAPASITAS RELATIF C(N)', VW/2, 880, C['ink-2'], 18, 'center', '"IBM Plex Mono"', '600');
-
-      var gx0 = 170, gy0 = 1260, gw = VW - 340, gh = 320;
-
-      // Axes
-      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(gx0, gy0); ctx.lineTo(gx0 + gw, gy0); // X axis
-      ctx.moveTo(gx0, gy0); ctx.lineTo(gx0, gy0 - gh); // Y axis
-      ctx.stroke();
-
-      T('N (Jumlah Server)', gx0 + gw - 40, gy0 + 25, C['ink-3'], 14, 'right', '"IBM Plex Mono"', '500');
-      T('Kapasitas C(N)', gx0 - 10, gy0 - gh + 15, C['ink-3'], 14, 'left', '"IBM Plex Mono"', '500');
-
-      // 1. Ideal Linear (Gray dashed)
-      ctx.strokeStyle = C['ink-3']; ctx.lineWidth = 1.5; ctx.setLineDash([6, 6]);
-      ctx.beginPath();
-      ctx.moveTo(gx0, gy0);
-      ctx.lineTo(gx0 + gw, gy0 - gh*0.9);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      T('Ideal (Linear)', gx0 + gw - 10, gy0 - gh*0.9 - 10, C['ink-3'], 14, 'right', '"IBM Plex Mono"', '500');
-
-      // 2. Amdahl (sigma=0.04, kappa=0) - Amber
-      ctx.strokeStyle = C['ours']; ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      for(var nx=1; nx<=50; nx++){
-        var val = usl(nx, 0.04, 0);
-        var px = gx0 + (nx/50) * gw;
-        var py = gy0 - (val / 25) * gh;
-        if(nx === 1) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-      }
-      ctx.stroke();
-      T('Amdahl (κ=0): Mendatar', gx0 + gw - 10, gy0 - (usl(50,0.04,0)/25)*gh - 12, C['ours'], 14, 'right', '"IBM Plex Mono"', '600');
-
-      // 3. USL (sigma=0.02, kappa=0.001) - Red Curve (Retrograde)
-      ctx.strokeStyle = C['crit']; ctx.lineWidth = 3;
-      ctx.beginPath();
-      var peakN = 0, peakVal = 0, peakPx = 0, peakPy = 0;
-      for(var nx=1; nx<=50; nx++){
-        var val = usl(nx, 0.02, 0.001);
-        if(val > peakVal){ peakVal = val; peakN = nx; }
-        var px = gx0 + (nx/50) * gw;
-        var py = gy0 - (val / 25) * gh;
-        if(nx === 1) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-        if(nx === 28){ peakPx = px; peakPy = py; }
-      }
-      ctx.stroke();
-
-      // Peak Reticle Marker
-      ctx.fillStyle = C['crit'];
-      ctx.beginPath(); ctx.arc(peakPx, peakPy, 6, 0, Math.PI*2); ctx.fill();
-      ctx.strokeStyle = C['ink']; ctx.lineWidth = 1.5; ctx.stroke();
-      T('USL (κ > 0): Menukik Jatuh!', peakPx + 15, peakPy - 20, C['crit'], 16, 'left', '"IBM Plex Mono"', '700');
-    }
-    else if(mode === 'peak_retrograde'){
-      // Titik Puncak & Retrograde Scalability
-      rr(80, 560, VW-160, 810, 16);
-      ctx.fillStyle = C['panel-2']; ctx.fill();
-      ctx.strokeStyle = C['crit-line']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('TITIK PUNCAK N-MAX & RETROGRADE ZONE', VW/2, 610, C['crit'], 22, 'center', '"IBM Plex Mono"', '600');
-
-      // Peak Formula Box
-      rr(120, 660, VW-240, 150, 12);
-      ctx.fillStyle = C['crit-dark']; ctx.fill();
-      ctx.strokeStyle = C['crit']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('TITIK PUNCAK SERVER MAKSIMAL (N_max)', VW/2, 705, C['crit'], 20, 'center', '"IBM Plex Mono"', '700');
-      T('N_max ≈ √( (1 - σ) / κ )', VW/2, 755, C['ink'], 28, 'center', '"IBM Plex Mono"', '800');
-
-      // Zones explanation
-      rr(120, 830, VW-240, 240, 14);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
-
-      T('DUA ZONA DALAM UNIVERSAL SCALABILITY', VW/2, 875, C['ink-2'], 20, 'center', '"IBM Plex Mono"', '600');
-
-      // Green Zone
-      T('1. ZONA SKALABILITAS POSITIF (N < N_max)', 160, 930, C['pulse'], 18, 'left', '"IBM Plex Mono"', '700');
-      T('Tambah server masih menghasilkan tambahan kapasitas throughput.', 160, 965, C['ink-2'], 16, 'left', '"IBM Plex Sans"', '400');
-
-      // Red Zone
-      T('2. ZONA RETROGRADE / SKALABILITAS MUNDUR (N > N_max)', 160, 1015, C['crit'], 18, 'left', '"IBM Plex Mono"', '700');
-      T('Tambah server justru MEMPERLAMBAT sistem dan membakar biaya.', 160, 1050, C['crit'], 16, 'left', '"IBM Plex Sans"', '400');
-
-      // Critical Warning
-      rr(120, 1090, VW-240, 250, 14);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['ours']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('PESAN PENTING UNTUK ARSITEK SISTEM', VW/2, 1135, C['ours'], 20, 'center', '"IBM Plex Mono"', '700');
-      T('\"Menambah server di atas titik jenuh bukan solusi.', VW/2, 1190, C['ink'], 19, 'center', '"IBM Plex Sans"', '500');
-      T('Itu mempercepat kematian sistem karena biaya gosip!\"', VW/2, 1225, C['crit'], 19, 'center', '"IBM Plex Mono"', '600');
-      T('Solusi sejati: Pangkas porsi serial (σ) & minimalkan koordinasi (κ)', VW/2, 1290, C['pulse'], 17, 'center', '"IBM Plex Mono"', '500');
-    }
-    else if(mode === 'tester_lens'){
-      // Lensa Performance Tester: Langkah Regresi USL
-      rr(80, 560, VW-160, 810, 16);
-      ctx.fillStyle = C['panel-2']; ctx.fill();
-      ctx.strokeStyle = C['pulse']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('LENSA TESTER: UKUR SEBELUM SEWA', VW/2, 610, C['pulse'], 22, 'center', '"IBM Plex Mono"', '600');
-
-      var steps = [
-        {step: 'LANGKAH 1', title: 'UJI BEBAN BERTAHAP', desc: 'Jalankan load test pada 2, 4, dan 8 server. Catat throughput TPS maksimum di setiap ukuran cluster.', c: C['pulse']},
-        {step: 'LANGKAH 2', title: 'REGRESI NILAI σ DAN κ', desc: 'Gunakan kurva fitting non-linear untuk mendapatkan parameter fraksi serial (σ) dan biaya gosip (κ).', c: C['ours']},
-        {step: 'LANGKAH 3', title: 'HITUNG TITIK PUNCAK N_MAX', desc: 'Hitung N_max sebelum manajemen mengeluarkan biaya miliaran untuk menyewa server yang mubazir.', c: C['crit']}
-      ];
-
-      steps.forEach(function(s, idx){
-        var sy = 660 + idx * 175;
-        rr(120, sy, VW-240, 155, 12);
-        ctx.fillStyle = C['panel']; ctx.fill();
-        ctx.strokeStyle = s.c; ctx.lineWidth = 2; ctx.stroke();
-
-        T(s.step + ' · ' + s.title, 150, sy + 35, s.c, 18, 'left', '"IBM Plex Mono"', '700');
-        
-        // Split multi-line desc
-        var words = s.desc.split(' ');
-        var l1 = words.slice(0, 8).join(' ');
-        var l2 = words.slice(8).join(' ');
-        T(l1, 150, sy + 75, C['ink'], 16, 'left', '"IBM Plex Sans"', '400');
-        if(l2) T(l2, 150, sy + 105, C['ink-2'], 16, 'left', '"IBM Plex Sans"', '400');
-      });
-
-      // Gold Rule Card
-      rr(120, 1210, VW-240, 130, 12);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
-
-      T('RUMUS EFISIENSI BIAYA:', VW/2, 1250, C['ours'], 18, 'center', '"IBM Plex Mono"', '700');
-      T('Menghapus 1% kerja serial jauh lebih murah daripada sewa 20 server!', VW/2, 1295, C['ink'], 18, 'center', '"IBM Plex Sans"', '500');
-    }
-    else if(mode === 'level_gateway'){
-      // Selesai Level 0, Menuju Level 1
-      rr(80, 560, VW-160, 810, 16);
-      ctx.fillStyle = C['panel-2']; ctx.fill();
-      ctx.strokeStyle = C['pulse']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('MILESTONE: LEVEL 0 TUNTAS!', VW/2, 605, C['pulse'], 22, 'center', '"IBM Plex Mono"', '700');
-
-      // Completed Level 0 Box (2-column layout for 6 items)
-      rr(120, 645, VW-240, 255, 14);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['pulse']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('LEVEL 0: MEMBACA TEKANAN (SELESAI)', VW/2, 685, C['pulse'], 20, 'center', '"IBM Plex Mono"', '700');
-      
-      // Column 1
-      T('✓ Sesi 01: Ke Mana 1,4 Detik Pergi', 150, 735, C['ink-2'], 16, 'left', '"IBM Plex Mono"', '500');
-      T('✓ Sesi 02: Ke Mana Waktu Pergi', 150, 785, C['ink-2'], 16, 'left', '"IBM Plex Mono"', '500');
-      T('✓ Sesi 03: Antrean Tak Pernah Bohong', 150, 835, C['ink-2'], 16, 'left', '"IBM Plex Mono"', '500');
-      
-      // Column 2
-      T('✓ Sesi 04: 3 Angka Sering Tertukar', 545, 735, C['ink-2'], 16, 'left', '"IBM Plex Mono"', '500');
-      T('✓ Sesi 05: Yang Sebenarnya Habis', 545, 785, C['ink-2'], 16, 'left', '"IBM Plex Mono"', '500');
-      T('✓ Sesi 06: Hukum Batas Segalanya', 545, 835, C['pulse'], 16, 'left', '"IBM Plex Mono"', '700');
-
-      // Gateway Portal to Level 1
-      rr(120, 925, VW-240, 230, 14);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['ours']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('SELAMAT DATANG DI LEVEL 1', VW/2, 970, C['ours'], 24, 'center', '"Big Shoulders Display"', '800');
-      T('MENGGANDAKAN MESIN (SESI 07 - 15)', VW/2, 1015, C['ink'], 20, 'center', '"IBM Plex Mono"', '600');
-
-      T('Sebelum menggandakan server...', VW/2, 1065, C['ink-3'], 18, 'center', '"IBM Plex Sans"', '400');
-      T('Apa sebenarnya yang kamu beli saat menyewa 1 server?', VW/2, 1105, C['ours'], 19, 'center', '"IBM Plex Sans"', '500');
-
-      // Next Episode Teaser
-      rr(120, 1180, VW-240, 155, 12);
-      ctx.fillStyle = C['crit-dark']; ctx.fill();
-      ctx.strokeStyle = C['crit-line']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('SESI 07 TEASER:', VW/2, 1215, C['crit'], 18, 'center', '"IBM Plex Mono"', '700');
-      T('Server yang Kamu Pesan, Bukan yang Kamu Dapat', VW/2, 1260, C['ink'], 22, 'center', '"Big Shoulders Display"', '800');
-      T('Bare Metal vs VM Hypervisor vs Container & Overcommit', VW/2, 1298, C['ink-3'], 15, 'center', '"IBM Plex Sans"', '400');
-    }
+  // --- Cliffhanger ---
+  function drawCliffhanger(dt){
+    var py = 730;
+    rr(80, py, VW - 160, 690, 16);
+    ctx.fillStyle = PALETTE.panel; ctx.fill();
+    ctx.strokeStyle = PALETTE.ours; ctx.lineWidth = 2.5; ctx.stroke();
+
+    ICONS.server(ctx, 540, py + 180, 180, PALETTE.ours, true);
+    T('LEVEL 1: MENGGANDAKAN MESIN', 540, py + 330, PALETTE.ours, 32, 'center', '"IBM Plex Mono",monospace', '800');
+
+    T('LANJUT KE SESI 07', 540, py + 490, PALETTE.ink, 64, 'center', '"Big Shoulders Display",sans-serif', '900');
   }
 
-  function setBeat(n){
-    beat = Math.max(0, Math.min(BEATS.length-1, n));
-    bt = BEATS.slice(0, beat).reduce(function(a,b){return a+b.dur;}, 0);
-    updateUI();
-  }
-
-  function updateUI(){
-    var B = BEATS[beat];
-    var firstLine = B.punch.split('\n')[0];
-    document.getElementById('meta').innerHTML = 'Beat '+(beat+1)+' / '+BEATS.length+' — <b>'+firstLine+'</b>';
-    var pct = (bt / TOTALDUR) * 100;
-    document.getElementById('progbar').style.width = Math.min(100, Math.max(0, pct)) + '%';
-    
-    var m = Math.floor(bt / 60), s = Math.floor(bt % 60);
-    document.getElementById('elapsed').textContent = m + ':' + (s<10?'0':'') + s;
-
-    var bts = document.getElementById('beats').children;
-    for(var i=0; i<bts.length; i++){
-      bts[i].setAttribute('aria-current', i === beat ? 'true' : 'false');
-    }
-    document.getElementById('play').textContent = playing ? '❚❚ Jeda' : '▶ Putar';
-  }
-
-  // Setup Beat Buttons
-  var beatsCont = document.getElementById('beats');
-  BEATS.forEach(function(_, idx){
-    var btn = document.createElement('button');
-    btn.className = 'bt';
-    btn.setAttribute('aria-label', 'Beat ' + (idx+1));
-    btn.onclick = function(){ setBeat(idx); };
-    beatsCont.appendChild(btn);
+  // ---------- Control & UI Sync ----------
+  var beatsEl = document.getElementById('beats');
+  BEATS.forEach(function(B, i){
+    var d = document.createElement('button');
+    d.className = 'bt';
+    d.addEventListener('click', function(){ setBeat(i); });
+    beatsEl.appendChild(d);
   });
 
-  document.getElementById('prev').onclick = function(){ setBeat(beat - 1); };
-  document.getElementById('next').onclick = function(){ setBeat(beat + 1); };
-  document.getElementById('play').onclick = function(){
-    playing = !playing;
-    updateUI();
-  };
-  document.getElementById('safe').onclick = function(){
-    safe = !safe;
-    this.setAttribute('aria-pressed', safe?'true':'false');
-  };
-  document.getElementById('full').onclick = function(){
+  function fmtTime(s){ var m = Math.floor(s/60); return m + ':' + String(Math.floor(s%60)).padStart(2, '0'); }
+
+  function setBeat(i){ beat = i; bt = 0; textFade = 0; syncUI(); }
+
+  function syncUI(){
+    var done = 0; for(var i = 0; i < beat; i++) done += BEATS[i].dur;
+    var el = done + Math.min(bt, BEATS[beat].dur);
+    document.getElementById('elapsed').textContent = fmtTime(el);
+    document.getElementById('progbar').style.width = (el / TOTALDUR * 100) + '%';
+    document.getElementById('meta').innerHTML = 'Beat ' + (beat + 1) + ' / 7 — <b>' + BEATS[beat].punch.replace('\n', ' ') + '</b>';
+    Array.prototype.forEach.call(beatsEl.children, function(b, idx){ b.setAttribute('aria-current', idx === beat ? 'true' : 'false'); });
+    document.getElementById('prev').disabled = (beat === 0);
+    document.getElementById('next').disabled = (beat === BEATS.length - 1);
+  }
+
+  var playBtn = document.getElementById('play');
+  playBtn.addEventListener('click', function(){
+    if(beat === BEATS.length - 1 && bt >= BEATS[beat].dur - 0.05){ setBeat(0); }
+    playing = !playing; playBtn.textContent = playing ? '❚❚ Jeda' : '▶ Putar'; last = 0; syncUI();
+  });
+  document.getElementById('prev').addEventListener('click', function(){ if(beat > 0) setBeat(beat - 1); });
+  document.getElementById('next').addEventListener('click', function(){ if(beat < BEATS.length - 1) setBeat(beat + 1); });
+
+  var safeBtn = document.getElementById('safe');
+  safeBtn.addEventListener('click', function(){
+    safe = !safe; safeBtn.setAttribute('aria-pressed', safe ? 'true' : 'false');
+  });
+
+  var fullBtn = document.getElementById('full');
+  fullBtn.addEventListener('click', function(){
     var st = document.querySelector('.stage');
-    if(!document.fullscreenElement){
-      st.requestFullscreen().catch(function(){});
-    } else {
-      document.exitFullscreen().catch(function(){});
-    }
-  };
+    if(!document.fullscreenElement){ st.requestFullscreen().catch(function(){}); }
+    else { document.exitFullscreen(); }
+  });
 
   window.addEventListener('keydown', function(e){
-    if(e.key === 'ArrowLeft') setBeat(beat - 1);
-    if(e.key === 'ArrowRight') setBeat(beat + 1);
-    if(e.key === ' ') { playing = !playing; updateUI(); e.preventDefault(); }
+    if(e.key === 'ArrowRight' || e.key === 'l'){ if(beat < BEATS.length - 1) setBeat(beat + 1); }
+    else if(e.key === 'ArrowLeft' || e.key === 'h'){ if(beat > 0) setBeat(beat - 1); }
+    else if(e.key === ' '){ e.preventDefault(); playBtn.click(); }
   });
 
   window.addEventListener('resize', resize);
+  document.addEventListener('fullscreenchange', function(){ setTimeout(resize, 60); });
 
-  readColors();
-  resize();
-  updateUI();
+  // Expose automation hooks
+  window.__step = step;
+  window.__setBeat = setBeat;
+  window.__BEATS = BEATS;
+  window.__setPlaying = function(p){ playing = p; };
+  window.__setBt = function(val){ bt = val; };
 
-  function loop(now){
-    if(!last) last = now;
-    var dt = Math.min((now - last)/1000, 0.1);
-    last = now;
-    render(dt);
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
+  resize(); syncUI(); requestAnimationFrame(draw);
 })();
 </script>
 </body>

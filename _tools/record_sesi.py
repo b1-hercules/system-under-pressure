@@ -11,7 +11,6 @@ async def record_session(sesi_num_str):
     base_dir = os.path.abspath(r"D:\SYSTEM-UNDER-PRESSURE\Claude outputs")
     target_dir = os.path.join(base_dir, sesi_dir)
     
-    # Find HTML file in that folder
     html_files = [f for f in os.listdir(target_dir) if f.endswith(".html") and "SHORT" in f]
     if not html_files:
         print(f"Error: No HTML file found in {target_dir}")
@@ -24,12 +23,12 @@ async def record_session(sesi_num_str):
     
     os.makedirs(out_dir, exist_ok=True)
     if os.path.exists(temp_dir):
-        shutil.rmtree(temp_dir)
+        shutil.rmtree(temp_dir, ignore_errors=True)
     os.makedirs(temp_dir, exist_ok=True)
     
     file_url = "file:///" + html_path.replace("\\", "/")
     
-    print(f"[1/4] Launching headless browser for 1080x1920 capture ({sesi_dir})...")
+    print(f"[1/4] Launching headless browser ({sesi_dir})...")
     async with async_playwright() as p:
         browser = await p.chromium.launch()
         context = await browser.new_context(
@@ -39,10 +38,9 @@ async def record_session(sesi_num_str):
             record_video_size={"width": 1080, "height": 1920}
         )
         page = await context.new_page()
-        await page.goto(file_url)
-        await page.wait_for_timeout(800)
+        await page.goto(file_url, wait_until="domcontentloaded")
+        await page.wait_for_timeout(600)
         
-        # Enable render-mode & start playback
         total_dur = await page.evaluate("""() => {
             document.body.classList.add('render-mode');
             window.dispatchEvent(new Event('resize'));
@@ -54,48 +52,38 @@ async def record_session(sesi_num_str):
             return 155;
         }""")
         
-        print(f"[2/4] Recording {sesi_dir} across all beats (Total: {total_dur:.1f}s / {int(total_dur//60)}m {int(total_dur%60)}s)...")
-        
+        print(f"[2/4] Recording {total_dur:.1f}s realtime stream...")
         start_t = time.time()
-        recorded = 0
-        while recorded < total_dur + 2:
-            await page.wait_for_timeout(15000)
-            recorded = time.time() - start_t
-            pct = min(100, (recorded / total_dur) * 100)
-            print(f"  > Progress: {recorded:.1f}s / {total_dur:.1f}s ({pct:.1f}%)")
+        while True:
+            elapsed = time.time() - start_t
+            if elapsed >= total_dur + 2:
+                break
+            await page.wait_for_timeout(5000)
+            print(f"  > Progress: {elapsed:.1f}s / {total_dur:.1f}s ({min(100, elapsed/total_dur*100):.1f}%)")
             
-        print("[3/4] Recording complete. Finalizing stream...")
+        print("[3/4] Finalizing recording...")
         await page.close()
         video_path = await page.video.path()
         await context.close()
         await browser.close()
         
-        print(f"[4/4] Encoding raw capture to crisp H.264 MP4 (CRF 14)...")
-        ffmpeg_cmd = [
-            "ffmpeg", "-y",
-            "-i", video_path,
-            "-c:v", "libx264",
-            "-crf", "14",
-            "-preset", "medium",
-            "-pix_fmt", "yuv420p",
-            final_mp4
-        ]
-        
-        res = subprocess.run(ffmpeg_cmd, capture_output=True, text=True)
-        if res.returncode != 0:
-            print("FFmpeg encoding error:", res.stderr)
-            sys.exit(1)
-            
+    print(f"[4/4] Encoding to MP4: {final_mp4}...")
+    subprocess.run([
+        "ffmpeg", "-y",
+        "-i", video_path,
+        "-c:v", "libx264",
+        "-crf", "14",
+        "-preset", "ultrafast",
+        "-pix_fmt", "yuv420p",
+        final_mp4
+    ], check=True)
+    
     if os.path.exists(temp_dir):
-        shutil.rmtree(temp_dir)
+        shutil.rmtree(temp_dir, ignore_errors=True)
         
     size_mb = os.path.getsize(final_mp4) / (1024 * 1024)
-    print(f"\n==========================================")
-    print(f"SUCCESS: Full {sesi_dir} Video Rendered!")
-    print(f"File: {final_mp4}")
-    print(f"Size: {size_mb:.2f} MB")
-    print(f"==========================================")
+    print(f"SUCCESS: {final_mp4} ({size_mb:.2f} MB)")
 
 if __name__ == "__main__":
-    num = sys.argv[1] if len(sys.argv) > 1 else "08"
+    num = sys.argv[1] if len(sys.argv) > 1 else "06"
     asyncio.run(record_session(num))

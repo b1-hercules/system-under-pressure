@@ -22,7 +22,6 @@
   
   .stage{position:relative;width:100%;height:100%;max-width:540px;max-height:960px;aspect-ratio:9/16;background:var(--void);box-shadow:0 0 40px rgba(0,0,0,0.8);display:flex;flex-direction:column;overflow:hidden}
   
-  /* Mode Fullscreen / Render murni 1080x1920 edge-to-edge */
   body.render-mode .stage, .stage:fullscreen{max-width:none;max-height:none;width:100vw;height:100vh;box-shadow:none}
   body.render-mode .controls{display:none}
   
@@ -63,56 +62,90 @@
       <button class="ctrl" id="safe" aria-pressed="false">Area Aman</button>
       <button class="ctrl" id="full">Full</button>
     </div>
-    <p class="meta" id="meta">Beat 1 / 7 — <b>Misteri Tambah User, TPS Stagnan</b></p>
+    <p class="meta" id="meta">Beat 1 / 7 — <b>TIGA ANGKA DASAR</b></p>
   </div>
 </div>
 
 <script>
 (function(){
   "use strict";
-  var VW=1080, VH=1920;
+  var VW = 1080, VH = 1920;
 
   var BEATS = [
-    {punch: 'USER DITAMBAH\nTPS STAGNAN?', sub: 'VU: 500 → 1.000 · TPS: 250 (Macet)', dur: 22, mode: 'stagnant'},
-    {punch: 'SEGITIGA\nPERFORMA SISTEM', sub: 'Concurrency = Throughput × Response Time', dur: 25, mode: 'triangle'},
-    {punch: 'TIGA FASE\nKURVA LOAD TEST', sub: '1. Linear ➔ 2. Saturation (Knee) ➔ 3. Buckle', dur: 27, mode: 'three_phases'},
-    {punch: 'MITOS BESAR:\n1 VU = 1 TPS', sub: 'VU tanpa jeda (Think Time) adalah simulasi bohong', dur: 24, mode: 'myth_busting'},
-    {punch: 'KLAIM AMBIGU\n10.000 USER', sub: 'Membaca (333 TPS) vs Checkout (10.000 TPS)', dur: 26, mode: 'ambiguity'},
-    {punch: 'MENCARI\nBUCKLE POINT', sub: 'Titik patah throughput tempat circuit breaker menyala', dur: 24, mode: 'buckle_hunt'},
-    {punch: 'APA YANG\nSEBENARNYA HABIS?', sub: 'Tebakan tebal untuk Sesi 05', dur: 20, mode: 'cliffhanger'}
+    { punch: 'TIGA ANGKA YANG\nSERING TERTUKAR', sub: 'THROUGHPUT · CONCURRENCY · LATENSI', dur: 22, vu: 500, tps: 250, rt: 2.0, mode: 'triangle' },
+    { punch: 'ANALOGI JALAN TOL\nDAN KENDARAAN', sub: 'MEMAHAMI PERBEDAANNYA', dur: 25, vu: 100, tps: 50, rt: 2.0, mode: 'highway' },
+    { punch: 'TIGA FASE\nKURVA LOAD TEST', sub: 'LINEAR ➔ KNEE ➔ BUCKLE', dur: 26, vu: 800, tps: 400, rt: 4.5, mode: 'three_phases' },
+    { punch: 'MITOS KELIRU:\n1 USER = 1 TPS', sub: 'HUBUNGAN WAKTU RESPON & FLOW', dur: 25, vu: 500, tps: 250, rt: 2.0, mode: 'myth_busting' },
+    { punch: 'KLAIM AMBIGU:\n"KUAT 10.000 USER"', sub: 'PEMBACA VS FLASH SALE', dur: 25, vu: 10000, tps: 333, rt: 0.1, mode: 'ambiguity' },
+    { punch: 'RINGKASAN TIGA\nPILAR KAPASITAS', sub: 'CHEATSHEET METRIK UTAMA', dur: 24, vu: 500, tps: 250, rt: 2.0, mode: 'cheatsheet' },
+    { punch: 'HARDWARE APA YANG\nPERTAMA HABIS?', sub: 'TEASER SESI 05', dur: 22, vu: 500, tps: 250, rt: 2.0, mode: 'cliffhanger' }
   ];
-  var TOTALDUR = BEATS.reduce(function(a,b){return a+b.dur;}, 0);
+
+  var TOTALDUR = BEATS.reduce(function(a, b){ return a + b.dur; }, 0);
 
   var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
-  var beat = 0, playing = false, bt = 0, last = 0, C = {}, sc = 1, safe = false;
-  var at = 0;
-  var particles = [];
+  var beat = 0, playing = false, bt = 0, last = 0, at = 0, safe = false;
+  var textFade = 1, sc = 1;
+  var curVu = 500, curTps = 250, curRt = 2.0;
 
-  for(var i=0; i<30; i++){
-    particles.push({
-      x: Math.random()*VW,
-      y: Math.random()*VH,
-      r: Math.random()*2+1,
-      vx: (Math.random()-0.5)*12,
-      vy: (Math.random()-0.5)*12,
-      alpha: Math.random()*0.3+0.1
-    });
-  }
+  var PALETTE = {
+    void: '#090D12', panel: '#0F1720', panel2: '#141E28',
+    ink: '#E4ECF0', ink2: '#91A3B0', ink3: '#5A6E7C',
+    line: '#1C2936', lineStrong: '#2B3D4F',
+    pulse: '#6EB8A6', pulseDim: '#24443D',
+    ours: '#D4B78A', net: '#7993A8', dev: '#A894C4',
+    crit: '#C97373', critDark: '#241618', critLine: '#4D272A'
+  };
 
-  function readColors(){
-    var s = getComputedStyle(document.documentElement);
-    ['ink','ink-2','ink-3','line','line-strong','pulse','pulse-dim','ours','net','dev','crit','crit-dark','crit-line','panel','panel-2','void'].forEach(function(k){
-      C[k] = s.getPropertyValue('--'+k).trim();
-    });
-  }
-
-  function resize(){
-    var r = cv.parentNode.getBoundingClientRect();
-    var d = Math.min(window.devicePixelRatio||1, 2);
-    cv.width = Math.round(r.width*d); cv.height = Math.round(r.height*d);
-    sc = (r.width*d)/VW;
-    ctx.setTransform(sc,0,0,sc,0,0);
-  }
+  // ---------- Native Vector Icon Suite ----------
+  var ICONS = {
+    user: function(ctx, x, y, s, col){
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s * 0.08;
+      ctx.beginPath(); ctx.arc(x, y - s * 0.22, s * 0.22, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y + s * 0.45, s * 0.42, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+      ctx.restore();
+    },
+    gauge: function(ctx, x, y, s, col, val){
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s * 0.09;
+      var r = s * 0.4;
+      ctx.beginPath(); ctx.arc(x, y + s * 0.1, r, Math.PI * 0.8, Math.PI * 2.2); ctx.stroke();
+      var angle = Math.PI * 0.8 + (val || 0.75) * (Math.PI * 1.4);
+      ctx.lineWidth = s * 0.06; ctx.strokeStyle = PALETTE.ours;
+      ctx.beginPath(); ctx.moveTo(x, y + s * 0.1); ctx.lineTo(x + Math.cos(angle) * (r * 0.75), y + s * 0.1 + Math.sin(angle) * (r * 0.75)); ctx.stroke();
+      ctx.fillStyle = PALETTE.ink; ctx.beginPath(); ctx.arc(x, y + s * 0.1, s * 0.06, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    },
+    queue: function(ctx, x, y, s, col){
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s * 0.08;
+      var w = s * 0.85, h = s * 0.45, r = s * 0.08;
+      ctx.beginPath(); ctx.roundRect(x - w/2, y - h/2, w, h, r); ctx.stroke();
+      for(var i = 0; i < 3; i++){
+        var ix = x - w * 0.28 + i * (w * 0.28);
+        ctx.fillStyle = i === 0 ? PALETTE.crit : col;
+        ctx.beginPath(); ctx.roundRect(ix - s * 0.09, y - h * 0.25, s * 0.18, h * 0.5, s * 0.04); ctx.fill();
+      }
+      ctx.restore();
+    },
+    server: function(ctx, x, y, s, col, glow){
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s * 0.08;
+      if(glow){ ctx.shadowColor = col; ctx.shadowBlur = s * 0.4; }
+      var w = s * 0.85, h = s * 0.75, r = s * 0.08;
+      ctx.beginPath(); ctx.roundRect(x - w/2, y - h/2, w, h, r); ctx.stroke();
+      for(var i = 0; i < 3; i++){
+        var by = y - h/2 + (i + 0.5) * (h/3);
+        ctx.beginPath(); ctx.moveTo(x - w/2 + s * 0.1, by); ctx.lineTo(x + w/2 - s * 0.25, by); ctx.stroke();
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x + w/2 - s * 0.12, by, s * 0.04, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    },
+    warning: function(ctx, x, y, s, col){
+      ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = s * 0.08; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(x, y - s * 0.42); ctx.lineTo(x + s * 0.45, y + s * 0.38); ctx.lineTo(x - s * 0.45, y + s * 0.38); ctx.closePath(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x, y - s * 0.15); ctx.lineTo(x, y + s * 0.1); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y + s * 0.24, s * 0.04, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+  };
 
   function rr(x,y,w,h,r){
     ctx.beginPath();
@@ -121,414 +154,351 @@
     ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
     ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath();
   }
-
   function T(s,x,y,col,size,align,fam,weight){
     ctx.font = (weight||'600')+' '+size+'px '+(fam||'"IBM Plex Mono",monospace');
-    ctx.fillStyle = col; ctx.textAlign = align||'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(s,x,y);
+    ctx.fillStyle = col; ctx.textAlign = align||'center'; ctx.textBaseline = 'middle'; ctx.fillText(s,x,y);
+  }
+  function lerp(a,b,t){ return a+(b-a)*t; }
+  function smooth(cur,tgt,dt,rate){ return lerp(cur,tgt,1-Math.exp(-rate*dt)); }
+
+  function resize(){
+    var r = cv.parentNode.getBoundingClientRect();
+    var d = Math.min(window.devicePixelRatio||1, 2);
+    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+    sc = (r.width * d) / VW;
+    ctx.setTransform(sc, 0, 0, sc, 0, 0);
   }
 
-  function render(dt){
+  function step(dt){
     at += dt;
     if(playing){
       bt += dt;
-      var curBeatDur = BEATS[beat].dur;
-      var beatStart = BEATS.slice(0,beat).reduce(function(a,b){return a+b.dur;},0);
-      if(bt >= beatStart + curBeatDur){
+      if(bt >= BEATS[beat].dur){
         if(beat < BEATS.length - 1){ setBeat(beat + 1); }
-        else { playing = false; updateUI(); }
+        else { playing = false; bt = BEATS[beat].dur; syncUI(); }
       }
     }
+    if(textFade < 1) textFade = Math.min(1, textFade + dt / 0.35);
 
     var B = BEATS[beat];
+    curVu = smooth(curVu, B.vu, dt, 8);
+    curTps = smooth(curTps, B.tps, dt, 8);
+    curRt = smooth(curRt, B.rt, dt, 8);
 
-    ctx.fillStyle = C['void'];
-    ctx.fillRect(0, 0, VW, VH);
+    render(B, dt);
+  }
 
-    // Grid lines
-    ctx.strokeStyle = C['line'];
-    ctx.lineWidth = 1;
-    var gs = 60;
-    for(var gx=0; gx<VW; gx+=gs){
-      ctx.beginPath(); ctx.moveTo(gx,0); ctx.lineTo(gx,VH); ctx.stroke();
+  function draw(ts){
+    if(!last) last = ts;
+    var dt = Math.min(0.05, (ts - last) / 1000);
+    last = ts;
+    step(dt);
+    requestAnimationFrame(draw);
+  }
+
+  function render(B, dt){
+    ctx.clearRect(0, 0, VW, VH);
+
+    // 1. Dark Void Background
+    var g = ctx.createRadialGradient(540, 860, 120, 540, 860, 1100);
+    g.addColorStop(0, '#0E1722'); g.addColorStop(1, PALETTE.void);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
+
+    // Grid
+    ctx.strokeStyle = PALETTE.line; ctx.lineWidth = 1; ctx.globalAlpha = 0.45;
+    for(var gx = 0; gx <= VW; gx += 60){ ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, VH); ctx.stroke(); }
+    for(var gy = 0; gy <= VH; gy += 60){ ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(VW, gy); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+
+    // Scanline
+    var sy = ((at * 200) % (VH + 200)) - 100;
+    var sg = ctx.createLinearGradient(0, sy - 80, 0, sy + 80);
+    sg.addColorStop(0, 'rgba(110,184,166,0)'); sg.addColorStop(0.5, 'rgba(110,184,166,0.04)'); sg.addColorStop(1, 'rgba(110,184,166,0)');
+    ctx.fillStyle = sg; ctx.fillRect(0, sy - 80, VW, 160);
+
+    // 2. Punchline Header
+    var lines = (B.punch || '').split('\n');
+    var y0 = lines.length > 1 ? 210 : 250;
+    ctx.save(); ctx.globalAlpha = textFade;
+    for(var i = 0; i < lines.length; i++){
+      T(lines[i], 540, y0 + i * 78, PALETTE.ink, 66, 'center', '"Big Shoulders Display",sans-serif', '800');
     }
-    for(var gy=0; gy<VH; gy+=gs){
-      ctx.beginPath(); ctx.moveTo(0,gy); ctx.lineTo(VW,gy); ctx.stroke();
+    if(B.sub) T(B.sub, 540, y0 + lines.length * 78 + 14, PALETTE.ink3, 26, 'center', '"IBM Plex Mono",monospace', '600');
+    ctx.restore();
+
+    // 3. Shared Triad Header Cards
+    var cardY = 560, cardH = 130, cardW = (VW - 200) / 3;
+    drawTopCard(80, cardY, cardW, cardH, 'CONCURRENCY', Math.round(curVu) + ' VU', PALETTE.pulse, ICONS.user);
+    drawTopCard(80 + cardW + 20, cardY, cardW, cardH, 'THROUGHPUT', Math.round(curTps) + ' TPS', PALETTE.ours, ICONS.gauge);
+    drawTopCard(80 + (cardW + 20)*2, cardY, cardW, cardH, 'LATENSI', curRt.toFixed(1) + ' s', PALETTE.crit, ICONS.queue);
+
+    // 4. Mode-Specific Visualizations
+    if(B.mode === 'triangle'){
+      drawTriangle(dt);
+    } else if(B.mode === 'highway'){
+      drawHighway(dt);
+    } else if(B.mode === 'three_phases'){
+      drawThreePhases(dt);
+    } else if(B.mode === 'myth_busting'){
+      drawMythBusting(dt);
+    } else if(B.mode === 'ambiguity'){
+      drawAmbiguity(dt);
+    } else if(B.mode === 'cheatsheet'){
+      drawCheatsheet(dt);
+    } else if(B.mode === 'cliffhanger'){
+      drawCliffhanger(dt);
     }
 
-    // Ambient Particles
-    particles.forEach(function(p){
-      p.x += p.vx * dt; p.y += p.vy * dt;
-      if(p.x < 0) p.x += VW; if(p.x > VW) p.x -= VW;
-      if(p.y < 0) p.y += VH; if(p.y > VH) p.y -= VH;
-      ctx.fillStyle = C['pulse'];
-      ctx.globalAlpha = p.alpha * (0.4 + 0.6*Math.sin(at*2 + p.x));
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
-    });
-    ctx.globalAlpha = 1.0;
-
-    // Scanline Effect
-    var scanY = (at * 100) % VH;
-    ctx.strokeStyle = C['line-strong'];
-    ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(0, scanY); ctx.lineTo(VW, scanY); ctx.stroke();
-
-    // Frame Header / Reticle
-    rr(50, 60, VW-100, 100, 12);
-    ctx.fillStyle = C['panel']; ctx.fill();
-    ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
-    T('SYSTEM UNDER PRESSURE', VW/2, 95, C['pulse'], 28, 'center', '"IBM Plex Mono"', '600');
-    T('TRIKOTOMI METRIK PERFORMA', VW/2, 130, C['ink-3'], 18, 'center', '"IBM Plex Mono"', '500');
-
-    // Punch & Subtitle text
-    var lines = B.punch.split('\n');
-    ctx.font = '800 64px "Big Shoulders Display", sans-serif';
-    ctx.fillStyle = C['ink'];
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    var startY = 240;
-    lines.forEach(function(l, idx){
-      ctx.fillText(l, VW/2, startY + idx*68);
-    });
-
-    T(B.sub, VW/2, startY + lines.length*68 + 10, C['pulse'], 26, 'center', '"IBM Plex Sans"', '500');
-
-    // Main Visual Area
-    drawVisualArea(B, dt);
-
-    // TikTok Safe Overlay
+    // 5. Safe zone
     if(safe){
-      ctx.strokeStyle = C['crit-line']; ctx.lineWidth = 2; ctx.setLineDash([8, 8]);
-      ctx.strokeRect(0, 130, VW-165, VH-460);
-      ctx.setLineDash([]);
-      T('AREA AMAN TIKTOK / SHORTS', VW/2 - 80, VH-180, C['crit'], 24, 'center', '"IBM Plex Mono"', '600');
+      ctx.fillStyle = PALETTE.crit; ctx.globalAlpha = 0.12;
+      ctx.fillRect(0, 0, VW, 180); ctx.fillRect(0, VH - 400, VW, 400); ctx.fillRect(VW - 160, 180, 160, VH - 580);
+      ctx.globalAlpha = 0.6; ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 2.5; ctx.setLineDash([12, 8]);
+      ctx.strokeRect(100, 180, VW - 260, VH - 580); ctx.setLineDash([]); ctx.globalAlpha = 1;
+      T('AREA TERTUTUP UI TIKTOK / SHORTS', 540, 90, PALETTE.crit, 22, 'center', '"IBM Plex Mono",monospace', '600');
     }
   }
 
-  function drawVisualArea(B, dt){
-    var mode = B.mode;
+  function drawTopCard(x, y, w, h, title, val, col, iconFn){
+    ctx.fillStyle = PALETTE.panel; rr(x, y, w, h, 14); ctx.fill();
+    ctx.strokeStyle = col; ctx.lineWidth = 2; rr(x, y, w, h, 14); ctx.stroke();
+    if(iconFn) iconFn(ctx, x + w/2, y + 38, 42, col);
+    T(title, x + w/2, y + 78, col, 18, 'center', '"IBM Plex Mono",monospace', '700');
+    T(val, x + w/2, y + 108, PALETTE.ink, 22, 'center', '"IBM Plex Mono",monospace', '700');
+  }
 
-    if(mode === 'stagnant'){
-      // Stagnant TPS Graphic (Dark Panel, Bright Lines)
-      rr(80, 560, VW-160, 800, 16);
-      ctx.fillStyle = C['panel-2']; ctx.fill();
-      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
+  // --- Triangle Relationship ---
+  function drawTriangle(dt){
+    var py = 730;
+    rr(80, py, VW - 160, 690, 16);
+    ctx.fillStyle = PALETTE.panel; ctx.fill();
+    ctx.strokeStyle = PALETTE.pulse; ctx.lineWidth = 2.5; ctx.stroke();
 
-      T('EKSPERIMEN UJI BEBAN: VU NAIK 2x', VW/2, 610, C['ink-2'], 22, 'center', '"IBM Plex Mono"', '600');
+    var tx = 540, ty = py + 260, tr = 170;
+    ctx.beginPath();
+    ctx.moveTo(tx, ty - tr);
+    ctx.lineTo(tx + tr * 1.25, ty + tr * 0.85);
+    ctx.lineTo(tx - tr * 1.25, ty + tr * 0.85);
+    ctx.closePath();
+    ctx.strokeStyle = PALETTE.pulse; ctx.lineWidth = 4; ctx.stroke();
 
-      // Metric Cards Comparison
-      drawMetricCard(120, 670, (VW-280)/2, 180, 'VIRTUAL USER (VU)', '500 ➔ 1.000', C['ours'], 'Naik 2x Lipat');
-      drawMetricCard(120 + (VW-280)/2 + 40, 670, (VW-280)/2, 180, 'THROUGHPUT (TPS)', '250 TPS', C['crit'], 'Stagnan (Macet)');
+    // Vertices
+    ICONS.user(ctx, tx, ty - tr, 70, PALETTE.pulse);
+    T('N (VU)', tx, ty - tr - 45, PALETTE.pulse, 24, 'center', '"IBM Plex Mono",monospace', '800');
 
-      // Response Time Explosion Card
-      rr(120, 880, VW-240, 160, 14);
-      ctx.fillStyle = C['crit-dark']; ctx.fill();
-      ctx.strokeStyle = C['crit-line']; ctx.lineWidth = 2; ctx.stroke();
+    ICONS.gauge(ctx, tx - tr * 1.25, ty + tr * 0.85 + 20, 70, PALETTE.ours, 0.6);
+    T('X (TPS)', tx - tr * 1.25, ty + tr * 0.85 + 75, PALETTE.ours, 24, 'center', '"IBM Plex Mono",monospace', '800');
 
-      T('RESPONSE TIME MEMBENGKAK', VW/2, 925, C['crit'], 22, 'center', '"IBM Plex Mono"', '600');
-      T('2.0 s ➔ 4.0 s', VW/2, 980, C['ink'], 42, 'center', '"IBM Plex Mono"', '700');
-      T('Tambahan 500 user hanya numpuk di buffer antrean', VW/2, 1025, C['ink-3'], 18, 'center', '"IBM Plex Sans"', '400');
+    ICONS.queue(ctx, tx + tr * 1.25, ty + tr * 0.85 + 20, 70, PALETTE.crit);
+    T('R (LATENSI)', tx + tr * 1.25, ty + tr * 0.85 + 75, PALETTE.crit, 24, 'center', '"IBM Plex Mono",monospace', '800');
 
-      // Bottom Callout
-      rr(120, 1070, VW-240, 240, 14);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
+    // Bottom Box
+    rr(120, py + 520, VW - 240, 120, 14);
+    ctx.fillStyle = PALETTE.panel2; ctx.fill();
+    ctx.strokeStyle = PALETTE.lineStrong; ctx.lineWidth = 2; ctx.stroke();
+    T('RUMUS: N = X × R', 540, py + 580, PALETTE.ink, 36, 'center', '"IBM Plex Mono",monospace', '700');
+  }
 
-      T('HUKUM KEKEKALAN KERJA', VW/2, 1120, C['pulse'], 22, 'center', '"IBM Plex Mono"', '600');
-      T('TPS = Concurrency / Response Time', VW/2, 1180, C['ink'], 32, 'center', '"IBM Plex Mono"', '600');
-      T('1.000 VU / 4.0 s = 250 TPS (Kapasitas Maksimal Server Tercapai)', VW/2, 1250, C['ink-2'], 18, 'center', '"IBM Plex Sans"', '400');
-    }
-    else if(mode === 'triangle'){
-      // Performance Triangle Diagram (Stroke only)
-      rr(80, 560, VW-160, 800, 16);
-      ctx.fillStyle = C['panel-2']; ctx.fill();
-      ctx.strokeStyle = C['pulse']; ctx.lineWidth = 2; ctx.stroke();
+  // --- Highway Analogy ---
+  function drawHighway(dt){
+    var py = 730;
+    rr(80, py, VW - 160, 690, 16);
+    ctx.fillStyle = PALETTE.panel; ctx.fill();
+    ctx.strokeStyle = PALETTE.ours; ctx.lineWidth = 2.5; ctx.stroke();
 
-      T('SEGITIGA HUKUM LITTLE (LITTLE\'S LAW)', VW/2, 610, C['pulse'], 22, 'center', '"IBM Plex Mono"', '600');
+    var analogies = [
+      { t: 'CONCURRENCY', v: 'Jumlah mobil di dalam jalan tol', c: PALETTE.pulse, icon: ICONS.user },
+      { t: 'THROUGHPUT', v: 'Mobil keluar gerbang per detik', c: PALETTE.ours, icon: ICONS.gauge },
+      { t: 'LATENSI', v: 'Waktu tempuh masuk s/d keluar', c: PALETTE.crit, icon: ICONS.queue }
+    ];
 
-      var tx = VW/2, ty = 880, tr = 190;
-      ctx.beginPath();
-      ctx.moveTo(tx, ty - tr);
-      ctx.lineTo(tx + tr*1.2, ty + tr*0.8);
-      ctx.lineTo(tx - tr*1.2, ty + tr*0.8);
-      ctx.closePath();
-      ctx.strokeStyle = C['pulse']; ctx.lineWidth = 4; ctx.stroke();
+    for(var i = 0; i < 3; i++){
+      var ay = py + 50 + i * 200;
+      var a = analogies[i];
+      rr(120, ay, VW - 240, 170, 14);
+      ctx.fillStyle = PALETTE.panel2; ctx.fill();
+      ctx.strokeStyle = a.c; ctx.lineWidth = 2; ctx.stroke();
 
-      T('N', tx, ty - tr*0.2, C['pulse'], 72, 'center', '"Big Shoulders Display"', '800');
-      T('CONCURRENCY (VU)', tx, ty + tr*0.15, C['ink'], 20, 'center', '"IBM Plex Mono"', '600');
-      T('Mobil di dalam jalan tol', tx, ty + tr*0.3, C['ink-3'], 16, 'center', '"IBM Plex Sans"', '400');
-
-      T('X', tx - tr*0.65, ty + tr*0.6, C['ours'], 52, 'center', '"Big Shoulders Display"', '800');
-      T('THROUGHPUT (TPS)', tx - tr*0.65, ty + tr*0.85, C['ours'], 18, 'center', '"IBM Plex Mono"', '600');
-
-      T('R', tx + tr*0.65, ty + tr*0.6, C['crit'], 52, 'center', '"Big Shoulders Display"', '800');
-      T('RESPONSE TIME', tx + tr*0.65, ty + tr*0.85, C['crit'], 18, 'center', '"IBM Plex Mono"', '600');
-
-      rr(120, 1220, VW-240, 100, 12);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
-      T('RUMUS: N = X × (Response Time + Think Time)', VW/2, 1270, C['ink'], 20, 'center', '"IBM Plex Mono"', '600');
-    }
-    else if(mode === 'three_phases'){
-      // 3 Phases Load Test Curve
-      rr(80, 560, VW-160, 800, 16);
-      ctx.fillStyle = C['panel-2']; ctx.fill();
-      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
-
-      T('TIGA FASE KURVA LOAD TEST', VW/2, 610, C['ink-2'], 22, 'center', '"IBM Plex Mono"', '600');
-
-      var ax = 160, ay = 1150, aw = VW - 320, ah = 460;
-      ctx.beginPath(); ctx.moveTo(ax, ay - ah); ctx.lineTo(ax, ay); ctx.lineTo(ax + aw, ay);
-      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('Virtual Users (Beban)', ax + aw/2, ay + 45, C['ink-3'], 18, 'center', '"IBM Plex Mono"', '500');
-      T('Throughput (TPS)', ax - 45, ay - ah/2, C['ink-3'], 18, 'center', '"IBM Plex Mono"', '500');
-
-      // Phase 1: Linear
-      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax + aw*0.45, ay - ah*0.75);
-      ctx.strokeStyle = C['pulse']; ctx.lineWidth = 4; ctx.stroke();
-      T('1. LINEAR', ax + aw*0.2, ay - ah*0.45, C['pulse'], 18, 'center', '"IBM Plex Mono"', '600');
-
-      // Phase 2: Saturation / Knee
-      ctx.beginPath(); ctx.moveTo(ax + aw*0.45, ay - ah*0.75); ctx.lineTo(ax + aw*0.75, ay - ah*0.75);
-      ctx.strokeStyle = C['ours']; ctx.lineWidth = 4; ctx.stroke();
-      T('2. KNEE (SATURATION)', ax + aw*0.6, ay - ah*0.85, C['ours'], 18, 'center', '"IBM Plex Mono"', '600');
-
-      // Phase 3: Buckle
-      ctx.beginPath(); ctx.moveTo(ax + aw*0.75, ay - ah*0.75); ctx.lineTo(ax + aw*0.95, ay - ah*0.2);
-      ctx.strokeStyle = C['crit']; ctx.lineWidth = 4; ctx.stroke();
-      T('3. BUCKLE (ANJLOK)', ax + aw*0.85, ay - ah*0.45, C['crit'], 18, 'center', '"IBM Plex Mono"', '600');
-
-      // Bottom legend box
-      rr(120, 1220, VW-240, 100, 12);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['crit-line']; ctx.lineWidth = 1.5; ctx.stroke();
-      T('TARGET PENGUJIAN: Menemukan Knee & Menghindari Buckle', VW/2, 1270, C['ink'], 18, 'center', '"IBM Plex Sans"', '600');
-    }
-    else if(mode === 'myth_busting'){
-      // Myth 1 VU = 1 TPS Card
-      rr(80, 560, VW-160, 800, 16);
-      ctx.fillStyle = C['panel-2']; ctx.fill();
-      ctx.strokeStyle = C['crit-line']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('DEBUNKING MITOS LOAD TESTING', VW/2, 610, C['crit'], 22, 'center', '"IBM Plex Mono"', '600');
-
-      // Myth Box
-      rr(120, 670, VW-240, 160, 14);
-      ctx.fillStyle = C['crit-dark']; ctx.fill();
-      ctx.strokeStyle = C['crit']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('❌ MITOS: 1 VIRTUAL USER = 1 TPS', VW/2, 725, C['crit'], 24, 'center', '"IBM Plex Mono"', '700');
-      T('"Saya pasang 500 VU, berarti tesnya 500 TPS kan?" ➔ SALAH BESAR', VW/2, 785, C['ink-2'], 18, 'center', '"IBM Plex Sans"', '400');
-
-      // Reality Box
-      rr(120, 860, VW-240, 240, 14);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['pulse']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('✔ REALITA FISIKA SISTEM', VW/2, 910, C['pulse'], 22, 'center', '"IBM Plex Mono"', '600');
-      T('Jika Response Time = 2.0 Detik & Think Time = 0s:', VW/2, 960, C['ink-3'], 18, 'center', '"IBM Plex Sans"', '400');
-      T('500 VU / 2.0 s = 250 TPS', VW/2, 1020, C['ink'], 40, 'center', '"IBM Plex Mono"', '700');
-
-      // Think Time Note
-      rr(120, 1130, VW-240, 180, 14);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
-      T('JIKA USER PAUSE (THINK TIME 3 DETIK):', VW/2, 1180, C['ours'], 20, 'center', '"IBM Plex Mono"', '600');
-      T('500 VU / (2s + 3s) = HANYA 100 TPS!', VW/2, 1240, C['ours'], 32, 'center', '"IBM Plex Mono"', '700');
-    }
-    else if(mode === 'ambiguity'){
-      // 10.000 Users Ambiguity Card
-      rr(80, 560, VW-160, 800, 16);
-      ctx.fillStyle = C['panel-2']; ctx.fill();
-      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
-
-      T('KLAIM AMBIGU: "KUAT 10.000 USER"', VW/2, 610, C['ink-2'], 22, 'center', '"IBM Plex Mono"', '600');
-
-      // Scenario A: Reader
-      rr(120, 670, VW-240, 220, 14);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['net']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('SKENARIO A: 10.000 PEMBACA ARTIKEL', VW/2, 715, C['net'], 22, 'center', '"IBM Plex Mono"', '600');
-      T('Think Time: 30 detik per halaman', VW/2, 765, C['ink-3'], 18, 'center', '"IBM Plex Sans"', '400');
-      T('10.000 / 30s = 333 TPS', VW/2, 825, C['ink'], 40, 'center', '"IBM Plex Mono"', '700');
-
-      // Scenario B: Checkout
-      rr(120, 920, VW-240, 220, 14);
-      ctx.fillStyle = C['crit-dark']; ctx.fill();
-      ctx.strokeStyle = C['crit']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('SKENARIO B: 10.000 FLASH SALE CHECKOUT', VW/2, 965, C['crit'], 22, 'center', '"IBM Plex Mono"', '600');
-      T('Menekan tombol bersamaan di detik yang sama', VW/2, 1015, C['ink-3'], 18, 'center', '"IBM Plex Sans"', '400');
-      T('10.000 / 1s = 10.000 TPS', VW/2, 1075, C['crit'], 40, 'center', '"IBM Plex Mono"', '700');
-
-      // Warning
-      rr(120, 1170, VW-240, 140, 14);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['ours']; ctx.lineWidth = 2; ctx.stroke();
-      T('BEBAN BERBEDA 30x LIPAT!', VW/2, 1220, C['ours'], 24, 'center', '"IBM Plex Mono"', '700');
-      T('Selalu minta Concurrency + Throughput + Pacing!', VW/2, 1270, C['ink-2'], 18, 'center', '"IBM Plex Sans"', '400');
-    }
-    else if(mode === 'buckle_hunt'){
-      // Buckle Point & Circuit Breaker
-      rr(80, 560, VW-160, 800, 16);
-      ctx.fillStyle = C['panel-2']; ctx.fill();
-      ctx.strokeStyle = C['crit-line']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('TUJUAN STRESS TEST: CARI BUCKLE POINT', VW/2, 610, C['crit'], 22, 'center', '"IBM Plex Mono"', '600');
-
-      // Box 1: Why Buckle
-      rr(120, 670, VW-240, 220, 14);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
-
-      T('TITIK PATAH SISTEM (COLLAPSE)', VW/2, 715, C['ink-2'], 22, 'center', '"IBM Plex Mono"', '600');
-      T('Saat antrean penuh, server menghabiskan waktu', VW/2, 770, C['ink-3'], 18, 'center', '"IBM Plex Sans"', '400');
-      T('untuk context switching & memory thrashing', VW/2, 805, C['ink-3'], 18, 'center', '"IBM Plex Sans"', '400');
-      T('Throughput jatuh bebas mendekati 0 TPS', VW/2, 850, C['crit'], 20, 'center', '"IBM Plex Mono"', '600');
-
-      // Box 2: Circuit Breaker
-      rr(120, 920, VW-240, 220, 14);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['pulse']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('PENYELAMAT: RATE LIMITER & LOAD SHEDDING', VW/2, 965, C['pulse'], 20, 'center', '"IBM Plex Mono"', '600');
-      T('Tolak request lebih dengan HTTP 429 / 503', VW/2, 1020, C['ink-2'], 18, 'center', '"IBM Plex Sans"', '400');
-      T('LEBIH BAIK MENOLAK 20% DENGAN CEPAT', VW/2, 1080, C['pulse'], 22, 'center', '"IBM Plex Mono"', '600');
-
-      // Quote
-      rr(120, 1170, VW-240, 140, 14);
-      ctx.fillStyle = C['panel-2']; ctx.fill();
-      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
-      T('"Daripada membiarkan 100% user mati bersama."', VW/2, 1240, C['ink'], 22, 'center', '"IBM Plex Sans"', '600');
-    }
-    else if(mode === 'cliffhanger'){
-      // Sesi 05 Teaser: 6 Locked Drawers
-      rr(80, 560, VW-160, 800, 16);
-      ctx.fillStyle = C['panel-2']; ctx.fill();
-      ctx.strokeStyle = C['ours']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('ENAM LACI SUMBER DAYA SERVER', VW/2, 610, C['ours'], 22, 'center', '"IBM Plex Mono"', '600');
-
-      var drawers = [
-        ['1. CPU Core', 'Utang konteks'],
-        ['2. Memory RAM', 'OOM Killer'],
-        ['3. File Descriptor', 'Socket limit'],
-        ['4. Ephemeral Port', 'Port exhaustion'],
-        ['5. DB Connection', 'Pool saturation'],
-        ['6. Thread Pool', 'Queue overflow']
-      ];
-
-      drawers.forEach(function(d, idx){
-        var col = idx % 2, row = Math.floor(idx / 2);
-        var dx = 120 + col * ((VW - 280)/2 + 40);
-        var dy = 670 + row * 160;
-        var dw = (VW - 280)/2, dh = 135;
-
-        rr(dx, dy, dw, dh, 12);
-        ctx.fillStyle = C['panel']; ctx.fill();
-        ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
-
-        T(d[0], dx + dw/2, dy + 45, C['pulse'], 20, 'center', '"IBM Plex Mono"', '600');
-        T(d[1], dx + dw/2, dy + 90, C['ink-3'], 16, 'center', '"IBM Plex Sans"', '400');
-      });
-
-      // Bottom callout
-      rr(120, 1180, VW-240, 140, 14);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['ours']; ctx.lineWidth = 2; ctx.stroke();
-      T('SESI 05: YANG SEBENARNYA HABIS', VW/2, 1225, C['ours'], 22, 'center', '"IBM Plex Mono"', '600');
-      T('Laci OS mana yang kosong duluan saat crash?', VW/2, 1275, C['ink-2'], 18, 'center', '"IBM Plex Sans"', '400');
+      a.icon(ctx, 190, ay + 85, 80, a.c);
+      T(a.t, 270, ay + 60, a.c, 26, 'left', '"IBM Plex Mono",monospace', '700');
+      T(a.v, 270, ay + 110, PALETTE.ink, 22, 'left', '"IBM Plex Sans",sans-serif', '500');
     }
   }
 
-  function drawMetricCard(x, y, w, h, title, val, color, note){
-    rr(x, y, w, h, 12);
-    ctx.fillStyle = C['panel']; ctx.fill();
-    ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
+  // --- Three Phases Load Test Curve ---
+  function drawThreePhases(dt){
+    var py = 730;
+    rr(80, py, VW - 160, 690, 16);
+    ctx.fillStyle = PALETTE.panel; ctx.fill();
+    ctx.strokeStyle = PALETTE.lineStrong; ctx.lineWidth = 2; ctx.stroke();
 
-    T(title, x + w/2, y + 35, C['ink-3'], 16, 'center', '"IBM Plex Mono"', '500');
-    T(val, x + w/2, y + 85, color, 30, 'center', '"IBM Plex Mono"', '600');
-    T(note, x + w/2, y + 130, C['ink-2'], 16, 'center', '"IBM Plex Sans"', '400');
+    var ax = 160, ay = py + 520, aw = VW - 320, ah = 380;
+    ctx.beginPath(); ctx.moveTo(ax, ay - ah); ctx.lineTo(ax, ay); ctx.lineTo(ax + aw, ay);
+    ctx.strokeStyle = PALETTE.lineStrong; ctx.lineWidth = 2.5; ctx.stroke();
+
+    T('Beban Pengguna (VU)', ax + aw/2, ay + 45, PALETTE.ink3, 20, 'center', '"IBM Plex Mono",monospace', '600');
+
+    // Phase 1: Linear
+    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax + aw * 0.45, ay - ah * 0.8);
+    ctx.strokeStyle = PALETTE.pulse; ctx.lineWidth = 4; ctx.stroke();
+    T('1. LINEAR', ax + aw * 0.22, ay - ah * 0.5, PALETTE.pulse, 22, 'center', '"IBM Plex Mono",monospace', '700');
+
+    // Phase 2: Knee
+    ctx.beginPath(); ctx.moveTo(ax + aw * 0.45, ay - ah * 0.8); ctx.lineTo(ax + aw * 0.72, ay - ah * 0.8);
+    ctx.strokeStyle = PALETTE.ours; ctx.lineWidth = 4; ctx.stroke();
+    T('2. KNEE', ax + aw * 0.58, ay - ah * 0.9, PALETTE.ours, 22, 'center', '"IBM Plex Mono",monospace', '700');
+
+    // Phase 3: Buckle
+    ctx.beginPath(); ctx.moveTo(ax + aw * 0.72, ay - ah * 0.8); ctx.lineTo(ax + aw * 0.95, ay - ah * 0.15);
+    ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 4; ctx.stroke();
+    T('3. BUCKLE', ax + aw * 0.88, ay - ah * 0.45, PALETTE.crit, 22, 'center', '"IBM Plex Mono",monospace', '700');
   }
 
-  function setBeat(idx){
-    beat = Math.max(0, Math.min(BEATS.length-1, idx));
-    var beatStart = BEATS.slice(0,beat).reduce(function(a,b){return a+b.dur;},0);
-    bt = beatStart;
-    updateUI();
+  // --- Myth Busting ---
+  function drawMythBusting(dt){
+    var py = 730;
+    rr(80, py, VW - 160, 690, 16);
+    ctx.fillStyle = PALETTE.panel; ctx.fill();
+    ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 2.5; ctx.stroke();
+
+    // Myth
+    rr(120, py + 50, VW - 240, 240, 14);
+    ctx.fillStyle = PALETTE.critDark; ctx.fill();
+    ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 2; ctx.stroke();
+    ICONS.warning(ctx, 210, py + 170, 90, PALETTE.crit);
+    T('MITOS KELIRU', 570, py + 130, PALETTE.crit, 28, 'center', '"IBM Plex Mono",monospace', '800');
+    T('1 USER = 1 TPS', 570, py + 200, PALETTE.ink, 48, 'center', '"Big Shoulders Display",sans-serif', '900');
+
+    // Reality
+    rr(120, py + 330, VW - 240, 300, 14);
+    ctx.fillStyle = PALETTE.panel2; ctx.fill();
+    ctx.strokeStyle = PALETTE.pulse; ctx.lineWidth = 2; ctx.stroke();
+    T('REALITA FISIKA:', 540, py + 390, PALETTE.pulse, 24, 'center', '"IBM Plex Mono",monospace', '700');
+    T('500 VU / 2.0 s = 250 TPS', 540, py + 460, PALETTE.ink, 44, 'center', '"IBM Plex Mono",monospace', '800');
+    T('THINK TIME 3s = 100 TPS!', 540, py + 530, PALETTE.ours, 36, 'center', '"IBM Plex Mono",monospace', '700');
   }
 
-  function updateUI(){
-    document.getElementById('play').textContent = playing ? '⏸ Jeda' : '▶ Putar';
-    document.getElementById('meta').innerHTML = 'Beat ' + (beat+1) + ' / ' + BEATS.length + ' — <b>' + BEATS[beat].sub + '</b>';
+  // --- Ambiguity ---
+  function drawAmbiguity(dt){
+    var py = 730;
+    rr(80, py, VW - 160, 690, 16);
+    ctx.fillStyle = PALETTE.panel; ctx.fill();
+    ctx.strokeStyle = PALETTE.lineStrong; ctx.lineWidth = 2; ctx.stroke();
 
-    var curSec = Math.floor(bt);
-    var mins = Math.floor(curSec/60), secs = curSec%60;
-    document.getElementById('elapsed').textContent = mins + ':' + (secs<10?'0':'') + secs;
+    // Scenario A: Reader
+    rr(120, py + 50, VW - 240, 260, 14);
+    ctx.fillStyle = PALETTE.panel2; ctx.fill();
+    ctx.strokeStyle = PALETTE.net; ctx.lineWidth = 2; ctx.stroke();
+    T('10.000 PEMBACA (THINK 30s)', 540, py + 120, PALETTE.net, 24, 'center', '"IBM Plex Mono",monospace', '700');
+    T('333 TPS', 540, py + 210, PALETTE.ink, 72, 'center', '"Big Shoulders Display",sans-serif', '900');
 
-    var pct = (bt / TOTALDUR) * 100;
-    document.getElementById('progbar').style.width = Math.min(100, pct) + '%';
-
-    var btns = document.querySelectorAll('.bt');
-    btns.forEach(function(b, i){
-      b.setAttribute('aria-current', i === beat ? 'true' : 'false');
-    });
+    // Scenario B: Flash Sale
+    rr(120, py + 350, VW - 240, 280, 14);
+    ctx.fillStyle = PALETTE.critDark; ctx.fill();
+    ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 2.5; ctx.stroke();
+    T('10.000 FLASH SALE (KLIK BERSAMAAN)', 540, py + 420, PALETTE.crit, 24, 'center', '"IBM Plex Mono",monospace', '700');
+    T('10.000 TPS', 540, py + 520, PALETTE.crit, 72, 'center', '"Big Shoulders Display",sans-serif', '900');
   }
 
-  function setupBeatsUI(){
-    var container = document.getElementById('beats');
-    container.innerHTML = '';
-    BEATS.forEach(function(_, i){
-      var btn = document.createElement('button');
-      btn.className = 'bt';
-      btn.setAttribute('aria-label', 'Lompat ke beat ' + (i+1));
-      btn.onclick = function(){ setBeat(i); };
-      container.appendChild(btn);
-    });
+  // --- Cheatsheet ---
+  function drawCheatsheet(dt){
+    var py = 730;
+    rr(80, py, VW - 160, 690, 16);
+    ctx.fillStyle = PALETTE.panel; ctx.fill();
+    ctx.strokeStyle = PALETTE.pulse; ctx.lineWidth = 2.5; ctx.stroke();
+
+    var cheats = [
+      { t: 'CONCURRENCY', v: 'N = X × R', c: PALETTE.pulse },
+      { t: 'THROUGHPUT', v: 'X = N / R', c: PALETTE.ours },
+      { t: 'LATENSI', v: 'R = N / X', c: PALETTE.crit }
+    ];
+
+    for(var i = 0; i < 3; i++){
+      var cy = py + 60 + i * 190;
+      var c = cheats[i];
+      rr(120, cy, VW - 240, 160, 14);
+      ctx.fillStyle = PALETTE.panel2; ctx.fill();
+      ctx.strokeStyle = c.c; ctx.lineWidth = 2; ctx.stroke();
+
+      T(c.t, 540, cy + 55, c.c, 24, 'center', '"IBM Plex Mono",monospace', '700');
+      T(c.v, 540, cy + 115, PALETTE.ink, 44, 'center', '"IBM Plex Mono",monospace', '800');
+    }
   }
 
-  document.getElementById('play').onclick = function(){ playing = !playing; updateUI(); };
-  document.getElementById('prev').onclick = function(){ setBeat(beat - 1); };
-  document.getElementById('next').onclick = function(){ setBeat(beat + 1); };
-  document.getElementById('safe').onclick = function(){
-    safe = !safe;
-    this.setAttribute('aria-pressed', safe ? 'true' : 'false');
-  };
-  document.getElementById('full').onclick = function(){
-    var f = cv.parentNode;
-    if(!document.fullscreenElement){ f.requestFullscreen().catch(function(){}); }
-    else{ document.exitFullscreen().catch(function(){}); }
-  };
+  // --- Cliffhanger ---
+  function drawCliffhanger(dt){
+    var py = 730;
+    rr(80, py, VW - 160, 690, 16);
+    ctx.fillStyle = PALETTE.panel; ctx.fill();
+    ctx.strokeStyle = PALETTE.ours; ctx.lineWidth = 2.5; ctx.stroke();
 
-  window.addEventListener('keydown', function(e){
-    if(e.key === 'ArrowLeft') setBeat(beat - 1);
-    if(e.key === 'ArrowRight') setBeat(beat + 1);
-    if(e.key === ' ') { playing = !playing; updateUI(); e.preventDefault(); }
+    ICONS.server(ctx, 540, py + 180, 180, PALETTE.ours, true);
+    T('HARDWARE HABIS?', 540, py + 330, PALETTE.ours, 36, 'center', '"IBM Plex Mono",monospace', '800');
+
+    T('LANJUT KE SESI 05', 540, py + 490, PALETTE.ink, 64, 'center', '"Big Shoulders Display",sans-serif', '900');
+  }
+
+  // ---------- Control & UI Sync ----------
+  var beatsEl = document.getElementById('beats');
+  BEATS.forEach(function(B, i){
+    var d = document.createElement('button');
+    d.className = 'bt';
+    d.addEventListener('click', function(){ setBeat(i); });
+    beatsEl.appendChild(d);
   });
 
-  window.addEventListener('resize', function(){ readColors(); resize(); });
+  function fmtTime(s){ var m = Math.floor(s/60); return m + ':' + String(Math.floor(s%60)).padStart(2, '0'); }
 
-  function loop(timestamp){
-    if(!last) last = timestamp;
-    var dt = Math.min((timestamp - last)/1000, 0.1);
-    last = timestamp;
+  function setBeat(i){ beat = i; bt = 0; textFade = 0; syncUI(); }
 
-    render(dt);
-    if(playing) updateUI();
-    requestAnimationFrame(loop);
+  function syncUI(){
+    var done = 0; for(var i = 0; i < beat; i++) done += BEATS[i].dur;
+    var el = done + Math.min(bt, BEATS[beat].dur);
+    document.getElementById('elapsed').textContent = fmtTime(el);
+    document.getElementById('progbar').style.width = (el / TOTALDUR * 100) + '%';
+    document.getElementById('meta').innerHTML = 'Beat ' + (beat + 1) + ' / 7 — <b>' + BEATS[beat].punch.replace('\n', ' ') + '</b>';
+    Array.prototype.forEach.call(beatsEl.children, function(b, idx){ b.setAttribute('aria-current', idx === beat ? 'true' : 'false'); });
+    document.getElementById('prev').disabled = (beat === 0);
+    document.getElementById('next').disabled = (beat === BEATS.length - 1);
   }
 
-  window.__render = render;
+  var playBtn = document.getElementById('play');
+  playBtn.addEventListener('click', function(){
+    if(beat === BEATS.length - 1 && bt >= BEATS[beat].dur - 0.05){ setBeat(0); }
+    playing = !playing; playBtn.textContent = playing ? '❚❚ Jeda' : '▶ Putar'; last = 0; syncUI();
+  });
+  document.getElementById('prev').addEventListener('click', function(){ if(beat > 0) setBeat(beat - 1); });
+  document.getElementById('next').addEventListener('click', function(){ if(beat < BEATS.length - 1) setBeat(beat + 1); });
+
+  var safeBtn = document.getElementById('safe');
+  safeBtn.addEventListener('click', function(){
+    safe = !safe; safeBtn.setAttribute('aria-pressed', safe ? 'true' : 'false');
+  });
+
+  var fullBtn = document.getElementById('full');
+  fullBtn.addEventListener('click', function(){
+    var st = document.querySelector('.stage');
+    if(!document.fullscreenElement){ st.requestFullscreen().catch(function(){}); }
+    else { document.exitFullscreen(); }
+  });
+
+  window.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === 'l'){ if(beat < BEATS.length - 1) setBeat(beat + 1); }
+    else if(e.key === 'ArrowLeft' || e.key === 'h'){ if(beat > 0) setBeat(beat - 1); }
+    else if(e.key === ' '){ e.preventDefault(); playBtn.click(); }
+  });
+
+  window.addEventListener('resize', resize);
+  document.addEventListener('fullscreenchange', function(){ setTimeout(resize, 60); });
+
+  // Expose automation hooks
+  window.__step = step;
   window.__setBeat = setBeat;
   window.__BEATS = BEATS;
+  window.__setPlaying = function(p){ playing = p; };
+  window.__setBt = function(val){ bt = val; };
 
-  readColors();
-  resize();
-  setupBeatsUI();
-  setBeat(0);
-  requestAnimationFrame(loop);
-
+  resize(); syncUI(); requestAnimationFrame(draw);
 })();
 </script>
 </body>

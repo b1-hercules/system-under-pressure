@@ -22,7 +22,6 @@
   
   .stage{position:relative;width:100%;height:100%;max-width:540px;max-height:960px;aspect-ratio:9/16;background:var(--void);box-shadow:0 0 40px rgba(0,0,0,0.8);display:flex;flex-direction:column;overflow:hidden}
   
-  /* Mode Fullscreen / Render murni 1080x1920 edge-to-edge */
   body.render-mode .stage, .stage:fullscreen{max-width:none;max-height:none;width:100vw;height:100vh;box-shadow:none}
   body.render-mode .controls{display:none}
   
@@ -63,56 +62,98 @@
       <button class="ctrl" id="safe" aria-pressed="false">Area Aman</button>
       <button class="ctrl" id="full">Full</button>
     </div>
-    <p class="meta" id="meta">Beat 1 / 7 — <b>SERVER SAMA · HASIL BUMI DAN LANGIT</b></p>
+    <p class="meta" id="meta">Beat 1 / 7 — <b>SERVER BUKAN MILIK SENDIRI</b></p>
   </div>
 </div>
 
 <script>
 (function(){
   "use strict";
-  var VW=1080, VH=1920;
+  var VW = 1080, VH = 1920;
 
   var BEATS = [
-    {punch: 'SERVER SAMA\nHASIL BUMI & LANGIT', sub: 'Senin: p99 180ms ➔ Kamis: p99 3.200ms (CPU 35%!)', dur: 22, mode: 'anomaly'},
-    {punch: 'TIGA WUJUD\nSERVER MODERN', sub: 'Bare Metal vs Virtual Machine (VM) vs Container', dur: 25, mode: 'three_forms'},
-    {punch: 'RAHASIA CLOUD:\nOVERCOMMIT RATIO', sub: '64 Physical Cores Dijual Jadi 256 vCPU ke Puluhan Tenant', dur: 24, mode: 'overcommit'},
-    {punch: 'BAHAYA TERSEMBUNYI:\nNOISY NEIGHBOR', sub: 'Tetangga Rakus Prosesor & I/O Membuat Kodemu Tersangkut', dur: 26, mode: 'noisy_neighbor'},
-    {punch: 'METRIK DETEKTIF:\nCPU %STEAL TIME', sub: 'Membuktikan Bahwa Hypervisor Sedang Menahan CPU Kamu', dur: 24, mode: 'cpu_steal'},
-    {punch: 'LENSA TESTER:\nISOLASI UJI BEBAN', sub: 'Pantau %steal & Uji Benchmark fio / iperf3 Sebelum Load Test', dur: 23, mode: 'tester_lens'},
-    {punch: 'LEVEL 1 DIMULAI:\nMENUJU SESI 08', sub: 'Membesarkan Server atau Memperbanyak Mesin?', dur: 20, mode: 'teaser_next'}
+    { punch: 'SERVER YANG DIPESAN,\nBUKAN YANG DIDAPAT', sub: 'ILUSI HARDWARE DI CLOUD', dur: 22, vcpu: 4, steal: 0, mode: 'three_forms' },
+    { punch: 'TRIK CLOUD PROVIDER:\nOVERCOMMIT 1:4', sub: '64 CORE FISIK ➔ 256 vCPU', dur: 25, vcpu: 256, steal: 15, mode: 'overcommit' },
+    { punch: 'NOISY NEIGHBOR:\nTETANGGA RAKUS CORE', sub: 'KORBAN DI SATU HOST FISIK', dur: 26, vcpu: 64, steal: 38, mode: 'noisy_neighbor' },
+    { punch: 'METRIK %STEAL:\nCPU KAMU DICURI', sub: 'INDIKATOR KELAPARAN THREAD', dur: 25, vcpu: 4, steal: 42, mode: 'cpu_steal' },
+    { punch: 'DIAGNOSTIK LINUX:\nBONGKAR PENCURI CORE', sub: 'TIGA COMMAND DETEKSI', dur: 25, vcpu: 4, steal: 35, mode: 'diagnostic' },
+    { punch: 'SOLUSI CLOUD:\nPINNED & DEDICATED', sub: 'BEBAS DARI OVERCOMMIT', dur: 24, vcpu: 8, steal: 0, mode: 'solutions' },
+    { punch: 'MEMBESARKAN ATAU\nMEMPERBANYAK?', sub: 'TEASER SESI 08', dur: 22, vcpu: 4, steal: 0, mode: 'cliffhanger' }
   ];
-  var TOTALDUR = BEATS.reduce(function(a,b){return a+b.dur;}, 0);
+
+  var TOTALDUR = BEATS.reduce(function(a, b){ return a + b.dur; }, 0);
 
   var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
-  var beat = 0, playing = false, bt = 0, last = 0, C = {}, sc = 1, safe = false;
-  var at = 0;
-  var particles = [];
+  var beat = 0, playing = false, bt = 0, last = 0, at = 0, safe = false;
+  var textFade = 1, sc = 1;
+  var curVcpu = 4, curSteal = 0;
 
-  for(var i=0; i<32; i++){
-    particles.push({
-      x: Math.random()*VW,
-      y: Math.random()*VH,
-      r: Math.random()*2+1,
-      vx: (Math.random()-0.5)*12,
-      vy: (Math.random()-0.5)*12,
-      alpha: Math.random()*0.3+0.1
-    });
-  }
+  var PALETTE = {
+    void: '#090D12', panel: '#0F1720', panel2: '#141E28',
+    ink: '#E4ECF0', ink2: '#91A3B0', ink3: '#5A6E7C',
+    line: '#1C2936', lineStrong: '#2B3D4F',
+    pulse: '#6EB8A6', pulseDim: '#24443D',
+    ours: '#D4B78A', net: '#7993A8', dev: '#A894C4',
+    crit: '#C97373', critDark: '#241618', critLine: '#4D272A'
+  };
 
-  function readColors(){
-    var s = getComputedStyle(document.documentElement);
-    ['ink','ink-2','ink-3','line','line-strong','pulse','pulse-dim','ours','net','dev','crit','crit-dark','crit-line','panel','panel-2','void'].forEach(function(k){
-      C[k] = s.getPropertyValue('--'+k).trim();
-    });
-  }
-
-  function resize(){
-    var r = cv.parentNode.getBoundingClientRect();
-    var d = Math.min(window.devicePixelRatio||1, 2);
-    cv.width = Math.round(r.width*d); cv.height = Math.round(r.height*d);
-    sc = (r.width*d)/VW;
-    ctx.setTransform(sc,0,0,sc,0,0);
-  }
+  // ---------- Native Vector Icon Suite ----------
+  var ICONS = {
+    server: function(ctx, x, y, s, col, glow){
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s * 0.08;
+      if(glow){ ctx.shadowColor = col; ctx.shadowBlur = s * 0.4; }
+      var w = s * 0.85, h = s * 0.75, r = s * 0.08;
+      ctx.beginPath(); ctx.roundRect(x - w/2, y - h/2, w, h, r); ctx.stroke();
+      for(var i = 0; i < 3; i++){
+        var by = y - h/2 + (i + 0.5) * (h/3);
+        ctx.beginPath(); ctx.moveTo(x - w/2 + s * 0.1, by); ctx.lineTo(x + w/2 - s * 0.25, by); ctx.stroke();
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x + w/2 - s * 0.12, by, s * 0.04, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    },
+    container: function(ctx, x, y, s, col){
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s * 0.08;
+      var w = s * 0.85, h = s * 0.6, r = s * 0.06;
+      ctx.beginPath(); ctx.roundRect(x - w/2, y - h/2, w, h, r); ctx.stroke();
+      for(var i = -1; i <= 1; i++){
+        var vx = x + i * (w * 0.25);
+        ctx.beginPath(); ctx.moveTo(vx, y - h/2 + s * 0.08); ctx.lineTo(vx, y + h/2 - s * 0.08); ctx.stroke();
+      }
+      ctx.restore();
+    },
+    cpu: function(ctx, x, y, s, col){
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s * 0.08;
+      var w = s * 0.65, h = s * 0.65, r = s * 0.08;
+      ctx.beginPath(); ctx.roundRect(x - w/2, y - h/2, w, h, r); ctx.stroke();
+      ctx.fillStyle = 'rgba(110, 184, 166, 0.15)';
+      ctx.beginPath(); ctx.roundRect(x - w * 0.3, y - h * 0.3, w * 0.6, h * 0.6, r * 0.5); ctx.fill();
+      for(var i = -1; i <= 1; i++){
+        var off = i * (w * 0.28);
+        ctx.beginPath(); ctx.moveTo(x + off, y - h/2); ctx.lineTo(x + off, y - h/2 - s * 0.12); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x + off, y + h/2); ctx.lineTo(x + off, y + h/2 + s * 0.12); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x - w/2, y + off); ctx.lineTo(x - w/2 - s * 0.12, y + off); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x + w/2, y + off); ctx.lineTo(x + w/2 + s * 0.12, y + off); ctx.stroke();
+      }
+      ctx.restore();
+    },
+    warning: function(ctx, x, y, s, col){
+      ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = s * 0.08; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(x, y - s * 0.42); ctx.lineTo(x + s * 0.45, y + s * 0.38); ctx.lineTo(x - s * 0.45, y + s * 0.38); ctx.closePath(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x, y - s * 0.15); ctx.lineTo(x, y + s * 0.1); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y + s * 0.24, s * 0.04, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    },
+    gauge: function(ctx, x, y, s, col, val){
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s * 0.09;
+      var r = s * 0.4;
+      ctx.beginPath(); ctx.arc(x, y + s * 0.1, r, Math.PI * 0.8, Math.PI * 2.2); ctx.stroke();
+      var angle = Math.PI * 0.8 + (val || 0.75) * (Math.PI * 1.4);
+      ctx.lineWidth = s * 0.06; ctx.strokeStyle = (val > 0.2) ? PALETTE.crit : PALETTE.pulse;
+      ctx.beginPath(); ctx.moveTo(x, y + s * 0.1); ctx.lineTo(x + Math.cos(angle) * (r * 0.75), y + s * 0.1 + Math.sin(angle) * (r * 0.75)); ctx.stroke();
+      ctx.fillStyle = PALETTE.ink; ctx.beginPath(); ctx.arc(x, y + s * 0.1, s * 0.06, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+  };
 
   function rr(x,y,w,h,r){
     ctx.beginPath();
@@ -121,452 +162,334 @@
     ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
     ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath();
   }
-
   function T(s,x,y,col,size,align,fam,weight){
     ctx.font = (weight||'600')+' '+size+'px '+(fam||'"IBM Plex Mono",monospace');
-    ctx.fillStyle = col; ctx.textAlign = align||'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(s,x,y);
+    ctx.fillStyle = col; ctx.textAlign = align||'center'; ctx.textBaseline = 'middle'; ctx.fillText(s,x,y);
+  }
+  function lerp(a,b,t){ return a+(b-a)*t; }
+  function smooth(cur,tgt,dt,rate){ return lerp(cur,tgt,1-Math.exp(-rate*dt)); }
+
+  function resize(){
+    var r = cv.parentNode.getBoundingClientRect();
+    var d = Math.min(window.devicePixelRatio||1, 2);
+    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+    sc = (r.width * d) / VW;
+    ctx.setTransform(sc, 0, 0, sc, 0, 0);
   }
 
-  function render(dt){
+  function step(dt){
     at += dt;
     if(playing){
       bt += dt;
-      var curBeatDur = BEATS[beat].dur;
-      var beatStart = BEATS.slice(0,beat).reduce(function(a,b){return a+b.dur;},0);
-      if(bt >= beatStart + curBeatDur){
+      if(bt >= BEATS[beat].dur){
         if(beat < BEATS.length - 1){ setBeat(beat + 1); }
-        else { playing = false; updateUI(); }
+        else { playing = false; bt = BEATS[beat].dur; syncUI(); }
       }
     }
+    if(textFade < 1) textFade = Math.min(1, textFade + dt / 0.35);
 
     var B = BEATS[beat];
+    curVcpu = smooth(curVcpu, B.vcpu, dt, 8);
+    curSteal = smooth(curSteal, B.steal, dt, 8);
 
-    ctx.fillStyle = C['void'];
-    ctx.fillRect(0, 0, VW, VH);
+    render(B, dt);
+  }
 
-    // Subtle Grid lines
-    ctx.strokeStyle = C['line'];
-    ctx.lineWidth = 1;
-    var gs = 60;
-    for(var gx=0; gx<VW; gx+=gs){
-      ctx.beginPath(); ctx.moveTo(gx,0); ctx.lineTo(gx,VH); ctx.stroke();
-    }
-    for(var gy=0; gy<VH; gy+=gs){
-      ctx.beginPath(); ctx.moveTo(0,gy); ctx.lineTo(VW,gy); ctx.stroke();
-    }
+  function draw(ts){
+    if(!last) last = ts;
+    var dt = Math.min(0.05, (ts - last) / 1000);
+    last = ts;
+    step(dt);
+    requestAnimationFrame(draw);
+  }
 
-    // Ambient Particles
-    particles.forEach(function(p){
-      p.x += p.vx * dt; p.y += p.vy * dt;
-      if(p.x < 0) p.x += VW; if(p.x > VW) p.x -= VW;
-      if(p.y < 0) p.y += VH; if(p.y > VH) p.y -= VH;
-      ctx.fillStyle = C['pulse'];
-      ctx.globalAlpha = p.alpha * (0.4 + 0.6*Math.sin(at*2 + p.x));
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
-    });
-    ctx.globalAlpha = 1.0;
+  function render(B, dt){
+    ctx.clearRect(0, 0, VW, VH);
+
+    // 1. Dark Void Background
+    var g = ctx.createRadialGradient(540, 860, 120, 540, 860, 1100);
+    g.addColorStop(0, '#0E1722'); g.addColorStop(1, PALETTE.void);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
+
+    // Grid
+    ctx.strokeStyle = PALETTE.line; ctx.lineWidth = 1; ctx.globalAlpha = 0.45;
+    for(var gx = 0; gx <= VW; gx += 60){ ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, VH); ctx.stroke(); }
+    for(var gy = 0; gy <= VH; gy += 60){ ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(VW, gy); ctx.stroke(); }
+    ctx.globalAlpha = 1;
 
     // Scanline
-    var scanY = (at * 100) % VH;
-    ctx.strokeStyle = C['line-strong'];
-    ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(0, scanY); ctx.lineTo(VW, scanY); ctx.stroke();
+    var sy = ((at * 200) % (VH + 200)) - 100;
+    var sg = ctx.createLinearGradient(0, sy - 80, 0, sy + 80);
+    sg.addColorStop(0, 'rgba(110,184,166,0)'); sg.addColorStop(0.5, 'rgba(110,184,166,0.04)'); sg.addColorStop(1, 'rgba(110,184,166,0)');
+    ctx.fillStyle = sg; ctx.fillRect(0, sy - 80, VW, 160);
 
-    // Frame Header / Reticle
-    rr(50, 60, VW-100, 100, 12);
-    ctx.fillStyle = C['panel']; ctx.fill();
-    ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
-    T('SYSTEM UNDER PRESSURE · LEVEL 1', VW/2, 95, C['pulse'], 28, 'center', '"IBM Plex Mono"', '600');
-    T('VIRTUALIZATION & COMPUTE ISOLATION', VW/2, 130, C['ink-3'], 18, 'center', '"IBM Plex Mono"', '500');
+    // 2. Punchline Header
+    var lines = (B.punch || '').split('\n');
+    var y0 = lines.length > 1 ? 210 : 250;
+    ctx.save(); ctx.globalAlpha = textFade;
+    for(var i = 0; i < lines.length; i++){
+      T(lines[i], 540, y0 + i * 78, PALETTE.ink, 66, 'center', '"Big Shoulders Display",sans-serif', '800');
+    }
+    if(B.sub) T(B.sub, 540, y0 + lines.length * 78 + 14, PALETTE.ink3, 26, 'center', '"IBM Plex Mono",monospace', '600');
+    ctx.restore();
 
-    // Punch & Subtitle text
-    var lines = B.punch.split('\n');
-    ctx.font = '800 64px "Big Shoulders Display", sans-serif';
-    ctx.fillStyle = C['ink'];
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    var startY = 240;
-    lines.forEach(function(l, idx){
-      ctx.fillText(l, VW/2, startY + idx*68);
-    });
+    // 3. Shared Metric Strip
+    var cardY = 560, cardH = 130, cardW = (VW - 200) / 2;
+    drawTopCard(80, cardY, cardW, cardH, 'VIRTUAL CPU', Math.round(curVcpu) + ' vCPU', PALETTE.pulse, ICONS.cpu);
+    drawTopCard(80 + cardW + 40, cardY, cardW, cardH, 'CPU STEAL (%st)', Math.round(curSteal) + '%', (curSteal > 10) ? PALETTE.crit : PALETTE.ours, ICONS.gauge);
 
-    T(B.sub, VW/2, startY + lines.length*68 + 10, C['pulse'], 26, 'center', '"IBM Plex Sans"', '500');
+    // 4. Mode-Specific Visualizations
+    if(B.mode === 'three_forms'){
+      drawThreeForms(dt);
+    } else if(B.mode === 'overcommit'){
+      drawOvercommit(dt);
+    } else if(B.mode === 'noisy_neighbor'){
+      drawNoisyNeighbor(dt);
+    } else if(B.mode === 'cpu_steal'){
+      drawCpuSteal(dt);
+    } else if(B.mode === 'diagnostic'){
+      drawDiagnostic(dt);
+    } else if(B.mode === 'solutions'){
+      drawSolutions(dt);
+    } else if(B.mode === 'cliffhanger'){
+      drawCliffhanger(dt);
+    }
 
-    // Main Visual Area
-    drawVisualArea(B, dt);
-
-    // TikTok Safe Overlay
+    // 5. Safe zone
     if(safe){
-      ctx.strokeStyle = C['crit-line']; ctx.lineWidth = 2; ctx.setLineDash([8, 8]);
-      ctx.strokeRect(0, 130, VW-165, VH-460);
-      ctx.setLineDash([]);
-      T('AREA AMAN TIKTOK / SHORTS', VW/2 - 80, VH-180, C['crit'], 24, 'center', '"IBM Plex Mono"', '600');
+      ctx.fillStyle = PALETTE.crit; ctx.globalAlpha = 0.12;
+      ctx.fillRect(0, 0, VW, 180); ctx.fillRect(0, VH - 400, VW, 400); ctx.fillRect(VW - 160, 180, 160, VH - 580);
+      ctx.globalAlpha = 0.6; ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 2.5; ctx.setLineDash([12, 8]);
+      ctx.strokeRect(100, 180, VW - 260, VH - 580); ctx.setLineDash([]); ctx.globalAlpha = 1;
+      T('AREA TERTUTUP UI TIKTOK / SHORTS', 540, 90, PALETTE.crit, 22, 'center', '"IBM Plex Mono",monospace', '600');
     }
   }
 
-  function drawVisualArea(B, dt){
-    var mode = B.mode;
+  function drawTopCard(x, y, w, h, title, val, col, iconFn){
+    ctx.fillStyle = PALETTE.panel; rr(x, y, w, h, 14); ctx.fill();
+    ctx.strokeStyle = col; ctx.lineWidth = 2; rr(x, y, w, h, 14); ctx.stroke();
+    if(iconFn) iconFn(ctx, x + w/2, y + 38, 42, col);
+    T(title, x + w/2, y + 78, col, 18, 'center', '"IBM Plex Mono",monospace', '700');
+    T(val, x + w/2, y + 108, PALETTE.ink, 22, 'center', '"IBM Plex Mono",monospace', '700');
+  }
 
-    if(mode === 'anomaly'){
-      // Skenario: Senin Cepat vs Kamis Anjlok
-      rr(80, 560, VW-160, 810, 16);
-      ctx.fillStyle = C['panel-2']; ctx.fill();
-      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
+  // --- Three Forms Mode ---
+  function drawThreeForms(dt){
+    var py = 730;
+    rr(80, py, VW - 160, 690, 16);
+    ctx.fillStyle = PALETTE.panel; ctx.fill();
+    ctx.strokeStyle = PALETTE.pulse; ctx.lineWidth = 2.5; ctx.stroke();
 
-      T('ANOMALI CLOUD VM: 8 vCPU / 16GB RAM', VW/2, 610, C['ink-2'], 22, 'center', '"IBM Plex Mono"', '600');
+    var forms = [
+      { t: '1. BARE METAL', v: '100% Core Fisik Utuh Milikmu', c: PALETTE.pulse, icon: ICONS.server },
+      { t: '2. VIRTUAL MACHINE', v: 'Hypervisor Memotong Core & RAM', c: PALETTE.ours, icon: ICONS.server },
+      { t: '3. CONTAINER (DOCKER)', v: 'Proses Terisolasi Cgroups Host', c: PALETTE.dev, icon: ICONS.container }
+    ];
 
-      // Card 1: Senin Pagi (Lancar)
-      rr(120, 660, VW-240, 220, 14);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['pulse']; ctx.lineWidth = 2; ctx.stroke();
+    for(var i = 0; i < 3; i++){
+      var fy = py + 50 + i * 200;
+      var f = forms[i];
+      rr(120, fy, VW - 240, 170, 14);
+      ctx.fillStyle = PALETTE.panel2; ctx.fill();
+      ctx.strokeStyle = f.c; ctx.lineWidth = 2; ctx.stroke();
 
-      T('SENIN 09:00 WIB · HASIL LOAD TEST', 150, 700, C['pulse'], 20, 'left', '"IBM Plex Mono"', '700');
-      T('Avg Latency: 120ms  |  p99: 180ms', 150, 755, C['ink'], 24, 'left', '"Big Shoulders Display"', '800');
-      T('Throughput: 1.500 TPS (0% Error)', 150, 800, C['pulse'], 18, 'left', '"IBM Plex Mono"', '600');
-      T('Status: Sangat Cepat & Stabil', 150, 840, C['ink-3'], 16, 'left', '"IBM Plex Sans"', '400');
-
-      // Card 2: Kamis Malam (Hancur)
-      rr(120, 910, VW-240, 250, 14);
-      ctx.fillStyle = C['crit-dark']; ctx.fill();
-      ctx.strokeStyle = C['crit']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('KAMIS 21:00 WIB · SCRIPT & DATA SAMA PERSIS', 150, 950, C['crit'], 20, 'left', '"IBM Plex Mono"', '700');
-      T('Avg Latency: 450ms  |  p99: 3.200ms (17x LIPAT!)', 150, 1005, C['crit'], 24, 'left', '"Big Shoulders Display"', '800');
-      T('Throughput: 420 TPS (Timeout Masal)', 150, 1050, C['crit'], 18, 'left', '"IBM Plex Mono"', '600');
-      T('CPU Internal VM: Hanya 35% (Adem)', 150, 1090, C['ink-2'], 18, 'left', '"IBM Plex Mono"', '600');
-      T('Status: Transaksi Macet Total!', 150, 1125, C['crit'], 16, 'left', '"IBM Plex Sans"', '500');
-
-      // Mystery Question
-      rr(120, 1190, VW-240, 150, 12);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['ours']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('KENAPA BISA BEDA BUMI DAN LANGIT?', VW/2, 1235, C['ours'], 20, 'center', '"IBM Plex Mono"', '700');
-      T('Karena VM yang kamu sewa berbagi server fisik', VW/2, 1280, C['ink'], 19, 'center', '"IBM Plex Sans"', '500');
-      T('dengan penyewa lain yang sedang berebut prosesor!', VW/2, 1315, C['crit'], 18, 'center', '"IBM Plex Mono"', '600');
-    }
-    else if(mode === 'three_forms'){
-      // 3 Wujud Server: Bare Metal, VM, Container
-      rr(80, 560, VW-160, 810, 16);
-      ctx.fillStyle = C['panel-2']; ctx.fill();
-      ctx.strokeStyle = C['pulse']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('TIGA TINGKATAN WUJUD SERVER MODERN', VW/2, 610, C['pulse'], 22, 'center', '"IBM Plex Mono"', '600');
-
-      var forms = [
-        {title: '1. BARE METAL (DEDICATED)', desc: 'Mesin fisik utuh tanpa virtualisasi. 100% core & RAM milikmu. Zero overhead, performa deterministik.', tag: 'MAHAL · SANGAT STABIL', c: C['pulse'], bg: C['panel']},
-        {title: '2. VIRTUAL MACHINE (VM)', desc: 'Hypervisor memotong hardware fisik. Setiap VM punya Guest OS sendiri. Fleksibel tapi ada overcommit.', tag: 'OVERHEAD 5-15% · FLEKSIBEL', c: C['ours'], bg: C['panel']},
-        {title: '3. CONTAINER (DOCKER / CRI-O)', desc: 'Bukan mesin virtual, tapi proses biasa yang diisolasi cgroups & namespaces. Berbagi 1 kernel host.', tag: 'RINGAN · BOOT DALAM MILIDETIK', c: C['dev'], bg: C['panel']}
-      ];
-
-      forms.forEach(function(f, idx){
-        var fy = 660 + idx * 225;
-        rr(120, fy, VW-240, 205, 12);
-        ctx.fillStyle = f.bg; ctx.fill();
-        ctx.strokeStyle = f.c; ctx.lineWidth = 2; ctx.stroke();
-
-        T(f.title, 150, fy + 35, f.c, 20, 'left', '"IBM Plex Mono"', '700');
-        T(f.tag, VW - 150, fy + 35, C['ink-3'], 14, 'right', '"IBM Plex Mono"', '600');
-
-        // Multi-line desc
-        var words = f.desc.split('. ');
-        T(words[0] + '.', 150, fy + 80, C['ink'], 17, 'left', '"IBM Plex Sans"', '500');
-        T(words[1] || '', 150, fy + 115, C['ink-2'], 16, 'left', '"IBM Plex Sans"', '400');
-        if(words[2]) T(words[2], 150, fy + 150, f.c, 16, 'left', '"IBM Plex Mono"', '600');
-      });
-
-      // Bottom Note
-      rr(120, 1300, VW-240, 50, 8);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1; ctx.stroke();
-      T('Semua server cloud publik default-nya adalah Virtual Machine / Container', VW/2, 1325, C['ink-3'], 15, 'center', '"IBM Plex Mono"', '500');
-    }
-    else if(mode === 'overcommit'){
-      // Overcommit Ratio: 64 Core -> 256 vCPU
-      rr(80, 560, VW-160, 810, 16);
-      ctx.fillStyle = C['panel-2']; ctx.fill();
-      ctx.strokeStyle = C['ours']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('TRIK CLOUD PROVIDER: OVERCOMMIT RATIO', VW/2, 610, C['ours'], 22, 'center', '"IBM Plex Mono"', '600');
-
-      // Hardware vs Virtual Box
-      rr(120, 660, VW-240, 340, 14);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
-
-      T('1 SERVER FISIK UTUH (HOST)', VW/2, 705, C['ink-2'], 18, 'center', '"IBM Plex Mono"', '600');
-      T('64 PHYSICAL CPU CORES', VW/2, 760, C['ours'], 36, 'center', '"Big Shoulders Display"', '800');
-
-      // Provider arrow
-      T('▼ PROVIDER MENJUAL DENGAN RASIO OVERCOMMIT 1:4 ▼', VW/2, 825, C['crit'], 16, 'center', '"IBM Plex Mono"', '700');
-
-      // 4 Tenant Boxes
-      var tenants = [
-        {name: 'TENANT A (Fintech)', vcpu: '64 vCPU', c: C['pulse']},
-        {name: 'TENANT B (Crypto/ML)', vcpu: '64 vCPU', c: C['crit']},
-        {name: 'TENANT C (Batch Job)', vcpu: '64 vCPU', c: C['ours']},
-        {name: 'TENANT D (KAMU)', vcpu: '64 vCPU', c: C['dev']}
-      ];
-
-      tenants.forEach(function(t, idx){
-        var tx = 150 + (idx % 2) * ((VW - 340)/2 + 20);
-        var ty = 865 + Math.floor(idx / 2) * 55;
-        var tw = (VW - 340)/2, th = 45;
-
-        rr(tx, ty, tw, th, 8);
-        ctx.fillStyle = C['panel-2']; ctx.fill();
-        ctx.strokeStyle = t.c; ctx.lineWidth = 1.5; ctx.stroke();
-
-        T(t.name, tx + 15, ty + 23, t.c, 14, 'left', '"IBM Plex Mono"', '600');
-        T(t.vcpu, tx + tw - 15, ty + 23, C['ink'], 14, 'right', '"IBM Plex Mono"', '700');
-      });
-
-      // Total vCPU
-      rr(120, 1025, VW-240, 140, 12);
-      ctx.fillStyle = C['crit-dark']; ctx.fill();
-      ctx.strokeStyle = C['crit']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('TOTAL vCPU DIJUAL: 256 vCPU (400% OVERCOMMIT!)', VW/2, 1065, C['crit'], 20, 'center', '"IBM Plex Mono"', '700');
-      T('Asumsi Provider: Tidak semua tenant sibuk bersamaan.', VW/2, 1110, C['ink-2'], 17, 'center', '"IBM Plex Sans"', '400');
-      T('Tapi bagaimana jika Kamis malam Tenant B & C kerja keras?', VW/2, 1140, C['ours'], 17, 'center', '"IBM Plex Sans"', '500');
-
-      // Summary
-      rr(120, 1190, VW-240, 150, 12);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
-      T('HUKUM PROBABILITAS CLOUD:', VW/2, 1230, C['ink-2'], 18, 'center', '"IBM Plex Mono"', '600');
-      T('Ketika tetangga menyedot 100% core fisik,', VW/2, 1270, C['ink'], 18, 'center', '"IBM Plex Sans"', '400');
-      T('vCPU aplikasimu terpaksa DIANTREKAN oleh Hypervisor!', VW/2, 1305, C['crit'], 18, 'center', '"IBM Plex Mono"', '700');
-    }
-    else if(mode === 'noisy_neighbor'){
-      // Bahaya Noisy Neighbor (Tetangga Berisik)
-      rr(80, 560, VW-160, 810, 16);
-      ctx.fillStyle = C['panel-2']; ctx.fill();
-      ctx.strokeStyle = C['crit']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('EFEK DOMINO: NOISY NEIGHBOR DI HOST FISIK', VW/2, 610, C['crit'], 22, 'center', '"IBM Plex Mono"', '600');
-
-      // Noisy Neighbor Diagram
-      rr(120, 660, VW-240, 390, 14);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
-
-      // Tenant B (Noisy Neighbor) - RED
-      rr(150, 700, VW-300, 130, 10);
-      ctx.fillStyle = C['crit-dark']; ctx.fill();
-      ctx.strokeStyle = C['crit']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('TENANT B: BATCH DATA PIPELINE (RAKUS)', 180, 735, C['crit'], 18, 'left', '"IBM Plex Mono"', '700');
-      T('• Membakar 100% CPU core fisik', 180, 770, C['ink'], 16, 'left', '"IBM Plex Sans"', '400');
-      T('• Membanjiri antrean Disk IOPS & NIC Bandwidth', 180, 800, C['crit'], 16, 'left', '"IBM Plex Sans"', '500');
-
-      // Hypervisor Queue in between
-      var pulseOffset = Math.sin(at * 5) * 10;
-      T('▼ HYPERVISOR MEMBEKUKAN JATAH EKSEKUSI KAMU ▼', VW/2, 860 + pulseOffset*0.2, C['ours'], 16, 'center', '"IBM Plex Mono"', '700');
-
-      // Tenant Kamu (Korban) - AMBER
-      rr(150, 890, VW-300, 135, 10);
-      ctx.fillStyle = C['panel-2']; ctx.fill();
-      ctx.strokeStyle = C['ours']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('APLIKASI PEMBAYARAN KAMU (KORBAN)', 180, 925, C['ours'], 18, 'left', '"IBM Plex Mono"', '700');
-      T('• Thread aplikasi kamu sehat & antre normal', 180, 960, C['ink-2'], 16, 'left', '"IBM Plex Sans"', '400');
-      T('• Tapi tidak mendapat giliran core CPU fisik!', 180, 990, C['crit'], 16, 'left', '"IBM Plex Sans"', '600');
-
-      // Impact Card
-      rr(120, 1075, VW-240, 265, 14);
-      ctx.fillStyle = C['crit-dark']; ctx.fill();
-      ctx.strokeStyle = C['crit-line']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('AKIBAT YANG DITERIMA PENGGUNA:', VW/2, 1115, C['crit'], 20, 'center', '"IBM Plex Mono"', '700');
-      T('1. Latency p99 meledak dari 180ms ke 3.200ms', 160, 1165, C['ink'], 18, 'left', '"IBM Plex Mono"', '500');
-      T('2. Connection pool & socket accept queue meluber', 160, 1210, C['ours'], 18, 'left', '"IBM Plex Mono"', '500');
-      T('3. Gateway timeout 504 bermunculan masal', 160, 1255, C['crit'], 18, 'left', '"IBM Plex Mono"', '700');
-      T('4. Root cause tidak terlihat di log kode aplikasi!', 160, 1300, C['ink-3'], 17, 'left', '"IBM Plex Sans"', '400');
-    }
-    else if(mode === 'cpu_steal'){
-      // Metrik Detektif: CPU Steal (%steal)
-      rr(80, 560, VW-160, 810, 16);
-      ctx.fillStyle = C['panel-2']; ctx.fill();
-      ctx.strokeStyle = C['pulse']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('METRIK DETEKTIF: %STEAL TIME DI LINUX', VW/2, 610, C['pulse'], 22, 'center', '"IBM Plex Mono"', '600');
-
-      // Top / htop simulation box
-      rr(120, 660, VW-240, 220, 14);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
-
-      T('OUTPUT PERINTAH `top` / `vmstat 1`:', 150, 700, C['ink-2'], 18, 'left', '"IBM Plex Mono"', '600');
-      T('%Cpu(s): 28.5 us, 6.5 sy, 0.0 ni, 22.0 id,', 150, 745, C['ink'], 18, 'left', '"IBM Plex Mono"', '500');
-      T('          0.5 wa, 0.0 hi, 0.0 si,', 150, 785, C['ink'], 18, 'left', '"IBM Plex Mono"', '500');
-      T('          42.5 st (STEAL TIME!)', 150, 825, C['crit'], 22, 'left', '"IBM Plex Mono"', '800');
-
-      // Steal explanation card
-      rr(120, 905, VW-240, 240, 14);
-      ctx.fillStyle = C['crit-dark']; ctx.fill();
-      ctx.strokeStyle = C['crit']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('APA ARTI %STEAL = 42.5% ?', VW/2, 950, C['crit'], 22, 'center', '"IBM Plex Mono"', '700');
-      T('Artinya: 42.5% dari seluruh siklus CPU virtualmu', VW/2, 1000, C['ink'], 18, 'center', '"IBM Plex Sans"', '500');
-      T('\"DICURI\" oleh Hypervisor untuk melayani VM lain.', VW/2, 1040, C['crit'], 19, 'center', '"IBM Plex Mono"', '700');
-      T('Meskipun kodemu siap jalan, prosesor fisik sedang sibuk!', VW/2, 1090, C['ours'], 17, 'center', '"IBM Plex Sans"', '400');
-
-      // Tolerance Rule Card
-      rr(120, 1170, VW-240, 170, 12);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['pulse']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('ATURAN AMBANG BATAS TESTER:', VW/2, 1210, C['pulse'], 18, 'center', '"IBM Plex Mono"', '700');
-      T('• %steal < 1%  ➔ Normal & Sehat', 160, 1255, C['pulse'], 17, 'left', '"IBM Plex Mono"', '600');
-      T('• %steal > 5%  ➔ Hasil Load Test TIDAK VALID!', 160, 1295, C['crit'], 17, 'left', '"IBM Plex Mono"', '700');
-    }
-    else if(mode === 'tester_lens'){
-      // Lensa Performance Tester: Isolasi & Benchmark
-      rr(80, 560, VW-160, 810, 16);
-      ctx.fillStyle = C['panel-2']; ctx.fill();
-      ctx.strokeStyle = C['pulse']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('LENSA TESTER: ATURAN UJI CLOUD', VW/2, 610, C['pulse'], 22, 'center', '"IBM Plex Mono"', '600');
-
-      var rules = [
-        {step: '1. MONITOR METRIK %STEAL', desc: 'Wajib pasang alert di APM jika %steal > 3%. Jangan izinkan test berjalan di host yang kotor.', c: C['crit']},
-        {step: '2. BENCHMARK SEBELUM TEST', desc: 'Jalankan `fio` untuk ukur disk IOPS dan `iperf3` untuk cek throughput bandwidth fisik sebelum uji beban.', c: C['ours']},
-        {step: '3. PILIH INSTANCE DEDICATED', desc: 'Untuk environment staging/perf: gunakan Dedicated Instance / Bare Metal dengan rasio overcommit 1:1.', c: C['pulse']}
-      ];
-
-      rules.forEach(function(r, idx){
-        var ry = 660 + idx * 175;
-        rr(120, ry, VW-240, 155, 12);
-        ctx.fillStyle = C['panel']; ctx.fill();
-        ctx.strokeStyle = r.c; ctx.lineWidth = 2; ctx.stroke();
-
-        T(r.step, 150, ry + 35, r.c, 18, 'left', '"IBM Plex Mono"', '700');
-        
-        var words = r.desc.split('. ');
-        T(words[0] + '.', 150, ry + 75, C['ink'], 16, 'left', '"IBM Plex Sans"', '400');
-        if(words[1]) T(words[1], 150, ry + 105, C['ink-2'], 16, 'left', '"IBM Plex Sans"', '400');
-      });
-
-      // Gold Bottom Rule
-      rr(120, 1210, VW-240, 130, 12);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['line-strong']; ctx.lineWidth = 1.5; ctx.stroke();
-
-      T('PRINSIP EMAS PERFORMANCE TESTER:', VW/2, 1250, C['ours'], 18, 'center', '"IBM Plex Mono"', '700');
-      T('\"Jangan mengukur batas kodemu di atas mesin yang goyah!\"', VW/2, 1295, C['ink'], 18, 'center', '"IBM Plex Sans"', '500');
-    }
-    else if(mode === 'teaser_next'){
-      // Teaser Sesi 08: Scale Up vs Scale Out
-      rr(80, 560, VW-160, 810, 16);
-      ctx.fillStyle = C['panel-2']; ctx.fill();
-      ctx.strokeStyle = C['ours']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('SESI 07 TUNTAS · PERJALANAN LEVEL 1', VW/2, 610, C['ours'], 22, 'center', '"IBM Plex Mono"', '700');
-
-      // Milestone Card
-      rr(120, 660, VW-240, 240, 14);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['pulse']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('RANGKUMAN SESI 07:', VW/2, 705, C['pulse'], 20, 'center', '"IBM Plex Mono"', '700');
-      T('✓ Membedakan Bare Metal, VM, & Container', 160, 760, C['ink-2'], 17, 'left', '"IBM Plex Mono"', '500');
-      T('✓ Memahami Trik Overcommit Cloud Provider', 160, 805, C['ink-2'], 17, 'left', '"IBM Plex Mono"', '500');
-      T('✓ Mendeteksi Noisy Neighbor dengan %steal', 160, 850, C['pulse'], 17, 'left', '"IBM Plex Mono"', '700');
-
-      // Dilemma Box
-      rr(120, 930, VW-240, 240, 14);
-      ctx.fillStyle = C['panel']; ctx.fill();
-      ctx.strokeStyle = C['ours']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('DILEMA BESAR ARSITEK SISTEM:', VW/2, 975, C['ours'], 22, 'center', '"Big Shoulders Display"', '800');
-      T('Ketika satu server mulai kehabisan napas...', VW/2, 1030, C['ink-3'], 18, 'center', '"IBM Plex Sans"', '400');
-      T('Membeli 1 server raksasa yang super mahal (Scale Up)?', VW/2, 1080, C['ink'], 18, 'center', '"IBM Plex Sans"', '500');
-      T('Atau menyewa 10 server kecil murah (Scale Out)?', VW/2, 1125, C['ours'], 18, 'center', '"IBM Plex Mono"', '600');
-
-      // Next Episode Teaser
-      rr(120, 1200, VW-240, 140, 12);
-      ctx.fillStyle = C['crit-dark']; ctx.fill();
-      ctx.strokeStyle = C['crit-line']; ctx.lineWidth = 2; ctx.stroke();
-
-      T('SESI 08 MENANTI:', VW/2, 1240, C['crit'], 18, 'center', '"IBM Plex Mono"', '700');
-      T('Membesarkan atau Memperbanyak', VW/2, 1285, C['ink'], 24, 'center', '"Big Shoulders Display"', '800');
-      T('Batas Fisik & Biaya dari Vertical Scaling', VW/2, 1318, C['ink-3'], 15, 'center', '"IBM Plex Sans"', '400');
+      f.icon(ctx, 190, fy + 85, 80, f.c);
+      T(f.t, 270, fy + 60, f.c, 26, 'left', '"IBM Plex Mono",monospace', '700');
+      T(f.v, 270, fy + 110, PALETTE.ink, 20, 'left', '"IBM Plex Sans",sans-serif', '500');
     }
   }
 
-  function setBeat(n){
-    beat = Math.max(0, Math.min(BEATS.length-1, n));
-    bt = BEATS.slice(0, beat).reduce(function(a,b){return a+b.dur;}, 0);
-    updateUI();
+  // --- Overcommit Mode ---
+  function drawOvercommit(dt){
+    var py = 730;
+    rr(80, py, VW - 160, 690, 16);
+    ctx.fillStyle = PALETTE.panel; ctx.fill();
+    ctx.strokeStyle = PALETTE.ours; ctx.lineWidth = 2.5; ctx.stroke();
+
+    // Physical Host
+    rr(120, py + 50, VW - 240, 180, 14);
+    ctx.fillStyle = PALETTE.panel2; ctx.fill();
+    ctx.strokeStyle = PALETTE.pulse; ctx.lineWidth = 2; ctx.stroke();
+    ICONS.cpu(ctx, 210, py + 140, 80, PALETTE.pulse);
+    T('SERVER FISIK (HOST)', 540, py + 105, PALETTE.pulse, 24, 'center', '"IBM Plex Mono",monospace', '700');
+    T('64 CORE FISIK', 540, py + 175, PALETTE.ink, 44, 'center', '"Big Shoulders Display",sans-serif', '800');
+
+    // Arrow
+    T('▼ DIJUAL DENGAN OVERCOMMIT 1:4 ▼', 540, py + 265, PALETTE.crit, 22, 'center', '"IBM Plex Mono",monospace', '700');
+
+    // Virtual Sold
+    rr(120, py + 300, VW - 240, 330, 14);
+    ctx.fillStyle = PALETTE.critDark; ctx.fill();
+    ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 2.5; ctx.stroke();
+    T('TOTAL vCPU DIJUAL KE TENANT:', 540, py + 370, PALETTE.crit, 24, 'center', '"IBM Plex Mono",monospace', '700');
+    T('256 vCPU', 540, py + 480, PALETTE.crit, 96, 'center', '"Big Shoulders Display",sans-serif', '900');
+    T('400% OVERCOMMIT CAPACITY', 540, py + 570, PALETTE.ink, 24, 'center', '"IBM Plex Mono",monospace', '700');
   }
 
-  function updateUI(){
-    var B = BEATS[beat];
-    var firstLine = B.punch.split('\n')[0];
-    document.getElementById('meta').innerHTML = 'Beat '+(beat+1)+' / '+BEATS.length+' — <b>'+firstLine+'</b>';
-    var pct = (bt / TOTALDUR) * 100;
-    document.getElementById('progbar').style.width = Math.min(100, Math.max(0, pct)) + '%';
-    
-    var m = Math.floor(bt / 60), s = Math.floor(bt % 60);
-    document.getElementById('elapsed').textContent = m + ':' + (s<10?'0':'') + s;
+  // --- Noisy Neighbor ---
+  function drawNoisyNeighbor(dt){
+    var py = 730;
+    rr(80, py, VW - 160, 690, 16);
+    ctx.fillStyle = PALETTE.panel; ctx.fill();
+    ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 2.5; ctx.stroke();
 
-    var bts = document.getElementById('beats').children;
-    for(var i=0; i<bts.length; i++){
-      bts[i].setAttribute('aria-current', i === beat ? 'true' : 'false');
+    // Tenant B (Bad Neighbor)
+    rr(120, py + 50, VW - 240, 240, 14);
+    ctx.fillStyle = PALETTE.critDark; ctx.fill();
+    ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 2; ctx.stroke();
+    ICONS.warning(ctx, 210, py + 170, 90, PALETTE.crit);
+    T('TENANT B: ML BATCH / CRYPTO', 570, py + 130, PALETTE.crit, 24, 'center', '"IBM Plex Mono",monospace', '800');
+    T('100% CORE TERBAKAR', 570, py + 200, PALETTE.ink, 44, 'center', '"Big Shoulders Display",sans-serif', '900');
+
+    // Tenant You (Victim)
+    rr(120, py + 330, VW - 240, 300, 14);
+    ctx.fillStyle = PALETTE.panel2; ctx.fill();
+    ctx.strokeStyle = PALETTE.ours; ctx.lineWidth = 2; ctx.stroke();
+    T('KORBAN: APLIKASI KAMU', 540, py + 390, PALETTE.ours, 24, 'center', '"IBM Plex Mono",monospace', '700');
+    T('vCPU DIBEKUKAN HYPERVISOR', 540, py + 460, PALETTE.crit, 44, 'center', '"Big Shoulders Display",sans-serif', '800');
+    T('Menunggu giliran eksekusi core fisik', 540, py + 540, PALETTE.ink3, 22, 'center', '"IBM Plex Sans",sans-serif', '500');
+  }
+
+  // --- CPU Steal Metric ---
+  function drawCpuSteal(dt){
+    var py = 730;
+    rr(80, py, VW - 160, 690, 16);
+    ctx.fillStyle = PALETTE.panel; ctx.fill();
+    ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 2.5; ctx.stroke();
+
+    ICONS.gauge(ctx, 540, py + 170, 170, PALETTE.crit, 0.42);
+    T('METRIK %st (CPU STEAL)', 540, py + 310, PALETTE.crit, 32, 'center', '"IBM Plex Mono",monospace', '800');
+
+    rr(120, py + 380, VW - 240, 240, 14);
+    ctx.fillStyle = PALETTE.critDark; ctx.fill();
+    ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 2; ctx.stroke();
+    T('STATUS: 42% WAKTU DICURI', 540, py + 440, PALETTE.crit, 26, 'center', '"IBM Plex Mono",monospace', '700');
+    T('CPU SIAP KERJA TAPI DITAHAN', 540, py + 520, PALETTE.ink, 44, 'center', '"Big Shoulders Display",sans-serif', '900');
+  }
+
+  // --- Diagnostic Tools ---
+  function drawDiagnostic(dt){
+    var py = 730;
+    rr(80, py, VW - 160, 690, 16);
+    ctx.fillStyle = PALETTE.panel; ctx.fill();
+    ctx.strokeStyle = PALETTE.pulse; ctx.lineWidth = 2.5; ctx.stroke();
+
+    var cmds = [
+      { c: 'top', d: 'Lihat kolom %st (CPU Steal)', col: PALETTE.pulse },
+      { c: 'mpstat -P ALL 1', d: 'Periksa Steal per Virtual Core', col: PALETTE.ours },
+      { c: 'lscpu', d: 'Deteksi Hypervisor & VM Type', col: PALETTE.net }
+    ];
+
+    for(var i = 0; i < 3; i++){
+      var cy = py + 60 + i * 190;
+      rr(120, cy, VW - 240, 160, 14);
+      ctx.fillStyle = PALETTE.panel2; ctx.fill();
+      ctx.strokeStyle = cmds[i].col; ctx.lineWidth = 2; ctx.stroke();
+
+      T(cmds[i].c, 540, cy + 55, cmds[i].col, 28, 'center', '"IBM Plex Mono",monospace', '700');
+      T(cmds[i].d, 540, cy + 115, PALETTE.ink, 22, 'center', '"IBM Plex Sans",sans-serif', '500');
     }
-    document.getElementById('play').textContent = playing ? '❚❚ Jeda' : '▶ Putar';
   }
 
-  // Setup Beat Buttons
-  var beatsCont = document.getElementById('beats');
-  BEATS.forEach(function(_, idx){
-    var btn = document.createElement('button');
-    btn.className = 'bt';
-    btn.setAttribute('aria-label', 'Beat ' + (idx+1));
-    btn.onclick = function(){ setBeat(idx); };
-    beatsCont.appendChild(btn);
+  // --- Solutions ---
+  function drawSolutions(dt){
+    var py = 730;
+    rr(80, py, VW - 160, 690, 16);
+    ctx.fillStyle = PALETTE.panel; ctx.fill();
+    ctx.strokeStyle = PALETTE.pulse; ctx.lineWidth = 2.5; ctx.stroke();
+
+    var sols = [
+      { t: '1. DEDICATED INSTANCE', v: '1 Server Fisik Utuh Tanpa Tetangga', c: PALETTE.pulse },
+      { t: '2. PINNED / BURST-FREE', v: 'Jaminan 100% Core Fisik Dedicated', c: PALETTE.ours },
+      { t: '3. MIGRASI INSTANCE', v: 'Stop & Start VM untuk Pindah Host Baru', c: PALETTE.net }
+    ];
+
+    for(var i = 0; i < 3; i++){
+      var sy = py + 60 + i * 190;
+      var s = sols[i];
+      rr(120, sy, VW - 240, 160, 14);
+      ctx.fillStyle = PALETTE.panel2; ctx.fill();
+      ctx.strokeStyle = s.c; ctx.lineWidth = 2; ctx.stroke();
+
+      T(s.t, 540, sy + 55, s.c, 24, 'center', '"IBM Plex Mono",monospace', '700');
+      T(s.v, 540, sy + 115, PALETTE.ink, 20, 'center', '"IBM Plex Sans",sans-serif', '500');
+    }
+  }
+
+  // --- Cliffhanger ---
+  function drawCliffhanger(dt){
+    var py = 730;
+    rr(80, py, VW - 160, 690, 16);
+    ctx.fillStyle = PALETTE.panel; ctx.fill();
+    ctx.strokeStyle = PALETTE.ours; ctx.lineWidth = 2.5; ctx.stroke();
+
+    ICONS.server(ctx, 540, py + 180, 180, PALETTE.ours, true);
+    T('SCALE UP VS SCALE OUT', 540, py + 330, PALETTE.ours, 32, 'center', '"IBM Plex Mono",monospace', '800');
+
+    T('LANJUT KE SESI 08', 540, py + 490, PALETTE.ink, 64, 'center', '"Big Shoulders Display",sans-serif', '900');
+  }
+
+  // ---------- Control & UI Sync ----------
+  var beatsEl = document.getElementById('beats');
+  BEATS.forEach(function(B, i){
+    var d = document.createElement('button');
+    d.className = 'bt';
+    d.addEventListener('click', function(){ setBeat(i); });
+    beatsEl.appendChild(d);
   });
 
-  document.getElementById('prev').onclick = function(){ setBeat(beat - 1); };
-  document.getElementById('next').onclick = function(){ setBeat(beat + 1); };
-  document.getElementById('play').onclick = function(){
-    playing = !playing;
-    updateUI();
-  };
-  document.getElementById('safe').onclick = function(){
-    safe = !safe;
-    this.setAttribute('aria-pressed', safe?'true':'false');
-  };
-  document.getElementById('full').onclick = function(){
+  function fmtTime(s){ var m = Math.floor(s/60); return m + ':' + String(Math.floor(s%60)).padStart(2, '0'); }
+
+  function setBeat(i){ beat = i; bt = 0; textFade = 0; syncUI(); }
+
+  function syncUI(){
+    var done = 0; for(var i = 0; i < beat; i++) done += BEATS[i].dur;
+    var el = done + Math.min(bt, BEATS[beat].dur);
+    document.getElementById('elapsed').textContent = fmtTime(el);
+    document.getElementById('progbar').style.width = (el / TOTALDUR * 100) + '%';
+    document.getElementById('meta').innerHTML = 'Beat ' + (beat + 1) + ' / 7 — <b>' + BEATS[beat].punch.replace('\n', ' ') + '</b>';
+    Array.prototype.forEach.call(beatsEl.children, function(b, idx){ b.setAttribute('aria-current', idx === beat ? 'true' : 'false'); });
+    document.getElementById('prev').disabled = (beat === 0);
+    document.getElementById('next').disabled = (beat === BEATS.length - 1);
+  }
+
+  var playBtn = document.getElementById('play');
+  playBtn.addEventListener('click', function(){
+    if(beat === BEATS.length - 1 && bt >= BEATS[beat].dur - 0.05){ setBeat(0); }
+    playing = !playing; playBtn.textContent = playing ? '❚❚ Jeda' : '▶ Putar'; last = 0; syncUI();
+  });
+  document.getElementById('prev').addEventListener('click', function(){ if(beat > 0) setBeat(beat - 1); });
+  document.getElementById('next').addEventListener('click', function(){ if(beat < BEATS.length - 1) setBeat(beat + 1); });
+
+  var safeBtn = document.getElementById('safe');
+  safeBtn.addEventListener('click', function(){
+    safe = !safe; safeBtn.setAttribute('aria-pressed', safe ? 'true' : 'false');
+  });
+
+  var fullBtn = document.getElementById('full');
+  fullBtn.addEventListener('click', function(){
     var st = document.querySelector('.stage');
-    if(!document.fullscreenElement){
-      st.requestFullscreen().catch(function(){});
-    } else {
-      document.exitFullscreen().catch(function(){});
-    }
-  };
+    if(!document.fullscreenElement){ st.requestFullscreen().catch(function(){}); }
+    else { document.exitFullscreen(); }
+  });
 
   window.addEventListener('keydown', function(e){
-    if(e.key === 'ArrowLeft') setBeat(beat - 1);
-    if(e.key === 'ArrowRight') setBeat(beat + 1);
-    if(e.key === ' ') { playing = !playing; updateUI(); e.preventDefault(); }
+    if(e.key === 'ArrowRight' || e.key === 'l'){ if(beat < BEATS.length - 1) setBeat(beat + 1); }
+    else if(e.key === 'ArrowLeft' || e.key === 'h'){ if(beat > 0) setBeat(beat - 1); }
+    else if(e.key === ' '){ e.preventDefault(); playBtn.click(); }
   });
 
   window.addEventListener('resize', resize);
+  document.addEventListener('fullscreenchange', function(){ setTimeout(resize, 60); });
 
-  readColors();
-  resize();
-  updateUI();
+  // Expose automation hooks
+  window.__step = step;
+  window.__setBeat = setBeat;
+  window.__BEATS = BEATS;
+  window.__setPlaying = function(p){ playing = p; };
+  window.__setBt = function(val){ bt = val; };
 
-  function loop(now){
-    if(!last) last = now;
-    var dt = Math.min((now - last)/1000, 0.1);
-    last = now;
-    render(dt);
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
+  resize(); syncUI(); requestAnimationFrame(draw);
 })();
 </script>
 </body>

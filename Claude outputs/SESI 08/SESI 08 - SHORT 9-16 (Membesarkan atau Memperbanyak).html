@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SESI 08 — SHORT 9:16 (Membesarkan atau Memperbanyak)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#090D12; --panel:#0F1720; --panel-2:#141E28;
+    --ink:#E4ECF0; --ink-2:#91A3B0; --ink-3:#5A6E7C;
+    --line:#1C2936; --line-strong:#2B3D4F;
+    --pulse:#6EB8A6; --pulse-dim:#24443D;
+    --ours:#D4B78A; --net:#7993A8; --dev:#A894C4; 
+    --crit:#C97373; --crit-dark:#241618; --crit-line:#4D272A;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#05070A;color:var(--ink);font-family:"IBM Plex Sans",sans-serif;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  
+  .stage{position:relative;width:100%;height:100%;max-width:540px;max-height:960px;aspect-ratio:9/16;background:var(--void);box-shadow:0 0 40px rgba(0,0,0,0.8);display:flex;flex-direction:column;overflow:hidden}
+  
+  /* Mode Fullscreen / Render murni 1080x1920 edge-to-edge */
+  body.render-mode .stage, .stage:fullscreen{max-width:none;max-height:none;width:100vw;height:100vh;box-shadow:none}
+  body.render-mode .controls{display:none}
+  
+  canvas{width:100%;height:100%;display:block;touch-action:none}
+  
+  .controls{position:absolute;bottom:12px;left:12px;right:12px;display:flex;flex-direction:column;gap:8px;z-index:20;background:rgba(15,23,32,0.92);border:1px solid var(--line-strong);padding:10px 14px;border-radius:12px;backdrop-filter:blur(8px)}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .beats{display:flex;gap:4px;flex:1}
+  .bt{flex:1;height:6px;border:none;border-radius:3px;background:var(--line-strong);cursor:pointer;padding:0;transition:background .2s}
+  .bt[aria-current="true"]{background:var(--pulse)}
+  .bt:hover{background:var(--ink-2)}
+  
+  button.ctrl{background:var(--panel-2);border:1px solid var(--line-strong);color:var(--ink);padding:6px 12px;border-radius:6px;font-family:"IBM Plex Mono",monospace;font-size:12px;cursor:pointer;transition:border-color .15s}
+  button.ctrl:hover{border-color:var(--pulse);color:var(--ink)}
+  button.ctrl[aria-pressed="true"]{border-color:var(--crit);color:var(--crit)}
+  
+  .meta{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-2);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .meta b{color:var(--ink)}
+  
+  .prog{width:100%;height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+  .bar{height:100%;width:0%;background:var(--pulse);transition:width .1s linear}
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <canvas id="cv"></canvas>
+  <div class="controls">
+    <div class="prog"><div class="bar" id="progbar"></div></div>
+    <div class="row">
+      <div class="beats" id="beats"></div>
+      <span class="meta" id="elapsed">0:00</span>
+    </div>
+    <div class="row">
+      <button class="ctrl" id="prev">◄</button>
+      <button class="ctrl" id="play">▶ Putar</button>
+      <button class="ctrl" id="next">►</button>
+      <button class="ctrl" id="safe" aria-pressed="false">Area Aman</button>
+      <button class="ctrl" id="full">Full</button>
+    </div>
+    <p class="meta" id="meta">Beat 1 / 7 — <b>BELI MESIN LEBIH BESAR</b></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var VW = 1080, VH = 1920;
+
+  var BEATS = [
+    { punch: 'BELI MESIN\nLEBIH BESAR', sub: 'SCALE UP · VERTICAL', dur: 21, mode: 'scale_up', core: 32, ram: 64 },
+    { punch: 'TEMBOK FISIK\nSILIKON', sub: 'BATAS ATAS MESIN', dur: 24, mode: 'hardware_wall', core: 128, ram: 512 },
+    { punch: 'BIAYA NAIK\nEKSPONENSIAL', sub: '12× BIAYA UNTUK 2× SPEED', dur: 25, mode: 'cost_curve', costX: 12 },
+    { punch: 'SATU MATI,\nSEMUA MATI', sub: 'SINGLE POINT OF FAILURE', dur: 22, mode: 'spof_crash', status: '100% DOWN' },
+    { punch: 'MEMPERBANYAK\nMESIN BIASA', sub: 'SCALE OUT · HORIZONTAL', dur: 22, mode: 'scale_out', nodes: 4 },
+    { punch: 'SATU TERBAKAR,\nTIGA TETAP JALAN', sub: 'HIGH AVAILABILITY', dur: 20, mode: 'fault_tolerance', active: '75%' },
+    { punch: 'SIAPA PEMBAGI\nTRAFIK?', sub: 'GERBANG PENENTU ARAH', dur: 21, mode: 'load_balancer_teaser', next: 'SESI 09' }
+  ];
+
+  var TOTALDUR = BEATS.reduce(function(a, b){ return a + b.dur; }, 0);
+
+  var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  var beat = 0, playing = false, bt = 0, last = 0, at = 0, safe = false;
+  var textFade = 1, sc = 1;
+
+  var PALETTE = {
+    void: '#090D12', panel: '#0F1720', panel2: '#141E28',
+    ink: '#E4ECF0', ink2: '#91A3B0', ink3: '#5A6E7C',
+    line: '#1C2936', lineStrong: '#2B3D4F',
+    pulse: '#6EB8A6', pulseDim: '#24443D',
+    ours: '#D4B78A', net: '#7993A8',
+    crit: '#C97373', critDark: '#241618'
+  };
+
+  // ---------- Native Vector Icon Suite ----------
+  var ICONS = {
+    server: function(ctx, x, y, s, col, glow){
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s * 0.08;
+      if(glow){ ctx.shadowColor = col; ctx.shadowBlur = s * 0.4; }
+      var w = s * 0.85, h = s * 0.75, r = s * 0.08;
+      ctx.beginPath(); ctx.roundRect(x - w/2, y - h/2, w, h, r); ctx.stroke();
+      for(var i = 0; i < 3; i++){
+        var by = y - h/2 + (i + 0.5) * (h/3);
+        ctx.beginPath(); ctx.moveTo(x - w/2 + s * 0.1, by); ctx.lineTo(x + w/2 - s * 0.25, by); ctx.stroke();
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x + w/2 - s * 0.12, by, s * 0.04, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    },
+    cpu: function(ctx, x, y, s, col, glow){
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s * 0.08;
+      if(glow){ ctx.shadowColor = col; ctx.shadowBlur = s * 0.35; }
+      var w = s * 0.6, r = s * 0.08;
+      ctx.beginPath(); ctx.roundRect(x - w/2, y - w/2, w, w, r); ctx.stroke();
+      ctx.fillStyle = 'rgba(212, 183, 138, 0.2)';
+      ctx.beginPath(); ctx.roundRect(x - w*0.3, y - w*0.3, w*0.6, w*0.6, r*0.5); ctx.fill(); ctx.stroke();
+      var pinLen = s * 0.12; ctx.lineWidth = s * 0.06;
+      for(var i = -1; i <= 1; i++){
+        var off = i * (w * 0.28);
+        ctx.beginPath(); ctx.moveTo(x + off, y - w/2); ctx.lineTo(x + off, y - w/2 - pinLen); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x + off, y + w/2); ctx.lineTo(x + off, y + w/2 + pinLen); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x - w/2, y + off); ctx.lineTo(x - w/2 - pinLen, y + off); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x + w/2, y + off); ctx.lineTo(x + w/2 + pinLen, y + off); ctx.stroke();
+      }
+      ctx.restore();
+    },
+    warning: function(ctx, x, y, s, col){
+      ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = s * 0.08; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(x, y - s * 0.42); ctx.lineTo(x + s * 0.45, y + s * 0.38); ctx.lineTo(x - s * 0.45, y + s * 0.38); ctx.closePath(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x, y - s * 0.15); ctx.lineTo(x, y + s * 0.1); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y + s * 0.24, s * 0.04, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    },
+    user: function(ctx, x, y, s, col){
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s * 0.08; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(x, y - s * 0.22, s * 0.22, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y + s * 0.45, s * 0.38, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+      ctx.restore();
+    }
+  };
+
+  // Helper utils
+  function rr(x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+    ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+    ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath();
+  }
+  function T(s,x,y,col,size,align,fam,weight){
+    ctx.font=(weight||'600')+' '+size+'px '+(fam||'"IBM Plex Mono",monospace');
+    ctx.fillStyle=col; ctx.textAlign=align||'center'; ctx.textBaseline='middle'; ctx.fillText(s,x,y);
+  }
+  function lerp(a,b,t){ return a+(b-a)*t; }
+  function osc(t,sp){ return 0.5+0.5*Math.sin(t*sp); }
+
+  function resize(){
+    var r = cv.parentNode.getBoundingClientRect();
+    var d = Math.min(window.devicePixelRatio||1, 2);
+    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+    sc = (r.width * d) / VW;
+    ctx.setTransform(sc, 0, 0, sc, 0, 0);
+  }
+
+  // Animation step
+  function step(dt){
+    at += dt;
+    if(playing){
+      bt += dt;
+      if(bt >= BEATS[beat].dur){
+        if(beat < BEATS.length - 1){ setBeat(beat + 1); }
+        else { playing = false; bt = BEATS[beat].dur; syncUI(); }
+      }
+    }
+    if(textFade < 1) textFade = Math.min(1, textFade + dt / 0.35);
+    render(BEATS[beat], dt);
+  }
+
+  function draw(ts){
+    if(!last) last = ts;
+    var dt = Math.min(0.05, (ts - last) / 1000);
+    last = ts;
+    step(dt);
+    requestAnimationFrame(draw);
+  }
+
+  // Main Render Procedure
+  function render(B, dt){
+    ctx.clearRect(0, 0, VW, VH);
+
+    // 1. Dark Void Canvas Background
+    var g = ctx.createRadialGradient(540, 860, 120, 540, 860, 1100);
+    g.addColorStop(0, '#0E1722'); g.addColorStop(1, PALETTE.void);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
+
+    // Grid lines
+    ctx.strokeStyle = PALETTE.line; ctx.lineWidth = 1; ctx.globalAlpha = 0.45;
+    for(var gx = 0; gx <= VW; gx += 60){ ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, VH); ctx.stroke(); }
+    for(var gy = 0; gy <= VH; gy += 60){ ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(VW, gy); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+
+    // Scanline
+    var sy = ((at * 200) % (VH + 200)) - 100;
+    var sg = ctx.createLinearGradient(0, sy - 80, 0, sy + 80);
+    sg.addColorStop(0, 'rgba(110,184,166,0)'); sg.addColorStop(0.5, 'rgba(110,184,166,0.04)'); sg.addColorStop(1, 'rgba(110,184,166,0)');
+    ctx.fillStyle = sg; ctx.fillRect(0, sy - 80, VW, 160);
+
+    // 2. Punchline Header (Strict 3-4 Words, No Paragraphed Slop)
+    var lines = (B.punch || '').split('\n');
+    var y0 = lines.length > 1 ? 210 : 250;
+    ctx.save(); ctx.globalAlpha = textFade;
+    for(var i = 0; i < lines.length; i++){
+      T(lines[i], 540, y0 + i * 78, PALETTE.ink, 66, 'center', '"Big Shoulders Display",sans-serif', '800');
+    }
+    if(B.sub) T(B.sub, 540, y0 + lines.length * 78 + 14, PALETTE.ink3, 26, 'center', '"IBM Plex Mono",monospace', '600');
+    ctx.restore();
+
+    // 3. Mode-Specific Visualizations (Clean, Icon-Driven)
+    if(B.mode === 'scale_up'){
+      drawScaleUp(dt);
+    } else if(B.mode === 'hardware_wall'){
+      drawHardwareWall(dt);
+    } else if(B.mode === 'cost_curve'){
+      drawCostCurve(dt);
+    } else if(B.mode === 'spof_crash'){
+      drawSpofCrash(dt);
+    } else if(B.mode === 'scale_out'){
+      drawScaleOut(dt);
+    } else if(B.mode === 'fault_tolerance'){
+      drawFaultTolerance(dt);
+    } else if(B.mode === 'load_balancer_teaser'){
+      drawLoadBalancerTeaser(dt);
+    }
+
+    // 4. TikTok Safe Zone Overlay
+    if(safe){
+      ctx.fillStyle = PALETTE.crit; ctx.globalAlpha = 0.12;
+      ctx.fillRect(0, 0, VW, 180); ctx.fillRect(0, VH - 400, VW, 400); ctx.fillRect(VW - 160, 180, 160, VH - 580);
+      ctx.globalAlpha = 0.6; ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 2.5; ctx.setLineDash([12, 8]);
+      ctx.strokeRect(100, 180, VW - 260, VH - 580); ctx.setLineDash([]); ctx.globalAlpha = 1;
+      T('AREA TERTUTUP UI TIKTOK / SHORTS', 540, 90, PALETTE.crit, 22, 'center', '"IBM Plex Mono",monospace', '600');
+    }
+  }
+
+  // --- Beat 1: Scale Up Animation ---
+  function drawScaleUp(dt){
+    var grow = Math.min(1, bt / 4);
+    var bw = lerp(320, 680, grow);
+    var bh = lerp(260, 520, grow);
+    var cx = 540, cy = 880;
+
+    ctx.save();
+    ctx.shadowColor = PALETTE.ours; ctx.shadowBlur = 24 * grow;
+    ctx.fillStyle = PALETTE.panel; rr(cx - bw/2, cy - bh/2, bw, bh, 20); ctx.fill();
+    ctx.strokeStyle = PALETTE.ours; ctx.lineWidth = 3; rr(cx - bw/2, cy - bh/2, bw, bh, 20); ctx.stroke();
+    ctx.restore();
+
+    ICONS.server(ctx, cx, cy - 60 * grow, 140 * (0.8 + 0.4 * grow), PALETTE.ours, true);
+
+    // Big metrics
+    var coreCount = Math.round(lerp(16, 64, grow));
+    var ramCount = Math.round(lerp(32, 256, grow));
+    T(coreCount + ' CORE · ' + ramCount + ' GB', cx, cy + bh/2 - 50, PALETTE.ink, 34, 'center', '"IBM Plex Mono",monospace', '700');
+
+    // Indicator Badge
+    ctx.fillStyle = PALETTE.panel2; rr(cx - 160, 1380, 320, 70, 12); ctx.fill();
+    ctx.strokeStyle = PALETTE.lineStrong; ctx.lineWidth = 2; rr(cx - 160, 1380, 320, 70, 12); ctx.stroke();
+    T('1 INSTANS TUNGGAL', cx, 1415, PALETTE.pulse, 24, 'center', '"IBM Plex Mono",monospace', '600');
+  }
+
+  // --- Beat 2: Hardware Wall Animation ---
+  function drawHardwareWall(dt){
+    var cx = 540, cy = 840, bw = 720, bh = 540;
+    var heat = osc(at, 4);
+
+    ctx.save();
+    ctx.shadowColor = PALETTE.crit; ctx.shadowBlur = 30 + heat * 25;
+    ctx.fillStyle = PALETTE.panel; rr(cx - bw/2, cy - bh/2, bw, bh, 20); ctx.fill();
+    ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 3.5; rr(cx - bw/2, cy - bh/2, bw, bh, 20); ctx.stroke();
+    ctx.restore();
+
+    ICONS.cpu(ctx, cx, cy - 80, 180, PALETTE.crit, true);
+    ICONS.warning(ctx, cx + 260, cy - 180, 70, PALETTE.crit);
+
+    T('MAX: 128 CORE / 4.5 GHz', cx, cy + 90, PALETTE.crit, 36, 'center', '"IBM Plex Mono",monospace', '700');
+    T('THERMAL CEILING REACHED', cx, cy + 140, PALETTE.ink3, 24, 'center', '"IBM Plex Mono",monospace', '600');
+
+    // Big Stop Metric
+    T('LIMIT MENTOK', cx, 1360, PALETTE.crit, 54, 'center', '"Big Shoulders Display",sans-serif', '800');
+    T('Hukum Fisika Silikon & Daya Termal', cx, 1420, PALETTE.ink3, 24, 'center', '"IBM Plex Mono",monospace', '500');
+  }
+
+  // --- Beat 3: Exponential Cost Curve ---
+  function drawCostCurve(dt){
+    var gx = 160, gy = 660, gw = 760, gh = 520;
+    
+    // Graph frame
+    ctx.fillStyle = PALETTE.panel; rr(gx, gy, gw, gh, 16); ctx.fill();
+    ctx.strokeStyle = PALETTE.lineStrong; ctx.lineWidth = 2; rr(gx, gy, gw, gh, 16); ctx.stroke();
+
+    // Axis
+    ctx.strokeStyle = PALETTE.lineStrong; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(gx + 80, gy + gh - 60); ctx.lineTo(gx + gw - 60, gy + gh - 60); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(gx + 80, gy + gh - 60); ctx.lineTo(gx + 80, gy + 60); ctx.stroke();
+
+    // Linear curve (Green)
+    ctx.strokeStyle = PALETTE.pulse; ctx.lineWidth = 3; ctx.setLineDash([8, 6]);
+    ctx.beginPath(); ctx.moveTo(gx + 80, gy + gh - 60); ctx.lineTo(gx + gw - 80, gy + gh - 220); ctx.stroke();
+    ctx.setLineDash([]);
+    T('Scale Out (Linear)', gx + gw - 170, gy + gh - 240, PALETTE.pulse, 20, 'center');
+
+    // Exponential curve (Red)
+    ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    ctx.moveTo(gx + 80, gy + gh - 60);
+    ctx.quadraticCurveTo(gx + gw * 0.55, gy + gh - 70, gx + gw - 80, gy + 80);
+    ctx.stroke();
+
+    ctx.save();
+    ctx.shadowColor = PALETTE.crit; ctx.shadowBlur = 20;
+    ctx.fillStyle = PALETTE.crit; ctx.beginPath(); ctx.arc(gx + gw - 80, gy + 80, 10, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+    T('Scale Up (12×)', gx + gw - 130, gy + 60, PALETTE.crit, 22, 'center', '"IBM Plex Mono",monospace', '700');
+
+    // Big Comparison
+    T('12× BIAYA EKSTRA', 540, 1340, PALETTE.crit, 64, 'center', '"Big Shoulders Display",sans-serif', '800');
+    T('Hanya untuk performa 2× lipat', 540, 1400, PALETTE.ink2, 26, 'center', '"IBM Plex Mono",monospace', '500');
+  }
+
+  // --- Beat 4: SPOF Crash ---
+  function drawSpofCrash(dt){
+    var cx = 540, cy = 840, bw = 680, bh = 480;
+
+    ctx.save();
+    ctx.shadowColor = PALETTE.crit; ctx.shadowBlur = 36;
+    ctx.fillStyle = PALETTE.critDark; rr(cx - bw/2, cy - bh/2, bw, bh, 20); ctx.fill();
+    ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 3.5; rr(cx - bw/2, cy - bh/2, bw, bh, 20); ctx.stroke();
+    ctx.restore();
+
+    ICONS.server(ctx, cx, cy - 70, 160, PALETTE.crit, true);
+
+    // Cross crack marks
+    ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(cx - 90, cy - 140); ctx.lineTo(cx + 90, cy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + 90, cy - 140); ctx.lineTo(cx - 90, cy); ctx.stroke();
+
+    T('SINGLE POINT OF FAILURE', cx, cy + 90, PALETTE.crit, 30, 'center', '"IBM Plex Mono",monospace', '700');
+    T('MOTHERBOARD / RAM CRASH', cx, cy + 134, PALETTE.ink3, 22, 'center', '"IBM Plex Mono",monospace', '600');
+
+    // Big 100% DOWN
+    T('100% SISTEM MATI', 540, 1340, PALETTE.crit, 68, 'center', '"Big Shoulders Display",sans-serif', '800');
+    T('Nol Toleransi Kegagalan', 540, 1400, PALETTE.ink2, 26, 'center', '"IBM Plex Mono",monospace', '500');
+  }
+
+  // --- Beat 5: Scale Out (Horizontal Nodes) ---
+  function drawScaleOut(dt){
+    var nodes = [
+      { x: 330, y: 720, name: 'NODE 1' },
+      { x: 750, y: 720, name: 'NODE 2' },
+      { x: 330, y: 1040, name: 'NODE 3' },
+      { x: 750, y: 1040, name: 'NODE 4' }
+    ];
+
+    nodes.forEach(function(n, idx){
+      ctx.save();
+      ctx.shadowColor = PALETTE.pulse; ctx.shadowBlur = 16;
+      ctx.fillStyle = PALETTE.panel; rr(n.x - 170, n.y - 120, 340, 240, 16); ctx.fill();
+      ctx.strokeStyle = PALETTE.pulse; ctx.lineWidth = 2.5; rr(n.x - 170, n.y - 120, 340, 240, 16); ctx.stroke();
+      ctx.restore();
+
+      ICONS.server(ctx, n.x, n.y - 25, 100, PALETTE.pulse, true);
+      T(n.name, n.x, n.y + 65, PALETTE.ink, 24, 'center', '"IBM Plex Mono",monospace', '600');
+    });
+
+    // Big Scale Out Metric
+    T('4 × COMMODITY SERVER', 540, 1360, PALETTE.pulse, 54, 'center', '"Big Shoulders Display",sans-serif', '800');
+    T('Kapasitas Elastis Tanpa Batas Fisik', 540, 1415, PALETTE.ink2, 26, 'center', '"IBM Plex Mono",monospace', '500');
+  }
+
+  // --- Beat 6: Fault Tolerance (1 Node Dead, 3 Alive) ---
+  function drawFaultTolerance(dt){
+    var nodes = [
+      { x: 330, y: 720, name: 'NODE 1', dead: true },
+      { x: 750, y: 720, name: 'NODE 2', dead: false },
+      { x: 330, y: 1040, name: 'NODE 3', dead: false },
+      { x: 750, y: 1040, name: 'NODE 4', dead: false }
+    ];
+
+    nodes.forEach(function(n){
+      var col = n.dead ? PALETTE.crit : PALETTE.pulse;
+      ctx.save();
+      if(!n.dead){ ctx.shadowColor = PALETTE.pulse; ctx.shadowBlur = 18; }
+      ctx.fillStyle = n.dead ? PALETTE.critDark : PALETTE.panel;
+      rr(n.x - 170, n.y - 120, 340, 240, 16); ctx.fill();
+      ctx.strokeStyle = col; ctx.lineWidth = 2.5;
+      rr(n.x - 170, n.y - 120, 340, 240, 16); ctx.stroke();
+      ctx.restore();
+
+      ICONS.server(ctx, n.x, n.y - 25, 100, col, !n.dead);
+      if(n.dead){
+        ICONS.warning(ctx, n.x, n.y - 25, 64, PALETTE.crit);
+        T('OFFLINE', n.x, n.y + 65, PALETTE.crit, 22, 'center', '"IBM Plex Mono",monospace', '700');
+      } else {
+        T(n.name + ' (AKTIF)', n.x, n.y + 65, PALETTE.ink, 22, 'center', '"IBM Plex Mono",monospace', '600');
+      }
+    });
+
+    // Big Active Metric
+    T('75% TETAP MELAYANI', 540, 1360, PALETTE.pulse, 56, 'center', '"Big Shoulders Display",sans-serif', '800');
+    T('Sistem Kebal terhadap 1 Node Padam', 540, 1415, PALETTE.ink2, 26, 'center', '"IBM Plex Mono",monospace', '500');
+  }
+
+  // --- Beat 7: Load Balancer Teaser ---
+  function drawLoadBalancerTeaser(dt){
+    var cx = 540, cy = 680;
+    var pulse = osc(at, 3);
+
+    // Question mark gateway
+    ctx.save();
+    ctx.shadowColor = PALETTE.ours; ctx.shadowBlur = 24 + pulse * 20;
+    ctx.fillStyle = PALETTE.panel; rr(cx - 240, cy - 130, 480, 260, 20); ctx.fill();
+    ctx.strokeStyle = PALETTE.ours; ctx.lineWidth = 3; rr(cx - 240, cy - 130, 480, 260, 20); ctx.stroke();
+    ctx.restore();
+
+    T('?', cx, cy - 20, PALETTE.ours, 110, 'center', '"Big Shoulders Display",sans-serif', '900');
+    T('PINTU PEMBAGI TRAFIK', cx, cy + 70, PALETTE.ink, 24, 'center', '"IBM Plex Mono",monospace', '600');
+
+    // 4 Mini Nodes underneath
+    for(var j = 0; j < 4; j++){
+      var nx = 210 + j * 220, ny = 1040;
+      ctx.fillStyle = PALETTE.panel2; rr(nx - 85, ny - 65, 170, 130, 12); ctx.fill();
+      ctx.strokeStyle = PALETTE.lineStrong; ctx.lineWidth = 2; rr(nx - 85, ny - 65, 170, 130, 12); ctx.stroke();
+      ICONS.server(ctx, nx, ny - 12, 54, PALETTE.slate, false);
+      T('NODE ' + (j+1), nx, ny + 38, PALETTE.ink3, 16, 'center', '"IBM Plex Mono",monospace', '600');
+
+      // Connecting flow lines
+      ctx.strokeStyle = PALETTE.lineStrong; ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
+      ctx.beginPath(); ctx.moveTo(cx, cy + 130); ctx.lineTo(nx, ny - 65); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // Teaser Banner
+    T('LANJUT KE SESI 09', 540, 1350, PALETTE.ours, 58, 'center', '"Big Shoulders Display",sans-serif', '800');
+    T('Siapa yang Mengatur Pembagian?', 540, 1410, PALETTE.ink2, 26, 'center', '"IBM Plex Mono",monospace', '500');
+  }
+
+  // ---------- Control & UI Sync ----------
+  var beatsEl = document.getElementById('beats');
+  BEATS.forEach(function(B, i){
+    var d = document.createElement('button');
+    d.className = 'bt';
+    d.addEventListener('click', function(){ setBeat(i); });
+    beatsEl.appendChild(d);
+  });
+
+  function fmtTime(s){ var m = Math.floor(s/60); return m + ':' + String(Math.floor(s%60)).padStart(2, '0'); }
+
+  function setBeat(i){
+    beat = i; bt = 0; textFade = 0; syncUI();
+  }
+
+  function syncUI(){
+    var done = 0; for(var i = 0; i < beat; i++) done += BEATS[i].dur;
+    var el = done + Math.min(bt, BEATS[beat].dur);
+    document.getElementById('elapsed').textContent = fmtTime(el);
+    document.getElementById('progbar').style.width = (el / TOTALDUR * 100) + '%';
+    document.getElementById('meta').innerHTML = 'Beat ' + (beat + 1) + ' / 7 — <b>' + BEATS[beat].punch.replace('\n', ' ') + '</b>';
+    Array.prototype.forEach.call(beatsEl.children, function(b, idx){ b.setAttribute('aria-current', idx === beat ? 'true' : 'false'); });
+    document.getElementById('prev').disabled = (beat === 0);
+    document.getElementById('next').disabled = (beat === BEATS.length - 1);
+  }
+
+  var playBtn = document.getElementById('play');
+  playBtn.addEventListener('click', function(){
+    if(beat === BEATS.length - 1 && bt >= BEATS[beat].dur - 0.05){ setBeat(0); }
+    playing = !playing; playBtn.textContent = playing ? '❚❚ Jeda' : '▶ Putar'; last = 0; syncUI();
+  });
+  document.getElementById('prev').addEventListener('click', function(){ if(beat > 0) setBeat(beat - 1); });
+  document.getElementById('next').addEventListener('click', function(){ if(beat < BEATS.length - 1) setBeat(beat + 1); });
+
+  var safeBtn = document.getElementById('safe');
+  safeBtn.addEventListener('click', function(){
+    safe = !safe; safeBtn.setAttribute('aria-pressed', safe ? 'true' : 'false');
+  });
+
+  var fullBtn = document.getElementById('full');
+  fullBtn.addEventListener('click', function(){
+    var st = document.querySelector('.stage');
+    if(!document.fullscreenElement){ st.requestFullscreen().catch(function(){}); }
+    else { document.exitFullscreen(); }
+  });
+
+  window.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === 'l'){ if(beat < BEATS.length - 1) setBeat(beat + 1); }
+    else if(e.key === 'ArrowLeft' || e.key === 'h'){ if(beat > 0) setBeat(beat - 1); }
+    else if(e.key === ' '){ e.preventDefault(); playBtn.click(); }
+  });
+
+  window.addEventListener('resize', resize);
+  document.addEventListener('fullscreenchange', function(){ setTimeout(resize, 60); });
+
+  // Expose automation hooks for recording
+  window.__step = step;
+  window.__setBeat = setBeat;
+  window.__BEATS = BEATS;
+  window.__setPlaying = function(p){ playing = p; };
+  window.__setBt = function(val){ bt = val; };
+
+  resize(); syncUI(); requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SESI 26 — SHORT 9:16 (Membatasi Arus: Rate Limiting)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #000;
+    color: #E6EDF3;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    max-width: 56.25vh;
+    max-height: 177.78vw;
+    aspect-ratio: 9 / 16;
+    background: #090D12;
+    box-shadow: 0 0 40px rgba(0,0,0,0.8);
+    overflow: hidden;
+  }
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .hint {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: #7993A8;
+    opacity: 0.6;
+    pointer-events: none;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div class="hint">SPACE / ARROWS TO NAVIGATE BEATS</div>
+</div>
+
+<script>
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const VW = 1080;
+const VH = 1920;
+
+let currentBeat = 0;
+let bt = 0;
+let playing = true;
+
+const BEATS = [
+  { id: 0, title: "BERANI BILANG TIDAK", metric: "HTTP 429", unit: "TOO MANY REQUESTS", sub: "REJECT 10% TO SAVE 90%" },
+  { id: 1, title: "BOUNDARY BURST TRAP", metric: "2x BURST", unit: "FIXED WINDOW FLAW", sub: "100+100 REQS AT MINUTE SPLIT" },
+  { id: 2, title: "TOKEN BUCKET ALGO", metric: "BURST OK", unit: "TOKEN CAPACITY", sub: "ALLOW CONTROLLED SPIKES" },
+  { id: 3, title: "LEAKY BUCKET ALGO", metric: "CONSTANT", unit: "SMOOTH OUTFLOW", sub: "STEADY DISCHARGE RATE" },
+  { id: 4, title: "REDIS LUA SCRIPT", metric: "0.5 ms", unit: "ATOMIC CHECK", sub: "CENTRALIZED MULTI-GATEWAY" },
+  { id: 5, title: "RESPONSE HEADERS", metric: "30s DELAY", unit: "RETRY-AFTER HEADER", sub: "POLITE CLIENT GUIDANCE" },
+  { id: 6, title: "INGRESS SHIELDED", metric: "100%", unit: "RATE LIMIT ACTIVE", sub: "PROTECT BACKEND & DATABASE" },
+  { id: 7, title: "SESI 27 STRESS TEST", metric: "NEXT", unit: "TEMBAK SENDIRI", sub: "LOAD TEST & CHAOS ENGINEERING" }
+];
+
+// ICON SUITE
+const ICONS = {
+  lock: (ctx, x, y, s = 48, c = '#6EB8A6') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    ctx.beginPath();
+    ctx.roundRect(-s*0.35, -s*0.1, s*0.7, s*0.5, 4);
+    ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, -s*0.1, s*0.22, Math.PI, 0);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, s*0.12, 3, 0, Math.PI*2);
+    ctx.fillStyle = c; ctx.fill();
+    ctx.restore();
+  },
+  gauge: (ctx, x, y, s = 48, c = '#D4B78A') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    ctx.beginPath();
+    ctx.arc(0, 0, s*0.45, Math.PI*0.8, Math.PI*2.2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(s*0.25*Math.cos(-Math.PI*0.3), s*0.25*Math.sin(-Math.PI*0.3));
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, 4, 0, Math.PI*2);
+    ctx.fillStyle = c; ctx.fill();
+    ctx.restore();
+  },
+  warning: (ctx, x, y, s = 48, c = '#C97373') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    ctx.beginPath();
+    ctx.moveTo(0, -s*0.45);
+    ctx.lineTo(s*0.45, s*0.4);
+    ctx.lineTo(-s*0.45, s*0.4);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = c;
+    ctx.fillRect(-2, -s*0.15, 4, s*0.25);
+    ctx.beginPath();
+    ctx.arc(0, s*0.25, 2.5, 0, Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+  },
+  server: (ctx, x, y, s = 48, c = '#6EB8A6') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    const h = s * 0.26;
+    for (let i = -1; i <= 1; i++) {
+      const py = i * (h + 4);
+      ctx.beginPath();
+      ctx.roundRect(-s*0.45, py - h/2, s*0.9, h, 4);
+      ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(s*0.3, py, 2.5, 0, Math.PI*2);
+      ctx.fillStyle = c; ctx.fill();
+    }
+    ctx.restore();
+  },
+  database: (ctx, x, y, s = 48, c = '#6EB8A6') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    const rx = s * 0.45, ry = s * 0.15, h = s * 0.6;
+    ctx.beginPath();
+    ctx.ellipse(0, -h/2 + ry, rx, ry, 0, 0, Math.PI*2);
+    ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-rx, -h/2 + ry);
+    ctx.lineTo(-rx, h/2 - ry);
+    ctx.ellipse(0, h/2 - ry, rx, ry, 0, Math.PI, 0, true);
+    ctx.lineTo(rx, -h/2 + ry);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI);
+    ctx.stroke();
+    ctx.restore();
+  },
+  queue: (ctx, x, y, s = 48, c = '#7993A8') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 2.5;
+    ctx.fillStyle = c + '22';
+    for (let i = -1.5; i <= 1.5; i++) {
+      ctx.beginPath();
+      ctx.roundRect(i * s * 0.24 - s*0.1, -s*0.3, s*0.2, s*0.6, 3);
+      ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+  }
+};
+
+function rr(x, y, w, h, r = 12) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+function drawBackground() {
+  ctx.fillStyle = '#090D12';
+  ctx.fillRect(0, 0, VW, VH);
+
+  // Subtle grid
+  ctx.strokeStyle = 'rgba(121, 147, 168, 0.05)';
+  ctx.lineWidth = 1;
+  for (let x = 60; x < VW; x += 60) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, VH); ctx.stroke();
+  }
+  for (let y = 60; y < VH; y += 60) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(VW, y); ctx.stroke();
+  }
+}
+
+function drawHeader(b) {
+  // Top tag
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '700 24px "JetBrains Mono"';
+  ctx.textAlign = 'left';
+  ctx.fillText(`SESI 26 / BEAT ${b.id + 1}`, 80, 140);
+
+  // Status dot
+  ctx.beginPath();
+  ctx.arc(VW - 100, 132, 8, 0, Math.PI*2);
+  ctx.fillStyle = (b.id === 0 || b.id === 1) ? '#C97373' : '#6EB8A6';
+  ctx.fill();
+
+  // Headline
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '800 56px "Plus Jakarta Sans"';
+  ctx.fillText(b.title, 80, 210);
+}
+
+function drawMetricCard(b, color = '#6EB8A6') {
+  const cardY = 1260;
+  const cardH = 220;
+  
+  rr(80, cardY, VW - 160, cardH, 20);
+  ctx.fillStyle = '#0F1720';
+  ctx.fill();
+  ctx.strokeStyle = color + '44';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Giant Metric Number
+  ctx.fillStyle = color;
+  ctx.font = '800 96px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText(b.metric, VW / 2, cardY + 110);
+
+  // Subtitle / Label
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '700 24px "JetBrains Mono"';
+  ctx.fillText(`${b.unit} · ${b.sub}`, VW / 2, cardY + 170);
+}
+
+// BEAT 0: BERANI BILANG TIDAK
+function drawBeat0() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 360, cy - 240, 720, 480, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.lineWidth = 2; ctx.stroke();
+
+  // Incoming Requests (Top)
+  rr(cx - 180, cy - 180, 360, 60, 12);
+  ctx.fillStyle = '#1B2430'; ctx.fill();
+  ctx.strokeStyle = '#7993A8'; ctx.stroke();
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 16px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('1.000 INCOMING REQS/SEC', cx, cy - 144);
+
+  // Rate Limiter Guard (Middle)
+  rr(cx - 200, cy - 60, 400, 70, 14);
+  ctx.fillStyle = '#1B2430'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.lineWidth = 2; ctx.stroke();
+  ICONS.lock(ctx, cx - 140, cy - 25, 36, '#6EB8A6');
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '800 18px "JetBrains Mono"';
+  ctx.fillText('RATE LIMITER SHIELD', cx + 20, cy - 20);
+
+  // Splits: 100 Allowed (Green) vs 900 Rejected (Red)
+  const aX = cx - 150;
+  rr(aX - 110, cy + 60, 220, 70, 12);
+  ctx.fillStyle = '#6EB8A622'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.stroke();
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '700 16px "JetBrains Mono"';
+  ctx.fillText('100 PASSED (200 OK)', aX, cy + 102);
+
+  const rX = cx + 150;
+  rr(rX - 110, cy + 60, 220, 70, 12);
+  ctx.fillStyle = '#C9737322'; ctx.fill();
+  ctx.strokeStyle = '#C97373'; ctx.stroke();
+  ctx.fillStyle = '#C97373';
+  ctx.font = '700 16px "JetBrains Mono"';
+  ctx.fillText('900 REJECT (429)', rX, cy + 102);
+
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 18px "JetBrains Mono"';
+  ctx.fillText('MENOLAK SEBAGIAN REQUEST MENYELAMATKAN SISTEM', cx, cy + 185);
+}
+
+// BEAT 1: BOUNDARY BURST TRAP
+function drawBeat1() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 360, cy - 240, 720, 480, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#C97373'; ctx.lineWidth = 2; ctx.stroke();
+
+  // Two windows side by side
+  const w1X = cx - 160;
+  const w2X = cx + 160;
+
+  rr(w1X - 120, cy - 90, 240, 180, 14);
+  ctx.fillStyle = '#1B2430'; ctx.fill();
+  ctx.strokeStyle = '#7993A8'; ctx.stroke();
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '700 16px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('WINDOW 00:00-01:00', w1X, cy - 50);
+  ctx.fillStyle = '#C97373';
+  ctx.font = '800 20px "JetBrains Mono"';
+  ctx.fillText('100 REQ @ 00:59', w1X, cy + 10);
+
+  rr(w2X - 120, cy - 90, 240, 180, 14);
+  ctx.fillStyle = '#1B2430'; ctx.fill();
+  ctx.strokeStyle = '#7993A8'; ctx.stroke();
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '700 16px "JetBrains Mono"';
+  ctx.fillText('WINDOW 01:00-02:00', w2X, cy - 50);
+  ctx.fillStyle = '#C97373';
+  ctx.font = '800 20px "JetBrains Mono"';
+  ctx.fillText('100 REQ @ 01:01', w2X, cy + 10);
+
+  // Boundary split line
+  ctx.strokeStyle = '#C97373';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - 110); ctx.lineTo(cx, cy + 110);
+  ctx.stroke();
+
+  ctx.fillStyle = '#C97373';
+  ctx.font = '800 18px "JetBrains Mono"';
+  ctx.fillText('TOTAL: 200 REQS DALAM 2 DETIK DI PERBATASAN!', cx, cy + 145);
+
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 18px "JetBrains Mono"';
+  ctx.fillText('FIXED WINDOW GAGAL MENAHAN LONJAKAN PERBATASAN', cx, cy + 185);
+}
+
+// BEAT 2: TOKEN BUCKET ALGO
+function drawBeat2() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 360, cy - 240, 720, 480, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.lineWidth = 2; ctx.stroke();
+
+  ICONS.lock(ctx, cx, cy - 120, 72, '#6EB8A6');
+
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '800 32px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('TOKEN BUCKET: CAPACITY = 100', cx, cy - 40);
+
+  rr(cx - 280, cy + 20, 560, 80, 16);
+  ctx.fillStyle = '#6EB8A622'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.stroke();
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 18px "JetBrains Mono"';
+  ctx.fillText('REFILL: 10 TOKEN/SEC · ALLOW SHORT BURST', cx, cy + 68);
+
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '600 16px "JetBrains Mono"';
+  ctx.fillText('SANGAT COCOK UNTUK TRAFIK PENGGUNA MANUSIA', cx, cy + 160);
+}
+
+// BEAT 3: LEAKY BUCKET ALGO
+function drawBeat3() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 360, cy - 240, 720, 480, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.lineWidth = 2; ctx.stroke();
+
+  ICONS.gauge(ctx, cx, cy - 120, 72, '#6EB8A6');
+
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '800 32px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('LEAKY BUCKET: CONSTANT FLOW', cx, cy - 40);
+
+  rr(cx - 280, cy + 20, 560, 80, 16);
+  ctx.fillStyle = '#6EB8A622'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.stroke();
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 18px "JetBrains Mono"';
+  ctx.fillText('OUTFLOW: 10 REQ/SEC FLAT SMOOTH', cx, cy + 68);
+
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '600 16px "JetBrains Mono"';
+  ctx.fillText('SANGAT COCOK UNTUK MERATAKAN BEBAN DATABASE', cx, cy + 160);
+}
+
+// BEAT 4: REDIS LUA SCRIPT
+function drawBeat4() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 360, cy - 240, 720, 480, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.lineWidth = 2; ctx.stroke();
+
+  ICONS.database(ctx, cx, cy - 120, 72, '#6EB8A6');
+
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '800 32px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('CENTRAL REDIS LUA SCRIPT', cx, cy - 40);
+
+  rr(cx - 280, cy + 20, 560, 80, 16);
+  ctx.fillStyle = '#6EB8A622'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.stroke();
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 18px "JetBrains Mono"';
+  ctx.fillText('ATOMIC TOKEN EVALUATION (0.5ms)', cx, cy + 68);
+
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '600 16px "JetBrains Mono"';
+  ctx.fillText('BEBAS RACE CONDITION PADA KLUSTER MULTI-GATEWAY', cx, cy + 160);
+}
+
+// BEAT 5: RESPONSE HEADERS
+function drawBeat5() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 360, cy - 240, 720, 480, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.lineWidth = 2; ctx.stroke();
+
+  const headers = [
+    'HTTP/1.1 429 TOO MANY REQUESTS',
+    'RETRY-AFTER: 30',
+    'X-RATELIMIT-LIMIT: 100',
+    'X-RATELIMIT-REMAINING: 0'
+  ];
+
+  headers.forEach((h, idx) => {
+    const y = cy - 110 + idx * 55;
+    rr(cx - 260, y - 20, 520, 44, 8);
+    ctx.fillStyle = '#1B2430'; ctx.fill();
+    ctx.strokeStyle = (idx === 0) ? '#C97373' : '#6EB8A6'; ctx.stroke();
+    
+    ctx.fillStyle = (idx === 0) ? '#C97373' : '#6EB8A6';
+    ctx.font = '700 16px "JetBrains Mono"';
+    ctx.textAlign = 'center';
+    ctx.fillText(h, cx, y + 8);
+  });
+
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 18px "JetBrains Mono"';
+  ctx.fillText('PANDUAN TRANSPARAN UNTUK KLIEN AGAR TERTIB', cx, cy + 175);
+}
+
+// BEAT 6: SUMMARY
+function drawBeat6() {
+  const cx = VW / 2;
+  const pillars = [
+    { label: 'TOKEN / LEAKY', desc: 'BURST TOLERANT OR CONSTANT FLOW', icon: 'gauge', color: '#6EB8A6' },
+    { label: 'DISTRIBUTED LUA', desc: 'ATOMIC REDIS RATE CHECKING', icon: 'database', color: '#D4B78A' },
+    { label: 'HTTP 429 SHIELD', desc: 'POLITE RETRY-AFTER THROTTLING', icon: 'lock', color: '#7993A8' }
+  ];
+
+  pillars.forEach((p, idx) => {
+    const y = 460 + idx * 230;
+    rr(cx - 360, y - 90, 720, 180, 20);
+    ctx.fillStyle = '#0F1720'; ctx.fill();
+    ctx.strokeStyle = p.color; ctx.lineWidth = 2; ctx.stroke();
+
+    ICONS[p.icon](ctx, cx - 260, y, 56, p.color);
+
+    ctx.fillStyle = '#E6EDF3';
+    ctx.font = '700 26px "JetBrains Mono"';
+    ctx.textAlign = 'left';
+    ctx.fillText(p.label, cx - 180, y - 8);
+
+    ctx.fillStyle = p.color;
+    ctx.font = '600 18px "JetBrains Mono"';
+    ctx.fillText(p.desc, cx - 180, y + 28);
+  });
+}
+
+// BEAT 7: TEASER SESI 27
+function drawBeat7() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 380, cy - 260, 760, 520, 24);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.lineWidth = 2; ctx.stroke();
+
+  ICONS.warning(ctx, cx, cy - 110, 80, '#C97373');
+
+  ctx.fillStyle = '#C97373';
+  ctx.font = '800 36px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('TEMBAK SERVER SENDIRI', cx, cy + 20);
+
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 26px "Plus Jakarta Sans"';
+  ctx.fillText('SESI 27: LOAD TESTING & CHAOS ENG', cx, cy + 90);
+
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '600 18px "JetBrains Mono"';
+  ctx.fillText('K6, SOAK TEST, & CHAOS MONKEY', cx, cy + 140);
+}
+
+function draw(ts) {
+  if (playing) {
+    bt += 0.016;
+  }
+  
+  drawBackground();
+  const b = BEATS[currentBeat];
+  drawHeader(b);
+
+  switch(currentBeat) {
+    case 0: drawBeat0(); break;
+    case 1: drawBeat1(); break;
+    case 2: drawBeat2(); break;
+    case 3: drawBeat3(); break;
+    case 4: drawBeat4(); break;
+    case 5: drawBeat5(); break;
+    case 6: drawBeat6(); break;
+    case 7: drawBeat7(); break;
+  }
+
+  const metricColor = (currentBeat === 0 || currentBeat === 1) ? '#C97373' : '#6EB8A6';
+  drawMetricCard(b, metricColor);
+
+  requestAnimationFrame(draw);
+}
+
+// Window exports for automation / testing
+window.__BEATS = BEATS;
+window.__setBeat = (n) => { currentBeat = Math.max(0, Math.min(BEATS.length - 1, n)); };
+window.__getBeat = () => currentBeat;
+window.__setPlaying = (p) => { playing = p; };
+window.__step = (dt) => { bt += dt; };
+
+// Keyboard controls
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') {
+    currentBeat = (currentBeat + 1) % BEATS.length;
+  } else if (e.key === 'ArrowLeft') {
+    currentBeat = (currentBeat - 1 + BEATS.length) % BEATS.length;
+  }
+});
+
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

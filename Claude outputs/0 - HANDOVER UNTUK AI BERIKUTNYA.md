@@ -203,7 +203,16 @@ Bug nyata yang pernah lolos sampai hampir terkirim: variabel yang dipakai di lua
 | **Sesi 25** | `SESI 25 - Menampung Beban Tanpa Menunggu.md`<br>`SESI 25 - BEAT SHEET (narasi + grafis).md`<br>`SESI 25 - SHORT 9-16 (Menampung Beban Tanpa Menunggu).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
 | **Sesi 26** | `SESI 26 - Membatasi Arus.md`<br>`SESI 26 - BEAT SHEET (narasi + grafis).md`<br>`SESI 26 - SHORT 9-16 (Membatasi Arus).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
 | **Sesi 27** | `SESI 27 - Menembak Server Sendiri.md`<br>`SESI 27 - BEAT SHEET (narasi + grafis).md`<br>`SESI 27 - SHORT 9-16 (Menembak Server Sendiri).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
-| **Sesi Lain** | Sesi 28 | Menunggu giliran produksi. |
+| **Sesi 28** | `SESI 28 - Tiga Pilar Observability.md`<br>`SESI 28 - BEAT SHEET (narasi + grafis).md`<br>`SESI 28 - SHORT 9-16 (Tiga Pilar Observability).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
+
+---
+
+## 5. Ringkasan Akhir Kurikulum
+Seluruh 28 Sesi kurikulum **SYSTEM UNDER PRESSURE** telah berhasil diselesaikan secara utuh 100%:
+- **Level 0 (Sesi 01–06):** Anatomi Mesin Tunggal & Batas Fisik Hardware.
+- **Level 1 (Sesi 07–13):** Menggandakan Mesin (Horizontal Scaling, L4/L7 LB, Stateless, HA).
+- **Level 2 (Sesi 14–21):** Menangkal Banjir (Multi-DC, K8s, PgBouncer, Read Replica, Redis, Sharding, CQRS).
+- **Level 3 (Sesi 22–28):** Menyelamatkan Nyawa (Fan-Out, Circuit Breaker, Retry Jitter, Async Queue, Rate Limiter, Load/Chaos Test, Observability).
 
 ---
 

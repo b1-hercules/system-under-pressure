@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SESI 25 — SHORT 9:16 (Menampung Beban Tanpa Menunggu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #000;
+    color: #E6EDF3;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    max-width: 56.25vh;
+    max-height: 177.78vw;
+    aspect-ratio: 9 / 16;
+    background: #090D12;
+    box-shadow: 0 0 40px rgba(0,0,0,0.8);
+    overflow: hidden;
+  }
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .hint {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: #7993A8;
+    opacity: 0.6;
+    pointer-events: none;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div class="hint">SPACE / ARROWS TO NAVIGATE BEATS</div>
+</div>
+
+<script>
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const VW = 1080;
+const VH = 1920;
+
+let currentBeat = 0;
+let bt = 0;
+let playing = true;
+
+const BEATS = [
+  { id: 0, title: "PISAHKAN PROSES ASYNC", metric: "20 ms", unit: "HOT PATH", sub: "IMMEDIATE 202 ACCEPTED" },
+  { id: 1, title: "KAFKA VS RABBITMQ", metric: "LOG vs QUEUE", unit: "BROKER PATTERN", sub: "STREAM REPLAY VS TASK POP" },
+  { id: 2, title: "CONSUMER LAG ALERT", metric: "40,000 LAG", unit: "UNPROCESSED BACKLOG", sub: "INGRESS > WORKER SPEED" },
+  { id: 3, title: "SIGNAL BACKPRESSURE", metric: "FLOW CTRL", unit: "UPSTREAM THROTTLE", sub: "RESISTANCE REM PENGIRIM" },
+  { id: 4, title: "DEAD LETTER QUEUE", metric: "DLQ ISOLATION", unit: "POISON PILL SAFE", sub: "3x RETRY -> QUARANTINE" },
+  { id: 5, title: "ATURAN MAIN ASYNC", metric: "IDEMPOTENT", unit: "EVENT SAFETY", sub: "AT-LEAST-ONCE PROCESSING" },
+  { id: 6, title: "ASYNC BUFFERED", metric: "100%", unit: "SHOCK ABSORBER READY", sub: "DECOUPLED DISTRIBUTED WORKERS" },
+  { id: 7, title: "SESI 26 RATE LIMIT", metric: "NEXT", unit: "MEMBATASI ARUS", sub: "RATE LIMITING & TOKEN BUCKET" }
+];
+
+// ICON SUITE
+const ICONS = {
+  queue: (ctx, x, y, s = 48, c = '#7993A8') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 2.5;
+    ctx.fillStyle = c + '22';
+    for (let i = -1.5; i <= 1.5; i++) {
+      ctx.beginPath();
+      ctx.roundRect(i * s * 0.24 - s*0.1, -s*0.3, s*0.2, s*0.6, 3);
+      ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+  },
+  server: (ctx, x, y, s = 48, c = '#6EB8A6') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    const h = s * 0.26;
+    for (let i = -1; i <= 1; i++) {
+      const py = i * (h + 4);
+      ctx.beginPath();
+      ctx.roundRect(-s*0.45, py - h/2, s*0.9, h, 4);
+      ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(s*0.3, py, 2.5, 0, Math.PI*2);
+      ctx.fillStyle = c; ctx.fill();
+    }
+    ctx.restore();
+  },
+  database: (ctx, x, y, s = 48, c = '#6EB8A6') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    const rx = s * 0.45, ry = s * 0.15, h = s * 0.6;
+    ctx.beginPath();
+    ctx.ellipse(0, -h/2 + ry, rx, ry, 0, 0, Math.PI*2);
+    ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-rx, -h/2 + ry);
+    ctx.lineTo(-rx, h/2 - ry);
+    ctx.ellipse(0, h/2 - ry, rx, ry, 0, Math.PI, 0, true);
+    ctx.lineTo(rx, -h/2 + ry);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI);
+    ctx.stroke();
+    ctx.restore();
+  },
+  warning: (ctx, x, y, s = 48, c = '#C97373') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    ctx.beginPath();
+    ctx.moveTo(0, -s*0.45);
+    ctx.lineTo(s*0.45, s*0.4);
+    ctx.lineTo(-s*0.45, s*0.4);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = c;
+    ctx.fillRect(-2, -s*0.15, 4, s*0.25);
+    ctx.beginPath();
+    ctx.arc(0, s*0.25, 2.5, 0, Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+  },
+  gauge: (ctx, x, y, s = 48, c = '#D4B78A') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    ctx.beginPath();
+    ctx.arc(0, 0, s*0.45, Math.PI*0.8, Math.PI*2.2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(s*0.25*Math.cos(-Math.PI*0.3), s*0.25*Math.sin(-Math.PI*0.3));
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, 4, 0, Math.PI*2);
+    ctx.fillStyle = c; ctx.fill();
+    ctx.restore();
+  },
+  lock: (ctx, x, y, s = 48, c = '#6EB8A6') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    ctx.beginPath();
+    ctx.roundRect(-s*0.35, -s*0.1, s*0.7, s*0.5, 4);
+    ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, -s*0.1, s*0.22, Math.PI, 0);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, s*0.12, 3, 0, Math.PI*2);
+    ctx.fillStyle = c; ctx.fill();
+    ctx.restore();
+  }
+};
+
+function rr(x, y, w, h, r = 12) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+function drawBackground() {
+  ctx.fillStyle = '#090D12';
+  ctx.fillRect(0, 0, VW, VH);
+
+  // Subtle grid
+  ctx.strokeStyle = 'rgba(121, 147, 168, 0.05)';
+  ctx.lineWidth = 1;
+  for (let x = 60; x < VW; x += 60) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, VH); ctx.stroke();
+  }
+  for (let y = 60; y < VH; y += 60) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(VW, y); ctx.stroke();
+  }
+}
+
+function drawHeader(b) {
+  // Top tag
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '700 24px "JetBrains Mono"';
+  ctx.textAlign = 'left';
+  ctx.fillText(`SESI 25 / BEAT ${b.id + 1}`, 80, 140);
+
+  // Status dot
+  ctx.beginPath();
+  ctx.arc(VW - 100, 132, 8, 0, Math.PI*2);
+  ctx.fillStyle = (b.id === 2 || b.id === 4) ? '#C97373' : '#6EB8A6';
+  ctx.fill();
+
+  // Headline
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '800 56px "Plus Jakarta Sans"';
+  ctx.fillText(b.title, 80, 210);
+}
+
+function drawMetricCard(b, color = '#6EB8A6') {
+  const cardY = 1260;
+  const cardH = 220;
+  
+  rr(80, cardY, VW - 160, cardH, 20);
+  ctx.fillStyle = '#0F1720';
+  ctx.fill();
+  ctx.strokeStyle = color + '44';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Giant Metric Number
+  ctx.fillStyle = color;
+  ctx.font = '800 96px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText(b.metric, VW / 2, cardY + 110);
+
+  // Subtitle / Label
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '700 24px "JetBrains Mono"';
+  ctx.fillText(`${b.unit} · ${b.sub}`, VW / 2, cardY + 170);
+}
+
+// BEAT 0: PISAHKAN PROSES ASYNC
+function drawBeat0() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 360, cy - 240, 720, 480, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.lineWidth = 2; ctx.stroke();
+
+  // Sync Hot Path (Top)
+  rr(cx - 280, cy - 180, 560, 90, 14);
+  ctx.fillStyle = '#1B2430'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.stroke();
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '800 20px "JetBrains Mono"';
+  ctx.textAlign = 'left';
+  ctx.fillText('HOT PATH (SYNC 20ms)', cx - 250, cy - 140);
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '600 14px "JetBrains Mono"';
+  ctx.fillText('VERIFIKASI & RETURN 202 ACCEPTED', cx - 250, cy - 110);
+
+  // Arrow down
+  ctx.strokeStyle = '#6EB8A6';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - 90); ctx.lineTo(cx, cy - 20);
+  ctx.stroke();
+
+  // Async Background Queue (Bottom)
+  rr(cx - 280, cy - 20, 560, 120, 14);
+  ctx.fillStyle = '#1B2430'; ctx.fill();
+  ctx.strokeStyle = '#D4B78A'; ctx.stroke();
+  ICONS.queue(ctx, cx - 200, cy + 40, 48, '#D4B78A');
+  ctx.fillStyle = '#D4B78A';
+  ctx.font = '800 20px "JetBrains Mono"';
+  ctx.textAlign = 'left';
+  ctx.fillText('ASYNC MESSAGE BROKER', cx - 130, cy + 25);
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '600 14px "JetBrains Mono"';
+  ctx.fillText('PDF INVOICE, EMAIL, REWARD POINTS', cx - 130, cy + 55);
+
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 18px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('PENGGUNA TIDAK PERNAH MENUNGGU PEKERJAAN BERAT', cx, cy + 180);
+}
+
+// BEAT 1: KAFKA VS RABBITMQ
+function drawBeat1() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 360, cy - 240, 720, 480, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.lineWidth = 2; ctx.stroke();
+
+  // RabbitMQ (Left)
+  const rX = cx - 180;
+  rr(rX - 120, cy - 110, 240, 220, 16);
+  ctx.fillStyle = '#1B2430'; ctx.fill();
+  ctx.strokeStyle = '#D4B78A'; ctx.stroke();
+  ICONS.queue(ctx, rX, cy - 30, 48, '#D4B78A');
+  ctx.fillStyle = '#D4B78A';
+  ctx.font = '800 20px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('RABBITMQ', rX, cy + 35);
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '600 13px "JetBrains Mono"';
+  ctx.fillText('TASK QUEUE (POP/ACK)', rX, cy + 60);
+
+  // Kafka (Right)
+  const kX = cx + 180;
+  rr(kX - 120, cy - 110, 240, 220, 16);
+  ctx.fillStyle = '#1B2430'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.stroke();
+  ICONS.database(ctx, kX, cy - 30, 48, '#6EB8A6');
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '800 20px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('APACHE KAFKA', kX, cy + 35);
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '600 13px "JetBrains Mono"';
+  ctx.fillText('COMMIT LOG (REPLAY)', kX, cy + 60);
+
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 18px "JetBrains Mono"';
+  ctx.fillText('RABBITMQ UNTUK TUGAS · KAFKA UNTUK STREAM LOG', cx, cy + 180);
+}
+
+// BEAT 2: CONSUMER LAG ALERT
+function drawBeat2() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 360, cy - 240, 720, 480, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#C97373'; ctx.lineWidth = 2; ctx.stroke();
+
+  ICONS.warning(ctx, cx, cy - 120, 72, '#C97373');
+
+  ctx.fillStyle = '#C97373';
+  ctx.font = '800 32px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('CONSUMER LAG: 40.000', cx, cy - 40);
+
+  rr(cx - 280, cy + 20, 560, 80, 16);
+  ctx.fillStyle = '#C9737322'; ctx.fill();
+  ctx.strokeStyle = '#C97373'; ctx.stroke();
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 18px "JetBrains Mono"';
+  ctx.fillText('PRODUCER 5.000/s >> CONSUMER 1.000/s', cx, cy + 68);
+
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '600 16px "JetBrains Mono"';
+  ctx.fillText('METRIK PALING JUJUR TENTANG KESEHATAN WORKER', cx, cy + 160);
+}
+
+// BEAT 3: SIGNAL BACKPRESSURE
+function drawBeat3() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 360, cy - 240, 720, 480, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#D4B78A'; ctx.lineWidth = 2; ctx.stroke();
+
+  ICONS.gauge(ctx, cx, cy - 120, 72, '#D4B78A');
+
+  ctx.fillStyle = '#D4B78A';
+  ctx.font = '800 32px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('BACKPRESSURE SIGNAL', cx, cy - 40);
+
+  rr(cx - 280, cy + 20, 560, 80, 16);
+  ctx.fillStyle = '#D4B78A22'; ctx.fill();
+  ctx.strokeStyle = '#D4B78A'; ctx.stroke();
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 18px "JetBrains Mono"';
+  ctx.fillText('SINYAL REM KE PRODUCER HULU', cx, cy + 68);
+
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '600 16px "JetBrains Mono"';
+  ctx.fillText('MENGATUR LAJU ALIRAN DATA AGAR TIDAK BANJIR', cx, cy + 160);
+}
+
+// BEAT 4: DEAD LETTER QUEUE (Poison Pill)
+function drawBeat4() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 360, cy - 240, 720, 480, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#C97373'; ctx.lineWidth = 2; ctx.stroke();
+
+  // Main Queue (Left)
+  const mX = cx - 180;
+  rr(mX - 120, cy - 90, 240, 180, 14);
+  ctx.fillStyle = '#1B2430'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.stroke();
+  ICONS.queue(ctx, mX, cy - 20, 48, '#6EB8A6');
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '800 18px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('MAIN QUEUE', mX, cy + 40);
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '600 13px "JetBrains Mono"';
+  ctx.fillText('RUNNING OK', mX, cy + 65);
+
+  // DLQ Quarantine (Right)
+  const dX = cx + 180;
+  rr(dX - 120, cy - 90, 240, 180, 14);
+  ctx.fillStyle = '#1B2430'; ctx.fill();
+  ctx.strokeStyle = '#C97373'; ctx.stroke();
+  ICONS.warning(ctx, dX, cy - 20, 48, '#C97373');
+  ctx.fillStyle = '#C97373';
+  ctx.font = '800 18px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('DEAD LETTER QUEUE', dX, cy + 40);
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '600 13px "JetBrains Mono"';
+  ctx.fillText('POISON PILL ISOLATED', dX, cy + 65);
+
+  // Quarantine arrow
+  ctx.strokeStyle = '#C97373';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(mX + 120, cy); ctx.lineTo(dX - 120, cy);
+  ctx.stroke();
+
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 18px "JetBrains Mono"';
+  ctx.fillText('PESAN RUSAK DIISOLASI AGAR WORKER TIDAK CRASH', cx, cy + 180);
+}
+
+// BEAT 5: ATURAN MAIN ASYNC
+function drawBeat5() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 360, cy - 240, 720, 480, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.lineWidth = 2; ctx.stroke();
+
+  const rules = [
+    '✓ CONSUMER HARUS IDEMPOTENT (AT-LEAST-ONCE)',
+    '✓ REAL-TIME ALERT PADA METRIK CONSUMER LAG',
+    '✓ DLQ MONITORING UNTUK BUG FIXING MANUAL'
+  ];
+
+  rules.forEach((r, idx) => {
+    const y = cy - 80 + idx * 75;
+    ctx.fillStyle = '#6EB8A6';
+    ctx.font = '700 18px "JetBrains Mono"';
+    ctx.textAlign = 'center';
+    ctx.fillText(r, cx, y);
+  });
+
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 18px "JetBrains Mono"';
+  ctx.fillText('STANDAR EMAS PEMROSESAN EVENT TERDISTRIBUSI', cx, cy + 175);
+}
+
+// BEAT 6: SUMMARY
+function drawBeat6() {
+  const cx = VW / 2;
+  const pillars = [
+    { label: 'ASYNC DECOUPLING', desc: 'SHIELD HOT PATH FROM HEAVY JOBS', icon: 'queue', color: '#6EB8A6' },
+    { label: 'LAG OBSERVABILITY', desc: 'MONITOR UNPROCESSED EVENT QUEUE', icon: 'gauge', color: '#D4B78A' },
+    { label: 'POISON PILL DLQ', desc: 'ISOLATE REPEAT CRASHING PAYLOADS', icon: 'lock', color: '#7993A8' }
+  ];
+
+  pillars.forEach((p, idx) => {
+    const y = 460 + idx * 230;
+    rr(cx - 360, y - 90, 720, 180, 20);
+    ctx.fillStyle = '#0F1720'; ctx.fill();
+    ctx.strokeStyle = p.color; ctx.lineWidth = 2; ctx.stroke();
+
+    ICONS[p.icon](ctx, cx - 260, y, 56, p.color);
+
+    ctx.fillStyle = '#E6EDF3';
+    ctx.font = '700 26px "JetBrains Mono"';
+    ctx.textAlign = 'left';
+    ctx.fillText(p.label, cx - 180, y - 8);
+
+    ctx.fillStyle = p.color;
+    ctx.font = '600 18px "JetBrains Mono"';
+    ctx.fillText(p.desc, cx - 180, y + 28);
+  });
+}
+
+// BEAT 7: TEASER SESI 26
+function drawBeat7() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 380, cy - 260, 760, 520, 24);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.lineWidth = 2; ctx.stroke();
+
+  ICONS.lock(ctx, cx, cy - 110, 80, '#6EB8A6');
+
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '800 36px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('MEMBATASI ARUS PINTU', cx, cy + 20);
+
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 26px "Plus Jakarta Sans"';
+  ctx.fillText('SESI 26: RATE LIMITING & TOKEN BUCKET', cx, cy + 90);
+
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '600 18px "JetBrains Mono"';
+  ctx.fillText('LEAKY BUCKET & REDIS DISTRIBUTED LIMITER', cx, cy + 140);
+}
+
+function draw(ts) {
+  if (playing) {
+    bt += 0.016;
+  }
+  
+  drawBackground();
+  const b = BEATS[currentBeat];
+  drawHeader(b);
+
+  switch(currentBeat) {
+    case 0: drawBeat0(); break;
+    case 1: drawBeat1(); break;
+    case 2: drawBeat2(); break;
+    case 3: drawBeat3(); break;
+    case 4: drawBeat4(); break;
+    case 5: drawBeat5(); break;
+    case 6: drawBeat6(); break;
+    case 7: drawBeat7(); break;
+  }
+
+  const metricColor = (currentBeat === 2 || currentBeat === 4) ? '#C97373' : (currentBeat === 3 ? '#D4B78A' : '#6EB8A6');
+  drawMetricCard(b, metricColor);
+
+  requestAnimationFrame(draw);
+}
+
+// Window exports for automation / testing
+window.__BEATS = BEATS;
+window.__setBeat = (n) => { currentBeat = Math.max(0, Math.min(BEATS.length - 1, n)); };
+window.__getBeat = () => currentBeat;
+window.__setPlaying = (p) => { playing = p; };
+window.__step = (dt) => { bt += dt; };
+
+// Keyboard controls
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') {
+    currentBeat = (currentBeat + 1) % BEATS.length;
+  } else if (e.key === 'ArrowLeft') {
+    currentBeat = (currentBeat - 1 + BEATS.length) % BEATS.length;
+  }
+});
+
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

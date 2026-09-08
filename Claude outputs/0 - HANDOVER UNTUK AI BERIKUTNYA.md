@@ -200,7 +200,8 @@ Bug nyata yang pernah lolos sampai hampir terkirim: variabel yang dipakai di lua
 | **Sesi 22** | `SESI 22 - Ketika Layanan Dipecah.md`<br>`SESI 22 - BEAT SHEET (narasi + grafis).md`<br>`SESI 22 - SHORT 9-16 (Ketika Layanan Dipecah).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
 | **Sesi 23** | `SESI 23 - Efek Domino Cascading Failure.md`<br>`SESI 23 - BEAT SHEET (narasi + grafis).md`<br>`SESI 23 - SHORT 9-16 (Efek Domino Cascading Failure).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
 | **Sesi 24** | `SESI 24 - Ketika Semua Mencoba Lagi.md`<br>`SESI 24 - BEAT SHEET (narasi + grafis).md`<br>`SESI 24 - SHORT 9-16 (Ketika Semua Mencoba Lagi).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
-| **Sesi Lain** | Sesi 25–28 | Menunggu giliran produksi. |
+| **Sesi 25** | `SESI 25 - Menampung Beban Tanpa Menunggu.md`<br>`SESI 25 - BEAT SHEET (narasi + grafis).md`<br>`SESI 25 - SHORT 9-16 (Menampung Beban Tanpa Menunggu).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
+| **Sesi Lain** | Sesi 26–28 | Menunggu giliran produksi. |
 
 ---
 

@@ -192,7 +192,8 @@ Bug nyata yang pernah lolos sampai hampir terkirim: variabel yang dipakai di lua
 | **Sesi 14** | `SESI 14 - Ketika Satu Gedung Tidak Cukup.md`<br>`SESI 14 - BEAT SHEET (narasi + grafis).md`<br>`SESI 14 - SHORT 9-16 (Ketika Satu Gedung Tidak Cukup).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
 | **Sesi 15** | `SESI 15 - Robot yang Menjaga Pod Tetap Hidup.md`<br>`SESI 15 - BEAT SHEET (narasi + grafis).md`<br>`SESI 15 - SHORT 9-16 (Robot yang Menjaga Pod).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
 | **Sesi 16** | `SESI 16 - Pods Naik Database Tumbang.md`<br>`SESI 16 - BEAT SHEET (narasi + grafis).md`<br>`SESI 16 - SHORT 9-16 (Pods Naik DB Tumbang).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
-| **Sesi Lain** | Sesi 17–28 | Menunggu giliran produksi. |
+| **Sesi 17** | `SESI 17 - Penjaga Pintu Database.md`<br>`SESI 17 - BEAT SHEET (narasi + grafis).md`<br>`SESI 17 - SHORT 9-16 (Penjaga Pintu Database).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
+| **Sesi Lain** | Sesi 18–28 | Menunggu giliran produksi. |
 
 ---
 

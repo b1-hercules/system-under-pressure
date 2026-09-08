@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SESI 18 — SHORT 9:16 (Membaca Jauh Lebih Sering daripada Menulis)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #000;
+    color: #E6EDF3;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    max-width: 56.25vh;
+    max-height: 177.78vw;
+    aspect-ratio: 9 / 16;
+    background: #090D12;
+    box-shadow: 0 0 40px rgba(0,0,0,0.8);
+    overflow: hidden;
+  }
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .hint {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: #7993A8;
+    opacity: 0.6;
+    pointer-events: none;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div class="hint">SPACE / ARROWS TO NAVIGATE BEATS</div>
+</div>
+
+<script>
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const VW = 1080;
+const VH = 1920;
+
+let currentBeat = 0;
+let bt = 0;
+let playing = true;
+
+const BEATS = [
+  { id: 0, title: "95% QUERY HANYA BACA", metric: "95%", unit: "READ TRAFFIC", sub: "READ-HEAVY WORKLOAD" },
+  { id: 1, title: "PISAHKAN BACA & TULIS", metric: "1 : 3", unit: "PRIMARY TO REPLICAS", sub: "STREAMING REPLICATION" },
+  { id: 2, title: "REPLICATION LAG", metric: "2.4s", unit: "ASYNC DELAY", sub: "LAG UNDER HEAVY WRITE" },
+  { id: 3, title: "READ YOUR OWN WRITE", metric: "STALE", unit: "DATA DISCREPANCY", sub: "EVENTUAL CONSISTENCY" },
+  { id: 4, title: "STICKY PRIMARY", metric: "5s", unit: "PINNING DURATION", sub: "CAUSAL CONSISTENCY" },
+  { id: 5, title: "SYNC REPLICA TRAP", metric: "BLOCK", unit: "PRIMARY BLOCKED", sub: "LATENCY DEGRADATION" },
+  { id: 6, title: "READ REPLICA READY", metric: "10x", unit: "READ CAPACITY", sub: "THROUGHPUT MULTIPLIED" },
+  { id: 7, title: "SESI 19 REDIS CACHE", metric: "NEXT", unit: "CACHE OFFLOAD", sub: "MENUNDA QUERY KE DB" }
+];
+
+// ICON SUITE
+const ICONS = {
+  database: (ctx, x, y, s = 48, c = '#6EB8A6') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    const rx = s * 0.45, ry = s * 0.15, h = s * 0.6;
+    ctx.beginPath();
+    ctx.ellipse(0, -h/2 + ry, rx, ry, 0, 0, Math.PI*2);
+    ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-rx, -h/2 + ry);
+    ctx.lineTo(-rx, h/2 - ry);
+    ctx.ellipse(0, h/2 - ry, rx, ry, 0, Math.PI, 0, true);
+    ctx.lineTo(rx, -h/2 + ry);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI);
+    ctx.stroke();
+    ctx.restore();
+  },
+  server: (ctx, x, y, s = 48, c = '#6EB8A6') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    const h = s * 0.26;
+    for (let i = -1; i <= 1; i++) {
+      const py = i * (h + 4);
+      ctx.beginPath();
+      ctx.roundRect(-s*0.45, py - h/2, s*0.9, h, 4);
+      ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(s*0.3, py, 2.5, 0, Math.PI*2);
+      ctx.fillStyle = c; ctx.fill();
+    }
+    ctx.restore();
+  },
+  gauge: (ctx, x, y, s = 48, c = '#D4B78A') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    ctx.beginPath();
+    ctx.arc(0, 0, s*0.45, Math.PI*0.8, Math.PI*2.2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(s*0.25*Math.cos(-Math.PI*0.3), s*0.25*Math.sin(-Math.PI*0.3));
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, 4, 0, Math.PI*2);
+    ctx.fillStyle = c; ctx.fill();
+    ctx.restore();
+  },
+  warning: (ctx, x, y, s = 48, c = '#C97373') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    ctx.beginPath();
+    ctx.moveTo(0, -s*0.45);
+    ctx.lineTo(s*0.45, s*0.4);
+    ctx.lineTo(-s*0.45, s*0.4);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = c;
+    ctx.fillRect(-2, -s*0.15, 4, s*0.25);
+    ctx.beginPath();
+    ctx.arc(0, s*0.25, 2.5, 0, Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+  },
+  lock: (ctx, x, y, s = 48, c = '#6EB8A6') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    ctx.beginPath();
+    ctx.roundRect(-s*0.35, -s*0.1, s*0.7, s*0.5, 4);
+    ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, -s*0.1, s*0.22, Math.PI, 0);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, s*0.12, 3, 0, Math.PI*2);
+    ctx.fillStyle = c; ctx.fill();
+    ctx.restore();
+  },
+  phone: (ctx, x, y, s = 48, c = '#6EB8A6') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    ctx.beginPath();
+    ctx.roundRect(-s*0.3, -s*0.5, s*0.6, s, 6);
+    ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, s*0.35, 3, 0, Math.PI*2);
+    ctx.fillStyle = c; ctx.fill();
+    ctx.restore();
+  }
+};
+
+function rr(x, y, w, h, r = 12) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+function drawBackground() {
+  ctx.fillStyle = '#090D12';
+  ctx.fillRect(0, 0, VW, VH);
+
+  // Subtle grid
+  ctx.strokeStyle = 'rgba(121, 147, 168, 0.05)';
+  ctx.lineWidth = 1;
+  for (let x = 60; x < VW; x += 60) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, VH); ctx.stroke();
+  }
+  for (let y = 60; y < VH; y += 60) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(VW, y); ctx.stroke();
+  }
+}
+
+function drawHeader(b) {
+  // Top tag
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '700 24px "JetBrains Mono"';
+  ctx.textAlign = 'left';
+  ctx.fillText(`SESI 18 / BEAT ${b.id + 1}`, 80, 140);
+
+  // Status dot
+  ctx.beginPath();
+  ctx.arc(VW - 100, 132, 8, 0, Math.PI*2);
+  ctx.fillStyle = '#6EB8A6';
+  ctx.fill();
+
+  // Headline
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '800 56px "Plus Jakarta Sans"';
+  ctx.fillText(b.title, 80, 210);
+}
+
+function drawMetricCard(b, color = '#6EB8A6') {
+  const cardY = 1260;
+  const cardH = 220;
+  
+  rr(80, cardY, VW - 160, cardH, 20);
+  ctx.fillStyle = '#0F1720';
+  ctx.fill();
+  ctx.strokeStyle = color + '44';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Giant Metric Number
+  ctx.fillStyle = color;
+  ctx.font = '800 96px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText(b.metric, VW / 2, cardY + 110);
+
+  // Subtitle / Label
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '700 24px "JetBrains Mono"';
+  ctx.fillText(`${b.unit} · ${b.sub}`, VW / 2, cardY + 170);
+}
+
+// BEAT 0: 95% QUERY HANYA BACA
+function drawBeat0() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 360, cy - 240, 720, 480, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.lineWidth = 2; ctx.stroke();
+
+  // Bar Distribution
+  const barW = 560, barH = 70;
+  rr(cx - barW/2, cy - 80, barW, barH, 12);
+  ctx.fillStyle = '#1B2430'; ctx.fill();
+
+  // Read bar (95%)
+  const readW = barW * 0.95;
+  rr(cx - barW/2, cy - 80, readW, barH, 12);
+  ctx.fillStyle = '#6EB8A6'; ctx.fill();
+
+  // Write bar (5%)
+  rr(cx - barW/2 + readW, cy - 80, barW - readW, barH, 12);
+  ctx.fillStyle = '#D4B78A'; ctx.fill();
+
+  // Labels below
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '700 20px "JetBrains Mono"';
+  ctx.textAlign = 'left';
+  ctx.fillText('95% SELECT (BACA / KATALOG / PROFIL)', cx - barW/2, cy + 30);
+
+  ctx.fillStyle = '#D4B78A';
+  ctx.textAlign = 'right';
+  ctx.fillText('5% WRITE', cx + barW/2, cy + 30);
+
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 22px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('MEMBEBANI 1 SERVER ADALAH KESALAHAN BESAR', cx, cy + 140);
+}
+
+// BEAT 1: PISAHKAN BACA & TULIS (Primary + Replicas)
+function drawBeat1() {
+  const cx = VW / 2;
+
+  // Primary (Top)
+  const topY = 460;
+  rr(cx - 180, topY - 70, 360, 140, 16);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#D4B78A'; ctx.lineWidth = 2; ctx.stroke();
+  ICONS.database(ctx, cx - 110, topY, 56, '#D4B78A');
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 22px "JetBrains Mono"';
+  ctx.textAlign = 'left';
+  ctx.fillText('PRIMARY DB', cx - 60, topY - 5);
+  ctx.fillStyle = '#D4B78A';
+  ctx.font = '600 16px "JetBrains Mono"';
+  ctx.fillText('WRITE ONLY (WAL LOG)', cx - 60, topY + 25);
+
+  // 3 Replicas (Bottom)
+  const botY = 860;
+  const reps = [cx - 240, cx, cx + 240];
+
+  reps.forEach((rx, idx) => {
+    rr(rx - 100, botY - 90, 200, 180, 16);
+    ctx.fillStyle = '#0F1720'; ctx.fill();
+    ctx.strokeStyle = '#6EB8A6'; ctx.stroke();
+    ICONS.database(ctx, rx, botY - 20, 48, '#6EB8A6');
+    ctx.fillStyle = '#6EB8A6';
+    ctx.font = '700 16px "JetBrains Mono"';
+    ctx.textAlign = 'center';
+    ctx.fillText(`REPLICA #${idx+1}`, rx, botY + 45);
+    ctx.fillStyle = '#7993A8';
+    ctx.font = '600 13px "JetBrains Mono"';
+    ctx.fillText('READ ONLY', rx, botY + 70);
+
+    // Streaming dash arrow
+    ctx.strokeStyle = '#D4B78A';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 6]);
+    ctx.beginPath();
+    ctx.moveTo(cx, topY + 70); ctx.lineTo(rx, botY - 90);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  });
+}
+
+// BEAT 2: REPLICATION LAG
+function drawBeat2() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 360, cy - 240, 720, 480, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#D4B78A'; ctx.lineWidth = 2; ctx.stroke();
+
+  // Primary Box
+  const pX = cx - 200;
+  rr(pX - 120, cy - 100, 240, 200, 16);
+  ctx.fillStyle = '#1B2430'; ctx.fill();
+  ctx.strokeStyle = '#D4B78A'; ctx.stroke();
+  ICONS.database(ctx, pX, cy - 20, 56, '#D4B78A');
+  ctx.fillStyle = '#D4B78A';
+  ctx.font = '700 18px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('PRIMARY', pX, cy + 50);
+  ctx.font = '600 14px "JetBrains Mono"';
+  ctx.fillText('10:00:02.400', pX, cy + 75);
+
+  // Replica Box (Delayed)
+  const rX = cx + 200;
+  rr(rX - 120, cy - 100, 240, 200, 16);
+  ctx.fillStyle = '#1B2430'; ctx.fill();
+  ctx.strokeStyle = '#C97373'; ctx.stroke();
+  ICONS.database(ctx, rX, cy - 20, 56, '#C97373');
+  ctx.fillStyle = '#C97373';
+  ctx.font = '700 18px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('REPLICA', rX, cy + 50);
+  ctx.font = '600 14px "JetBrains Mono"';
+  ctx.fillText('10:00:00.000', rX, cy + 75);
+
+  // Lag badge in middle
+  rr(cx - 80, cy - 30, 160, 60, 30);
+  ctx.fillStyle = '#090D12'; ctx.fill();
+  ctx.strokeStyle = '#D4B78A'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#D4B78A';
+  ctx.font = '800 20px "JetBrains Mono"';
+  ctx.fillText('2.4s LAG', cx, cy + 8);
+
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 20px "JetBrains Mono"';
+  ctx.fillText('REPLIKASI ASINKRON MENINGGALKAN JEDA', cx, cy + 180);
+}
+
+// BEAT 3: READ YOUR OWN WRITE
+function drawBeat3() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 360, cy - 240, 720, 480, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#C97373'; ctx.lineWidth = 2; ctx.stroke();
+
+  ICONS.phone(ctx, cx, cy - 130, 64, '#6EB8A6');
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 22px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('USER UPDATE PROFIL', cx, cy - 60);
+
+  // Flow discrepancy
+  rr(cx - 280, cy - 10, 560, 110, 16);
+  ctx.fillStyle = '#1B2430'; ctx.fill();
+  ctx.strokeStyle = '#C97373'; ctx.stroke();
+
+  ctx.fillStyle = '#D4B78A';
+  ctx.font = '600 16px "JetBrains Mono"';
+  ctx.fillText('1. WRITE TO PRIMARY -> SUCCESS (OK)', cx, cy + 25);
+
+  ctx.fillStyle = '#C97373';
+  ctx.font = '700 16px "JetBrains Mono"';
+  ctx.fillText('2. READ FROM REPLICA -> STALE / DATA LAMA!', cx, cy + 65);
+
+  ICONS.warning(ctx, cx, cy + 150, 48, '#C97373');
+}
+
+// BEAT 4: STICKY PRIMARY ROUTING
+function drawBeat4() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 360, cy - 240, 720, 480, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.lineWidth = 2; ctx.stroke();
+
+  ICONS.lock(ctx, cx, cy - 130, 72, '#6EB8A6');
+
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '800 32px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('STICKY PRIMARY: 5 SECONDS', cx, cy - 40);
+
+  rr(cx - 280, cy + 20, 560, 80, 16);
+  ctx.fillStyle = '#6EB8A622'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.stroke();
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 18px "JetBrains Mono"';
+  ctx.fillText('BACA KE PRIMARY SELAMA 5 DETIK SETELAH TULIS', cx, cy + 68);
+
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '600 16px "JetBrains Mono"';
+  ctx.fillText('MEMBERI WAKTU BAGI REPLICA UNTUK MENYUSUL', cx, cy + 160);
+}
+
+// BEAT 5: SYNC REPLICA TRAP
+function drawBeat5() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 360, cy - 240, 720, 480, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#C97373'; ctx.lineWidth = 2; ctx.stroke();
+
+  ICONS.warning(ctx, cx, cy - 130, 72, '#C97373');
+
+  ctx.fillStyle = '#C97373';
+  ctx.font = '800 28px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('SYNCHRONOUS REPLICATION TRAP', cx, cy - 50);
+
+  rr(cx - 280, cy + 10, 560, 90, 12);
+  ctx.fillStyle = '#1B2430'; ctx.fill();
+  ctx.strokeStyle = '#C97373'; ctx.stroke();
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '600 18px "JetBrains Mono"';
+  ctx.fillText('1 REPLICA SLOW -> SEMUA WRITE TERKUNCI', cx, cy + 45);
+  ctx.fillStyle = '#C97373';
+  ctx.fillText('LATENCY WRITE MELOMPAT DARI 2ms KE 5000ms', cx, cy + 75);
+
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '600 16px "JetBrains Mono"';
+  ctx.fillText('JANGAN SYNC SEMUA REPLICA DEMI PERFORMA', cx, cy + 170);
+}
+
+// BEAT 6: READ REPLICA READY SUMMARY
+function drawBeat6() {
+  const cx = VW / 2;
+  const pillars = [
+    { label: 'READ/WRITE SPLIT', desc: 'OFFLOAD 95% QUERY FROM PRIMARY', icon: 'database', color: '#6EB8A6' },
+    { label: 'LAG MONITORING', desc: 'AUTO-EJECT SLOW REPLICAS', icon: 'gauge', color: '#D4B78A' },
+    { label: 'STICKY PINNING', desc: 'SOLVE READ-YOUR-OWN-WRITES', icon: 'lock', color: '#7993A8' }
+  ];
+
+  pillars.forEach((p, idx) => {
+    const y = 460 + idx * 230;
+    rr(cx - 360, y - 90, 720, 180, 20);
+    ctx.fillStyle = '#0F1720'; ctx.fill();
+    ctx.strokeStyle = p.color; ctx.lineWidth = 2; ctx.stroke();
+
+    ICONS[p.icon](ctx, cx - 260, y, 56, p.color);
+
+    ctx.fillStyle = '#E6EDF3';
+    ctx.font = '700 26px "JetBrains Mono"';
+    ctx.textAlign = 'left';
+    ctx.fillText(p.label, cx - 180, y - 8);
+
+    ctx.fillStyle = p.color;
+    ctx.font = '600 18px "JetBrains Mono"';
+    ctx.fillText(p.desc, cx - 180, y + 28);
+  });
+}
+
+// BEAT 7: TEASER SESI 19
+function drawBeat7() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 380, cy - 260, 760, 520, 24);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.lineWidth = 2; ctx.stroke();
+
+  ICONS.database(ctx, cx, cy - 110, 80, '#6EB8A6');
+
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '800 36px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('LEVEL 2: STEP 4', cx, cy + 20);
+
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 26px "Plus Jakarta Sans"';
+  ctx.fillText('SESI 19: REDIS CACHE & THUNDERING HERD', cx, cy + 90);
+
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '600 18px "JetBrains Mono"';
+  ctx.fillText('MENUNDA PERTANYAAN KE DATABASE', cx, cy + 140);
+}
+
+function draw(ts) {
+  if (playing) {
+    bt += 0.016;
+  }
+  
+  drawBackground();
+  const b = BEATS[currentBeat];
+  drawHeader(b);
+
+  switch(currentBeat) {
+    case 0: drawBeat0(); break;
+    case 1: drawBeat1(); break;
+    case 2: drawBeat2(); break;
+    case 3: drawBeat3(); break;
+    case 4: drawBeat4(); break;
+    case 5: drawBeat5(); break;
+    case 6: drawBeat6(); break;
+    case 7: drawBeat7(); break;
+  }
+
+  const metricColor = (currentBeat === 3 || currentBeat === 5) ? '#C97373' : (currentBeat === 2 ? '#D4B78A' : '#6EB8A6');
+  drawMetricCard(b, metricColor);
+
+  requestAnimationFrame(draw);
+}
+
+// Window exports for automation / testing
+window.__BEATS = BEATS;
+window.__setBeat = (n) => { currentBeat = Math.max(0, Math.min(BEATS.length - 1, n)); };
+window.__getBeat = () => currentBeat;
+window.__setPlaying = (p) => { playing = p; };
+window.__step = (dt) => { bt += dt; };
+
+// Keyboard controls
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') {
+    currentBeat = (currentBeat + 1) % BEATS.length;
+  } else if (e.key === 'ArrowLeft') {
+    currentBeat = (currentBeat - 1 + BEATS.length) % BEATS.length;
+  }
+});
+
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

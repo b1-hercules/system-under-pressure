@@ -187,8 +187,9 @@ Bug nyata yang pernah lolos sampai hampir terkirim: variabel yang dipakai di lua
 | **Sesi 09** | `SESI 09 - Kalau Ada Dua Server, Siapa yang Menentukan.md`<br>`SESI 09 - BEAT SHEET (narasi + grafis).md`<br>`SESI 09 - SHORT 9-16 (Kalau Ada Dua Server).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
 | **Sesi 10** | `SESI 10 - Layer 4 dan Layer 7.md`<br>`SESI 10 - BEAT SHEET (narasi + grafis).md`<br>`SESI 10 - SHORT 9-16 (Layer 4 dan Layer 7).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
 | **Sesi 11** | `SESI 11 - Satu Pintu untuk Semua.md`<br>`SESI 11 - BEAT SHEET (narasi + grafis).md`<br>`SESI 11 - SHORT 9-16 (Satu Pintu untuk Semua).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
+| **Sesi 12** | `SESI 12 - Stateless adalah Syarat.md`<br>`SESI 12 - BEAT SHEET (narasi + grafis).md`<br>`SESI 12 - SHORT 9-16 (Stateless adalah Syarat).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
 | **Sesi 16** | `SESI 16 - GRAFIS (Pods Naik, DB Tumbang).html` | **⚠️ Perlu dirombak total** ke visual 9:16 dark mode monitor. MD & Beat Sheet belum dibuat. |
-| **Sesi Lain** | Sesi 12–15, 17–28 | Menunggu giliran produksi. |
+| **Sesi Lain** | Sesi 13–15, 17–28 | Menunggu giliran produksi. |
 
 ---
 

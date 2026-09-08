@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SESI 12 — SHORT 9:16 (Stateless adalah Syarat)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #090D12;
+    --panel: #0F1720;
+    --panel-border: rgba(121, 147, 168, 0.2);
+    --mint: #6EB8A6;
+    --amber: #D4B78A;
+    --slate: #7993A8;
+    --rose: #C97373;
+    --text-main: #E6EDF3;
+    --text-dim: #8B949E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body {
+    background: #000;
+    color: var(--text-main);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+  #wrapper {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    max-width: calc(100vh * 9 / 16);
+    max-height: calc(100vw * 16 / 9);
+    aspect-ratio: 9 / 16;
+    background: var(--bg);
+    overflow: hidden;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+  }
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  #nav {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    right: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+    pointer-events: auto;
+  }
+  .btn {
+    background: rgba(15, 23, 32, 0.8);
+    border: 1px solid var(--panel-border);
+    color: var(--text-main);
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s;
+  }
+  .btn:hover {
+    border-color: var(--mint);
+    color: var(--mint);
+  }
+  #beat-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--slate);
+    background: rgba(15, 23, 32, 0.6);
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(121, 147, 168, 0.15);
+  }
+</style>
+</head>
+<body>
+<div id="wrapper">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="nav">
+    <button class="btn" id="prev-btn">◀ PREV</button>
+    <div id="beat-pill">BEAT 0 / 7</div>
+    <button class="btn" id="next-btn">NEXT ▶</button>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+
+const VW = 1080;
+const VH = 1920;
+
+let currentBeat = 0;
+let beatTime = 0;
+let isPlaying = true;
+
+const BEATS = [
+  { id: 0, title: 'STATEFUL JEBAKAN', sub: 'SESSION TERKUNCI DI SATU MESIN', duration: 18 },
+  { id: 1, title: 'STATELESS ARCH', sub: 'NODE IDENTIK TANPA LOCAL MEMORY', duration: 20 },
+  { id: 2, title: 'REDIS STORE', sub: 'SHARED SESSION SPEED SUB-MS', duration: 20 },
+  { id: 3, title: 'ZERO DOWNTIME', sub: 'ROLLING UPDATE TANPA PUTUS SESI', duration: 20 },
+  { id: 4, title: 'RACE CONDITION', sub: 'DOUBLE PAYMENT CONCURRENCY', duration: 20 },
+  { id: 5, title: 'DISTRIBUTED LOCK', sub: 'REDIS SETNX MUTEX PENGUNCI', duration: 22 },
+  { id: 6, title: 'STATEFUL VS STATELESS', sub: 'STANDAR CLOUD NATIVE DISTRIBUTED', duration: 20 },
+  { id: 7, title: 'SESI BERIKUTNYA', sub: 'LEVEL 1 — SESI 13 (ORKESTRASI K8S)', duration: 10 }
+];
+
+window.__BEATS = BEATS.length;
+window.__setBeat = function(n) {
+  if (n >= 0 && n < BEATS.length) {
+    currentBeat = n;
+    beatTime = 0;
+    updateNav();
+  }
+};
+window.__setPlaying = function(p) { isPlaying = p; };
+window.__setBt = function(t) { beatTime = t; };
+window.__step = function(dt) { step(dt); };
+
+// Native Vector Path2D Icons
+const ICONS = {
+  server: (ctx, x, y, size = 48, color = '#6EB8A6') => {
+    ctx.save();
+    ctx.translate(x - size/2, y - size/2);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    const s = size / 48;
+    ctx.scale(s, s);
+    ctx.strokeRect(6, 6, 36, 14);
+    ctx.beginPath();
+    ctx.arc(12, 13, 2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeRect(26, 11, 12, 4);
+    
+    ctx.strokeRect(6, 26, 36, 14);
+    ctx.beginPath();
+    ctx.arc(12, 33, 2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeRect(26, 31, 12, 4);
+    ctx.restore();
+  },
+  globe: (ctx, x, y, size = 48, color = '#7993A8') => {
+    ctx.save();
+    ctx.translate(x - size/2, y - size/2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+    const s = size / 48;
+    ctx.scale(s, s);
+    ctx.beginPath();
+    ctx.arc(24, 24, 18, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(24, 24, 8, 18, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(6, 24); ctx.lineTo(42, 24);
+    ctx.stroke();
+    ctx.restore();
+  },
+  database: (ctx, x, y, size = 48, color = '#D4B78A') => {
+    ctx.save();
+    ctx.translate(x - size/2, y - size/2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+    const s = size / 48;
+    ctx.scale(s, s);
+    ctx.beginPath();
+    ctx.ellipse(24, 10, 16, 6, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(8, 10); ctx.lineTo(8, 36);
+    ctx.ellipse(24, 36, 16, 6, 0, 0, Math.PI);
+    ctx.lineTo(40, 10);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(8, 23);
+    ctx.ellipse(24, 23, 16, 6, 0, 0, Math.PI);
+    ctx.stroke();
+    ctx.restore();
+  },
+  gauge: (ctx, x, y, size = 48, color = '#D4B78A') => {
+    ctx.save();
+    ctx.translate(x - size/2, y - size/2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+    const s = size / 48;
+    ctx.scale(s, s);
+    ctx.beginPath();
+    ctx.arc(24, 26, 16, Math.PI * 0.8, Math.PI * 2.2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(24, 26);
+    ctx.lineTo(34, 16);
+    ctx.stroke();
+    ctx.restore();
+  },
+  warning: (ctx, x, y, size = 48, color = '#C97373') => {
+    ctx.save();
+    ctx.translate(x - size/2, y - size/2);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 3;
+    const s = size / 48;
+    ctx.scale(s, s);
+    ctx.beginPath();
+    ctx.moveTo(24, 6);
+    ctx.lineTo(42, 38);
+    ctx.lineTo(6, 38);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.fillRect(22, 18, 4, 10);
+    ctx.fillRect(22, 31, 4, 4);
+    ctx.restore();
+  },
+  queue: (ctx, x, y, size = 48, color = '#7993A8') => {
+    ctx.save();
+    ctx.translate(x - size/2, y - size/2);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 2.5;
+    const s = size / 48;
+    ctx.scale(s, s);
+    for (let i = 0; i < 4; i++) {
+      ctx.strokeRect(8 + i * 8, 14, 6, 20);
+    }
+    ctx.restore();
+  },
+  lock: (ctx, x, y, size = 48, color = '#6EB8A6') => {
+    ctx.save();
+    ctx.translate(x - size/2, y - size/2);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 3;
+    const s = size / 48;
+    ctx.scale(s, s);
+    ctx.strokeRect(10, 20, 28, 22);
+    ctx.beginPath();
+    ctx.arc(24, 20, 10, Math.PI, 0);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(24, 30, 3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+};
+
+function rr(x, y, w, h, r = 12) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+function drawHeader() {
+  ctx.save();
+  ctx.fillStyle = '#1A2330';
+  ctx.font = '700 24px "JetBrains Mono"';
+  ctx.fillText("SYS // UNDER PRESSURE", 80, 120);
+
+  ctx.fillStyle = '#6EB8A6';
+  ctx.fillText("SESI 12", VW - 200, 120);
+
+  ctx.strokeStyle = 'rgba(121, 147, 168, 0.15)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(80, 150);
+  ctx.lineTo(VW - 80, 150);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawHeadline(title, sub) {
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '800 60px "Plus Jakarta Sans"';
+  ctx.fillText(title, VW / 2, 260);
+
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '600 24px "JetBrains Mono"';
+  ctx.fillText(sub, VW / 2, 310);
+  ctx.restore();
+}
+
+function drawGiantMetric(val, unit, label, y = 1420, color = '#6EB8A6') {
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = color;
+  ctx.font = '800 110px "JetBrains Mono"';
+  ctx.fillText(val, VW / 2, y);
+
+  if (unit) {
+    ctx.font = '700 36px "JetBrains Mono"';
+    ctx.fillStyle = '#7993A8';
+    ctx.fillText(unit, VW / 2, y + 45);
+  }
+  if (label) {
+    ctx.font = '600 24px "JetBrains Mono"';
+    ctx.fillStyle = '#8B949E';
+    ctx.fillText(label, VW / 2, y + 85);
+  }
+  ctx.restore();
+}
+
+// BEAT 0: STATEFUL JEBAKAN (LOKET 1 VS 2)
+function drawBeat0(t) {
+  drawHeadline("STATEFUL TRAP", "SESSION TERKUNCI DI SATU SERVER");
+
+  const cx = VW / 2;
+  const sAx = cx - 220;
+  const sBx = cx + 220;
+  const sY = 640;
+
+  // Server A (Login Session exists)
+  rr(sAx - 130, sY - 60, 260, 240, 16);
+  ctx.fillStyle = '#0F1720';
+  ctx.fill();
+  ctx.strokeStyle = '#6EB8A6';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ICONS.server(ctx, sAx, sY + 10, 56, '#6EB8A6');
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '800 22px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText("SERVER A", sAx, sY + 80);
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 18px "JetBrains Mono"';
+  ctx.fillText("RAM: USER #123 OK", sAx, sY + 115);
+
+  // Server B (No session)
+  rr(sBx - 130, sY - 60, 260, 240, 16);
+  ctx.fillStyle = '#0F1720';
+  ctx.fill();
+  ctx.strokeStyle = '#C97373';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ICONS.server(ctx, sBx, sY + 10, 56, '#C97373');
+  ICONS.warning(ctx, sBx + 70, sY - 30, 36, '#C97373');
+  ctx.fillStyle = '#C97373';
+  ctx.font = '800 22px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText("SERVER B", sBx, sY + 80);
+  ctx.fillStyle = '#C97373';
+  ctx.font = '700 18px "JetBrains Mono"';
+  ctx.fillText("RAM KOSONG (401)", sBx, sY + 115);
+
+  // Failure flow
+  const fY = 960;
+  rr(80, fY, VW - 160, 180, 16);
+  ctx.fillStyle = '#0F1720';
+  ctx.fill();
+  ctx.strokeStyle = '#C97373';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.fillStyle = '#C97373';
+  ctx.font = '800 24px "JetBrains Mono"';
+  ctx.textAlign = 'left';
+  ctx.fillText("MASALAH STATEFUL:", 110, fY + 45);
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '600 20px "JetBrains Mono"';
+  ctx.fillText("• Request 1 di Server A (Login Sukses)", 110, fY + 90);
+  ctx.fillText("• Request 2 dilempar LB ke B (Logout Paksa!)", 110, fY + 130);
+
+  drawGiantMetric("401 ERROR", "UNAUTHORIZED", "HORIZONTAL SCALING GAGAL TOTAL", 1400, '#C97373');
+}
+
+// BEAT 1: ARSITEKTUR STATELESS
+function drawBeat1(t) {
+  drawHeadline("STATELESS ARCH", "COMPUTE ENGINE MURNI");
+
+  const cx = VW / 2;
+  const servers = [
+    { name: "NODE A", x: cx - 280, y: 640 },
+    { name: "NODE B", x: cx, y: 640 },
+    { name: "NODE C", x: cx + 280, y: 640 }
+  ];
+
+  servers.forEach((s) => {
+    rr(s.x - 120, s.y - 60, 240, 240, 16);
+    ctx.fillStyle = '#0F1720';
+    ctx.fill();
+    ctx.strokeStyle = '#6EB8A6';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ICONS.server(ctx, s.x, s.y + 10, 56, '#6EB8A6');
+    ctx.fillStyle = '#6EB8A6';
+    ctx.font = '800 22px "JetBrains Mono"';
+    ctx.textAlign = 'center';
+    ctx.fillText(s.name, s.x, s.y + 80);
+
+    ctx.fillStyle = '#8B949E';
+    ctx.font = '600 16px "JetBrains Mono"';
+    ctx.fillText("0% LOCAL STATE", s.x, s.y + 115);
+  });
+
+  // Benefit banner
+  const bY = 960;
+  rr(80, bY, VW - 160, 180, 16);
+  ctx.fillStyle = '#0F1720';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(110, 184, 166, 0.3)';
+  ctx.stroke();
+
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '800 24px "JetBrains Mono"';
+  ctx.textAlign = 'left';
+  ctx.fillText("SIFAT STATELESS:", 110, bY + 45);
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '600 20px "JetBrains Mono"';
+  ctx.fillText("• Semua node 100% identik & saling menggantikan", 110, bY + 90);
+  ctx.fillText("• Node bebas dimatikan/dibuat kapan saja", 110, bY + 130);
+
+  drawGiantMetric("STATELESS", "ZERO LOCAL MEMORY", "NODE ADALAH TERNACK BUKAN HEWAN PELIHARAAN", 1400, '#6EB8A6');
+}
+
+// BEAT 2: REDIS SHARED SESSION STORE
+function drawBeat2(t) {
+  drawHeadline("REDIS STORE", "SHARED STATE SPEED SUB-MS");
+
+  const cx = VW / 2;
+  const sAx = cx - 220;
+  const sBx = cx + 220;
+  const sY = 540;
+  const rY = 920;
+
+  // Nodes on top
+  [sAx, sBx].forEach((sx, idx) => {
+    rr(sx - 120, sY - 50, 240, 140, 14);
+    ctx.fillStyle = '#0F1720';
+    ctx.fill();
+    ctx.strokeStyle = '#6EB8A6';
+    ctx.stroke();
+    ICONS.server(ctx, sx - 60, sY + 20, 44, '#6EB8A6');
+    ctx.fillStyle = '#E6EDF3';
+    ctx.font = '700 20px "JetBrains Mono"';
+    ctx.textAlign = 'left';
+    ctx.fillText(`SRV ${idx === 0 ? 'A' : 'B'}`, sx - 20, sY + 25);
+  });
+
+  // Fast arrows to Redis
+  [sAx, sBx].forEach((sx) => {
+    ctx.strokeStyle = '#D4B78A';
+    ctx.lineWidth = 4;
+    ctx.setLineDash([8, 8]);
+    ctx.lineDashOffset = -t * 40;
+    ctx.beginPath();
+    ctx.moveTo(sx, sY + 90);
+    ctx.lineTo(cx, rY - 60);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  });
+
+  // Giant Redis Central Box
+  rr(cx - 240, rY - 60, 480, 200, 18);
+  ctx.fillStyle = '#0F1720';
+  ctx.fill();
+  ctx.strokeStyle = '#D4B78A';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+
+  ICONS.database(ctx, cx, rY + 10, 64, '#D4B78A');
+  ctx.fillStyle = '#D4B78A';
+  ctx.font = '800 28px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText("REDIS SHARED STORE", cx, rY + 75);
+
+  ctx.fillStyle = '#8B949E';
+  ctx.font = '600 18px "JetBrains Mono"';
+  ctx.fillText("In-Memory Session • Auto TTL Expire", cx, rY + 105);
+
+  drawGiantMetric("< 1 MS", "LATENCY SUB-MILIDETIK", "SUMBER KEBENARAN STATUS BERSAMA", 1400, '#D4B78A');
+}
+
+// BEAT 3: ROLLING DEPLOY ZERO DOWNTIME
+function drawBeat3(t) {
+  drawHeadline("ZERO DOWNTIME", "ROLLING UPDATE TRANSPARAN");
+
+  const cx = VW / 2;
+  const sAx = cx - 220;
+  const sBx = cx + 220;
+  const sY = 640;
+
+  // Server A (Rebooting)
+  rr(sAx - 130, sY - 60, 260, 220, 16);
+  ctx.fillStyle = '#0F1720';
+  ctx.fill();
+  ctx.strokeStyle = '#7993A8';
+  ctx.stroke();
+  ICONS.server(ctx, sAx, sY + 10, 52, '#7993A8');
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '800 20px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText("SERVER A (REBOOT)", sAx, sY + 75);
+  ctx.fillStyle = '#8B949E';
+  ctx.font = '600 16px "JetBrains Mono"';
+  ctx.fillText("Deploy Kode Baru...", sAx, sY + 105);
+
+  // Server B (Taking All Traffic from Redis)
+  rr(sBx - 130, sY - 60, 260, 220, 16);
+  ctx.fillStyle = '#0F1720';
+  ctx.fill();
+  ctx.strokeStyle = '#6EB8A6';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ICONS.server(ctx, sBx, sY + 10, 52, '#6EB8A6');
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '800 20px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText("SERVER B (ACTIVE)", sBx, sY + 75);
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '600 16px "JetBrains Mono"';
+  ctx.fillText("Layani User Transparan", sBx, sY + 105);
+
+  // Status Box
+  const stY = 960;
+  rr(80, stY, VW - 160, 180, 16);
+  ctx.fillStyle = '#0F1720';
+  ctx.fill();
+  ctx.strokeStyle = '#6EB8A6';
+  ctx.stroke();
+
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '800 24px "JetBrains Mono"';
+  ctx.textAlign = 'left';
+  ctx.fillText("HASIL STATELESS DEPLOY:", 110, stY + 45);
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '600 20px "JetBrains Mono"';
+  ctx.fillText("• Nol user logout paksa", 110, stY + 90);
+  ctx.fillText("• Server dimatikan tanpa rasa takut", 110, stY + 130);
+
+  drawGiantMetric("0 DROP", "TRANSAKSI BERJALAN", "DEPLOY KAPAN SAJA TANPA DOWNTIME", 1400, '#6EB8A6');
+}
+
+// BEAT 4: RACE CONDITION (DOUBLE PAYMENT)
+function drawBeat4(t) {
+  drawHeadline("RACE CONDITION", "DOUBLE EXECUTION CONCURRENCY");
+
+  const cx = VW / 2;
+  const pY = 560;
+
+  // Split req simultaneously
+  rr(80, pY, 420, 240, 16);
+  ctx.fillStyle = '#0F1720';
+  ctx.fill();
+  ctx.strokeStyle = '#C97373';
+  ctx.stroke();
+  ICONS.server(ctx, 160, pY + 80, 48, '#C97373');
+  ctx.fillStyle = '#C97373';
+  ctx.font = '800 22px "JetBrains Mono"';
+  ctx.textAlign = 'left';
+  ctx.fillText("REQ 1 (SRV A)", 220, pY + 70);
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 18px "JetBrains Mono"';
+  ctx.fillText("Potong Saldo -$50", 220, pY + 110);
+
+  rr(VW - 500, pY, 420, 240, 16);
+  ctx.fillStyle = '#0F1720';
+  ctx.fill();
+  ctx.strokeStyle = '#C97373';
+  ctx.stroke();
+  ICONS.server(ctx, VW - 420, pY + 80, 48, '#C97373');
+  ctx.fillStyle = '#C97373';
+  ctx.font = '800 22px "JetBrains Mono"';
+  ctx.fillText("REQ 2 (SRV B)", VW - 360, pY + 70);
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 18px "JetBrains Mono"';
+  ctx.fillText("Potong Saldo -$50", VW - 360, pY + 110);
+
+  // Disaster balance box
+  const dY = 880;
+  rr(80, dY, VW - 160, 200, 16);
+  ctx.fillStyle = '#0F1720';
+  ctx.fill();
+  ctx.strokeStyle = '#C97373';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ICONS.warning(ctx, 160, dY + 100, 56, '#C97373');
+  ctx.fillStyle = '#C97373';
+  ctx.font = '800 28px "JetBrains Mono"';
+  ctx.textAlign = 'left';
+  ctx.fillText("SALDO TERPOTONG GANDA (-$100)", 230, dY + 85);
+  ctx.fillStyle = '#8B949E';
+  ctx.font = '600 20px "JetBrains Mono"';
+  ctx.fillText("Dua server eksekusi paralel tanpa koordinasi", 230, dY + 130);
+
+  drawGiantMetric("-$100", "DOUBLE CHARGED", "BUTUH DISTRIBUTED MUTEX LOCK", 1400, '#C97373');
+}
+
+// BEAT 5: DISTRIBUTED LOCK (REDIS SETNX)
+function drawBeat5(t) {
+  drawHeadline("DISTRIBUTED LOCK", "REDIS SETNX MUTEX");
+
+  const cx = VW / 2;
+  const pY = 560;
+
+  // Lock granted to Server A
+  rr(80, pY, 420, 260, 16);
+  ctx.fillStyle = '#0F1720';
+  ctx.fill();
+  ctx.strokeStyle = '#6EB8A6';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ICONS.lock(ctx, 290, pY + 70, 52, '#6EB8A6');
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '800 24px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText("SERVER A: ACQUIRED", 290, pY + 145);
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '600 18px "JetBrains Mono"';
+  ctx.fillText("Eksekusi Transaksi...", 290, pY + 185);
+
+  // Lock denied to Server B
+  rr(VW - 500, pY, 420, 260, 16);
+  ctx.fillStyle = '#0F1720';
+  ctx.fill();
+  ctx.strokeStyle = '#C97373';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ICONS.warning(ctx, VW - 290, pY + 70, 52, '#C97373');
+  ctx.fillStyle = '#C97373';
+  ctx.font = '800 24px "JetBrains Mono"';
+  ctx.fillText("SERVER B: DENIED", VW - 290, pY + 145);
+  ctx.fillStyle = '#8B949E';
+  ctx.font = '600 18px "JetBrains Mono"';
+  ctx.fillText("Wait / Tolak Duplikat", VW - 290, pY + 185);
+
+  // Redis Command box
+  const cY = 900;
+  rr(80, cY, VW - 160, 180, 16);
+  ctx.fillStyle = '#0F1720';
+  ctx.fill();
+  ctx.strokeStyle = '#D4B78A';
+  ctx.stroke();
+
+  ctx.fillStyle = '#D4B78A';
+  ctx.font = '800 24px "JetBrains Mono"';
+  ctx.textAlign = 'left';
+  ctx.fillText("REDIS COMMAND ATOMIK:", 110, cY + 45);
+
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 22px "JetBrains Mono"';
+  ctx.fillText("SET lock:order:123 token NX EX 10", 110, cY + 95);
+  ctx.fillStyle = '#8B949E';
+  ctx.font = '600 18px "JetBrains Mono"';
+  ctx.fillText("NX = Set jika belum ada • EX 10 = Auto lepas 10 detik", 110, cY + 135);
+
+  drawGiantMetric("SETNX", "ATOMIC MUTEX", "MENCEGAH DOUBLE EXECUTION CLUSTER", 1400, '#D4B78A');
+}
+
+// BEAT 6: TABEL STATEFUL VS STATELESS
+function drawBeat6(t) {
+  drawHeadline("STATEFUL VS STATELESS", "STANDAR ARSITEKTUR CLOUD");
+
+  const cx = VW / 2;
+  const pY = 540;
+
+  // Stateful (Bad)
+  rr(80, pY, 420, 520, 16);
+  ctx.fillStyle = '#0F1720';
+  ctx.fill();
+  ctx.strokeStyle = '#C97373';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ICONS.warning(ctx, 290, pY + 70, 56, '#C97373');
+  ctx.fillStyle = '#C97373';
+  ctx.font = '800 26px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText("STATEFUL (RAPUH)", 290, pY + 145);
+
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '600 18px "JetBrains Mono"';
+  ctx.fillText("• Session di RAM Lokal", 290, pY + 200);
+  ctx.fillText("• Butuh Sticky Session", 290, pY + 240);
+  ctx.fillText("• Restart = User Logout", 290, pY + 280);
+  ctx.fillText("• Sulit Autoscaling", 290, pY + 320);
+  ctx.fillText("• Lock Hanya 1 Mesin", 290, pY + 360);
+
+  // Stateless + Redis (Good)
+  rr(VW - 500, pY, 420, 520, 16);
+  ctx.fillStyle = '#0F1720';
+  ctx.fill();
+  ctx.strokeStyle = '#6EB8A6';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ICONS.database(ctx, VW - 290, pY + 70, 56, '#6EB8A6');
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '800 26px "JetBrains Mono"';
+  ctx.fillText("STATELESS + REDIS", VW - 290, pY + 145);
+
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '600 18px "JetBrains Mono"';
+  ctx.fillText("• Shared Store Redis", VW - 290, pY + 200);
+  ctx.fillText("• Bebas Any Server LB", VW - 290, pY + 240);
+  ctx.fillText("• Zero Downtime Deploy", VW - 290, pY + 280);
+  ctx.fillText("• Elastisitas Penuh", VW - 290, pY + 320);
+  ctx.fillText("• Distributed Lock Lintas Node", VW - 290, pY + 360);
+
+  drawGiantMetric("STATELESS", "STANDAR MODERN", "SYARAT UTAMA HORIZONTAL SCALING", 1400, '#6EB8A6');
+}
+
+// BEAT 7: LEVEL GATEWAY (NEXT: SESI 13 ORKESTRASI)
+function drawBeat7(t) {
+  drawHeadline("LEVEL 1 GATEWAY", "MENGGANDAKAN MESIN");
+
+  const boxX = 80;
+  const boxY = 460;
+  const boxW = VW - 160;
+  const boxH = 760;
+
+  rr(boxX, boxY, boxW, boxH, 16);
+  ctx.fillStyle = '#0F1720';
+  ctx.fill();
+  ctx.strokeStyle = '#6EB8A6';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  const sessions = [
+    { num: '07', title: 'Server yang Kamu Pesan', status: 'DONE' },
+    { num: '08', title: 'Membesarkan / Memperbanyak', status: 'DONE' },
+    { num: '09', title: 'Load Balancer & HAProxy', status: 'DONE' },
+    { num: '10', title: 'Layer 4 dan Layer 7', status: 'DONE' },
+    { num: '11', title: 'Satu Pintu untuk Semua', status: 'DONE' },
+    { num: '12', title: 'Stateless adalah Syarat', status: 'ACTIVE' }
+  ];
+
+  sessions.forEach((s, idx) => {
+    const rowY = boxY + 60 + idx * 110;
+    const isActive = s.status === 'ACTIVE';
+
+    if (isActive) {
+      rr(boxX + 20, rowY - 35, boxW - 40, 80, 10);
+      ctx.fillStyle = 'rgba(110, 184, 166, 0.15)';
+      ctx.fill();
+      ctx.strokeStyle = '#6EB8A6';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = isActive ? '#6EB8A6' : '#7993A8';
+    ctx.font = '800 24px "JetBrains Mono"';
+    ctx.textAlign = 'left';
+    ctx.fillText(s.num, boxX + 40, rowY + 10);
+
+    ctx.fillStyle = isActive ? '#E6EDF3' : '#8B949E';
+    ctx.font = '700 22px "JetBrains Mono"';
+    ctx.fillText(s.title, boxX + 110, rowY + 10);
+
+    ctx.textAlign = 'right';
+    if (s.status === 'DONE') {
+      ctx.fillStyle = '#6EB8A6';
+      ctx.font = '700 20px "JetBrains Mono"';
+      ctx.fillText("✓", boxX + boxW - 40, rowY + 10);
+    } else if (isActive) {
+      ctx.fillStyle = '#6EB8A6';
+      ctx.font = '700 18px "JetBrains Mono"';
+      ctx.fillText("SELESAI", boxX + boxW - 40, rowY + 10);
+    }
+  });
+
+  drawGiantMetric("SESI 13", "ORKESTRASI", "KUBERNETES & AUTOSCALING ROBOT", 1400, '#D4B78A');
+}
+
+function step(dt) {
+  beatTime += dt;
+  ctx.fillStyle = '#090D12';
+  ctx.fillRect(0, 0, VW, VH);
+
+  drawHeader();
+
+  switch(currentBeat) {
+    case 0: drawBeat0(beatTime); break;
+    case 1: drawBeat1(beatTime); break;
+    case 2: drawBeat2(beatTime); break;
+    case 3: drawBeat3(beatTime); break;
+    case 4: drawBeat4(beatTime); break;
+    case 5: drawBeat5(beatTime); break;
+    case 6: drawBeat6(beatTime); break;
+    case 7: drawBeat7(beatTime); break;
+  }
+}
+
+let lastTime = 0;
+function animate(ts) {
+  if (!lastTime) lastTime = ts;
+  const dt = (ts - lastTime) / 1000;
+  lastTime = ts;
+  if (isPlaying) {
+    step(dt);
+  }
+  requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);
+
+function updateNav() {
+  document.getElementById('beat-pill').innerText = `BEAT ${currentBeat} / ${BEATS.length - 1}`;
+}
+
+document.getElementById('prev-btn').onclick = () => {
+  if (currentBeat > 0) {
+    currentBeat--;
+    beatTime = 0;
+    updateNav();
+  }
+};
+
+document.getElementById('next-btn').onclick = () => {
+  if (currentBeat < BEATS.length - 1) {
+    currentBeat++;
+    beatTime = 0;
+    updateNav();
+  }
+};
+
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'ArrowLeft' || e.code === 'KeyA') {
+    if (currentBeat > 0) { currentBeat--; beatTime = 0; updateNav(); }
+  } else if (e.code === 'ArrowRight' || e.code === 'KeyD' || e.code === 'Space') {
+    if (currentBeat < BEATS.length - 1) { currentBeat++; beatTime = 0; updateNav(); }
+  }
+});
+</script>
+</body>
+</html>

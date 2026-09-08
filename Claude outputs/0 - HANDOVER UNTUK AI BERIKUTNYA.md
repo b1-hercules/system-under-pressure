@@ -197,7 +197,8 @@ Bug nyata yang pernah lolos sampai hampir terkirim: variabel yang dipakai di lua
 | **Sesi 19** | `SESI 19 - Menunda Pertanyaan ke Database.md`<br>`SESI 19 - BEAT SHEET (narasi + grafis).md`<br>`SESI 19 - SHORT 9-16 (Menunda Pertanyaan ke Database).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
 | **Sesi 20** | `SESI 20 - Kalau Satu Database Tidak Cukup.md`<br>`SESI 20 - BEAT SHEET (narasi + grafis).md`<br>`SESI 20 - SHORT 9-16 (Kalau Satu Database Tidak Cukup).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
 | **Sesi 21** | `SESI 21 - Memisahkan Jalur Baca dan Jalur Tulis.md`<br>`SESI 21 - BEAT SHEET (narasi + grafis).md`<br>`SESI 21 - SHORT 9-16 (Memisahkan Jalur Baca dan Tulis).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
-| **Sesi Lain** | Sesi 22–28 | Menunggu giliran produksi. |
+| **Sesi 22** | `SESI 22 - Ketika Layanan Dipecah.md`<br>`SESI 22 - BEAT SHEET (narasi + grafis).md`<br>`SESI 22 - SHORT 9-16 (Ketika Layanan Dipecah).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
+| **Sesi Lain** | Sesi 23–28 | Menunggu giliran produksi. |
 
 ---
 

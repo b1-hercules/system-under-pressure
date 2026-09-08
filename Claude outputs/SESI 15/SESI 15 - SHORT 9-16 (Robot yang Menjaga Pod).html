@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SESI 15 — SHORT 9:16 (Robot yang Menjaga Pod Tetap Hidup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #000;
+    color: #E6EDF3;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    max-width: 56.25vh;
+    max-height: 177.78vw;
+    aspect-ratio: 9 / 16;
+    background: #090D12;
+    box-shadow: 0 0 40px rgba(0,0,0,0.8);
+    overflow: hidden;
+  }
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .hint {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: #7993A8;
+    opacity: 0.6;
+    pointer-events: none;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div class="hint">SPACE / ARROWS TO NAVIGATE BEATS</div>
+</div>
+
+<script>
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const VW = 1080;
+const VH = 1920;
+
+let currentBeat = 0;
+let bt = 0;
+let playing = true;
+
+const BEATS = [
+  { id: 0, title: "AUTO-HEALING PODS", metric: "800 ms", unit: "RECOVERY TIME", sub: "POD CRASH REPLACED" },
+  { id: 1, title: "DESIRED VS CURRENT", metric: "10 / 10", unit: "REPLICAS", sub: "CONTROL LOOP SYNC" },
+  { id: 2, title: "LIVENESS VS READINESS", metric: "2 PROBES", unit: "GATEWAYS", sub: "KILL VS ROUTE TRAFFIC" },
+  { id: 3, title: "AUTOSCALING HPA", metric: "4 -> 20", unit: "POD REPLICAS", sub: "CPU METRIC TRIGGERED" },
+  { id: 4, title: "REQUESTS VS LIMITS", metric: "OOM 137", unit: "EXIT CODE", sub: "MEMORY LIMIT BREACH" },
+  { id: 5, title: "CONNECTION STORM", metric: "2,000", unit: "DB CONNECTIONS", sub: "100 PODS OVERLOAD DB" },
+  { id: 6, title: "K8S REKONSILIASI", metric: "99.99%", unit: "RESILIENCE", sub: "DESIRED STATE ENFORCED" },
+  { id: 7, title: "LEVEL 2 GATEWAY", metric: "LEVEL 2", unit: "DATABASE BOTTLENECK", sub: "SESI 16: PODS VS DATABASE" }
+];
+
+// ICON SUITE
+const ICONS = {
+  container: (ctx, x, y, s = 48, c = '#6EB8A6') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    ctx.beginPath();
+    ctx.roundRect(-s*0.45, -s*0.45, s*0.9, s*0.9, 8);
+    ctx.fill(); ctx.stroke();
+    for(let i = -0.2; i <= 0.2; i += 0.2) {
+      ctx.beginPath();
+      ctx.moveTo(-s*0.35, i*s); ctx.lineTo(s*0.35, i*s);
+      ctx.stroke();
+    }
+    ctx.restore();
+  },
+  server: (ctx, x, y, s = 48, c = '#6EB8A6') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    const h = s * 0.26;
+    for (let i = -1; i <= 1; i++) {
+      const py = i * (h + 4);
+      ctx.beginPath();
+      ctx.roundRect(-s*0.45, py - h/2, s*0.9, h, 4);
+      ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(s*0.3, py, 2.5, 0, Math.PI*2);
+      ctx.fillStyle = c; ctx.fill();
+    }
+    ctx.restore();
+  },
+  database: (ctx, x, y, s = 48, c = '#6EB8A6') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    const rx = s * 0.45, ry = s * 0.15, h = s * 0.6;
+    ctx.beginPath();
+    ctx.ellipse(0, -h/2 + ry, rx, ry, 0, 0, Math.PI*2);
+    ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-rx, -h/2 + ry);
+    ctx.lineTo(-rx, h/2 - ry);
+    ctx.ellipse(0, h/2 - ry, rx, ry, 0, Math.PI, 0, true);
+    ctx.lineTo(rx, -h/2 + ry);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI);
+    ctx.stroke();
+    ctx.restore();
+  },
+  gauge: (ctx, x, y, s = 48, c = '#D4B78A') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    ctx.beginPath();
+    ctx.arc(0, 0, s*0.45, Math.PI*0.8, Math.PI*2.2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(s*0.25*Math.cos(-Math.PI*0.3), s*0.25*Math.sin(-Math.PI*0.3));
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, 4, 0, Math.PI*2);
+    ctx.fillStyle = c; ctx.fill();
+    ctx.restore();
+  },
+  warning: (ctx, x, y, s = 48, c = '#C97373') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    ctx.beginPath();
+    ctx.moveTo(0, -s*0.45);
+    ctx.lineTo(s*0.45, s*0.4);
+    ctx.lineTo(-s*0.45, s*0.4);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = c;
+    ctx.fillRect(-2, -s*0.15, 4, s*0.25);
+    ctx.beginPath();
+    ctx.arc(0, s*0.25, 2.5, 0, Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+  },
+  cpu: (ctx, x, y, s = 48, c = '#6EB8A6') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    ctx.beginPath();
+    ctx.roundRect(-s*0.35, -s*0.35, s*0.7, s*0.7, 4);
+    ctx.fill(); ctx.stroke();
+    for (let i = -0.2; i <= 0.2; i += 0.2) {
+      ctx.beginPath();
+      ctx.moveTo(i*s, -s*0.5); ctx.lineTo(i*s, -s*0.35);
+      ctx.moveTo(i*s, s*0.35); ctx.lineTo(i*s, s*0.5);
+      ctx.moveTo(-s*0.5, i*s); ctx.lineTo(-s*0.35, i*s);
+      ctx.moveTo(s*0.35, i*s); ctx.lineTo(s*0.5, i*s);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+};
+
+function rr(x, y, w, h, r = 12) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+function drawBackground() {
+  ctx.fillStyle = '#090D12';
+  ctx.fillRect(0, 0, VW, VH);
+
+  // Subtle grid
+  ctx.strokeStyle = 'rgba(121, 147, 168, 0.05)';
+  ctx.lineWidth = 1;
+  for (let x = 60; x < VW; x += 60) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, VH); ctx.stroke();
+  }
+  for (let y = 60; y < VH; y += 60) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(VW, y); ctx.stroke();
+  }
+}
+
+function drawHeader(b) {
+  // Top tag
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '700 24px "JetBrains Mono"';
+  ctx.textAlign = 'left';
+  ctx.fillText(`SESI 15 / BEAT ${b.id + 1}`, 80, 140);
+
+  // Status dot
+  ctx.beginPath();
+  ctx.arc(VW - 100, 132, 8, 0, Math.PI*2);
+  ctx.fillStyle = '#6EB8A6';
+  ctx.fill();
+
+  // Headline
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '800 56px "Plus Jakarta Sans"';
+  ctx.fillText(b.title, 80, 210);
+}
+
+function drawMetricCard(b, color = '#6EB8A6') {
+  const cardY = 1260;
+  const cardH = 220;
+  
+  rr(80, cardY, VW - 160, cardH, 20);
+  ctx.fillStyle = '#0F1720';
+  ctx.fill();
+  ctx.strokeStyle = color + '44';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Giant Metric Number
+  ctx.fillStyle = color;
+  ctx.font = '800 96px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText(b.metric, VW / 2, cardY + 110);
+
+  // Subtitle / Label
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '700 24px "JetBrains Mono"';
+  ctx.fillText(`${b.unit} · ${b.sub}`, VW / 2, cardY + 170);
+}
+
+// BEAT 0: AUTO-HEALING PODS
+function drawBeat0() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  // Crashed Pod Box
+  const p1X = cx - 220;
+  rr(p1X - 160, cy - 140, 320, 280, 16);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#C97373'; ctx.lineWidth = 3; ctx.stroke();
+  ICONS.container(ctx, p1X, cy - 40, 64, '#C97373');
+  ICONS.warning(ctx, p1X + 80, cy - 80, 40, '#C97373');
+  ctx.fillStyle = '#C97373';
+  ctx.font = '700 22px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('POD #4: CRASH', p1X, cy + 65);
+  ctx.font = '600 16px "JetBrains Mono"';
+  ctx.fillText('STATUS: OOMKILLED', p1X, cy + 95);
+
+  // New Replacement Pod Box
+  const p2X = cx + 220;
+  const pulse = Math.sin(bt * 6) * 0.2 + 0.8;
+  rr(p2X - 160, cy - 140, 320, 280, 16);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = `rgba(110, 184, 166, ${pulse})`; ctx.lineWidth = 3; ctx.stroke();
+  ICONS.container(ctx, p2X, cy - 40, 64, '#6EB8A6');
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '700 22px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('POD #5: RUNNING', p2X, cy + 65);
+  ctx.font = '600 16px "JetBrains Mono"';
+  ctx.fillText('READINESS: PASS (800ms)', p2X, cy + 95);
+
+  // Transfer arrow
+  ctx.strokeStyle = '#6EB8A6';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(p1X + 160, cy); ctx.lineTo(p2X - 160, cy);
+  ctx.stroke();
+}
+
+// BEAT 1: DESIRED VS CURRENT
+function drawBeat1() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 360, cy - 240, 720, 480, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.lineWidth = 2; ctx.stroke();
+
+  // Header inside box
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 24px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('K8S REPLICA CONTROLLER', cx, cy - 180);
+
+  // Pods visual grid (3x3 + 1)
+  const startX = cx - 240;
+  const startY = cy - 100;
+  for (let i = 0; i < 10; i++) {
+    const row = Math.floor(i / 5);
+    const col = i % 5;
+    const px = startX + col * 120;
+    const py = startY + row * 120;
+    ICONS.container(ctx, px, py, 48, '#6EB8A6');
+  }
+
+  // Reconciliation banner
+  rr(cx - 280, cy + 140, 560, 60, 12);
+  ctx.fillStyle = '#6EB8A622'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.stroke();
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '700 20px "JetBrains Mono"';
+  ctx.fillText('DESIRED: 10  |  CURRENT: 10 (SYNCED)', cx, cy + 178);
+}
+
+// BEAT 2: LIVENESS VS READINESS
+function drawBeat2() {
+  const cx = VW / 2;
+
+  // Probe 1: Liveness
+  const y1 = 520;
+  rr(cx - 360, y1 - 90, 720, 180, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#C97373'; ctx.lineWidth = 2; ctx.stroke();
+  ICONS.gauge(ctx, cx - 260, y1, 56, '#C97373');
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 24px "JetBrains Mono"';
+  ctx.textAlign = 'left';
+  ctx.fillText('LIVENESS PROBE', cx - 180, y1 - 10);
+  ctx.fillStyle = '#C97373';
+  ctx.font = '600 18px "JetBrains Mono"';
+  ctx.fillText('FAIL -> RESTART / KILL POD', cx - 180, y1 + 25);
+
+  // Probe 2: Readiness
+  const y2 = 800;
+  rr(cx - 360, y2 - 90, 720, 180, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.lineWidth = 2; ctx.stroke();
+  ICONS.gauge(ctx, cx - 260, y2, 56, '#6EB8A6');
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 24px "JetBrains Mono"';
+  ctx.textAlign = 'left';
+  ctx.fillText('READINESS PROBE', cx - 180, y2 - 10);
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '600 18px "JetBrains Mono"';
+  ctx.fillText('PASS -> ROUTE TRAFFIC IN LB', cx - 180, y2 + 25);
+}
+
+// BEAT 3: AUTOSCALING HPA
+function drawBeat3() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 360, cy - 240, 720, 480, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#D4B78A'; ctx.lineWidth = 2; ctx.stroke();
+
+  // CPU Trigger
+  ICONS.cpu(ctx, cx, cy - 140, 64, '#D4B78A');
+  ctx.fillStyle = '#D4B78A';
+  ctx.font = '800 28px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('CPU > 75% TARGET', cx, cy - 70);
+
+  // Scaled pods visualization (4 -> 20)
+  const startX = cx - 260;
+  const startY = cy - 20;
+  for (let i = 0; i < 20; i++) {
+    const row = Math.floor(i / 5);
+    const col = i % 5;
+    const px = startX + col * 130;
+    const py = startY + row * 65;
+    ICONS.container(ctx, px, py, 36, '#6EB8A6');
+  }
+
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '700 20px "JetBrains Mono"';
+  ctx.fillText('+16 PODS SPAWNED INSTANTLY', cx, cy + 200);
+}
+
+// BEAT 4: REQUESTS VS LIMITS
+function drawBeat4() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 360, cy - 240, 720, 480, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#C97373'; ctx.lineWidth = 2; ctx.stroke();
+
+  // Memory Bar
+  const barW = 540, barH = 50;
+  rr(cx - barW/2, cy - 80, barW, barH, 10);
+  ctx.fillStyle = '#1B2430'; ctx.fill();
+
+  // Fill up to 100% (Red breach)
+  rr(cx - barW/2, cy - 80, barW, barH, 10);
+  ctx.fillStyle = '#C97373'; ctx.fill();
+
+  // Limit Line Marker
+  ctx.strokeStyle = '#FFF';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(cx + barW/2 - 40, cy - 100);
+  ctx.lineTo(cx + barW/2 - 40, cy - 10);
+  ctx.stroke();
+
+  ctx.fillStyle = '#FFF';
+  ctx.font = '700 16px "JetBrains Mono"';
+  ctx.fillText('LIMIT 512MB', cx + barW/2 - 40, cy - 110);
+
+  // OOMKilled Warning
+  ICONS.warning(ctx, cx, cy + 50, 64, '#C97373');
+  ctx.fillStyle = '#C97373';
+  ctx.font = '800 28px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('SIGNAL: SIGKILL (137)', cx, cy + 120);
+  ctx.font = '600 18px "JetBrains Mono"';
+  ctx.fillText('KERNEL TERMINATES CONTAINER', cx, cy + 160);
+}
+
+// BEAT 5: CONNECTION STORM
+function drawBeat5() {
+  const cx = VW / 2;
+
+  // Pods layer (Top)
+  const topY = 460;
+  rr(cx - 340, topY - 70, 680, 140, 16);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.stroke();
+  for (let i = -2; i <= 2; i++) {
+    ICONS.container(ctx, cx + i * 110, topY, 44, '#6EB8A6');
+  }
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 20px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('100 PODS (20 CONNS EACH)', cx, topY + 50);
+
+  // Single DB layer (Bottom)
+  const botY = 860;
+  rr(cx - 240, botY - 100, 480, 200, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#C97373'; ctx.lineWidth = 3; ctx.stroke();
+  ICONS.database(ctx, cx, botY - 20, 64, '#C97373');
+  ICONS.warning(ctx, cx + 140, botY - 60, 40, '#C97373');
+  ctx.fillStyle = '#C97373';
+  ctx.font = '700 24px "JetBrains Mono"';
+  ctx.fillText('DATABASE: MAX 300 CONNS', cx, botY + 60);
+
+  // Storm lines converging
+  ctx.strokeStyle = '#C97373';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(cx - 200, topY + 70); ctx.lineTo(cx - 60, botY - 100);
+  ctx.moveTo(cx, topY + 70); ctx.lineTo(cx, botY - 100);
+  ctx.moveTo(cx + 200, topY + 70); ctx.lineTo(cx + 60, botY - 100);
+  ctx.stroke();
+}
+
+// BEAT 6: K8S RESILIENCE SUMMARY
+function drawBeat6() {
+  const cx = VW / 2;
+  const pillars = [
+    { label: 'DESIRED STATE', desc: 'CONTINUOUS CONTROL LOOP', icon: 'container', color: '#6EB8A6' },
+    { label: 'PROBES FILTER', desc: 'LIVENESS & READINESS CHECKS', icon: 'gauge', color: '#D4B78A' },
+    { label: 'HPA AUTOSCALING', desc: 'METRIC-BASED SCALE OUT', icon: 'cpu', color: '#7993A8' }
+  ];
+
+  pillars.forEach((p, idx) => {
+    const y = 460 + idx * 230;
+    rr(cx - 360, y - 90, 720, 180, 20);
+    ctx.fillStyle = '#0F1720'; ctx.fill();
+    ctx.strokeStyle = p.color; ctx.lineWidth = 2; ctx.stroke();
+
+    ICONS[p.icon](ctx, cx - 260, y, 56, p.color);
+
+    ctx.fillStyle = '#E6EDF3';
+    ctx.font = '700 26px "JetBrains Mono"';
+    ctx.textAlign = 'left';
+    ctx.fillText(p.label, cx - 180, y - 8);
+
+    ctx.fillStyle = p.color;
+    ctx.font = '600 18px "JetBrains Mono"';
+    ctx.fillText(p.desc, cx - 180, y + 28);
+  });
+}
+
+// BEAT 7: LEVEL 2 GATEWAY
+function drawBeat7() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 380, cy - 260, 760, 520, 24);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#D4B78A'; ctx.lineWidth = 2; ctx.stroke();
+
+  ICONS.database(ctx, cx, cy - 110, 80, '#D4B78A');
+
+  ctx.fillStyle = '#D4B78A';
+  ctx.font = '800 36px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('LEVEL 2: DATABASE', cx, cy + 20);
+
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 26px "Plus Jakarta Sans"';
+  ctx.fillText('SESI 16: PODS NAIK, DB TUMBANG', cx, cy + 90);
+
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '600 18px "JetBrains Mono"';
+  ctx.fillText('MEMINDAHKAN LEHER BOTOL KE DATA', cx, cy + 140);
+}
+
+function draw(ts) {
+  if (playing) {
+    bt += 0.016;
+  }
+  
+  drawBackground();
+  const b = BEATS[currentBeat];
+  drawHeader(b);
+
+  switch(currentBeat) {
+    case 0: drawBeat0(); break;
+    case 1: drawBeat1(); break;
+    case 2: drawBeat2(); break;
+    case 3: drawBeat3(); break;
+    case 4: drawBeat4(); break;
+    case 5: drawBeat5(); break;
+    case 6: drawBeat6(); break;
+    case 7: drawBeat7(); break;
+  }
+
+  const metricColor = (currentBeat === 0 || currentBeat === 4 || currentBeat === 5) ? '#C97373' : (currentBeat === 7 ? '#D4B78A' : '#6EB8A6');
+  drawMetricCard(b, metricColor);
+
+  requestAnimationFrame(draw);
+}
+
+// Window exports for automation / testing
+window.__BEATS = BEATS;
+window.__setBeat = (n) => { currentBeat = Math.max(0, Math.min(BEATS.length - 1, n)); };
+window.__getBeat = () => currentBeat;
+window.__setPlaying = (p) => { playing = p; };
+window.__step = (dt) => { bt += dt; };
+
+// Keyboard controls
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') {
+    currentBeat = (currentBeat + 1) % BEATS.length;
+  } else if (e.key === 'ArrowLeft') {
+    currentBeat = (currentBeat - 1 + BEATS.length) % BEATS.length;
+  }
+});
+
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

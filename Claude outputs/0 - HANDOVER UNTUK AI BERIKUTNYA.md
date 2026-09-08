@@ -184,8 +184,9 @@ Bug nyata yang pernah lolos sampai hampir terkirim: variabel yang dipakai di lua
 | **Sesi 06** | `SESI 06 - Hukum yang Membatasi Segalanya.md`<br>`SESI 06 - BEAT SHEET (narasi + grafis).md`<br>`SESI 06 - SHORT 9-16 (Hukum yang Membatasi Segalanya).html`<br>`renders/SESI_06_FULL_1080x1920.mp4` | **100% Selesai & Video Ter-render** (Icon Native, Level 0 Selesai!) |
 | **Sesi 07** | `SESI 07 - Server yang Kamu Pesan, Bukan yang Kamu Dapat.md`<br>`SESI 07 - BEAT SHEET (narasi + grafis).md`<br>`SESI 07 - SHORT 9-16 (Server yang Kamu Pesan).html`<br>`renders/SESI_07_FULL_1080x1920.mp4` | **100% Selesai & Video Ter-render** (Icon Native, Level 1 Pembuka) |
 | **Sesi 08** | `SESI 08 - Membesarkan atau Memperbanyak.md`<br>`SESI 08 - BEAT SHEET (narasi + grafis).md`<br>`SESI 08 - SHORT 9-16 (Membesarkan atau Memperbanyak).html`<br>`renders/SESI_08_FULL_1080x1920.mp4` | **100% Selesai & Video Ter-render** (Icon Native) |
+| **Sesi 09** | `SESI 09 - Kalau Ada Dua Server, Siapa yang Menentukan.md`<br>`SESI 09 - BEAT SHEET (narasi + grafis).md`<br>`SESI 09 - SHORT 9-16 (Kalau Ada Dua Server).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
 | **Sesi 16** | `SESI 16 - GRAFIS (Pods Naik, DB Tumbang).html` | **⚠️ Perlu dirombak total** ke visual 9:16 dark mode monitor. MD & Beat Sheet belum dibuat. |
-| **Sesi Lain** | Sesi 09–15, 17–28 | Menunggu giliran produksi. |
+| **Sesi Lain** | Sesi 10–15, 17–28 | Menunggu giliran produksi. |
 
 ---
 

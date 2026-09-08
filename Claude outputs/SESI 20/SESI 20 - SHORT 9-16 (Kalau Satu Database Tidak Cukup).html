@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SESI 20 — SHORT 9:16 (Kalau Satu Database Tidak Cukup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #000;
+    color: #E6EDF3;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    max-width: 56.25vh;
+    max-height: 177.78vw;
+    aspect-ratio: 9 / 16;
+    background: #090D12;
+    box-shadow: 0 0 40px rgba(0,0,0,0.8);
+    overflow: hidden;
+  }
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .hint {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: #7993A8;
+    opacity: 0.6;
+    pointer-events: none;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div class="hint">SPACE / ARROWS TO NAVIGATE BEATS</div>
+</div>
+
+<script>
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const VW = 1080;
+const VH = 1920;
+
+let currentBeat = 0;
+let bt = 0;
+let playing = true;
+
+const BEATS = [
+  { id: 0, title: "SATU DISK TIDAK MUAT", metric: "50 TB", unit: "DATA SCALE", sub: "SPLIT TO 4 SHARDS" },
+  { id: 1, title: "MEMILIH SHARD KEY", metric: "HASH", unit: "USER_ID % 4", sub: "EVEN DISTRIBUTION" },
+  { id: 2, title: "BAHAYA HOT SHARD", metric: "95%", unit: "TRAFFIC SKEW", sub: "ONE SHARD OVERLOADED" },
+  { id: 3, title: "SCATTER GATHER", metric: "500 ms", unit: "LATENCY PENALTY", sub: "CROSS-SHARD FANOUT" },
+  { id: 4, title: "TRANSAKSI SAGA", metric: "SAGA", unit: "DISTRIBUTED FLOW", sub: "COMPENSATING EVENT" },
+  { id: 5, title: "DISTRIBUTED SQL", metric: "RAFT", unit: "AUTO-REBALANCE", sub: "ENGINE LEVEL SHARDING" },
+  { id: 6, title: "SHARDING READY", metric: "100%", unit: "SCALE UNLOCKED", sub: "HORIZONTAL DB SCALING" },
+  { id: 7, title: "SESI 21 CQRS ARCH", metric: "NEXT", unit: "CQRS ARCHITECTURE", sub: "SEPARATE WRITE & READ" }
+];
+
+// ICON SUITE
+const ICONS = {
+  database: (ctx, x, y, s = 48, c = '#6EB8A6') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    const rx = s * 0.45, ry = s * 0.15, h = s * 0.6;
+    ctx.beginPath();
+    ctx.ellipse(0, -h/2 + ry, rx, ry, 0, 0, Math.PI*2);
+    ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-rx, -h/2 + ry);
+    ctx.lineTo(-rx, h/2 - ry);
+    ctx.ellipse(0, h/2 - ry, rx, ry, 0, Math.PI, 0, true);
+    ctx.lineTo(rx, -h/2 + ry);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI);
+    ctx.stroke();
+    ctx.restore();
+  },
+  server: (ctx, x, y, s = 48, c = '#6EB8A6') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    const h = s * 0.26;
+    for (let i = -1; i <= 1; i++) {
+      const py = i * (h + 4);
+      ctx.beginPath();
+      ctx.roundRect(-s*0.45, py - h/2, s*0.9, h, 4);
+      ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(s*0.3, py, 2.5, 0, Math.PI*2);
+      ctx.fillStyle = c; ctx.fill();
+    }
+    ctx.restore();
+  },
+  gauge: (ctx, x, y, s = 48, c = '#D4B78A') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    ctx.beginPath();
+    ctx.arc(0, 0, s*0.45, Math.PI*0.8, Math.PI*2.2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(s*0.25*Math.cos(-Math.PI*0.3), s*0.25*Math.sin(-Math.PI*0.3));
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, 4, 0, Math.PI*2);
+    ctx.fillStyle = c; ctx.fill();
+    ctx.restore();
+  },
+  warning: (ctx, x, y, s = 48, c = '#C97373') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    ctx.beginPath();
+    ctx.moveTo(0, -s*0.45);
+    ctx.lineTo(s*0.45, s*0.4);
+    ctx.lineTo(-s*0.45, s*0.4);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = c;
+    ctx.fillRect(-2, -s*0.15, 4, s*0.25);
+    ctx.beginPath();
+    ctx.arc(0, s*0.25, 2.5, 0, Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+  },
+  lock: (ctx, x, y, s = 48, c = '#6EB8A6') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = c + '22';
+    ctx.beginPath();
+    ctx.roundRect(-s*0.35, -s*0.1, s*0.7, s*0.5, 4);
+    ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, -s*0.1, s*0.22, Math.PI, 0);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, s*0.12, 3, 0, Math.PI*2);
+    ctx.fillStyle = c; ctx.fill();
+    ctx.restore();
+  },
+  queue: (ctx, x, y, s = 48, c = '#7993A8') => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 2.5;
+    ctx.fillStyle = c + '22';
+    for (let i = -1.5; i <= 1.5; i++) {
+      ctx.beginPath();
+      ctx.roundRect(i * s * 0.24 - s*0.1, -s*0.3, s*0.2, s*0.6, 3);
+      ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+  }
+};
+
+function rr(x, y, w, h, r = 12) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+function drawBackground() {
+  ctx.fillStyle = '#090D12';
+  ctx.fillRect(0, 0, VW, VH);
+
+  // Subtle grid
+  ctx.strokeStyle = 'rgba(121, 147, 168, 0.05)';
+  ctx.lineWidth = 1;
+  for (let x = 60; x < VW; x += 60) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, VH); ctx.stroke();
+  }
+  for (let y = 60; y < VH; y += 60) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(VW, y); ctx.stroke();
+  }
+}
+
+function drawHeader(b) {
+  // Top tag
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '700 24px "JetBrains Mono"';
+  ctx.textAlign = 'left';
+  ctx.fillText(`SESI 20 / BEAT ${b.id + 1}`, 80, 140);
+
+  // Status dot
+  ctx.beginPath();
+  ctx.arc(VW - 100, 132, 8, 0, Math.PI*2);
+  ctx.fillStyle = '#6EB8A6';
+  ctx.fill();
+
+  // Headline
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '800 56px "Plus Jakarta Sans"';
+  ctx.fillText(b.title, 80, 210);
+}
+
+function drawMetricCard(b, color = '#6EB8A6') {
+  const cardY = 1260;
+  const cardH = 220;
+  
+  rr(80, cardY, VW - 160, cardH, 20);
+  ctx.fillStyle = '#0F1720';
+  ctx.fill();
+  ctx.strokeStyle = color + '44';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Giant Metric Number
+  ctx.fillStyle = color;
+  ctx.font = '800 96px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText(b.metric, VW / 2, cardY + 110);
+
+  // Subtitle / Label
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '700 24px "JetBrains Mono"';
+  ctx.fillText(`${b.unit} · ${b.sub}`, VW / 2, cardY + 170);
+}
+
+// BEAT 0: SATU DISK TIDAK MUAT (Split to 4 Shards)
+function drawBeat0() {
+  const cx = VW / 2;
+  const shards = [
+    { x: cx - 220, y: 520, name: 'SHARD #1' },
+    { x: cx + 220, y: 520, name: 'SHARD #2' },
+    { x: cx - 220, y: 780, name: 'SHARD #3' },
+    { x: cx + 220, y: 780, name: 'SHARD #4' }
+  ];
+
+  shards.forEach((s) => {
+    rr(s.x - 160, s.y - 90, 320, 180, 16);
+    ctx.fillStyle = '#0F1720'; ctx.fill();
+    ctx.strokeStyle = '#6EB8A6'; ctx.stroke();
+    ICONS.database(ctx, s.x, s.y - 20, 56, '#6EB8A6');
+    ctx.fillStyle = '#E6EDF3';
+    ctx.font = '700 18px "JetBrains Mono"';
+    ctx.textAlign = 'center';
+    ctx.fillText(s.name, s.x, s.y + 45);
+    ctx.fillStyle = '#7993A8';
+    ctx.font = '600 14px "JetBrains Mono"';
+    ctx.fillText('12.5 TB STORAGE', s.x, s.y + 70);
+  });
+}
+
+// BEAT 1: MEMILIH SHARD KEY (Hash modulo)
+function drawBeat1() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 360, cy - 240, 720, 480, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.lineWidth = 2; ctx.stroke();
+
+  // Formula Node (Top)
+  rr(cx - 260, cy - 180, 520, 80, 16);
+  ctx.fillStyle = '#1B2430'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.stroke();
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '800 24px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('NODE = HASH(USER_ID) % 4', cx, cy - 130);
+
+  // 4 Target Buckets
+  const bw = 120;
+  for (let i = 0; i < 4; i++) {
+    const bx = cx - 210 + i * 140;
+    rr(bx - bw/2, cy + 20, bw, 130, 12);
+    ctx.fillStyle = '#1B2430'; ctx.fill();
+    ctx.strokeStyle = '#7993A8'; ctx.stroke();
+    ICONS.database(ctx, bx, cy + 60, 36, '#6EB8A6');
+    ctx.fillStyle = '#E6EDF3';
+    ctx.font = '700 14px "JetBrains Mono"';
+    ctx.fillText(`SHARD ${i}`, bx, cy + 115);
+
+    // Distribution arrows
+    ctx.strokeStyle = '#6EB8A6';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 100); ctx.lineTo(bx, cy + 20);
+    ctx.stroke();
+  }
+
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 18px "JetBrains Mono"';
+  ctx.fillText('DISTRIBUSI DATA SEIMBANG 25% SETIAP NODE', cx, cy + 190);
+}
+
+// BEAT 2: BAHAYA HOT SHARD
+function drawBeat2() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 360, cy - 240, 720, 480, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#C97373'; ctx.lineWidth = 2; ctx.stroke();
+
+  // Shard 1: Overloaded (95%)
+  const s1X = cx - 180;
+  rr(s1X - 120, cy - 120, 240, 240, 16);
+  ctx.fillStyle = '#1B2430'; ctx.fill();
+  ctx.strokeStyle = '#C97373'; ctx.lineWidth = 3; ctx.stroke();
+  ICONS.database(ctx, s1X, cy - 40, 56, '#C97373');
+  ICONS.warning(ctx, s1X + 70, cy - 80, 36, '#C97373');
+  ctx.fillStyle = '#C97373';
+  ctx.font = '800 20px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('SHARD ID (95%)', s1X, cy + 40);
+  ctx.font = '600 14px "JetBrains Mono"';
+  ctx.fillText('HOT SHARD MELADAK', s1X, cy + 70);
+
+  // Shards 2-4: Idle (2%)
+  const s2X = cx + 180;
+  rr(s2X - 120, cy - 120, 240, 240, 16);
+  ctx.fillStyle = '#1B2430'; ctx.fill();
+  ctx.strokeStyle = '#7993A8'; ctx.stroke();
+  ICONS.database(ctx, s2X, cy - 40, 56, '#7993A8');
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '700 20px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('SHARD OTHER (2%)', s2X, cy + 40);
+  ctx.font = '600 14px "JetBrains Mono"';
+  ctx.fillText('IDLE MENGANGGUR', s2X, cy + 70);
+
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 18px "JetBrains Mono"';
+  ctx.fillText('SALAH MEMILIH SHARD KEY MENGHANCURKAN SCALING', cx, cy + 180);
+}
+
+// BEAT 3: SCATTER GATHER
+function drawBeat3() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 360, cy - 240, 720, 480, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#C97373'; ctx.lineWidth = 2; ctx.stroke();
+
+  // Coordinator Proxy (Top)
+  rr(cx - 200, cy - 180, 400, 70, 14);
+  ctx.fillStyle = '#1B2430'; ctx.fill();
+  ctx.strokeStyle = '#C97373'; ctx.stroke();
+  ctx.fillStyle = '#C97373';
+  ctx.font = '700 18px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('QUERY TANPA SHARD KEY', cx, cy - 135);
+
+  // Scatter Fan-out
+  for (let i = 0; i < 4; i++) {
+    const bx = cx - 210 + i * 140;
+    const by = cy + 40;
+    rr(bx - 55, by - 40, 110, 80, 10);
+    ctx.fillStyle = '#1B2430'; ctx.fill();
+    ctx.strokeStyle = (i === 3) ? '#C97373' : '#7993A8'; ctx.stroke();
+    ICONS.database(ctx, bx, by, 32, (i === 3) ? '#C97373' : '#7993A8');
+
+    // Scatter lines
+    ctx.strokeStyle = '#C97373';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 110); ctx.lineTo(bx, by - 40);
+    ctx.stroke();
+  }
+
+  // Gather Banner
+  rr(cx - 260, cy + 120, 520, 60, 12);
+  ctx.fillStyle = '#C9737322'; ctx.fill();
+  ctx.strokeStyle = '#C97373'; ctx.stroke();
+  ctx.fillStyle = '#C97373';
+  ctx.font = '700 16px "JetBrains Mono"';
+  ctx.fillText('GATHER: MENUNGGU SHARD PALING LAMBAT (500ms)', cx, cy + 156);
+}
+
+// BEAT 4: TRANSAKSI SAGA
+function drawBeat4() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 360, cy - 240, 720, 480, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.lineWidth = 2; ctx.stroke();
+
+  // Step 1
+  rr(cx - 280, cy - 140, 560, 65, 12);
+  ctx.fillStyle = '#1B2430'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.stroke();
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '700 18px "JetBrains Mono"';
+  ctx.textAlign = 'left';
+  ctx.fillText('1. POTONG SALDO SHARD A (LOCAL TX)', cx - 250, cy - 100);
+
+  // Step 2
+  rr(cx - 280, cy - 50, 560, 65, 12);
+  ctx.fillStyle = '#1B2430'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.stroke();
+  ctx.fillStyle = '#6EB8A6';
+  ctx.fillText('2. TAMBAH SALDO SHARD B (LOCAL TX)', cx - 250, cy - 10);
+
+  // Step 3 (Compensate)
+  rr(cx - 280, cy + 40, 560, 65, 12);
+  ctx.fillStyle = '#1B2430'; ctx.fill();
+  ctx.strokeStyle = '#D4B78A'; ctx.stroke();
+  ctx.fillStyle = '#D4B78A';
+  ctx.fillText('3. IF FAIL -> COMPENSATING REFUND', cx - 250, cy + 80);
+
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 18px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('HINDARI 2PC LOCKING DENGAN SAGA PATTERN', cx, cy + 180);
+}
+
+// BEAT 5: DISTRIBUTED SQL MODERN
+function drawBeat5() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 360, cy - 240, 720, 480, 20);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.lineWidth = 2; ctx.stroke();
+
+  ICONS.database(ctx, cx, cy - 120, 72, '#6EB8A6');
+
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '800 32px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('DISTRIBUTED SQL ENGINE', cx, cy - 40);
+
+  rr(cx - 280, cy + 20, 560, 80, 16);
+  ctx.fillStyle = '#6EB8A622'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.stroke();
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 18px "JetBrains Mono"';
+  ctx.fillText('COCKROACHDB / TIDB (RAFT CONSENSUS)', cx, cy + 68);
+
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '600 16px "JetBrains Mono"';
+  ctx.fillText('AUTO-SPLIT RANGE TANPA ROUTING MANUAL', cx, cy + 160);
+}
+
+// BEAT 6: SHARDING READY SUMMARY
+function drawBeat6() {
+  const cx = VW / 2;
+  const pillars = [
+    { label: 'HASH SHARD KEY', desc: 'UNIFORM LOAD DISTRIBUTION', icon: 'database', color: '#6EB8A6' },
+    { label: 'AVOID FAN-OUT', desc: 'ROUTE DIRECTLY VIA SHARD KEY', icon: 'gauge', color: '#D4B78A' },
+    { label: 'SAGA WORKFLOW', desc: 'EVENTUAL CROSS-SHARD CONSISTENCY', icon: 'lock', color: '#7993A8' }
+  ];
+
+  pillars.forEach((p, idx) => {
+    const y = 460 + idx * 230;
+    rr(cx - 360, y - 90, 720, 180, 20);
+    ctx.fillStyle = '#0F1720'; ctx.fill();
+    ctx.strokeStyle = p.color; ctx.lineWidth = 2; ctx.stroke();
+
+    ICONS[p.icon](ctx, cx - 260, y, 56, p.color);
+
+    ctx.fillStyle = '#E6EDF3';
+    ctx.font = '700 26px "JetBrains Mono"';
+    ctx.textAlign = 'left';
+    ctx.fillText(p.label, cx - 180, y - 8);
+
+    ctx.fillStyle = p.color;
+    ctx.font = '600 18px "JetBrains Mono"';
+    ctx.fillText(p.desc, cx - 180, y + 28);
+  });
+}
+
+// BEAT 7: TEASER SESI 21
+function drawBeat7() {
+  const cx = VW / 2;
+  const cy = 680;
+
+  rr(cx - 380, cy - 260, 760, 520, 24);
+  ctx.fillStyle = '#0F1720'; ctx.fill();
+  ctx.strokeStyle = '#6EB8A6'; ctx.lineWidth = 2; ctx.stroke();
+
+  ICONS.database(ctx, cx, cy - 110, 80, '#6EB8A6');
+
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '800 36px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('LEVEL 2: FINAL STEP', cx, cy + 20);
+
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '700 26px "Plus Jakarta Sans"';
+  ctx.fillText('SESI 21: CQRS ARCHITECTURE', cx, cy + 90);
+
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '600 18px "JetBrains Mono"';
+  ctx.fillText('MEMISAHKAN MODEL TULIS DAN MODEL BACA', cx, cy + 140);
+}
+
+function draw(ts) {
+  if (playing) {
+    bt += 0.016;
+  }
+  
+  drawBackground();
+  const b = BEATS[currentBeat];
+  drawHeader(b);
+
+  switch(currentBeat) {
+    case 0: drawBeat0(); break;
+    case 1: drawBeat1(); break;
+    case 2: drawBeat2(); break;
+    case 3: drawBeat3(); break;
+    case 4: drawBeat4(); break;
+    case 5: drawBeat5(); break;
+    case 6: drawBeat6(); break;
+    case 7: drawBeat7(); break;
+  }
+
+  const metricColor = (currentBeat === 2 || currentBeat === 3) ? '#C97373' : '#6EB8A6';
+  drawMetricCard(b, metricColor);
+
+  requestAnimationFrame(draw);
+}
+
+// Window exports for automation / testing
+window.__BEATS = BEATS;
+window.__setBeat = (n) => { currentBeat = Math.max(0, Math.min(BEATS.length - 1, n)); };
+window.__getBeat = () => currentBeat;
+window.__setPlaying = (p) => { playing = p; };
+window.__step = (dt) => { bt += dt; };
+
+// Keyboard controls
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') {
+    currentBeat = (currentBeat + 1) % BEATS.length;
+  } else if (e.key === 'ArrowLeft') {
+    currentBeat = (currentBeat - 1 + BEATS.length) % BEATS.length;
+  }
+});
+
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

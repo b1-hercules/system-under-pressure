@@ -6,512 +6,986 @@
 <title>SESI 08 — SHORT 9:16 (Membesarkan atau Memperbanyak)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --void:#090D12; --panel:#0F1720; --panel-2:#141E28;
-    --ink:#E4ECF0; --ink-2:#91A3B0; --ink-3:#5A6E7C;
-    --line:#1C2936; --line-strong:#2B3D4F;
-    --pulse:#6EB8A6; --pulse-dim:#24443D;
-    --ours:#D4B78A; --net:#7993A8; --dev:#A894C4; 
-    --crit:#C97373; --crit-dark:#241618; --crit-line:#4D272A;
-    color-scheme: dark;
+  :root {
+    --bg: #090D12;
+    --panel: #0F1720;
+    --panel-border: rgba(121, 147, 168, 0.2);
+    --mint: #6EB8A6;
+    --amber: #D4B78A;
+    --slate: #7993A8;
+    --rose: #C97373;
+    --text-main: #E6EDF3;
+    --text-dim: #8B949E;
   }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:#05070A;color:var(--ink);font-family:"IBM Plex Sans",sans-serif;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
-  
-  .stage{position:relative;width:100%;height:100%;max-width:540px;max-height:960px;aspect-ratio:9/16;background:var(--void);box-shadow:0 0 40px rgba(0,0,0,0.8);display:flex;flex-direction:column;overflow:hidden}
-  
-  /* Mode Fullscreen / Render murni 1080x1920 edge-to-edge */
-  body.render-mode .stage, .stage:fullscreen{max-width:none;max-height:none;width:100vw;height:100vh;box-shadow:none}
-  body.render-mode .controls{display:none}
-  
-  canvas{width:100%;height:100%;display:block;touch-action:none}
-  
-  .controls{position:absolute;bottom:12px;left:12px;right:12px;display:flex;flex-direction:column;gap:8px;z-index:20;background:rgba(15,23,32,0.92);border:1px solid var(--line-strong);padding:10px 14px;border-radius:12px;backdrop-filter:blur(8px)}
-  .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .beats{display:flex;gap:4px;flex:1}
-  .bt{flex:1;height:6px;border:none;border-radius:3px;background:var(--line-strong);cursor:pointer;padding:0;transition:background .2s}
-  .bt[aria-current="true"]{background:var(--pulse)}
-  .bt:hover{background:var(--ink-2)}
-  
-  button.ctrl{background:var(--panel-2);border:1px solid var(--line-strong);color:var(--ink);padding:6px 12px;border-radius:6px;font-family:"IBM Plex Mono",monospace;font-size:12px;cursor:pointer;transition:border-color .15s}
-  button.ctrl:hover{border-color:var(--pulse);color:var(--ink)}
-  button.ctrl[aria-pressed="true"]{border-color:var(--crit);color:var(--crit)}
-  
-  .meta{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-2);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .meta b{color:var(--ink)}
-  
-  .prog{width:100%;height:3px;border-radius:2px;background:var(--line);overflow:hidden}
-  .bar{height:100%;width:0%;background:var(--pulse);transition:width .1s linear}
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body {
+    background: #000;
+    color: var(--text-main);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+  #wrapper {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    max-width: calc(100vh * 9 / 16);
+    max-height: calc(100vw * 16 / 9);
+    aspect-ratio: 9 / 16;
+    background: var(--bg);
+    overflow: hidden;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+  }
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  #nav {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    right: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+    pointer-events: auto;
+  }
+  .btn {
+    background: rgba(15, 23, 32, 0.8);
+    border: 1px solid var(--panel-border);
+    color: var(--text-main);
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s;
+  }
+  .btn:hover {
+    border-color: var(--mint);
+    color: var(--mint);
+  }
+  #beat-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--slate);
+    background: rgba(15, 23, 32, 0.6);
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(121, 147, 168, 0.15);
+  }
 </style>
 </head>
 <body>
-
-<div class="stage">
-  <canvas id="cv"></canvas>
-  <div class="controls">
-    <div class="prog"><div class="bar" id="progbar"></div></div>
-    <div class="row">
-      <div class="beats" id="beats"></div>
-      <span class="meta" id="elapsed">0:00</span>
-    </div>
-    <div class="row">
-      <button class="ctrl" id="prev">◄</button>
-      <button class="ctrl" id="play">▶ Putar</button>
-      <button class="ctrl" id="next">►</button>
-      <button class="ctrl" id="safe" aria-pressed="false">Area Aman</button>
-      <button class="ctrl" id="full">Full</button>
-    </div>
-    <p class="meta" id="meta">Beat 1 / 7 — <b>BELI MESIN LEBIH BESAR</b></p>
+<div id="wrapper">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="nav">
+    <button class="btn" id="prev-btn">◀ PREV</button>
+    <div id="beat-pill">BEAT 0 / 6</div>
+    <button class="btn" id="next-btn">NEXT ▶</button>
   </div>
 </div>
 
 <script>
-(function(){
-  "use strict";
-  var VW = 1080, VH = 1920;
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
 
-  var BEATS = [
-    { punch: 'BELI MESIN\nLEBIH BESAR', sub: 'SCALE UP · VERTICAL', dur: 21, mode: 'scale_up', core: 32, ram: 64 },
-    { punch: 'TEMBOK FISIK\nSILIKON', sub: 'BATAS ATAS MESIN', dur: 24, mode: 'hardware_wall', core: 128, ram: 512 },
-    { punch: 'BIAYA NAIK\nEKSPONENSIAL', sub: '12× BIAYA UNTUK 2× SPEED', dur: 25, mode: 'cost_curve', costX: 12 },
-    { punch: 'SATU MATI,\nSEMUA MATI', sub: 'SINGLE POINT OF FAILURE', dur: 22, mode: 'spof_crash', status: '100% DOWN' },
-    { punch: 'MEMPERBANYAK\nMESIN BIASA', sub: 'SCALE OUT · HORIZONTAL', dur: 22, mode: 'scale_out', nodes: 4 },
-    { punch: 'SATU TERBAKAR,\nTIGA TETAP JALAN', sub: 'HIGH AVAILABILITY', dur: 20, mode: 'fault_tolerance', active: '75%' },
-    { punch: 'SIAPA PEMBAGI\nTRAFIK?', sub: 'GERBANG PENENTU ARAH', dur: 21, mode: 'load_balancer_teaser', next: 'SESI 09' }
+const VW = 1080;
+const VH = 1920;
+
+let currentBeat = 0;
+let beatTime = 0;
+let isPlaying = true;
+
+const BEATS = [
+  { id: 0, title: 'BELI MESIN LEBIH BESAR', sub: 'SCALE UP · VERTIKAL', duration: 21 },
+  { id: 1, title: 'TEMBOK FISIK SILIKON', sub: 'TERMAL & BATAS FISIKA', duration: 24 },
+  { id: 2, title: 'BIAYA NAIK EKSPONENSIAL', sub: 'SPEK 2× ≠ HARGA 2×', duration: 25 },
+  { id: 3, title: 'SATU MATI, SEMUA MATI', sub: 'SINGLE POINT OF FAILURE', duration: 22 },
+  { id: 4, title: 'MEMPERBANYAK MESIN BIASA', sub: 'SCALE OUT · HORIZONTAL', duration: 22 },
+  { id: 5, title: 'TOLERAN KEGAGALAN', sub: '1 MATI → 3 TETAP JALAN', duration: 20 },
+  { id: 6, title: 'SIAPA PEMBAGI TRAFIK?', sub: 'MASALAH BARU SCALE OUT', duration: 21 }
+];
+
+window.__BEATS = BEATS.length;
+window.__setBeat = function(n) {
+  if (n >= 0 && n < BEATS.length) {
+    currentBeat = n;
+    beatTime = 0;
+    updateNav();
+  }
+};
+window.__setPlaying = function(p) { isPlaying = p; };
+window.__setBt = function(t) { beatTime = t; };
+window.__step = function(dt) { step(dt); };
+
+// ====== NATIVE VECTOR ICON SUITE (Path2D-style, pure canvas) ======
+// Semua ikon digambar native. Signature: (ctx, x, y, size, color)
+const ICONS = {
+  server: (ctx, x, y, size = 48, color = '#6EB8A6', glow = false) => {
+    ctx.save();
+    ctx.translate(x - size / 2, y - size / 2);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = Math.max(2, size * 0.07);
+    ctx.lineCap = 'round';
+    const s = size / 48;
+    ctx.scale(s, s);
+    if (glow) { ctx.shadowColor = color; ctx.shadowBlur = size * 0.35; }
+    ctx.strokeRect(6, 6, 36, 14);
+    ctx.strokeRect(6, 26, 36, 14);
+    ctx.beginPath(); ctx.arc(11, 13, 2.4, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(11, 33, 2.4, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeRect(24, 11, 12, 4);
+    ctx.strokeRect(24, 31, 12, 4);
+    ctx.restore();
+  },
+  cpu: (ctx, x, y, size = 48, color = '#D4B78A', glow = false) => {
+    ctx.save();
+    ctx.translate(x - size / 2, y - size / 2);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = Math.max(2, size * 0.06);
+    const s = size / 48;
+    ctx.scale(s, s);
+    if (glow) { ctx.shadowColor = color; ctx.shadowBlur = size * 0.3; }
+    // Chip body
+    ctx.strokeRect(10, 10, 28, 28);
+    // Inner die
+    ctx.fillStyle = 'rgba(212, 183, 138, 0.18)';
+    ctx.fillRect(16, 16, 16, 16);
+    ctx.strokeRect(16, 16, 16, 16);
+    // Pins (atas/bawah/kiri/kanan)
+    ctx.lineWidth = Math.max(1.6, size * 0.045);
+    ctx.beginPath();
+    for (let i = -1; i <= 1; i++) {
+      const off = i * 8;
+      ctx.moveTo(24 + off, 10); ctx.lineTo(24 + off, 4);
+      ctx.moveTo(24 + off, 38); ctx.lineTo(24 + off, 44);
+      ctx.moveTo(10, 24 + off); ctx.lineTo(4, 24 + off);
+      ctx.moveTo(38, 24 + off); ctx.lineTo(44, 24 + off);
+    }
+    ctx.stroke();
+    ctx.restore();
+  },
+  ram: (ctx, x, y, size = 48, color = '#6EB8A6') => {
+    ctx.save();
+    ctx.translate(x - size / 2, y - size / 2);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = Math.max(2, size * 0.07);
+    const s = size / 48;
+    ctx.scale(s, s);
+    // Stick body
+    ctx.strokeRect(4, 15, 40, 18);
+    // Memory chips
+    for (let i = 0; i < 4; i++) {
+      const cx = 10 + i * 10;
+      ctx.fillRect(cx - 3, 18.5, 6, 11);
+    }
+    // Golden connectors (amber) + notch
+    ctx.strokeStyle = '#D4B78A';
+    ctx.fillStyle = '#D4B78A';
+    for (let j = 0; j < 6; j++) {
+      if (j === 3) continue;
+      const px = 8 + j * 6.4;
+      ctx.fillRect(px - 1.6, 33, 3.2, 4);
+    }
+    ctx.restore();
+  },
+  globe: (ctx, x, y, size = 48, color = '#7993A8') => {
+    ctx.save();
+    ctx.translate(x - size / 2, y - size / 2);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = Math.max(2, size * 0.06);
+    const s = size / 48;
+    ctx.scale(s, s);
+    ctx.beginPath();
+    ctx.arc(24, 24, 17, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(24, 24, 8, 17, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(7, 24); ctx.lineTo(41, 24);
+    ctx.stroke();
+    ctx.restore();
+  },
+  gauge: (ctx, x, y, size = 48, color = '#D4B78A', val = 0.75) => {
+    ctx.save();
+    ctx.translate(x - size / 2, y - size / 2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = Math.max(2, size * 0.07);
+    const s = size / 48;
+    ctx.scale(s, s);
+    ctx.beginPath();
+    ctx.arc(24, 27, 16, Math.PI * 0.85, Math.PI * 2.15);
+    ctx.stroke();
+    const ang = Math.PI * 0.85 + val * Math.PI * 1.3;
+    ctx.strokeStyle = '#C97373';
+    ctx.beginPath();
+    ctx.moveTo(24, 27);
+    ctx.lineTo(24 + Math.cos(ang) * 12, 27 + Math.sin(ang) * 12);
+    ctx.stroke();
+    ctx.fillStyle = '#E6EDF3';
+    ctx.beginPath();
+    ctx.arc(24, 27, 2.6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  },
+  warning: (ctx, x, y, size = 48, color = '#C97373') => {
+    ctx.save();
+    ctx.translate(x - size / 2, y - size / 2);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = Math.max(2, size * 0.06);
+    const s = size / 48;
+    ctx.scale(s, s);
+    ctx.beginPath();
+    ctx.moveTo(24, 5);
+    ctx.lineTo(43, 40);
+    ctx.lineTo(5, 40);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.fillRect(22, 16, 4, 12);
+    ctx.fillRect(22, 32, 4, 4);
+    ctx.restore();
+  },
+  lock: (ctx, x, y, size = 48, color = '#6EB8A6') => {
+    ctx.save();
+    ctx.translate(x - size / 2, y - size / 2);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = Math.max(2, size * 0.06);
+    const s = size / 48;
+    ctx.scale(s, s);
+    ctx.strokeRect(11, 21, 26, 20);
+    ctx.beginPath();
+    ctx.arc(24, 21, 9, Math.PI, 0);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(24, 30, 2.6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+};
+
+// ====== HELPERS ======
+function rr(x, y, w, h, r = 12) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+function drawHeader() {
+  // Top Safe Zone (0 - 200px) — hanya brand tipis
+  ctx.save();
+  ctx.fillStyle = '#1A2330';
+  ctx.font = '700 24px "JetBrains Mono"';
+  ctx.textAlign = 'left';
+  ctx.fillText("SYS // UNDER PRESSURE", 80, 120);
+
+  ctx.fillStyle = '#6EB8A6';
+  ctx.textAlign = 'right';
+  ctx.fillText("SESI 08", VW - 80, 120);
+
+  ctx.strokeStyle = 'rgba(121, 147, 168, 0.15)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(80, 150);
+  ctx.lineTo(VW - 80, 150);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawHeadline(title, sub) {
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '800 58px "Plus Jakarta Sans"';
+  ctx.fillText(title, VW / 2, 258);
+
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '600 24px "JetBrains Mono"';
+  ctx.fillText(sub, VW / 2, 306);
+  ctx.restore();
+}
+
+function drawGiantMetric(val, unit, label, y = 1400, color = '#6EB8A6') {
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = color;
+  ctx.font = '800 96px "JetBrains Mono"';
+  ctx.fillText(val, VW / 2, y);
+
+  if (unit) {
+    ctx.font = '700 34px "JetBrains Mono"';
+    ctx.fillStyle = '#7993A8';
+    ctx.fillText(unit, VW / 2, y + 46);
+  }
+  if (label) {
+    ctx.font = '600 23px "JetBrains Mono"';
+    ctx.fillStyle = '#8B949E';
+    ctx.fillText(label, VW / 2, y + 84);
+  }
+  ctx.restore();
+}
+
+// Panel dasar gelap (glass panel)
+function drawPanel(x, y, w, h, stroke = 'rgba(121, 147, 168, 0.25)', fill = '#0F1720', lw = 2) {
+  rr(x, y, w, h, 18);
+  ctx.fillStyle = fill;
+  ctx.fill();
+  ctx.strokeStyle = stroke;
+  ctx.lineWidth = lw;
+  ctx.stroke();
+}
+
+// Teks kecil label node (1 kata / angka pendek)
+function nodeLabel(text, x, y, color = '#8B949E', size = 22, align = 'center') {
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.font = '700 ' + size + 'px "JetBrains Mono"';
+  ctx.textAlign = align;
+  ctx.fillText(text, x, y);
+  ctx.restore();
+}
+
+// Garis alur putus-putus beranimasi (arus trafik)
+function flowLine(x1, y1, x2, y2, t, color = 'rgba(110, 184, 166, 0.5)', lw = 4) {
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = lw;
+  ctx.setLineDash([10, 8]);
+  ctx.lineDashOffset = -t * 46;
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.restore();
+}
+
+// ============================================================
+// BEAT 0 — BELI MESIN LEBIH BESAR (Refleks Scale Up)
+// ============================================================
+function drawBeat0(t) {
+  drawHeadline(BEATS[0].title, BEATS[0].sub);
+
+  const cx = VW / 2;
+  const grow = 1 + Math.sin(t * 2.2) * 0.05;           // denyut membesar
+  const coreN = Math.min(32, Math.floor(16 + t * 4));   // 16 -> 32 core
+  const ramN = Math.min(64, Math.floor(32 + t * 8));    // 32 -> 64 GB
+
+  // Panel utama
+  drawPanel(200, 420, 680, 760, 'rgba(110, 184, 166, 0.35)', '#0F1720');
+
+  // Label kiri-atas panel
+  nodeLabel('VERTICAL SCALING', 540, 470, '#6EB8A6', 24);
+
+  // Server raksasa yang tumbuh (ikon + kotak menyala)
+  const boxS = 300 * grow;
+  const sy = 760;
+  ctx.save();
+  ctx.shadowColor = 'rgba(110, 184, 166, 0.45)';
+  ctx.shadowBlur = 60;
+  rr(cx - boxS / 2, sy - boxS / 2, boxS, boxS, 26);
+  ctx.fillStyle = 'rgba(15, 23, 32, 0.9)';
+  ctx.fill();
+  ctx.strokeStyle = '#6EB8A6';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  ctx.restore();
+  ICONS.server(ctx, cx, sy, 150, '#6EB8A6', true);
+
+  // Tag tambah CPU & RAM mengambang
+  const pulse = Math.sin(t * 3) * 6;
+  // CPU tag
+  rr(cx - 330, sy - 190 + pulse, 210, 84, 14);
+  ctx.fillStyle = '#141E28';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(212, 183, 138, 0.5)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ICONS.cpu(ctx, cx - 280, sy - 148 + pulse, 44, '#D4B78A');
+  ctx.fillStyle = '#D4B78A';
+  ctx.font = '800 34px "JetBrains Mono"';
+  ctx.textAlign = 'left';
+  ctx.fillText('+' + coreN + ' CORE', cx - 248, sy - 138 + pulse);
+
+  // RAM tag
+  rr(cx + 120, sy + 110 - pulse, 210, 84, 14);
+  ctx.fillStyle = '#141E28';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(110, 184, 166, 0.5)';
+  ctx.stroke();
+  ICONS.ram(ctx, cx + 170, sy + 152 - pulse, 44, '#6EB8A6');
+  ctx.fillStyle = '#6EB8A6';
+  ctx.font = '800 34px "JetBrains Mono"';
+  ctx.textAlign = 'left';
+  ctx.fillText('+' + ramN + ' GB', cx + 202, sy + 162 - pulse);
+
+  // App tetap sama (tidak diubah)
+  nodeLabel('APLIKASI TIDAK DIUBAH', 540, 1140, '#8B949E', 22);
+
+  drawGiantMetric(coreN + ' CORE', ramN + ' GB RAM', 'SATU MESIN DIGEDEIN', 1420, '#6EB8A6');
+}
+
+// ============================================================
+// BEAT 1 — TEMBOK FISIK SILIKON (Hardware Wall)
+// ============================================================
+function drawBeat1(t) {
+  drawHeadline(BEATS[1].title, BEATS[1].sub);
+
+  const cx = VW / 2;
+  const ceilY = 560;
+  const hott = 0.5 + 0.5 * Math.sin(t * 4);   // denyut panas
+
+  // Panel langit-langit: batas fisik
+  drawPanel(120, ceilY - 70, 840, 140, 'rgba(201, 115, 115, 0.5)', '#141E28');
+  nodeLabel('BATAS FISIK SILIKON', cx, ceilY - 18, '#C97373', 30);
+  nodeLabel('MAX 128 CORE / SATU SOKET', cx, ceilY + 22, '#8B949E', 22);
+
+  // Server mencoba tumbuh, membentur langit-langit
+  const sy = 980;
+  const growH = 240 + Math.sin(t * 2.6) * 26;
+  ctx.save();
+  ctx.shadowColor = 'rgba(201, 115, 115, ' + (0.3 + hott * 0.4) + ')';
+  ctx.shadowBlur = 80;
+  rr(cx - 260, sy - growH, 520, growH, 22);
+  ctx.fillStyle = 'rgba(20, 30, 40, 0.95)';
+  ctx.fill();
+  ctx.strokeStyle = '#C97373';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  ctx.restore();
+  ICONS.server(ctx, cx, sy - growH / 2, 130, '#C97373', true);
+  ICONS.cpu(ctx, cx, sy - growH / 2 + 70, 56, '#D4B78A', true);
+
+  // Titik benturan: percikan
+  ctx.save();
+  const sparkX = cx + (Math.sin(t * 9) * 60);
+  ctx.strokeStyle = 'rgba(201, 115, 115, 0.9)';
+  ctx.lineWidth = 4;
+  for (let i = 0; i < 5; i++) {
+    const a = t * 12 + i * 1.3;
+    const len = 14 + 10 * Math.sin(t * 20 + i);
+    ctx.beginPath();
+    ctx.moveTo(sparkX, ceilY + 70);
+    ctx.lineTo(sparkX + Math.cos(a) * len, ceilY + 70 + Math.abs(Math.sin(a)) * len * 0.5);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Gelombang panas di atas server (terhalang)
+  ctx.save();
+  ctx.strokeStyle = 'rgba(201, 115, 115, 0.35)';
+  ctx.lineWidth = 3;
+  for (let i = 0; i < 3; i++) {
+    const yy = ceilY - 90 - i * 30;
+    ctx.beginPath();
+    for (let x = 240; x <= 840; x += 6) {
+      const y2 = yy + Math.sin(x * 0.02 + t * 5 + i) * 7;
+      if (x === 240) ctx.moveTo(x, y2); else ctx.lineTo(x, y2);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Warning berkedip
+  if (Math.sin(t * 6) > -0.3) {
+    ICONS.warning(ctx, cx + 320, ceilY - 40, 56, '#C97373');
+  }
+
+  drawGiantMetric('128 CORE', 'BATAS ATAS MESIN TUNGGAL', 'TERMAL & FISIKA MENGHADANG', 1420, '#C97373');
+}
+
+// ============================================================
+// BEAT 2 — BIAYA NAIK EKSPONENSIAL (Hockey-Stick Cost Curve)
+// ============================================================
+function drawBeat2(t) {
+  drawHeadline(BEATS[2].title, BEATS[2].sub);
+
+  const ox = 200;   // origin x
+  const oy = 1000;  // origin y
+  const gw = 680;   // graph width
+  const gh = 480;   // graph height
+  const prog = Math.min(1, t * 0.7);   // kurva tergambar progresif
+
+  // Panel grafik
+  drawPanel(120, 430, 840, 640, 'rgba(212, 183, 138, 0.3)', '#0F1720');
+
+  // Sumbu
+  ctx.save();
+  ctx.strokeStyle = 'rgba(121, 147, 168, 0.4)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(ox, oy); ctx.lineTo(ox + gw, oy);       // x: kapasitas
+  ctx.moveTo(ox, oy); ctx.lineTo(ox, oy - gh);       // y: harga
+  ctx.stroke();
+  ctx.restore();
+
+  // Label sumbu
+  nodeLabel('KAPASITAS →', ox + gw / 2, oy + 50, '#7993A8', 20);
+  ctx.save();
+  ctx.translate(ox - 60, oy - gh / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '600 20px "JetBrains Mono"';
+  ctx.fillText('HARGA →', 0, 0);
+  ctx.restore();
+
+  // Kurva eksponensial (hockey stick): harga = kapasitas^3 dinormalisasi
+  ctx.save();
+  ctx.strokeStyle = '#D4B78A';
+  ctx.lineWidth = 6;
+  ctx.shadowColor = 'rgba(212, 183, 138, 0.6)';
+  ctx.shadowBlur = 18;
+  ctx.beginPath();
+  const segs = 80;
+  for (let i = 0; i <= segs * prog; i++) {
+    const k = i / segs;
+    const px = ox + k * gw;
+    const price = Math.pow(k, 3);
+    const py = oy - price * gh;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+  ctx.restore();
+
+  // Dot A: server kecil (16 core) — harga 1×
+  const ax = ox + 0.08 * gw;
+  const ay = oy - Math.pow(0.08, 3) * gh;
+  ctx.save();
+  ctx.fillStyle = '#6EB8A6';
+  ctx.beginPath();
+  ctx.arc(ax, ay, 10, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+  ICONS.server(ctx, ax, ay - 60, 52, '#6EB8A6');
+  nodeLabel('16 CORE · 1×', ax, ay - 84, '#6EB8A6', 20);
+
+  // Dot B: monster (128 core) — harga 12× (di ujung kurva, naik tinggi)
+  const bx = ox + 0.92 * gw;
+  const by = oy - Math.pow(0.92, 3) * gh;
+  const appear = Math.min(1, Math.max(0, (t - 1.2) * 1.4));
+  if (appear > 0) {
+    ctx.save();
+    ctx.globalAlpha = appear;
+    ctx.fillStyle = '#C97373';
+    ctx.beginPath();
+    ctx.arc(bx, by, 10 + Math.sin(t * 5) * 2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    ICONS.server(ctx, bx, by - 70, 56, '#C97373', true);
+    nodeLabel('128 CORE · 12×', bx, by - 96, '#C97373', 20);
+    ICONS.warning(ctx, bx + 34, by - 90, 36, '#C97373');
+  }
+
+  // Garis "2× spek" referensi linear (dashed) — pembanding
+  ctx.save();
+  ctx.strokeStyle = 'rgba(110, 184, 166, 0.35)';
+  ctx.lineWidth = 3;
+  ctx.setLineDash([6, 8]);
+  ctx.beginPath();
+  ctx.moveTo(ox, oy);
+  ctx.lineTo(ox + gw * 0.5, oy - gh * 0.5);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  nodeLabel('KALAU LINEAR: 2×', ox + gw * 0.5, oy - gh * 0.5 - 14, '#6EB8A6', 18);
+  ctx.restore();
+
+  drawGiantMetric('12×', 'LIPAT HARGA', 'SPEK 2× → HARGA MELOMPAT', 1420, '#D4B78A');
+}
+
+// ============================================================
+// BEAT 3 — SATU MATI, SEMUA MATI (SPOF)
+// ============================================================
+function drawBeat3(t) {
+  drawHeadline(BEATS[3].title, BEATS[3].sub);
+
+  const cx = VW / 2;
+  const sy = 780;
+  const crack = Math.min(1, t * 0.8);          // retak progresif
+  const dead = Math.sin(t * 3.5) > -0.4;        // kedip mati-hidup sebelum padam
+
+  // Klien di atas yang gagal terhubung
+  ICONS.globe(ctx, cx, 470, 64, '#7993A8');
+  flowLine(cx, 520, cx, 620, t, 'rgba(201, 115, 115, 0.5)', 3);
+
+  // Server raksasa (SPOF) — satu-satunya
+  ctx.save();
+  if (dead) {
+    ctx.shadowColor = 'rgba(201, 115, 115, 0.5)';
+    ctx.shadowBlur = 90;
+  }
+  rr(cx - 300, sy - 240, 600, 480, 24);
+  ctx.fillStyle = dead ? 'rgba(24, 16, 20, 0.95)' : 'rgba(15, 23, 32, 0.95)';
+  ctx.fill();
+  ctx.strokeStyle = dead ? '#C97373' : 'rgba(201, 115, 115, 0.4)';
+  ctx.lineWidth = 5;
+  ctx.stroke();
+  ctx.restore();
+
+  ICONS.server(ctx, cx, sy, 170, dead ? '#C97373' : '#5A4A4A', dead);
+
+  // Retak zigzag tumbuh
+  ctx.save();
+  ctx.strokeStyle = '#C97373';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(cx - 300, sy + 200);
+  const segN = Math.floor(crack * 10);
+  for (let i = 0; i <= segN; i++) {
+    const px = cx - 300 + i * 62 + (i % 2 === 0 ? 10 : -14);
+    const py = sy + 200 - i * 26;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+  ctx.restore();
+
+  // Tanda X padam + warning
+  if (crack > 0.7) {
+    ctx.save();
+    ctx.globalAlpha = Math.sin(t * 8) > -0.2 ? 0.9 : 0.4;
+    ctx.strokeStyle = '#C97373';
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.moveTo(cx - 90, sy - 100); ctx.lineTo(cx + 90, sy + 80);
+    ctx.moveTo(cx + 90, sy - 100); ctx.lineTo(cx - 90, sy + 80);
+    ctx.stroke();
+    ctx.restore();
+  }
+  ICONS.warning(ctx, cx, sy - 300, 76, '#C97373');
+
+  nodeLabel('TIDAK ADA CADANGAN', cx, sy + 330, '#C97373', 24);
+
+  drawGiantMetric('100%', 'DOWN', 'SINGLE POINT OF FAILURE', 1420, '#C97373');
+}
+
+// ============================================================
+// BEAT 4 — MEMPERBANYAK MESIN BIASA (Scale Out)
+// ============================================================
+function drawBeat4(t) {
+  drawHeadline(BEATS[4].title, BEATS[4].sub);
+
+  const cx = VW / 2;
+  const grow = Math.min(1, t * 0.55);      // server besar menyusut/pecah
+  const split = Math.max(0, Math.min(1, (t - 0.5) * 0.8));  // node keluar
+
+  // Fase 1: server raksasa memudar (sisa scale-up)
+  ctx.save();
+  ctx.globalAlpha = 1 - grow * 0.9;
+  rr(cx - 260, 560, 520, 340, 22);
+  ctx.fillStyle = '#0F1720';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(212, 183, 138, 0.5)';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  ICONS.server(ctx, cx, 730, 130, '#D4B78A');
+  ctx.restore();
+
+  // Garis silang pencoretan scale-up
+  if (grow > 0.25) {
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, (grow - 0.25) * 2);
+    ctx.strokeStyle = 'rgba(201, 115, 115, 0.8)';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(cx - 230, 580); ctx.lineTo(cx + 230, 860);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Fase 2: 4 node komoditas menyebar (2×2)
+  const pos = [
+    { x: cx - 240, y: 760 },
+    { x: cx + 240, y: 760 },
+    { x: cx - 240, y: 1080 },
+    { x: cx + 240, y: 1080 }
+  ];
+  pos.forEach((p, i) => {
+    const appear = Math.max(0, Math.min(1, (split - i * 0.12) * 4));
+    if (appear <= 0) return;
+    ctx.save();
+    ctx.globalAlpha = appear;
+    // Garis ledakan dari tengah
+    ctx.strokeStyle = 'rgba(110, 184, 166, 0.5)';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([6, 8]);
+    ctx.lineDashOffset = -t * 30;
+    ctx.beginPath();
+    ctx.moveTo(cx, 730);
+    ctx.lineTo(p.x, p.y - 90);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.shadowColor = 'rgba(110, 184, 166, 0.5)';
+    ctx.shadowBlur = 30;
+    rr(p.x - 130, p.y - 90, 260, 180, 16);
+    ctx.fillStyle = '#0F1720';
+    ctx.fill();
+    ctx.strokeStyle = '#6EB8A6';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.restore();
+
+    ICONS.server(ctx, p.x, p.y - 15, 62, '#6EB8A6', true);
+    nodeLabel('16 CORE', p.x, p.y + 60, '#6EB8A6', 22);
+    nodeLabel('NODE ' + (i + 1), p.x, p.y - 115, '#7993A8', 18);
+  });
+
+  nodeLabel('SERVER KOMODITAS PRODUKSI MASSAL', cx, 1250, '#8B949E', 21);
+
+  drawGiantMetric('4 × 16 CORE', 'PARALEL', 'HORIZONTAL SCALING — MEMPERBANYAK', 1420, '#6EB8A6');
+}
+
+// ============================================================
+// BEAT 5 — TOLERAN KEGAGALAN (1 Mati, 3 Tetap Jalan)
+// ============================================================
+function drawBeat5(t) {
+  drawHeadline(BEATS[5].title, BEATS[5].sub);
+
+  const cx = VW / 2;
+  // Trafik datang dari atas
+  ICONS.globe(ctx, cx, 480, 64, '#7993A8');
+  nodeLabel('TRAFIK MASUK', cx, 545, '#7993A8', 20);
+
+  const nodes = [
+    { x: cx - 300, y: 850, alive: true },
+    { x: cx - 100, y: 850, alive: true },
+    { x: cx + 100, y: 850, alive: false },
+    { x: cx + 300, y: 850, alive: true }
   ];
 
-  var TOTALDUR = BEATS.reduce(function(a, b){ return a + b.dur; }, 0);
-
-  var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
-  var beat = 0, playing = false, bt = 0, last = 0, at = 0, safe = false;
-  var textFade = 1, sc = 1;
-
-  var PALETTE = {
-    void: '#090D12', panel: '#0F1720', panel2: '#141E28',
-    ink: '#E4ECF0', ink2: '#91A3B0', ink3: '#5A6E7C',
-    line: '#1C2936', lineStrong: '#2B3D4F',
-    pulse: '#6EB8A6', pulseDim: '#24443D',
-    ours: '#D4B78A', net: '#7993A8',
-    crit: '#C97373', critDark: '#241618'
-  };
-
-  // ---------- Native Vector Icon Suite ----------
-  var ICONS = {
-    server: function(ctx, x, y, s, col, glow){
-      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s * 0.08;
-      if(glow){ ctx.shadowColor = col; ctx.shadowBlur = s * 0.4; }
-      var w = s * 0.85, h = s * 0.75, r = s * 0.08;
-      ctx.beginPath(); ctx.roundRect(x - w/2, y - h/2, w, h, r); ctx.stroke();
-      for(var i = 0; i < 3; i++){
-        var by = y - h/2 + (i + 0.5) * (h/3);
-        ctx.beginPath(); ctx.moveTo(x - w/2 + s * 0.1, by); ctx.lineTo(x + w/2 - s * 0.25, by); ctx.stroke();
-        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x + w/2 - s * 0.12, by, s * 0.04, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.restore();
-    },
-    cpu: function(ctx, x, y, s, col, glow){
-      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s * 0.08;
-      if(glow){ ctx.shadowColor = col; ctx.shadowBlur = s * 0.35; }
-      var w = s * 0.6, r = s * 0.08;
-      ctx.beginPath(); ctx.roundRect(x - w/2, y - w/2, w, w, r); ctx.stroke();
-      ctx.fillStyle = 'rgba(212, 183, 138, 0.2)';
-      ctx.beginPath(); ctx.roundRect(x - w*0.3, y - w*0.3, w*0.6, w*0.6, r*0.5); ctx.fill(); ctx.stroke();
-      var pinLen = s * 0.12; ctx.lineWidth = s * 0.06;
-      for(var i = -1; i <= 1; i++){
-        var off = i * (w * 0.28);
-        ctx.beginPath(); ctx.moveTo(x + off, y - w/2); ctx.lineTo(x + off, y - w/2 - pinLen); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(x + off, y + w/2); ctx.lineTo(x + off, y + w/2 + pinLen); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(x - w/2, y + off); ctx.lineTo(x - w/2 - pinLen, y + off); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(x + w/2, y + off); ctx.lineTo(x + w/2 + pinLen, y + off); ctx.stroke();
-      }
-      ctx.restore();
-    },
-    warning: function(ctx, x, y, s, col){
-      ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = s * 0.08; ctx.lineJoin = 'round';
-      ctx.beginPath(); ctx.moveTo(x, y - s * 0.42); ctx.lineTo(x + s * 0.45, y + s * 0.38); ctx.lineTo(x - s * 0.45, y + s * 0.38); ctx.closePath(); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(x, y - s * 0.15); ctx.lineTo(x, y + s * 0.1); ctx.stroke();
-      ctx.beginPath(); ctx.arc(x, y + s * 0.24, s * 0.04, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-    },
-    user: function(ctx, x, y, s, col){
-      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s * 0.08; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.arc(x, y - s * 0.22, s * 0.22, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath(); ctx.arc(x, y + s * 0.45, s * 0.38, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
-      ctx.restore();
-    }
-  };
-
-  // Helper utils
-  function rr(x,y,w,h,r){
-    ctx.beginPath();
-    ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
-    ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
-    ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
-    ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath();
-  }
-  function T(s,x,y,col,size,align,fam,weight){
-    ctx.font=(weight||'600')+' '+size+'px '+(fam||'"IBM Plex Mono",monospace');
-    ctx.fillStyle=col; ctx.textAlign=align||'center'; ctx.textBaseline='middle'; ctx.fillText(s,x,y);
-  }
-  function lerp(a,b,t){ return a+(b-a)*t; }
-  function osc(t,sp){ return 0.5+0.5*Math.sin(t*sp); }
-
-  function resize(){
-    var r = cv.parentNode.getBoundingClientRect();
-    var d = Math.min(window.devicePixelRatio||1, 2);
-    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
-    sc = (r.width * d) / VW;
-    ctx.setTransform(sc, 0, 0, sc, 0, 0);
-  }
-
-  // Animation step
-  function step(dt){
-    at += dt;
-    if(playing){
-      bt += dt;
-      if(bt >= BEATS[beat].dur){
-        if(beat < BEATS.length - 1){ setBeat(beat + 1); }
-        else { playing = false; bt = BEATS[beat].dur; syncUI(); }
-      }
-    }
-    if(textFade < 1) textFade = Math.min(1, textFade + dt / 0.35);
-    render(BEATS[beat], dt);
-  }
-
-  function draw(ts){
-    if(!last) last = ts;
-    var dt = Math.min(0.05, (ts - last) / 1000);
-    last = ts;
-    step(dt);
-    requestAnimationFrame(draw);
-  }
-
-  // Main Render Procedure
-  function render(B, dt){
-    ctx.clearRect(0, 0, VW, VH);
-
-    // 1. Dark Void Canvas Background
-    var g = ctx.createRadialGradient(540, 860, 120, 540, 860, 1100);
-    g.addColorStop(0, '#0E1722'); g.addColorStop(1, PALETTE.void);
-    ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
-
-    // Grid lines
-    ctx.strokeStyle = PALETTE.line; ctx.lineWidth = 1; ctx.globalAlpha = 0.45;
-    for(var gx = 0; gx <= VW; gx += 60){ ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, VH); ctx.stroke(); }
-    for(var gy = 0; gy <= VH; gy += 60){ ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(VW, gy); ctx.stroke(); }
-    ctx.globalAlpha = 1;
-
-    // Scanline
-    var sy = ((at * 200) % (VH + 200)) - 100;
-    var sg = ctx.createLinearGradient(0, sy - 80, 0, sy + 80);
-    sg.addColorStop(0, 'rgba(110,184,166,0)'); sg.addColorStop(0.5, 'rgba(110,184,166,0.04)'); sg.addColorStop(1, 'rgba(110,184,166,0)');
-    ctx.fillStyle = sg; ctx.fillRect(0, sy - 80, VW, 160);
-
-    // 2. Punchline Header (Strict 3-4 Words, No Paragraphed Slop)
-    var lines = (B.punch || '').split('\n');
-    var y0 = lines.length > 1 ? 210 : 250;
-    ctx.save(); ctx.globalAlpha = textFade;
-    for(var i = 0; i < lines.length; i++){
-      T(lines[i], 540, y0 + i * 78, PALETTE.ink, 66, 'center', '"Big Shoulders Display",sans-serif', '800');
-    }
-    if(B.sub) T(B.sub, 540, y0 + lines.length * 78 + 14, PALETTE.ink3, 26, 'center', '"IBM Plex Mono",monospace', '600');
-    ctx.restore();
-
-    // 3. Mode-Specific Visualizations (Clean, Icon-Driven)
-    if(B.mode === 'scale_up'){
-      drawScaleUp(dt);
-    } else if(B.mode === 'hardware_wall'){
-      drawHardwareWall(dt);
-    } else if(B.mode === 'cost_curve'){
-      drawCostCurve(dt);
-    } else if(B.mode === 'spof_crash'){
-      drawSpofCrash(dt);
-    } else if(B.mode === 'scale_out'){
-      drawScaleOut(dt);
-    } else if(B.mode === 'fault_tolerance'){
-      drawFaultTolerance(dt);
-    } else if(B.mode === 'load_balancer_teaser'){
-      drawLoadBalancerTeaser(dt);
-    }
-
-    // 4. TikTok Safe Zone Overlay
-    if(safe){
-      ctx.fillStyle = PALETTE.crit; ctx.globalAlpha = 0.12;
-      ctx.fillRect(0, 0, VW, 180); ctx.fillRect(0, VH - 400, VW, 400); ctx.fillRect(VW - 160, 180, 160, VH - 580);
-      ctx.globalAlpha = 0.6; ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 2.5; ctx.setLineDash([12, 8]);
-      ctx.strokeRect(100, 180, VW - 260, VH - 580); ctx.setLineDash([]); ctx.globalAlpha = 1;
-      T('AREA TERTUTUP UI TIKTOK / SHORTS', 540, 90, PALETTE.crit, 22, 'center', '"IBM Plex Mono",monospace', '600');
-    }
-  }
-
-  // --- Beat 1: Scale Up Animation ---
-  function drawScaleUp(dt){
-    var grow = Math.min(1, bt / 4);
-    var bw = lerp(320, 680, grow);
-    var bh = lerp(260, 520, grow);
-    var cx = 540, cy = 880;
-
-    ctx.save();
-    ctx.shadowColor = PALETTE.ours; ctx.shadowBlur = 24 * grow;
-    ctx.fillStyle = PALETTE.panel; rr(cx - bw/2, cy - bh/2, bw, bh, 20); ctx.fill();
-    ctx.strokeStyle = PALETTE.ours; ctx.lineWidth = 3; rr(cx - bw/2, cy - bh/2, bw, bh, 20); ctx.stroke();
-    ctx.restore();
-
-    ICONS.server(ctx, cx, cy - 60 * grow, 140 * (0.8 + 0.4 * grow), PALETTE.ours, true);
-
-    // Big metrics
-    var coreCount = Math.round(lerp(16, 64, grow));
-    var ramCount = Math.round(lerp(32, 256, grow));
-    T(coreCount + ' CORE · ' + ramCount + ' GB', cx, cy + bh/2 - 50, PALETTE.ink, 34, 'center', '"IBM Plex Mono",monospace', '700');
-
-    // Indicator Badge
-    ctx.fillStyle = PALETTE.panel2; rr(cx - 160, 1380, 320, 70, 12); ctx.fill();
-    ctx.strokeStyle = PALETTE.lineStrong; ctx.lineWidth = 2; rr(cx - 160, 1380, 320, 70, 12); ctx.stroke();
-    T('1 INSTANS TUNGGAL', cx, 1415, PALETTE.pulse, 24, 'center', '"IBM Plex Mono",monospace', '600');
-  }
-
-  // --- Beat 2: Hardware Wall Animation ---
-  function drawHardwareWall(dt){
-    var cx = 540, cy = 840, bw = 720, bh = 540;
-    var heat = osc(at, 4);
-
-    ctx.save();
-    ctx.shadowColor = PALETTE.crit; ctx.shadowBlur = 30 + heat * 25;
-    ctx.fillStyle = PALETTE.panel; rr(cx - bw/2, cy - bh/2, bw, bh, 20); ctx.fill();
-    ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 3.5; rr(cx - bw/2, cy - bh/2, bw, bh, 20); ctx.stroke();
-    ctx.restore();
-
-    ICONS.cpu(ctx, cx, cy - 80, 180, PALETTE.crit, true);
-    ICONS.warning(ctx, cx + 260, cy - 180, 70, PALETTE.crit);
-
-    T('MAX: 128 CORE / 4.5 GHz', cx, cy + 90, PALETTE.crit, 36, 'center', '"IBM Plex Mono",monospace', '700');
-    T('THERMAL CEILING REACHED', cx, cy + 140, PALETTE.ink3, 24, 'center', '"IBM Plex Mono",monospace', '600');
-
-    // Big Stop Metric
-    T('LIMIT MENTOK', cx, 1360, PALETTE.crit, 54, 'center', '"Big Shoulders Display",sans-serif', '800');
-    T('Hukum Fisika Silikon & Daya Termal', cx, 1420, PALETTE.ink3, 24, 'center', '"IBM Plex Mono",monospace', '500');
-  }
-
-  // --- Beat 3: Exponential Cost Curve ---
-  function drawCostCurve(dt){
-    var gx = 160, gy = 660, gw = 760, gh = 520;
-    
-    // Graph frame
-    ctx.fillStyle = PALETTE.panel; rr(gx, gy, gw, gh, 16); ctx.fill();
-    ctx.strokeStyle = PALETTE.lineStrong; ctx.lineWidth = 2; rr(gx, gy, gw, gh, 16); ctx.stroke();
-
-    // Axis
-    ctx.strokeStyle = PALETTE.lineStrong; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(gx + 80, gy + gh - 60); ctx.lineTo(gx + gw - 60, gy + gh - 60); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(gx + 80, gy + gh - 60); ctx.lineTo(gx + 80, gy + 60); ctx.stroke();
-
-    // Linear curve (Green)
-    ctx.strokeStyle = PALETTE.pulse; ctx.lineWidth = 3; ctx.setLineDash([8, 6]);
-    ctx.beginPath(); ctx.moveTo(gx + 80, gy + gh - 60); ctx.lineTo(gx + gw - 80, gy + gh - 220); ctx.stroke();
-    ctx.setLineDash([]);
-    T('Scale Out (Linear)', gx + gw - 170, gy + gh - 240, PALETTE.pulse, 20, 'center');
-
-    // Exponential curve (Red)
-    ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 4.5;
-    ctx.beginPath();
-    ctx.moveTo(gx + 80, gy + gh - 60);
-    ctx.quadraticCurveTo(gx + gw * 0.55, gy + gh - 70, gx + gw - 80, gy + 80);
-    ctx.stroke();
-
-    ctx.save();
-    ctx.shadowColor = PALETTE.crit; ctx.shadowBlur = 20;
-    ctx.fillStyle = PALETTE.crit; ctx.beginPath(); ctx.arc(gx + gw - 80, gy + 80, 10, 0, Math.PI*2); ctx.fill();
-    ctx.restore();
-    T('Scale Up (12×)', gx + gw - 130, gy + 60, PALETTE.crit, 22, 'center', '"IBM Plex Mono",monospace', '700');
-
-    // Big Comparison
-    T('12× BIAYA EKSTRA', 540, 1340, PALETTE.crit, 64, 'center', '"Big Shoulders Display",sans-serif', '800');
-    T('Hanya untuk performa 2× lipat', 540, 1400, PALETTE.ink2, 26, 'center', '"IBM Plex Mono",monospace', '500');
-  }
-
-  // --- Beat 4: SPOF Crash ---
-  function drawSpofCrash(dt){
-    var cx = 540, cy = 840, bw = 680, bh = 480;
-
-    ctx.save();
-    ctx.shadowColor = PALETTE.crit; ctx.shadowBlur = 36;
-    ctx.fillStyle = PALETTE.critDark; rr(cx - bw/2, cy - bh/2, bw, bh, 20); ctx.fill();
-    ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 3.5; rr(cx - bw/2, cy - bh/2, bw, bh, 20); ctx.stroke();
-    ctx.restore();
-
-    ICONS.server(ctx, cx, cy - 70, 160, PALETTE.crit, true);
-
-    // Cross crack marks
-    ctx.strokeStyle = PALETTE.crit; ctx.lineWidth = 6;
-    ctx.beginPath(); ctx.moveTo(cx - 90, cy - 140); ctx.lineTo(cx + 90, cy); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(cx + 90, cy - 140); ctx.lineTo(cx - 90, cy); ctx.stroke();
-
-    T('SINGLE POINT OF FAILURE', cx, cy + 90, PALETTE.crit, 30, 'center', '"IBM Plex Mono",monospace', '700');
-    T('MOTHERBOARD / RAM CRASH', cx, cy + 134, PALETTE.ink3, 22, 'center', '"IBM Plex Mono",monospace', '600');
-
-    // Big 100% DOWN
-    T('100% SISTEM MATI', 540, 1340, PALETTE.crit, 68, 'center', '"Big Shoulders Display",sans-serif', '800');
-    T('Nol Toleransi Kegagalan', 540, 1400, PALETTE.ink2, 26, 'center', '"IBM Plex Mono",monospace', '500');
-  }
-
-  // --- Beat 5: Scale Out (Horizontal Nodes) ---
-  function drawScaleOut(dt){
-    var nodes = [
-      { x: 330, y: 720, name: 'NODE 1' },
-      { x: 750, y: 720, name: 'NODE 2' },
-      { x: 330, y: 1040, name: 'NODE 3' },
-      { x: 750, y: 1040, name: 'NODE 4' }
-    ];
-
-    nodes.forEach(function(n, idx){
+  // Garis alur hanya ke node hidup
+  nodes.forEach((n, i) => {
+    if (n.alive) {
+      flowLine(cx, 610, n.x, 740, t + i * 0.3, 'rgba(110, 184, 166, 0.55)', 4);
+    } else {
+      // Garis putus ke node mati (terblok)
       ctx.save();
-      ctx.shadowColor = PALETTE.pulse; ctx.shadowBlur = 16;
-      ctx.fillStyle = PALETTE.panel; rr(n.x - 170, n.y - 120, 340, 240, 16); ctx.fill();
-      ctx.strokeStyle = PALETTE.pulse; ctx.lineWidth = 2.5; rr(n.x - 170, n.y - 120, 340, 240, 16); ctx.stroke();
-      ctx.restore();
-
-      ICONS.server(ctx, n.x, n.y - 25, 100, PALETTE.pulse, true);
-      T(n.name, n.x, n.y + 65, PALETTE.ink, 24, 'center', '"IBM Plex Mono",monospace', '600');
-    });
-
-    // Big Scale Out Metric
-    T('4 × COMMODITY SERVER', 540, 1360, PALETTE.pulse, 54, 'center', '"Big Shoulders Display",sans-serif', '800');
-    T('Kapasitas Elastis Tanpa Batas Fisik', 540, 1415, PALETTE.ink2, 26, 'center', '"IBM Plex Mono",monospace', '500');
-  }
-
-  // --- Beat 6: Fault Tolerance (1 Node Dead, 3 Alive) ---
-  function drawFaultTolerance(dt){
-    var nodes = [
-      { x: 330, y: 720, name: 'NODE 1', dead: true },
-      { x: 750, y: 720, name: 'NODE 2', dead: false },
-      { x: 330, y: 1040, name: 'NODE 3', dead: false },
-      { x: 750, y: 1040, name: 'NODE 4', dead: false }
-    ];
-
-    nodes.forEach(function(n){
-      var col = n.dead ? PALETTE.crit : PALETTE.pulse;
-      ctx.save();
-      if(!n.dead){ ctx.shadowColor = PALETTE.pulse; ctx.shadowBlur = 18; }
-      ctx.fillStyle = n.dead ? PALETTE.critDark : PALETTE.panel;
-      rr(n.x - 170, n.y - 120, 340, 240, 16); ctx.fill();
-      ctx.strokeStyle = col; ctx.lineWidth = 2.5;
-      rr(n.x - 170, n.y - 120, 340, 240, 16); ctx.stroke();
-      ctx.restore();
-
-      ICONS.server(ctx, n.x, n.y - 25, 100, col, !n.dead);
-      if(n.dead){
-        ICONS.warning(ctx, n.x, n.y - 25, 64, PALETTE.crit);
-        T('OFFLINE', n.x, n.y + 65, PALETTE.crit, 22, 'center', '"IBM Plex Mono",monospace', '700');
-      } else {
-        T(n.name + ' (AKTIF)', n.x, n.y + 65, PALETTE.ink, 22, 'center', '"IBM Plex Mono",monospace', '600');
-      }
-    });
-
-    // Big Active Metric
-    T('75% TETAP MELAYANI', 540, 1360, PALETTE.pulse, 56, 'center', '"Big Shoulders Display",sans-serif', '800');
-    T('Sistem Kebal terhadap 1 Node Padam', 540, 1415, PALETTE.ink2, 26, 'center', '"IBM Plex Mono",monospace', '500');
-  }
-
-  // --- Beat 7: Load Balancer Teaser ---
-  function drawLoadBalancerTeaser(dt){
-    var cx = 540, cy = 680;
-    var pulse = osc(at, 3);
-
-    // Question mark gateway
-    ctx.save();
-    ctx.shadowColor = PALETTE.ours; ctx.shadowBlur = 24 + pulse * 20;
-    ctx.fillStyle = PALETTE.panel; rr(cx - 240, cy - 130, 480, 260, 20); ctx.fill();
-    ctx.strokeStyle = PALETTE.ours; ctx.lineWidth = 3; rr(cx - 240, cy - 130, 480, 260, 20); ctx.stroke();
-    ctx.restore();
-
-    T('?', cx, cy - 20, PALETTE.ours, 110, 'center', '"Big Shoulders Display",sans-serif', '900');
-    T('PINTU PEMBAGI TRAFIK', cx, cy + 70, PALETTE.ink, 24, 'center', '"IBM Plex Mono",monospace', '600');
-
-    // 4 Mini Nodes underneath
-    for(var j = 0; j < 4; j++){
-      var nx = 210 + j * 220, ny = 1040;
-      ctx.fillStyle = PALETTE.panel2; rr(nx - 85, ny - 65, 170, 130, 12); ctx.fill();
-      ctx.strokeStyle = PALETTE.lineStrong; ctx.lineWidth = 2; rr(nx - 85, ny - 65, 170, 130, 12); ctx.stroke();
-      ICONS.server(ctx, nx, ny - 12, 54, PALETTE.slate, false);
-      T('NODE ' + (j+1), nx, ny + 38, PALETTE.ink3, 16, 'center', '"IBM Plex Mono",monospace', '600');
-
-      // Connecting flow lines
-      ctx.strokeStyle = PALETTE.lineStrong; ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
-      ctx.beginPath(); ctx.moveTo(cx, cy + 130); ctx.lineTo(nx, ny - 65); ctx.stroke();
+      ctx.strokeStyle = 'rgba(201, 115, 115, 0.4)';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([4, 10]);
+      ctx.beginPath();
+      ctx.moveTo(cx, 610);
+      ctx.lineTo(n.x, 680);
+      ctx.lineTo(n.x, 740);
+      ctx.stroke();
       ctx.setLineDash([]);
+      ctx.restore();
     }
+  });
 
-    // Teaser Banner
-    T('LANJUT KE SESI 09', 540, 1350, PALETTE.ours, 58, 'center', '"Big Shoulders Display",sans-serif', '800');
-    T('Siapa yang Mengatur Pembagian?', 540, 1410, PALETTE.ink2, 26, 'center', '"IBM Plex Mono",monospace', '500');
+  // Node hidup (mint) vs node mati (merah)
+  nodes.forEach((n, i) => {
+    const col = n.alive ? '#6EB8A6' : '#C97373';
+    ctx.save();
+    if (n.alive) {
+      ctx.shadowColor = 'rgba(110, 184, 166, 0.35)';
+      ctx.shadowBlur = 24;
+    }
+    rr(n.x - 115, n.y - 80, 230, 190, 16);
+    ctx.fillStyle = n.alive ? '#0F1720' : 'rgba(24, 16, 20, 0.9)';
+    ctx.fill();
+    ctx.strokeStyle = col;
+    ctx.lineWidth = n.alive ? 3 : 4;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.restore();
+
+    ICONS.server(ctx, n.x, n.y - 20, 60, n.alive ? '#6EB8A6' : '#5A3A3A', n.alive);
+
+    if (n.alive) {
+      nodeLabel('MELAYANI', n.x, n.y + 60, '#6EB8A6', 19);
+      // LED kedip
+      ctx.save();
+      ctx.fillStyle = '#6EB8A6';
+      ctx.globalAlpha = 0.5 + 0.5 * Math.sin(t * 4 + i);
+      ctx.beginPath();
+      ctx.arc(n.x + 80, n.y - 60, 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    } else {
+      nodeLabel('TERBAKAR', n.x, n.y + 60, '#C97373', 19);
+      ctx.strokeStyle = '#C97373';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(n.x - 30, n.y - 70);
+      ctx.lineTo(n.x + 30, n.y - 30);
+      ctx.moveTo(n.x + 30, n.y - 70);
+      ctx.lineTo(n.x - 30, n.y - 30);
+      ctx.stroke();
+      ICONS.warning(ctx, n.x, n.y - 150, 44, '#C97373');
+    }
+  });
+
+  // Bar kapasitas: 75%
+  const barW = 560;
+  const barX = cx - barW / 2;
+  const barY = 1180;
+  ctx.save();
+  rr(barX, barY, barW, 36, 18);
+  ctx.fillStyle = 'rgba(15, 23, 32, 0.9)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(121, 147, 168, 0.3)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  // Isi 75%
+  const fillW = barW * 0.75 * Math.min(1, t * 2);
+  rr(barX, barY, fillW, 36, 18);
+  ctx.fillStyle = 'rgba(110, 184, 166, 0.85)';
+  ctx.fill();
+  ctx.restore();
+  nodeLabel('3 DARI 4 NODE TETAP MELAYANI', cx, barY + 70, '#8B949E', 20);
+
+  drawGiantMetric('75%', 'KAPASITAS AKTIF', 'PENURUNAN SEMENTARA, BUKAN PADAM', 1420, '#6EB8A6');
+}
+
+// ============================================================
+// BEAT 6 — SIAPA PEMBAGI TRAFIK? (Cliffhanger → Sesi 09)
+// ============================================================
+function drawBeat6(t) {
+  drawHeadline(BEATS[6].title, BEATS[6].sub);
+
+  const cx = VW / 2;
+  // Trafik dari klien
+  ICONS.globe(ctx, cx, 480, 64, '#7993A8');
+  nodeLabel('4 PINTU IDENTIK', cx, 548, '#7993A8', 20);
+
+  // Fork: garis alur ke bawah lalu bercabang ke 4 node, melewati tanda tanya
+  const qY = 760;
+  const pulse = 1 + Math.sin(t * 4) * 0.06;
+
+  // Garis dari globe ke titik tanya
+  flowLine(cx, 520, cx, qY - 60, t, 'rgba(212, 183, 138, 0.5)', 4);
+
+  // Tanda tanya raksasa berdenyut (belum ada pintu pembagi)
+  ctx.save();
+  ctx.translate(cx, qY);
+  ctx.scale(pulse, pulse);
+  ctx.fillStyle = '#D4B78A';
+  ctx.shadowColor = 'rgba(212, 183, 138, 0.8)';
+  ctx.shadowBlur = 70;
+  ctx.font = '800 300px "Plus Jakarta Sans"';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('?', 0, 10);
+  ctx.restore();
+
+  // Garis bercabang dari tanda tanya ke 4 node (garis putus-putus = belum jelas)
+  const nodes = [cx - 330, cx - 110, cx + 110, cx + 330];
+  const nodeY = 1150;
+  nodes.forEach((nx, i) => {
+    ctx.save();
+    ctx.strokeStyle = i % 2 === 0 ? 'rgba(212, 183, 138, 0.45)' : 'rgba(110, 184, 166, 0.45)';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([5, 10]);
+    ctx.lineDashOffset = -t * 24 + i * 6;
+    ctx.beginPath();
+    ctx.moveTo(cx, qY + 160);
+    ctx.quadraticCurveTo(cx + (nx - cx) * 0.4, qY + 260, nx, nodeY - 70);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    // Node (abu-abu, belum dilayani — menunggu penentu)
+    rr(nx - 110, nodeY - 80, 220, 170, 16);
+    ctx.fillStyle = '#0F1720';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(121, 147, 168, 0.35)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ICONS.server(ctx, nx, nodeY - 20, 56, '#7993A8');
+    nodeLabel('NODE ' + (i + 1), nx, nodeY + 55, '#8B949E', 18);
+  });
+
+  // Kotak kosong (belum ada pembaginya) — garis putus di atas node
+  ctx.save();
+  ctx.setLineDash([8, 8]);
+  ctx.lineDashOffset = -t * 20;
+  rr(cx - 160, qY - 120, 320, 110, 20);
+  ctx.strokeStyle = 'rgba(212, 183, 138, 0.6)';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.restore();
+  nodeLabel('???', cx, qY - 55, '#D4B78A', 24);
+
+  nodeLabel('BELUM ADA YANG MEMILIH', cx, 1330, '#8B949E', 21);
+
+  drawGiantMetric('SESI 09', '', 'SIAPA YANG BERDIRI DI DEPAN PINTU?', 1420, '#D4B78A');
+}
+
+// ====== RENDER LOOP ======
+function step(dt) {
+  beatTime += dt;
+  ctx.fillStyle = '#090D12';
+  ctx.fillRect(0, 0, VW, VH);
+
+  drawHeader();
+
+  switch (currentBeat) {
+    case 0: drawBeat0(beatTime); break;
+    case 1: drawBeat1(beatTime); break;
+    case 2: drawBeat2(beatTime); break;
+    case 3: drawBeat3(beatTime); break;
+    case 4: drawBeat4(beatTime); break;
+    case 5: drawBeat5(beatTime); break;
+    case 6: drawBeat6(beatTime); break;
   }
+}
 
-  // ---------- Control & UI Sync ----------
-  var beatsEl = document.getElementById('beats');
-  BEATS.forEach(function(B, i){
-    var d = document.createElement('button');
-    d.className = 'bt';
-    d.addEventListener('click', function(){ setBeat(i); });
-    beatsEl.appendChild(d);
-  });
-
-  function fmtTime(s){ var m = Math.floor(s/60); return m + ':' + String(Math.floor(s%60)).padStart(2, '0'); }
-
-  function setBeat(i){
-    beat = i; bt = 0; textFade = 0; syncUI();
+let lastTime = 0;
+function animate(ts) {
+  if (!lastTime) lastTime = ts;
+  const dt = (ts - lastTime) / 1000;
+  lastTime = ts;
+  if (isPlaying) {
+    step(dt);
   }
+  requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);
 
-  function syncUI(){
-    var done = 0; for(var i = 0; i < beat; i++) done += BEATS[i].dur;
-    var el = done + Math.min(bt, BEATS[beat].dur);
-    document.getElementById('elapsed').textContent = fmtTime(el);
-    document.getElementById('progbar').style.width = (el / TOTALDUR * 100) + '%';
-    document.getElementById('meta').innerHTML = 'Beat ' + (beat + 1) + ' / 7 — <b>' + BEATS[beat].punch.replace('\n', ' ') + '</b>';
-    Array.prototype.forEach.call(beatsEl.children, function(b, idx){ b.setAttribute('aria-current', idx === beat ? 'true' : 'false'); });
-    document.getElementById('prev').disabled = (beat === 0);
-    document.getElementById('next').disabled = (beat === BEATS.length - 1);
+function updateNav() {
+  document.getElementById('beat-pill').innerText = 'BEAT ' + currentBeat + ' / ' + (BEATS.length - 1);
+}
+
+document.getElementById('prev-btn').onclick = () => {
+  if (currentBeat > 0) {
+    currentBeat--;
+    beatTime = 0;
+    updateNav();
   }
+};
 
-  var playBtn = document.getElementById('play');
-  playBtn.addEventListener('click', function(){
-    if(beat === BEATS.length - 1 && bt >= BEATS[beat].dur - 0.05){ setBeat(0); }
-    playing = !playing; playBtn.textContent = playing ? '❚❚ Jeda' : '▶ Putar'; last = 0; syncUI();
-  });
-  document.getElementById('prev').addEventListener('click', function(){ if(beat > 0) setBeat(beat - 1); });
-  document.getElementById('next').addEventListener('click', function(){ if(beat < BEATS.length - 1) setBeat(beat + 1); });
+document.getElementById('next-btn').onclick = () => {
+  if (currentBeat < BEATS.length - 1) {
+    currentBeat++;
+    beatTime = 0;
+    updateNav();
+  }
+};
 
-  var safeBtn = document.getElementById('safe');
-  safeBtn.addEventListener('click', function(){
-    safe = !safe; safeBtn.setAttribute('aria-pressed', safe ? 'true' : 'false');
-  });
-
-  var fullBtn = document.getElementById('full');
-  fullBtn.addEventListener('click', function(){
-    var st = document.querySelector('.stage');
-    if(!document.fullscreenElement){ st.requestFullscreen().catch(function(){}); }
-    else { document.exitFullscreen(); }
-  });
-
-  window.addEventListener('keydown', function(e){
-    if(e.key === 'ArrowRight' || e.key === 'l'){ if(beat < BEATS.length - 1) setBeat(beat + 1); }
-    else if(e.key === 'ArrowLeft' || e.key === 'h'){ if(beat > 0) setBeat(beat - 1); }
-    else if(e.key === ' '){ e.preventDefault(); playBtn.click(); }
-  });
-
-  window.addEventListener('resize', resize);
-  document.addEventListener('fullscreenchange', function(){ setTimeout(resize, 60); });
-
-  // Expose automation hooks for recording
-  window.__step = step;
-  window.__setBeat = setBeat;
-  window.__BEATS = BEATS;
-  window.__setPlaying = function(p){ playing = p; };
-  window.__setBt = function(val){ bt = val; };
-
-  resize(); syncUI(); requestAnimationFrame(draw);
-})();
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'ArrowLeft' || e.code === 'KeyA') {
+    if (currentBeat > 0) { currentBeat--; beatTime = 0; updateNav(); }
+  } else if (e.code === 'ArrowRight' || e.code === 'KeyD' || e.code === 'Space') {
+    if (currentBeat < BEATS.length - 1) { currentBeat++; beatTime = 0; updateNav(); }
+  }
+});
 </script>
 </body>
 </html>

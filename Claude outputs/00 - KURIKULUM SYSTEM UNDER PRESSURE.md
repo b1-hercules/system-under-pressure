@@ -36,7 +36,7 @@ Tema besar yang diulang sepanjang seri: sistem berskala besar jarang tumbang kar
 
 ---
 
-## Peta seri: 4 level, 28 sesi
+## Peta seri: 5 level, 31 sesi
 
 | Level | Judul | Sesi | Pertanyaan besar yang dijawab |
 |---|---|---|---|
@@ -44,6 +44,7 @@ Tema besar yang diulang sepanjang seri: sistem berskala besar jarang tumbang kar
 | **1** | Menggandakan Mesin | 7–15 | Kalau satu server tidak cukup, apa harga dari "banyak server" — dan siapa/apa yang sebenarnya menggandakannya? |
 | **2** | Database adalah Leher Botol | 16–21 | Kenapa menambah pods justru membunuh sistem? |
 | **3** | Sistem yang Saling Bergantung | 22–28 | Bagaimana ratusan layanan bisa gagal bersamaan — dan bagaimana mencegahnya? |
+| **4** | Mata yang Tak Pernah Tidur | 29–31 | Kalau sistem sudah bisa bicara, siapa yang mengangkut, menyimpan, dan menampilkan isi pembicaraannya? |
 
 ---
 
@@ -271,6 +272,36 @@ Sesi sintesis. Membedah satu arsitektur berlapis dari ujung ke ujung dan menanda
 
 ---
 
+# LEVEL 4 — MATA YANG TAK PERNAH TIDUR
+*Sesi 29–31 · Dari "log itu penting" sampai log benar-benar bisa dibaca saat insiden*
+
+Level 3 menutup dengan observability sebagai konsep: metric, log, trace, p95/p99, SLI/SLO. Tapi konsep itu tidak mengangkut dirinya sendiri. Level ini menjawab pertanyaan yang selalu muncul begitu tim benar-benar memasangnya: **siapa yang mengambil log dari container, lewat mana dia bepergian, di mana dia disimpan, berapa harganya, dan siapa yang menampilkannya saat jam tiga pagi.**
+
+### Sesi 29 — Pipa yang Tak Terlihat
+> *Bagaimana jika aplikasi sudah menulis log dengan benar, tapi saat insiden tiba, log dari pod yang sudah mati ikut hilang bersamanya — dan tidak ada satu orang pun yang tahu file itu pernah ada?*
+
+**Sidecar** sebagai pola, bukan produk: kontainer pendamping yang mengambil alih satu tanggung jawab — log, proxy trafik, atau pemburu serangan — supaya kontainer utama tetap fokus. Kenapa log diambil dari **stdout** dan bukan dari file di dalam pod, dan apa yang terjadi pada log begitu pod dibunuh. Cara pod yang terus mati-tumbuh membuat pengambilan log dari *file* jadi tidak mungkin, sementara *agent yang ditempelkan di node* melihat semuanya. Tiga pola penempatan yang berbeda konsekuensinya: **sidecar** (satu per pod, isolasi bersih, boros), **DaemonSet / node agent** (satu per node, hemat, tapi berbagi sumber daya), dan **library langsung di aplikasi** (paling hemat, tapi mencampur urusan bisnis dengan pipa log). Lalu alatnya: **Fluent Bit** sebagai forwarder ringan di tepi (~1 MB, hemat RAM, cocok di node), **Fluentd** sebagai aggregator di tengah (plugin ratusan, kaya transformasi, lebih berat). Arsitektur dua tingkat *forwarder → aggregator*, dan kenapa menaruh Fluentd di setiap node adalah pilihan yang mahal.
+
+Yang paling penting: **kegagalan yang senyap**. Buffer yang penuh lalu log dibuang tanpa ada yang sadar, retry tanpa batas yang menahan memory, disk node habis karena file buffer, dan multi-line log (stack trace Java yang pecah jadi 40 baris terpisah) yang memaksa parser menebak awal sebuah peristiwa.
+
+**Istilah yang akan dikenali:** sidecar, DaemonSet, node agent, stdout/stderr, log driver, Fluent Bit, Fluentd, forwarder vs aggregator, buffer, flush interval, multiline parser, backpressure, log loss.
+
+### Sesi 30 — Harga Sebuah Index
+> *Bagaimana jika menyimpan satu log lebih mahal daripada menjalankan satu transaksi bisnis — dan tim baru sadar setelah tagihan bulan ketiga datang?*
+
+Log sudah lengkap sampai titik ini, tapi masih tersebar. Sekarang harus **disimpan supaya bisa dicari dalam hitungan detik**, dan di situlah harga sebenarnya muncul. **Elasticsearch**: inverted index (kenapa pencarian kata bisa instan, dan kenapa dia harus membayar mahal saat menulis), shard dan replica, dan bagian yang tak terhindarkan — **mapping explosion**, ketika developer menaruh sembarang field ke JSON log dan jumlah kolom index meledak tanpa terkendali. Setiap kolom baru punya harga; setiap field yang dikosongkan tetap menempati ruang. **ILM (Index Lifecycle Management)**: hot, warm, cold, delete — cara satu index berpindah kelas penyimpanan seiring usianya, dan kenapa disk watermark yang terlewat akan membuat index tiba-tiba **read-only**, yang efeknya bukan cuma "log tidak bisa dibaca" tapi "aplikasi ikut gagal menulis log". Jembatan antara Elastic dan aplikasi: **Kibana**, tempat Discover, dashboard, dan saved search hidup. Dan pertanyaan yang selalu ditanyakan manajemen: berapa lama log harus disimpan, dan apa yang sebenarnya dibeli dari retensi yang panjang.
+
+**Istilah yang akan dikenali:** Elasticsearch, inverted index, shard, replica, mapping explosion, index template, ILM, hot-warm-cold, disk watermark, read-only index, Kibana, Discover, ELK vs EFK.
+
+### Sesi 31 — Beli Mata atau Rakit Sendiri
+> *Bagaimana jika dua perusahaan bisa melihat gejala insiden yang persis sama, tapi satu melihatnya dalam 10 detik dan satu lagi dalam 40 menit — dan yang cepat itu membayar sepuluh kali lebih mahal?*
+
+Sesi penutup yang meletakkan dua jalur berdampingan. Jalur **beli**: **Dynatrace** dengan OneAgent yang menyuntik dirinya ke aplikasi tanpa mengubah satu baris pun kode, PurePath yang memotret satu request utuh lintas layanan, **Davis AI** yang menelusuri akar masalah secara kausal (bukan sekadar memberi alert), Grail/DQL untuk query data yang sangat besar, dan harga per host per GB yang membuat setiap penambahan node terasa di tagihan. Jalur **rakit sendiri**: OpenTelemetry + Prometheus + Loki + Tempo + Grafana — bebas vendor lock-in, biaya infrastruktur lebih rendah, tapi seluruh beban operasional (upgrade, scaling index, alert tuning) ada di tim sendiri. Yang dibandingkan bukan "mana yang lebih baik", tapi tiga sumbu trade-off yang nyata: **auto-instrumentation vs instrumentasi manual**, **capture penuh vs sampling**, dan **dukungan vendor vs kemandirian tim**. Ditutup dari lensa performance tester: mengukur overhead agent di bawah beban dan mengukur apakah MTTD/MTTR benar-benar turun, bukan sekadar diklaim turun.
+
+**Istilah yang akan dikenali:** Dynatrace, OneAgent, auto-instrumentation, PurePath, Davis AI, Grail/DQL, vendor lock-in, OpenTelemetry, Prometheus, Loki, Tempo, Grafana, sampling, MTTD/MTTR, observability overhead.
+
+---
+
 ## Anatomi setiap sesi
 
 Semua materi mengikuti tujuh bagian yang sama, supaya tim tahu apa yang mereka baca tanpa harus menyesuaikan diri tiap kali.
@@ -287,15 +318,15 @@ Semua materi mengikuti tujuh bagian yang sama, supaya tim tahu apa yang mereka b
 
 **6. Lensa performance tester —** angka apa yang harus diminta, metrik apa yang harus dipantau, dan skenario uji apa yang menjadi masuk akal setelah memahami sesi ini.
 
-**7. Pertanyaan untuk ronde berikutnya —** satu pertanyaan menggantung yang jawabannya ada di sesi selanjutnya. Ini yang menyambung 28 sesi menjadi satu cerita, bukan 28 dokumen terpisah.
+**7. Pertanyaan untuk ronde berikutnya —** satu pertanyaan menggantung yang jawabannya ada di sesi selanjutnya. Ini yang menyambung 31 sesi menjadi satu cerita, bukan 31 dokumen terpisah.
 
 ---
 
 ## Cara memakai seri ini
 
-**Ritme.** Satu sesi per minggu selama 28 minggu terasa masuk akal untuk tim yang punya pekerjaan utama. Anggota tim membaca mandiri di awal minggu, lalu 30 menit diskusi bersama di akhir minggu membahas bagian "lensa performance tester" — karena di situlah materi berubah jadi pekerjaan.
+**Ritme.** Satu sesi per minggu selama 31 minggu terasa masuk akal untuk tim yang punya pekerjaan utama. Anggota tim membaca mandiri di awal minggu, lalu 30 menit diskusi bersama di akhir minggu membahas bagian "lensa performance tester" — karena di situlah materi berubah jadi pekerjaan.
 
-**Urutan.** Level 0 tidak boleh dilompati, walaupun terasa paling mendasar. Seluruh Level 2 bertumpu pada Sesi 3 dan Sesi 6. Setelah Level 0 selesai, Level 1 sampai 3 bisa disesuaikan urutannya dengan kebutuhan proyek yang sedang berjalan.
+**Urutan.** Level 0 tidak boleh dilompati, walaupun terasa paling mendasar. Seluruh Level 2 bertumpu pada Sesi 3 dan Sesi 6. Setelah Level 0 selesai, Level 1 sampai 4 bisa disesuaikan urutannya dengan kebutuhan proyek yang sedang berjalan. Level 4 berdiri di atas Sesi 24 (sidecar) dan Sesi 27 (tiga pilar observability) — jangan dibaca lebih dulu.
 
 **Untuk anggota tim yang sudah senior.** Mereka bisa mulai dari Sesi 16 dan memakai Level 0–1 sebagai rujukan. Tapi ajak mereka membaca Sesi 6 — Universal Scalability Law adalah bagian yang paling sering belum pernah ditemui bahkan oleh orang yang sudah lama di bidang ini.
 

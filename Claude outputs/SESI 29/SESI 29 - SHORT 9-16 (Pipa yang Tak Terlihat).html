@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SESI 29 — SHORT 9:16 (Pipa yang Tak Terlihat)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #090D12;
+    --panel: #0F1720;
+    --panel-border: rgba(121, 147, 168, 0.2);
+    --mint: #6EB8A6;
+    --amber: #D4B78A;
+    --slate: #7993A8;
+    --rose: #C97373;
+    --text-main: #E6EDF3;
+    --text-dim: #8B949E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body {
+    background: #000;
+    color: var(--text-main);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+  #wrapper {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    max-width: calc(100vh * 9 / 16);
+    max-height: calc(100vw * 16 / 9);
+    aspect-ratio: 9 / 16;
+    background: var(--bg);
+    overflow: hidden;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+  }
+  canvas { width: 100%; height: 100%; display: block; }
+  #nav {
+    position: absolute;
+    bottom: 24px; left: 24px; right: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 10; pointer-events: auto;
+  }
+  .btn {
+    background: rgba(15, 23, 32, 0.8);
+    border: 1px solid var(--panel-border);
+    color: var(--text-main);
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s;
+  }
+  .btn:hover { border-color: var(--mint); color: var(--mint); }
+  #beat-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--slate);
+    background: rgba(15, 23, 32, 0.6);
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(121, 147, 168, 0.15);
+  }
+</style>
+</head>
+<body>
+<div id="wrapper">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="nav">
+    <button class="btn" id="prev-btn">◀ PREV</button>
+    <div id="beat-pill">BEAT 0 / 6</div>
+    <button class="btn" id="next-btn">NEXT ▶</button>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+
+const VW = 1080;
+const VH = 1920;
+
+let currentBeat = 0;
+let beatTime = 0;
+let isPlaying = true;
+
+const BEATS = [
+  { id: 0, title: 'LOG IKUT MATI', sub: 'POD HILANG, JEJAK HILANG', duration: 23 },
+  { id: 1, title: 'BUKAN DARI FILE', sub: 'STDOUT, BUKAN TULISAN DALAM', duration: 25 },
+  { id: 2, title: 'DUA KONTAINER, SATU POD', sub: 'POLA SIDECAR', duration: 24 },
+  { id: 3, title: 'SATU PER NODE', sub: 'SIDECAR vs NODE AGENT', duration: 26 },
+  { id: 4, title: 'RINGAN DI TEPI', sub: 'FLUENT BIT → FLUENTD', duration: 23 },
+  { id: 5, title: 'BUFFER PENUH → BUANG', sub: 'KEGAGALAN YANG SENYAP', duration: 24 },
+  { id: 6, title: 'HARGA SEBUAH INDEX', sub: 'MASALAH BERIKUTNYA', duration: 22 }
+];
+
+window.__BEATS = BEATS.length;
+window.__setBeat = function(n) {
+  if (n >= 0 && n < BEATS.length) {
+    currentBeat = n;
+    beatTime = 0;
+    updateNav();
+  }
+};
+window.__setPlaying = function(p) { isPlaying = p; };
+window.__setBt = function(t) { beatTime = t; };
+window.__step = function(dt) { step(dt); };
+
+// ====== NATIVE VECTOR ICON SUITE ======
+const ICONS = {
+  container: (ctx, x, y, size = 48, color = '#7993A8', glow = false) => {
+    ctx.save();
+    ctx.translate(x - size / 2, y - size / 2);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = Math.max(2, size * 0.065);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    const s = size / 48;
+    ctx.scale(s, s);
+    if (glow) { ctx.shadowColor = color; ctx.shadowBlur = size * 0.3; }
+    // Badan kontainer
+    ctx.strokeRect(6, 8, 36, 32);
+    // Garis rusuk vertikal
+    ctx.beginPath();
+    ctx.moveTo(12, 8); ctx.lineTo(12, 40);
+    ctx.moveTo(18, 8); ctx.lineTo(18, 40);
+    ctx.moveTo(24, 8); ctx.lineTo(24, 40);
+    ctx.moveTo(30, 8); ctx.lineTo(30, 40);
+    ctx.moveTo(36, 8); ctx.lineTo(36, 40);
+    ctx.stroke();
+    ctx.restore();
+  },
+  server: (ctx, x, y, size = 48, color = '#6EB8A6', glow = false) => {
+    ctx.save();
+    ctx.translate(x - size / 2, y - size / 2);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = Math.max(2, size * 0.07);
+    ctx.lineCap = 'round';
+    const s = size / 48;
+    ctx.scale(s, s);
+    if (glow) { ctx.shadowColor = color; ctx.shadowBlur = size * 0.35; }
+    ctx.strokeRect(6, 6, 36, 14);
+    ctx.strokeRect(6, 26, 36, 14);
+    ctx.beginPath(); ctx.arc(11, 13, 2.4, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(11, 33, 2.4, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeRect(24, 11, 12, 4);
+    ctx.strokeRect(24, 31, 12, 4);
+    ctx.restore();
+  },
+  database: (ctx, x, y, size = 48, color = '#D4B78A', glow = false) => {
+    ctx.save();
+    ctx.translate(x - size / 2, y - size / 2);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = Math.max(2, size * 0.06);
+    const s = size / 48;
+    ctx.scale(s, s);
+    if (glow) { ctx.shadowColor = color; ctx.shadowBlur = size * 0.3; }
+    const rx = 18, ry = 6, h = 30;
+    // Ellipse atas
+    ctx.beginPath();
+    ctx.ellipse(24, 9 + ry, rx, ry, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    // Kurva tengah
+    ctx.beginPath();
+    ctx.ellipse(24, 24, rx, ry, 0, 0, Math.PI);
+    ctx.stroke();
+    // Kurva bawah
+    ctx.beginPath();
+    ctx.ellipse(24, 9 + h - ry + ry, rx, ry, 0, 0, Math.PI);
+    ctx.stroke();
+    // Dinding vertikal
+    ctx.beginPath();
+    ctx.moveTo(6, 9 + ry); ctx.lineTo(6, 9 + h);
+    ctx.moveTo(42, 9 + ry); ctx.lineTo(42, 9 + h);
+    ctx.stroke();
+    ctx.restore();
+  },
+  queue: (ctx, x, y, size = 48, color = '#7993A8') => {
+    ctx.save();
+    ctx.translate(x - size / 2, y - size / 2);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = Math.max(2, size * 0.06);
+    const s = size / 48;
+    ctx.scale(s, s);
+    // Pipa antrean
+    ctx.strokeRect(4, 16, 40, 16);
+    // Elemen FIFO
+    for (let i = 0; i < 3; i++) {
+      ctx.fillStyle = i === 0 ? '#C97373' : color;
+      ctx.fillRect(9 + i * 12 - 4, 20, 8, 8);
+    }
+    ctx.restore();
+  },
+  warning: (ctx, x, y, size = 48, color = '#C97373') => {
+    ctx.save();
+    ctx.translate(x - size / 2, y - size / 2);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = Math.max(2, size * 0.06);
+    const s = size / 48;
+    ctx.scale(s, s);
+    ctx.beginPath();
+    ctx.moveTo(24, 5);
+    ctx.lineTo(43, 40);
+    ctx.lineTo(5, 40);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.fillRect(22, 16, 4, 12);
+    ctx.fillRect(22, 32, 4, 4);
+    ctx.restore();
+  },
+  globe: (ctx, x, y, size = 48, color = '#7993A8') => {
+    ctx.save();
+    ctx.translate(x - size / 2, y - size / 2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = Math.max(2, size * 0.06);
+    const s = size / 48;
+    ctx.scale(s, s);
+    ctx.beginPath(); ctx.arc(24, 24, 17, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(24, 24, 8, 17, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(7, 24); ctx.lineTo(41, 24); ctx.stroke();
+    ctx.restore();
+  },
+  doc: (ctx, x, y, size = 48, color = '#8B949E') => {
+    ctx.save();
+    ctx.translate(x - size / 2, y - size / 2);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = Math.max(2, size * 0.06);
+    const s = size / 48;
+    ctx.scale(s, s);
+    ctx.strokeRect(11, 5, 26, 38);
+    ctx.beginPath();
+    ctx.moveTo(16, 14); ctx.lineTo(32, 14);
+    ctx.moveTo(16, 22); ctx.lineTo(32, 22);
+    ctx.moveTo(16, 30); ctx.lineTo(28, 30);
+    ctx.stroke();
+    ctx.restore();
+  }
+};
+
+// ====== HELPERS ======
+function rr(x, y, w, h, r = 12) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+function drawHeader() {
+  ctx.save();
+  ctx.fillStyle = '#1A2330';
+  ctx.font = '700 24px "JetBrains Mono"';
+  ctx.textAlign = 'left';
+  ctx.fillText("SYS // UNDER PRESSURE", 80, 120);
+
+  ctx.fillStyle = '#6EB8A6';
+  ctx.textAlign = 'right';
+  ctx.fillText("SESI 29", VW - 80, 120);
+
+  ctx.strokeStyle = 'rgba(121, 147, 168, 0.15)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(80, 150);
+  ctx.lineTo(VW - 80, 150);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawHeadline(title, sub) {
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '800 58px "Plus Jakarta Sans"';
+  ctx.fillText(title, VW / 2, 258);
+
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '600 24px "JetBrains Mono"';
+  ctx.fillText(sub, VW / 2, 306);
+  ctx.restore();
+}
+
+function drawGiantMetric(val, unit, label, y = 1400, color = '#6EB8A6') {
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = color;
+  ctx.font = '800 96px "JetBrains Mono"';
+  ctx.fillText(val, VW / 2, y);
+  if (unit) {
+    ctx.font = '700 34px "JetBrains Mono"';
+    ctx.fillStyle = '#7993A8';
+    ctx.fillText(unit, VW / 2, y + 46);
+  }
+  if (label) {
+    ctx.font = '600 23px "JetBrains Mono"';
+    ctx.fillStyle = '#8B949E';
+    ctx.fillText(label, VW / 2, y + 84);
+  }
+  ctx.restore();
+}
+
+function drawPanel(x, y, w, h, stroke = 'rgba(121, 147, 168, 0.25)', fill = '#0F1720', lw = 2) {
+  rr(x, y, w, h, 18);
+  ctx.fillStyle = fill;
+  ctx.fill();
+  ctx.strokeStyle = stroke;
+  ctx.lineWidth = lw;
+  ctx.stroke();
+}
+
+function nodeLabel(text, x, y, color = '#8B949E', size = 22, align = 'center') {
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.font = '700 ' + size + 'px "JetBrains Mono"';
+  ctx.textAlign = align;
+  ctx.fillText(text, x, y);
+  ctx.restore();
+}
+
+function flowLine(x1, y1, x2, y2, t, color = 'rgba(110, 184, 166, 0.5)', lw = 4) {
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = lw;
+  ctx.setLineDash([10, 8]);
+  ctx.lineDashOffset = -t * 46;
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.restore();
+}
+
+// ============================================================
+// BEAT 0 — LOG IKUT MATI (Pod hilang, log menguap)
+// ============================================================
+function drawBeat0(t) {
+  drawHeadline(BEATS[0].title, BEATS[0].sub);
+  const cx = VW / 2;
+
+  // Pod lama: retak & padam
+  const fade = Math.max(0, 1 - t * 0.28);
+  ctx.save();
+  ctx.globalAlpha = fade;
+  ctx.shadowColor = 'rgba(201, 115, 115, 0.5)';
+  ctx.shadowBlur = 60;
+  rr(cx - 230, 500, 460, 420, 22);
+  ctx.fillStyle = 'rgba(24, 16, 20, 0.92)';
+  ctx.fill();
+  ctx.strokeStyle = '#C97373';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  ctx.restore();
+
+  if (fade > 0.05) {
+    ICONS.container(ctx, cx, 660, 120, '#C97373');
+    // Retak
+    ctx.save();
+    ctx.globalAlpha = fade;
+    ctx.strokeStyle = '#C97373';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(cx - 170, 560);
+    ctx.lineTo(cx - 70, 640);
+    ctx.lineTo(cx - 130, 720);
+    ctx.lineTo(cx + 30, 800);
+    ctx.lineTo(cx - 20, 880);
+    ctx.stroke();
+    ctx.restore();
+    nodeLabel('POD MATI 03:12', cx, 960, '#C97373', 24);
+  }
+
+  // Jejak log menguap — tetesan naik dan hilang
+  ctx.save();
+  for (let i = 0; i < 12; i++) {
+    const seed = i * 137.5;
+    const px = cx - 190 + (i % 4) * 120;
+    const life = (t * 0.9 + i * 0.12) % 1;
+    const py = 700 - life * 300;
+    ctx.globalAlpha = (1 - life) * 0.7;
+    ctx.fillStyle = '#7993A8';
+    ctx.beginPath();
+    ctx.arc(px, py, 6 + (1 - life) * 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+
+  // Pod baru sudah hijau di bawah
+  const appear = Math.max(0, Math.min(1, (t - 1.6) * 1.2));
+  if (appear > 0) {
+    ctx.save();
+    ctx.globalAlpha = appear;
+    rr(cx - 230, 1060, 460, 220, 22);
+    ctx.fillStyle = '#0F1720';
+    ctx.fill();
+    ctx.strokeStyle = '#6EB8A6';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.restore();
+    ICONS.container(ctx, cx - 130, 1170, 90, '#6EB8A6', true);
+    nodeLabel('POD BARU — HIJAU', cx + 60, 1160, '#6EB8A6', 22);
+    nodeLabel('TAPI LOG LAMA SUDAH TIDAK ADA', cx + 60, 1200, '#8B949E', 19);
+  }
+
+  drawGiantMetric('0', 'LOG TERSISA', 'JEJAKNYA IKUT TERBUANG', 1460, '#C97373');
+}
+
+// ============================================================
+// BEAT 1 — BUKAN DARI FILE (stdout vs file)
+// ============================================================
+function drawBeat1(t) {
+  drawHeadline(BEATS[1].title, BEATS[1].sub);
+  const cx = VW / 2;
+
+  // Kiri: file di dalam pod — DICORET
+  drawPanel(90, 460, 420, 560, 'rgba(201, 115, 115, 0.45)', '#141E28');
+  nodeLabel('FILE DI DALAM POD', 300, 510, '#C97373', 22);
+  ICONS.doc(ctx, 300, 620, 110, '#C97373');
+  nodeLabel('app.log', 300, 700, '#8B949E', 20);
+  // Silang
+  ctx.save();
+  ctx.strokeStyle = '#C97373';
+  ctx.lineWidth = 9;
+  ctx.beginPath();
+  ctx.moveTo(230, 550); ctx.lineTo(370, 690);
+  ctx.moveTo(370, 550); ctx.lineTo(230, 690);
+  ctx.stroke();
+  ctx.restore();
+  ICONS.warning(ctx, 300, 800, 60, '#C97373');
+  nodeLabel('MATI BERSAMA POD', 300, 890, '#C97373', 21);
+  nodeLabel('TIDAK ADA YANG LIHAT', 300, 925, '#8B949E', 19);
+
+  // Kanan: stdout — jalur hidup
+  drawPanel(570, 460, 420, 560, 'rgba(110, 184, 166, 0.5)', '#0F1720');
+  nodeLabel('ALIRAN STDOUT', 780, 510, '#6EB8A6', 22);
+  ICONS.container(ctx, 780, 620, 110, '#6EB8A6', true);
+  // Aliran keluar (panah semburan)
+  ctx.save();
+  ctx.strokeStyle = '#6EB8A6';
+  ctx.lineWidth = 5;
+  for (let i = 0; i < 4; i++) {
+    const yy = 690 + i * 26;
+    const len = 100 + Math.sin(t * 4 + i) * 16;
+    ctx.beginPath();
+    ctx.moveTo(720, yy);
+    ctx.lineTo(720 + len, yy);
+    ctx.stroke();
+    // Ujung panah
+    ctx.beginPath();
+    ctx.moveTo(720 + len, yy);
+    ctx.lineTo(720 + len - 14, yy - 8);
+    ctx.moveTo(720 + len, yy);
+    ctx.lineTo(720 + len - 14, yy + 8);
+    ctx.stroke();
+  }
+  ctx.restore();
+  nodeLabel('DITANGKAP DARI LUAR', 780, 890, '#6EB8A6', 21);
+  nodeLabel('POD MATI PUN TETAP AMAN', 780, 925, '#8B949E', 19);
+
+  drawGiantMetric('STDOUT', 'BUKAN FILE LOKAL', 'SALAH SATU KESALAHAN PALING UMUM', 1420, '#6EB8A6');
+}
+
+// ============================================================
+// BEAT 2 — DUA KONTAINER, SATU POD (Sidecar)
+// ============================================================
+function drawBeat2(t) {
+  drawHeadline(BEATS[2].title, BEATS[2].sub);
+  const cx = VW / 2;
+
+  // Bingkai pod
+  ctx.save();
+  ctx.setLineDash([10, 8]);
+  ctx.lineDashOffset = -t * 20;
+  rr(120, 520, 840, 620, 26);
+  ctx.strokeStyle = 'rgba(121, 147, 168, 0.5)';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.restore();
+  nodeLabel('SATU POD', cx, 490, '#7993A8', 24);
+
+  // Kontainer utama (kiri)
+  drawPanel(180, 580, 320, 500, 'rgba(110, 184, 166, 0.5)', '#0F1720');
+  ICONS.container(ctx, 340, 700, 110, '#6EB8A6', true);
+  nodeLabel('APLIKASI', 340, 790, '#6EB8A6', 26);
+  nodeLabel('MELAYANI USER', 340, 830, '#8B949E', 19);
+  nodeLabel('TULIS KE STDOUT', 340, 980, '#8B949E', 19);
+
+  // Sidecar (kanan)
+  drawPanel(580, 580, 320, 500, 'rgba(212, 183, 138, 0.5)', '#0F1720');
+  ICONS.server(ctx, 740, 700, 110, '#D4B78A', true);
+  nodeLabel('SIDECAR', 740, 790, '#D4B78A', 26);
+  nodeLabel('MENGANGKUT LOG', 740, 830, '#8B949E', 19);
+  nodeLabel('FOKUS SATU TUGAS', 740, 980, '#8B949E', 19);
+
+  // Alur dari aplikasi ke sidecar
+  ctx.save();
+  ctx.strokeStyle = 'rgba(110, 184, 166, 0.6)';
+  ctx.lineWidth = 5;
+  ctx.setLineDash([10, 7]);
+  ctx.lineDashOffset = -t * 50;
+  ctx.beginPath();
+  ctx.moveTo(500, 700);
+  ctx.lineTo(580, 700);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.restore();
+
+  // Keluar pod menuju penyimpanan
+  ICONS.database(ctx, 960, 700, 80, '#D4B78A');
+  flowLine(900, 700, 920, 700, t, 'rgba(212, 183, 138, 0.6)', 4);
+
+  // Label pembagian tugas
+  nodeLabel('KONTAINER UTAMA & KONTAINER PENDAMPING', cx, 1250, '#8B949E', 20);
+
+  drawGiantMetric('SIDECAR', 'SATU TUGAS SAJA', 'PERAN, BUKAN NAMA PRODUK', 1420, '#D4B78A');
+}
+
+// ============================================================
+// BEAT 3 — SATU PER NODE (Sidecar vs Node Agent)
+// ============================================================
+function drawBeat3(t) {
+  drawHeadline(BEATS[3].title, BEATS[3].sub);
+  const cx = VW / 2;
+
+  // KIRI: banyak pod, tiap pod ada sidecar → 12 proses
+  const lx = 285;
+  nodeLabel('SIDECAR TIAP POD', lx, 460, '#C97373', 22);
+  const podPos = [];
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 3; c++) {
+      podPos.push({ x: lx - 140 + c * 140, y: 560 + r * 150 });
+    }
+  }
+  podPos.forEach((p, i) => {
+    rr(p.x - 60, p.y - 55, 120, 110, 12);
+    ctx.fillStyle = '#141E28';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(201, 115, 115, 0.5)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ICONS.container(ctx, p.x - 22, p.y, 52, '#8B949E');
+    // Sidecar kecil menempel
+    ctx.save();
+    ctx.fillStyle = 'rgba(201, 115, 115, 0.85)';
+    ctx.beginPath();
+    ctx.arc(p.x + 34, p.y + 28, 13, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  });
+  nodeLabel('12 POD = 12 PROSES', lx, 1210, '#C97373', 21);
+
+  // KANAN: node agent → 3 proses
+  const rx = 795;
+  nodeLabel('AGENT PER NODE', rx, 460, '#6EB8A6', 22);
+  const nodes = [
+    { y: 620, n: 4 },
+    { y: 810, n: 4 },
+    { y: 1000, n: 4 }
+  ];
+  nodes.forEach((nd, i) => {
+    rr(rx - 170, nd.y - 70, 340, 150, 16);
+    ctx.fillStyle = '#0F1720';
+    ctx.fill();
+    ctx.strokeStyle = '#6EB8A6';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    // Pod kecil di dalam node
+    for (let k = 0; k < nd.n; k++) {
+      const px = rx - 120 + k * 80;
+      rr(px - 30, nd.y - 30, 60, 60, 8);
+      ctx.fillStyle = '#141E28';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(121, 147, 168, 0.4)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+    ICONS.server(ctx, rx, nd.y + 48, 52, '#D4B78A', true);
+    nodeLabel('AGENT', rx + 90, nd.y + 56, '#D4B78A', 20);
+  });
+  nodeLabel('3 NODE = 3 PROSES', rx, 1210, '#6EB8A6', 21);
+
+  // Pemisah
+  ctx.save();
+  ctx.strokeStyle = 'rgba(121, 147, 168, 0.2)';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([8, 8]);
+  ctx.beginPath();
+  ctx.moveTo(cx, 440);
+  ctx.lineTo(cx, 1240);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.restore();
+
+  drawGiantMetric('3', 'AGENT, BUKAN 12', 'SATU PER NODE, SEMUA KEBACA', 1420, '#6EB8A6');
+}
+
+// ============================================================
+// BEAT 4 — RINGAN DI TEPI (Fluent Bit → Fluentd)
+// ============================================================
+function drawBeat4(t) {
+  drawHeadline(BEATS[4].title, BEATS[4].sub);
+  const cx = VW / 2;
+
+  // Tiga edge forwarder (kiri)
+  const edges = [
+    { x: 200, y: 560 },
+    { x: 200, y: 800 },
+    { x: 200, y: 1040 }
+  ];
+  edges.forEach((e, i) => {
+    rr(e.x - 90, e.y - 85, 180, 170, 16);
+    ctx.fillStyle = '#0F1720';
+    ctx.fill();
+    ctx.strokeStyle = '#6EB8A6';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ICONS.server(ctx, e.x, e.y - 20, 56, '#6EB8A6', true);
+    nodeLabel('FLUENT BIT', e.x, e.y + 40, '#6EB8A6', 19);
+    nodeLabel('1 MB', e.x, e.y + 68, '#8B949E', 18);
+    // Alur ke aggregator
+    ctx.save();
+    ctx.strokeStyle = 'rgba(110, 184, 166, 0.5)';
+    ctx.lineWidth = 4;
+    ctx.setLineDash([9, 7]);
+    ctx.lineDashOffset = -t * 40 - i * 8;
+    ctx.beginPath();
+    ctx.moveTo(e.x + 90, e.y);
+    ctx.lineTo(cx - 150, 800);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+  });
+
+  nodeLabel('TEPI — RINGAN', 200, 480, '#7993A8', 21);
+
+  // Aggregator pusat
+  ctx.save();
+  ctx.shadowColor = 'rgba(212, 183, 138, 0.5)';
+  ctx.shadowBlur = 50;
+  rr(cx - 150, 660, 300, 280, 20);
+  ctx.fillStyle = '#0F1720';
+  ctx.fill();
+  ctx.strokeStyle = '#D4B78A';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  ctx.restore();
+  ICONS.server(ctx, cx, 740, 90, '#D4B78A', true);
+  nodeLabel('FLUENTD', cx, 830, '#D4B78A', 26);
+  nodeLabel('PILAH · LABEL · ARAHKAN', cx, 870, '#8B949E', 17);
+  nodeLabel('TENGAH — PINTAR', cx, 620, '#D4B78A', 21);
+
+  // Keluar ke penyimpanan
+  ICONS.database(ctx, 900, 800, 100, '#D4B78A', true);
+  flowLine(cx + 150, 800, 850, 800, t, 'rgba(212, 183, 138, 0.6)', 5);
+  nodeLabel('ELASTIC', 900, 900, '#8B949E', 20);
+
+  drawGiantMetric('1 MB', 'FOOTPRINT FLUENT BIT', 'BERAT DI TIAP NODE ITU MAHAL', 1420, '#6EB8A6');
+}
+
+// ============================================================
+// BEAT 5 — BUFFER PENUH → BUANG (Kegagalan senyap)
+// ============================================================
+function drawBeat5(t) {
+  drawHeadline(BEATS[5].title, BEATS[5].sub);
+  const cx = VW / 2;
+
+  // Tangki buffer yang terisi
+  const tankX = 180, tankY = 560, tankW = 300, tankH = 620;
+  drawPanel(tankX - 20, tankY - 20, tankW + 40, tankH + 40, 'rgba(121, 147, 168, 0.3)', '#0F1720');
+  nodeLabel('BUFFER', tankX + tankW / 2, tankY - 40, '#7993A8', 24);
+
+  const level = Math.min(1, 0.2 + t * 0.22);
+  ctx.save();
+  // Isi tangki
+  ctx.beginPath();
+  ctx.rect(tankX, tankY + tankH * (1 - level), tankW, tankH * level);
+  ctx.fillStyle = level > 0.9 ? 'rgba(201, 115, 115, 0.55)' : 'rgba(110, 184, 166, 0.4)';
+  ctx.fill();
+  // Garis level
+  ctx.strokeStyle = 'rgba(121, 147, 168, 0.4)';
+  ctx.lineWidth = 2;
+  for (let i = 0; i < 5; i++) {
+    const yy = tankY + i * (tankH / 5);
+    ctx.beginPath();
+    ctx.moveTo(tankX, yy);
+    ctx.lineTo(tankX + tankW, yy);
+    ctx.stroke();
+  }
+  // Bingkai
+  ctx.strokeStyle = level > 0.9 ? '#C97373' : '#7993A8';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(tankX, tankY, tankW, tankH);
+  ctx.restore();
+  nodeLabel(Math.round(level * 100) + '% PENUH', cx - 110, tankY + tankH + 60, level > 0.9 ? '#C97373' : '#6EB8A6', 22);
+
+  // Tetesan log terbuang begitu penuh
+  if (level > 0.9) {
+    ctx.save();
+    for (let i = 0; i < 7; i++) {
+      const life = (t * 0.7 + i * 0.14) % 1;
+      const px = tankX + 40 + i * 36;
+      const py = tankY - 30 - life * 120;
+      ctx.globalAlpha = (1 - life) * 0.9;
+      ctx.fillStyle = '#C97373';
+      ctx.beginPath();
+      ctx.arc(px, py, 7, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+    nodeLabel('DIBUANG DIAM-DIAM', cx - 110, tankY - 90, '#C97373', 22);
+  }
+
+  // Sisi kanan: konsekuensi
+  const rx = 720;
+  // Pilihan 1: buang (merah)
+  drawPanel(rx - 60, 600, 380, 230, 'rgba(201, 115, 115, 0.5)', '#141E28');
+  nodeLabel('KALAU DIBUANG', rx + 130, 660, '#C97373', 23);
+  ICONS.warning(ctx, rx + 20, 740, 60, '#C97373');
+  nodeLabel('LOG INSIDEN HILANG', rx + 140, 730, '#C97373', 20);
+  nodeLabel('TEPAT SAAT PALING DIBUTUHKAN', rx + 140, 765, '#8B949E', 17);
+
+  // Pilihan 2: tahan (rose juga)
+  drawPanel(rx - 60, 880, 380, 230, 'rgba(201, 115, 115, 0.5)', '#141E28');
+  nodeLabel('KALAU DITAHAN', rx + 130, 940, '#C97373', 23);
+  ICONS.server(ctx, rx + 20, 1020, 60, '#C97373');
+  nodeLabel('MEMORI NODE HABIS', rx + 140, 1010, '#C97373', 20);
+  nodeLabel('APLIKASI IKUT TUMBANG', rx + 140, 1045, '#8B949E', 17);
+
+  nodeLabel('KEDUANYA TIDAK BERSUARA', cx, 1290, '#D4B78A', 21);
+
+  drawGiantMetric('DROP', 'SENYAP', 'PIPA LOG WAJIB PUNYA METRIK SENDIRI', 1420, '#C97373');
+}
+
+// ============================================================
+// BEAT 6 — HARGA SEBUAH INDEX (Cliffhanger → Sesi 30)
+// ============================================================
+function drawBeat6(t) {
+  drawHeadline(BEATS[6].title, BEATS[6].sub);
+  const cx = VW / 2;
+
+  // Tumpukan index di kiri
+  ICONS.database(ctx, 290, 620, 150, '#D4B78A', true);
+  nodeLabel('INDEX LOG', 290, 740, '#D4B78A', 24);
+
+  // Batang data bertambah (kolom makin tinggi)
+  const barX = 560;
+  for (let i = 0; i < 5; i++) {
+    const h = 120 + i * 90 + Math.sin(t * 2 + i) * 12;
+    rr(barX + i * 80, 900 - h, 56, h, 8);
+    ctx.fillStyle = i >= 3 ? 'rgba(201, 115, 115, 0.6)' : 'rgba(212, 183, 138, 0.5)';
+    ctx.fill();
+    ctx.strokeStyle = i >= 3 ? '#C97373' : '#D4B78A';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+  nodeLabel('UKURAN TUMBUH TERUS', 750, 950, '#8B949E', 19);
+
+  // Tanda tanya biaya
+  const pulse = 1 + Math.sin(t * 4) * 0.06;
+  ctx.save();
+  ctx.translate(cx, 1140);
+  ctx.scale(pulse, pulse);
+  ctx.fillStyle = '#D4B78A';
+  ctx.shadowColor = 'rgba(212, 183, 138, 0.8)';
+  ctx.shadowBlur = 60;
+  ctx.font = '800 200px "Plus Jakarta Sans"';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('?', 0, 0);
+  ctx.restore();
+
+  nodeLabel('BERAPA BIAYANYA?', cx, 1300, '#D4B78A', 23);
+
+  drawGiantMetric('SESI 30', '', 'ELASTIC & KIBANA — HARGA SEBUAH INDEX', 1420, '#D4B78A');
+}
+
+// ====== RENDER LOOP ======
+function step(dt) {
+  beatTime += dt;
+  ctx.fillStyle = '#090D12';
+  ctx.fillRect(0, 0, VW, VH);
+
+  drawHeader();
+
+  switch (currentBeat) {
+    case 0: drawBeat0(beatTime); break;
+    case 1: drawBeat1(beatTime); break;
+    case 2: drawBeat2(beatTime); break;
+    case 3: drawBeat3(beatTime); break;
+    case 4: drawBeat4(beatTime); break;
+    case 5: drawBeat5(beatTime); break;
+    case 6: drawBeat6(beatTime); break;
+  }
+}
+
+let lastTime = 0;
+function animate(ts) {
+  if (!lastTime) lastTime = ts;
+  const dt = (ts - lastTime) / 1000;
+  lastTime = ts;
+  if (isPlaying) step(dt);
+  requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);
+
+function updateNav() {
+  document.getElementById('beat-pill').innerText = 'BEAT ' + currentBeat + ' / ' + (BEATS.length - 1);
+}
+
+document.getElementById('prev-btn').onclick = () => {
+  if (currentBeat > 0) { currentBeat--; beatTime = 0; updateNav(); }
+};
+
+document.getElementById('next-btn').onclick = () => {
+  if (currentBeat < BEATS.length - 1) { currentBeat++; beatTime = 0; updateNav(); }
+};
+
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'ArrowLeft' || e.code === 'KeyA') {
+    if (currentBeat > 0) { currentBeat--; beatTime = 0; updateNav(); }
+  } else if (e.code === 'ArrowRight' || e.code === 'KeyD' || e.code === 'Space') {
+    if (currentBeat < BEATS.length - 1) { currentBeat++; beatTime = 0; updateNav(); }
+  }
+});
+</script>
+</body>
+</html>

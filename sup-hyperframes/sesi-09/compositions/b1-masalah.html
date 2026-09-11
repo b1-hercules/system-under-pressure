@@ -1,0 +1,51 @@
+<!-- Beat 1: Masalah — Distribusi tidak merata -->
+<template data-composition-id="sup-sesi-09-b1">
+<div id="root"
+  data-composition-id="sup-sesi-09-b1"
+  data-start="0" data-duration="22" data-width="1080" data-height="1660">
+
+  <div class="clip" id="b1" id="b1-scene" data-start="0" data-duration="22" data-track-index="1"
+       style="position:absolute;top:0;left:0;width:1080px;height:1660px;
+              display:flex;flex-direction:column;align-items:center;">
+
+    <div class="punchline" id="b1-t" style="margin-top:60px;opacity:0">TANPA PENGATUR</div>
+    <div class="sub" style="margin-top:16px;opacity:0" id="b1-s">REQUEST TIDAK TAHU HARUS KE MANA</div>
+
+    <div class="compare" id="b1-cmp" style="opacity:0;margin-top:60px">
+      <div class="compare-col">
+        <div class="col-label">SERVER A</div>
+        <div class="col-value mint">78%</div>
+        <div class="col-note">beban penuh</div>
+      </div>
+      <div class="compare-col">
+        <div class="col-label">SERVER B</div>
+        <div class="col-value rose">12%</div>
+        <div class="col-note">nganggur</div>
+      </div>
+    </div>
+
+    <div class="card amber-border" id="b1-card" style="opacity:0;margin-top:48px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;
+                  color:var(--amber);text-align:center">
+        DISTRIBUSI TIDAK MERATA = PERFORMA BUANG
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const tl = gsap.timeline({ paused: true });
+  window.__timelines = window.__timelines || {};
+  window.__timelines['sup-sesi-09-b1'] = tl;
+
+  tl.to('#b1-t',   { opacity:1, y:0, duration:0.5, ease:'power3.out' }, 0.3);
+  tl.from('#b1-t', { y:50 }, 0.3);
+  tl.to('#b1-s',   { opacity:1, duration:0.4 }, 0.9);
+  tl.to('#b1-cmp', { opacity:1, duration:0.5 }, 1.5);
+  tl.from('#b1-cmp .compare-col', { y:40, opacity:0, stagger:0.2, duration:0.5 }, 1.6);
+  tl.to('#b1-card',  { opacity:1, duration:0.4 }, 3.5);
+  tl.from('#b1-card',{ y:30, scale:0.97 }, 3.5);
+})();
+</script>
+</template>

@@ -1,0 +1,69 @@
+<!-- Beat 4: Hasil nyata — count-up traffic -->
+<template data-composition-id="sup-sesi-09-b4">
+<div id="root"
+  data-composition-id="sup-sesi-09-b4"
+  data-start="0" data-duration="22" data-width="1080" data-height="1660">
+
+  <div class="clip" id="b4-scene" data-start="0" data-duration="22" data-track-index="1"
+       style="position:absolute;top:0;left:0;width:1080px;height:1660px;
+              display:flex;flex-direction:column;align-items:center;">
+
+    <div class="punchline mint" id="b4-t" style="margin-top:60px;opacity:0">HASIL NYATA</div>
+    <div class="sub" style="margin-top:16px;opacity:0" id="b4-s">DENGAN LOAD BALANCER AKTIF</div>
+
+    <div class="server-pair" id="b4-pair" style="opacity:0;margin-top:40px">
+      <div class="server-box" style="border-color:var(--mint)">
+        <div class="s-label">SERVER A</div>
+        <div class="s-icon">🖥</div>
+        <div class="s-traffic mint" id="b4-pct-a">0%</div>
+      </div>
+      <div class="server-box" style="border-color:var(--mint)">
+        <div class="s-label">SERVER B</div>
+        <div class="s-icon">🖥</div>
+        <div class="s-traffic mint" id="b4-pct-b">0%</div>
+      </div>
+    </div>
+
+    <div class="card mint-border" id="b4-card" style="opacity:0;margin-top:40px;text-align:center">
+      <div class="metric mint" id="b4-rps">0</div>
+      <div class="metric-unit">total req/s — dibagi rata</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const tl = gsap.timeline({ paused: true });
+  window.__timelines = window.__timelines || {};
+  window.__timelines['sup-sesi-09-b4'] = tl;
+
+  tl.to('#b4-t',  { opacity:1, duration:0.5, ease:'power3.out' }, 0.3);
+  tl.from('#b4-t',{ y:50 }, 0.3);
+  tl.to('#b4-s',  { opacity:1, duration:0.4 }, 0.9);
+  tl.to('#b4-pair', { opacity:1, duration:0.5 }, 1.2);
+  tl.from('#b4-pair .server-box', { y:40, opacity:0, stagger:0.2, duration:0.5, ease:'back.out(1.2)' }, 1.3);
+
+  const pctObj = { val: 0 };
+  tl.to(pctObj, {
+    val: 50, duration: 3.5, ease:'power2.inOut',
+    onUpdate: function() {
+      const v = Math.round(pctObj.val) + '%';
+      document.getElementById('b4-pct-a').textContent = v;
+      document.getElementById('b4-pct-b').textContent = v;
+    }
+  }, 1.8);
+
+  tl.to('#b4-card', { opacity:1, duration:0.4 }, 4.5);
+  tl.from('#b4-card',{ y:20, scale:0.97 }, 4.5);
+
+  const rpsObj = { val: 0 };
+  tl.to(rpsObj, {
+    val: 12000, duration: 2.5, ease:'power2.out',
+    onUpdate: function() {
+      document.getElementById('b4-rps').textContent =
+        Math.round(rpsObj.val).toLocaleString('id-ID');
+    }
+  }, 4.8);
+})();
+</script>
+</template>

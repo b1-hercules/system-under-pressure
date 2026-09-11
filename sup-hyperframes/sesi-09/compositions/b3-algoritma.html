@@ -1,0 +1,54 @@
+<!-- Beat 3: Algoritma distribusi -->
+<template data-composition-id="sup-sesi-09-b3">
+<div id="root"
+  data-composition-id="sup-sesi-09-b3"
+  data-start="0" data-duration="22" data-width="1080" data-height="1660">
+
+  <div class="clip" id="b3-scene" data-start="0" data-duration="22" data-track-index="1"
+       style="position:absolute;top:0;left:0;width:1080px;height:1660px;
+              display:flex;flex-direction:column;align-items:center;">
+
+    <div class="punchline" id="b3-t" style="margin-top:60px;opacity:0">3 CARA MEMILIH</div>
+    <div class="sub" style="margin-top:16px;opacity:0" id="b3-s">ALGORITMA DISTRIBUSI TRAFFIC</div>
+
+    <div style="display:flex;flex-direction:column;gap:28px;margin-top:60px;width:920px">
+      <div class="card mint-border" id="b3-c0" style="opacity:0">
+        <div style="display:flex;align-items:center;gap:24px">
+          <span class="pill mint" style="min-width:180px;text-align:center">ROUND ROBIN</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--dim)">giliran → A, B, A, B, ...</span>
+        </div>
+      </div>
+      <div class="card amber-border" id="b3-c1" style="opacity:0">
+        <div style="display:flex;align-items:center;gap:24px">
+          <span class="pill amber" style="min-width:180px;text-align:center">LEAST CONN</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--dim)">pilih yang paling sepi</span>
+        </div>
+      </div>
+      <div class="card" id="b3-c2" style="opacity:0;border-color:var(--slate)">
+        <div style="display:flex;align-items:center;gap:24px">
+          <span class="pill slate" style="min-width:180px;text-align:center">IP HASH</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--dim)">IP sama → server sama</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const tl = gsap.timeline({ paused: true });
+  window.__timelines = window.__timelines || {};
+  window.__timelines['sup-sesi-09-b3'] = tl;
+
+  tl.to('#b3-t', { opacity:1, duration:0.5 }, 0.3);
+  tl.from('#b3-t',{ y:50 }, 0.3);
+  tl.to('#b3-s',  { opacity:1, duration:0.4 }, 0.9);
+  tl.to('#b3-c0', { opacity:1, duration:0.4 }, 1.0);
+  tl.from('#b3-c0',{ x:-40 }, 1.0);
+  tl.to('#b3-c1', { opacity:1, duration:0.4 }, 2.0);
+  tl.from('#b3-c1',{ x:-40 }, 2.0);
+  tl.to('#b3-c2', { opacity:1, duration:0.4 }, 3.0);
+  tl.from('#b3-c2',{ x:-40 }, 3.0);
+})();
+</script>
+</template>

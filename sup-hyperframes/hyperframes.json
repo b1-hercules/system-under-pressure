@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "name": "SYSTEM UNDER PRESSURE — HyperFrames Edition",
+  "description": "Kurikulum sistem terdistribusi 34 sesi. Dark mode 9:16. Native HTML + GSAP seekable animations.",
+  "compositions": [
+    {
+      "id": "sesi-09",
+      "src": "sesi-09/index.html",
+      "width": 1080,
+      "height": 1920,
+      "fps": 60,
+      "duration": 160
+    }
+  ]
+}

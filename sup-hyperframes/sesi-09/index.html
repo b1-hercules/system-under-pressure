@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SESI 09 — KALAU ADA DUA SERVER, SIAPA YANG MENENTUKAN?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
+<style>
+  :root {
+    --bg:    #090D12;
+    --panel: #0F1720;
+    --border: rgba(121,147,168,0.18);
+    --mint:  #6EB8A6;
+    --amber: #D4B78A;
+    --slate: #7993A8;
+    --rose:  #C97373;
+    --txt:   #E6EDF3;
+    --dim:   #8B949E;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px;
+    overflow: hidden;
+    background: var(--bg);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--txt);
+  }
+
+  /* ── shared design tokens for sub-compositions ─── */
+  .punchline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 62px; font-weight: 800;
+    color: var(--txt); text-align: center;
+    line-height: 1.1; padding: 0 60px;
+  }
+  .punchline.amber { color: var(--amber); }
+  .punchline.mint  { color: var(--mint); }
+  .punchline.rose  { color: var(--rose); }
+  .sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px; color: var(--slate);
+    text-align: center; letter-spacing: 0.08em;
+  }
+  .card {
+    background: var(--panel);
+    border: 1.5px solid var(--border);
+    border-radius: 20px; padding: 40px 48px; width: 920px;
+  }
+  .card.mint-border  { border-color: var(--mint); }
+  .card.amber-border { border-color: var(--amber); }
+  .card.rose-border  { border-color: var(--rose); }
+  .flow { display:flex; flex-direction:column; align-items:center; gap:0; }
+  .flow-node {
+    background: var(--panel); border: 2px solid var(--border);
+    border-radius: 14px; padding: 22px 48px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 30px; font-weight: 700; color: var(--txt);
+    text-align: center; width: 400px;
+  }
+  .flow-node.highlight-mint  { border-color: var(--mint);  color: var(--mint); }
+  .flow-node.highlight-amber { border-color: var(--amber); color: var(--amber); }
+  .flow-node.highlight-rose  { border-color: var(--rose);  color: var(--rose); }
+  .flow-arrow {
+    width: 4px; height: 60px; background: var(--border); position: relative;
+  }
+  .flow-arrow::after {
+    content:''; position:absolute; bottom:-12px; left:50%;
+    transform:translateX(-50%);
+    border-left:12px solid transparent; border-right:12px solid transparent;
+    border-top:16px solid var(--border);
+  }
+  .compare { display:flex; gap:32px; width:920px; }
+  .compare-col {
+    flex:1; background:var(--panel); border:1.5px solid var(--border);
+    border-radius:16px; padding:32px 28px;
+    display:flex; flex-direction:column; align-items:center; gap:16px;
+  }
+  .compare-col .col-label { font-family:'JetBrains Mono',monospace; font-size:20px; font-weight:700; letter-spacing:0.1em; color:var(--dim); }
+  .compare-col .col-value { font-family:'JetBrains Mono',monospace; font-size:52px; font-weight:800; }
+  .compare-col .col-note  { font-family:'JetBrains Mono',monospace; font-size:18px; color:var(--dim); text-align:center; }
+  .server-pair { display:flex; gap:60px; align-items:flex-start; }
+  .server-box {
+    width:360px; background:var(--panel); border:2px solid var(--border);
+    border-radius:16px; padding:32px;
+    display:flex; flex-direction:column; align-items:center; gap:16px;
+  }
+  .server-box .s-label { font-family:'JetBrains Mono',monospace; font-size:22px; font-weight:700; color:var(--dim); letter-spacing:0.1em; }
+  .server-box .s-icon  { font-size:56px; line-height:1; }
+  .server-box .s-traffic { font-family:'JetBrains Mono',monospace; font-size:44px; font-weight:800; }
+  .pill {
+    display:inline-block; padding:8px 20px; border-radius:40px;
+    font-family:'JetBrains Mono',monospace; font-size:20px; font-weight:700; border:1.5px solid;
+  }
+  .pill.mint  { color:var(--mint);  border-color:var(--mint);  background:rgba(110,184,166,0.08); }
+  .pill.amber { color:var(--amber); border-color:var(--amber); background:rgba(212,183,138,0.08); }
+  .pill.rose  { color:var(--rose);  border-color:var(--rose);  background:rgba(201,115,115,0.08); }
+  .pill.slate { color:var(--slate); border-color:var(--slate); background:rgba(121,147,168,0.08); }
+  .metric { font-family:'JetBrains Mono',monospace; font-size:110px; font-weight:800; line-height:1; }
+  .metric-unit { font-family:'JetBrains Mono',monospace; font-size:30px; font-weight:700; color:var(--slate); margin-top:8px; text-align:center; }
+</style>
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════════════════════╗
+     ║  HyperFrames Composition Root: sup-sesi-09      ║
+     ║  1080 × 1920 · 60fps · 160s                     ║
+     ╚══════════════════════════════════════════════════╝ -->
+<div
+  id="root"
+  data-composition-id="sup-sesi-09"
+  data-start="0"
+  data-duration="160"
+  data-width="1080"
+  data-height="1920"
+>
+
+  <!-- ── Layer 0: Persistent grid bg (full duration) ── -->
+  <div class="clip" data-start="0" data-duration="160" data-track-index="0"
+       style="position:absolute;top:0;left:0;width:1080px;height:1920px;
+              background-image:linear-gradient(rgba(121,147,168,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(121,147,168,0.04) 1px,transparent 1px);
+              background-size:80px 80px;">
+  </div>
+
+  <!-- ── Layer 1: Header bar (full duration) ── -->
+  <div class="clip" data-start="0" data-duration="160" data-track-index="1"
+       id="layer-header" style="position:absolute;top:80px;left:80px;right:80px;display:flex;justify-content:space-between;align-items:center;">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:#1e2d3d;letter-spacing:0.05em">SYS // UNDER PRESSURE</span>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:var(--amber)">SESI 09</span>
+  </div>
+  <!-- Header underline -->
+  <div class="clip" data-start="0" data-duration="160" data-track-index="1"
+       style="position:absolute;top:138px;left:80px;width:920px;height:2px;background:rgba(121,147,168,0.18);">
+  </div>
+
+  <!-- ── Layer 1: Progress dots (7 beats) ── -->
+  <div class="clip" data-start="0" data-duration="160" data-track-index="1"
+       style="position:absolute;bottom:60px;left:0;width:1080px;display:flex;justify-content:center;gap:20px;">
+    <div class="dot" id="d0" style="width:18px;height:18px;border-radius:50%;background:var(--amber)"></div>
+    <div class="dot" id="d1" style="width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,0.12)"></div>
+    <div class="dot" id="d2" style="width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,0.12)"></div>
+    <div class="dot" id="d3" style="width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,0.12)"></div>
+    <div class="dot" id="d4" style="width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,0.12)"></div>
+    <div class="dot" id="d5" style="width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,0.12)"></div>
+    <div class="dot" id="d6" style="width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,0.12)"></div>
+  </div>
+
+  <!-- ── Layer 2: Beat Scenes — mounted as sub-compositions ── -->
+
+  <!-- Beat 0: Hook · t=0–22s -->
+  <div id="scene-b0" class="clip"
+       data-composition-id="sup-sesi-09-b0"
+       data-start="0" data-duration="22" data-track-index="2"
+       data-composition-src="compositions/b0-hook.html"
+       style="position:absolute;top:180px;left:0;width:1080px;height:1660px;">
+  </div>
+
+  <!-- Beat 1: Masalah · t=22–44s -->
+  <div id="scene-b1" class="clip"
+       data-composition-id="sup-sesi-09-b1"
+       data-start="22" data-duration="22" data-track-index="2"
+       data-composition-src="compositions/b1-masalah.html"
+       style="position:absolute;top:180px;left:0;width:1080px;height:1660px;">
+  </div>
+
+  <!-- Beat 2: Load Balancer · t=44–66s -->
+  <div id="scene-b2" class="clip"
+       data-composition-id="sup-sesi-09-b2"
+       data-start="44" data-duration="22" data-track-index="2"
+       data-composition-src="compositions/b2-lb.html"
+       style="position:absolute;top:180px;left:0;width:1080px;height:1660px;">
+  </div>
+
+  <!-- Beat 3: Algoritma · t=66–88s -->
+  <div id="scene-b3" class="clip"
+       data-composition-id="sup-sesi-09-b3"
+       data-start="66" data-duration="22" data-track-index="2"
+       data-composition-src="compositions/b3-algoritma.html"
+       style="position:absolute;top:180px;left:0;width:1080px;height:1660px;">
+  </div>
+
+  <!-- Beat 4: Hasil Nyata · t=88–110s -->
+  <div id="scene-b4" class="clip"
+       data-composition-id="sup-sesi-09-b4"
+       data-start="88" data-duration="22" data-track-index="2"
+       data-composition-src="compositions/b4-hasil.html"
+       style="position:absolute;top:180px;left:0;width:1080px;height:1660px;">
+  </div>
+
+  <!-- Beat 5: Health Check · t=110–132s -->
+  <div id="scene-b5" class="clip"
+       data-composition-id="sup-sesi-09-b5"
+       data-start="110" data-duration="22" data-track-index="2"
+       data-composition-src="compositions/b5-healthcheck.html"
+       style="position:absolute;top:180px;left:0;width:1080px;height:1660px;">
+  </div>
+
+  <!-- Beat 6: CTA · t=132–160s -->
+  <div id="scene-b6" class="clip"
+       data-composition-id="sup-sesi-09-b6"
+       data-start="132" data-duration="28" data-track-index="2"
+       data-composition-src="compositions/b6-cta.html"
+       style="position:absolute;top:180px;left:0;width:1080px;height:1660px;">
+  </div>
+
+</div><!-- #root -->
+
+<script>
+// ══════════════════════════════════════════════════════
+// Parent timeline: dot indicator only.
+// Beat content timelines live inside each sub-composition.
+// ══════════════════════════════════════════════════════
+const tl = gsap.timeline({ paused: true });
+window.__timelines = window.__timelines || {};
+window.__timelines['sup-sesi-09'] = tl;
+
+const DOTS = [
+  { el: document.getElementById('d0'), start:0   },
+  { el: document.getElementById('d1'), start:22  },
+  { el: document.getElementById('d2'), start:44  },
+  { el: document.getElementById('d3'), start:66  },
+  { el: document.getElementById('d4'), start:88  },
+  { el: document.getElementById('d5'), start:110 },
+  { el: document.getElementById('d6'), start:132 },
+];
+
+DOTS.forEach((d, i) => {
+  // activate this dot at beat start
+  tl.call(() => {
+    DOTS.forEach((x, j) => {
+      x.el.style.background = j === i ? '#D4B78A' : 'rgba(255,255,255,0.12)';
+    });
+  }, [], d.start + 0.01);
+});
+
+window.__hyperframes = {
+  seek:     (frame) => tl.seek(frame / 60, false),
+  duration: ()      => 160,
+  fps:      60,
+};
+
+// Keyboard nav (preview)
+document.addEventListener('keydown', (e) => {
+  const cur = tl.time();
+  const starts = DOTS.map(d => d.start);
+  if (e.code === 'Space') {
+    tl.paused() ? tl.play() : tl.pause();
+  } else if (e.code === 'ArrowRight') {
+    const next = starts.find(s => s > cur + 0.1);
+    if (next != null) tl.seek(next + 0.05);
+  } else if (e.code === 'ArrowLeft') {
+    const prev = [...starts].reverse().find(s => s < cur - 0.1);
+    if (prev != null) tl.seek(prev + 0.05);
+  }
+});
+
+tl.play();
+</script>
+</body>
+</html>

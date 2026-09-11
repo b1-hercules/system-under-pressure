@@ -1,0 +1,61 @@
+<!-- Beat 5: Health check — failover otomatis -->
+<template data-composition-id="sup-sesi-09-b5">
+<div id="root"
+  data-composition-id="sup-sesi-09-b5"
+  data-start="0" data-duration="22" data-width="1080" data-height="1660">
+
+  <div class="clip" id="b5-scene" data-start="0" data-duration="22" data-track-index="1"
+       style="position:absolute;top:0;left:0;width:1080px;height:1660px;
+              display:flex;flex-direction:column;align-items:center;">
+
+    <div class="punchline rose" id="b5-t" style="margin-top:60px;opacity:0">KALAU SERVER MATI</div>
+    <div class="sub" style="margin-top:16px;opacity:0" id="b5-s">HEALTH CHECK MENDETEKSI</div>
+
+    <div class="flow" id="b5-flow" style="opacity:0;margin-top:40px">
+      <div class="flow-node" style="border-color:var(--mint);color:var(--mint);width:460px">
+        LOAD BALANCER<br>
+        <span style="font-size:20px;color:var(--dim)">ping tiap 5 detik</span>
+      </div>
+      <div style="display:flex;gap:60px;margin-top:0">
+        <div style="display:flex;flex-direction:column;align-items:center">
+          <div class="flow-arrow" style="background:var(--mint)"></div>
+          <div class="flow-node highlight-mint">SERVER A<br>
+            <span style="font-size:18px;color:var(--mint)">✓ HIDUP</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center">
+          <div class="flow-arrow" style="background:var(--rose)"></div>
+          <div class="flow-node" style="border-color:var(--rose);color:var(--rose)">SERVER B<br>
+            <span style="font-size:18px">✗ MATI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card rose-border" id="b5-card" style="opacity:0;margin-top:40px;text-align:center">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;color:var(--rose)">
+        TRAFFIC OTOMATIS 100% → SERVER A
+      </div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:20px;color:var(--dim);margin-top:12px">
+        tanpa intervensi manual
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const tl = gsap.timeline({ paused: true });
+  window.__timelines = window.__timelines || {};
+  window.__timelines['sup-sesi-09-b5'] = tl;
+
+  tl.to('#b5-t',  { opacity:1, duration:0.5, ease:'power3.out' }, 0.3);
+  tl.from('#b5-t',{ y:50 }, 0.3);
+  tl.to('#b5-s',  { opacity:1, duration:0.4 }, 0.9);
+  tl.to('#b5-flow', { opacity:1, duration:0.5 }, 1.3);
+  tl.from('#b5-flow .flow-node', { y:30, opacity:0, stagger:0.15, duration:0.4, ease:'back.out(1.2)' }, 1.5);
+  tl.to('#b5-card',  { opacity:1, duration:0.4 }, 4.0);
+  tl.from('#b5-card',{ y:20, scale:0.97 }, 4.0);
+})();
+</script>
+</template>

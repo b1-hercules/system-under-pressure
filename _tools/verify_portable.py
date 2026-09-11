@@ -22,9 +22,10 @@ async def main():
         print(f"SESI {SESI} — BEATS: {n_beats}")
         assert n_beats and n_beats >= 7, f"expected >=7 beats, got {n_beats}"
 
-        # Navigate through all beats via NEXT button
+        # Navigate through all beats via NEXT button (id may be #next or #next-btn)
+        next_sel = "#next-btn" if await page.query_selector("#next-btn") else "#next"
         for i in range(1, n_beats):
-            await page.click("#next")
+            await page.click(next_sel)
             await page.wait_for_timeout(300)
 
         # Navigate back via ArrowLeft

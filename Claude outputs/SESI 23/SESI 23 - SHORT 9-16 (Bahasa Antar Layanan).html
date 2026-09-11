@@ -1,187 +1,315 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SESI 23 — SHORT 9:16 (Bahasa Antar Layanan)</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: #000; display: flex; justify-content: center; align-items: center; min-height: 100vh; font-family: 'JetBrains Mono', 'Courier New', monospace; }
-  #wrap { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
-  canvas { display: block; width: 1080px; height: 1920px; }
-  #ui { position: absolute; bottom: 440px; left: 50%; transform: translateX(-50%); display: flex; gap: 24px; z-index: 10; }
-  .btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #E6EDF3; padding: 14px 28px; border-radius: 10px; font-family: inherit; font-size: 18px; cursor: pointer; }
-  .btn:hover { background: rgba(255,255,255,0.15); }
-  #beat-label { position: absolute; top: 60px; right: 60px; color: rgba(255,255,255,0.25); font-size: 14px; font-family: 'JetBrains Mono', monospace; z-index: 10; }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SESI 23 — SHORT 9:16 (Bahasa yang Dipakai Layanan untuk Bicara)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #090D12;
+    --panel: #0F1720;
+    --panel-border: rgba(121, 147, 168, 0.2);
+    --mint: #6EB8A6;
+    --amber: #D4B78A;
+    --slate: #7993A8;
+    --rose: #C97373;
+    --text-main: #E6EDF3;
+    --text-dim: #8B949E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body {
+    background: #000;
+    color: var(--text-main);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+  #wrapper {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    max-width: calc(100vh * 9 / 16);
+    max-height: calc(100vw * 16 / 9);
+    aspect-ratio: 9 / 16;
+    background: var(--bg);
+    overflow: hidden;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+  }
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  #nav {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    right: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+    pointer-events: auto;
+  }
+  .btn {
+    background: rgba(15, 23, 32, 0.8);
+    border: 1px solid var(--panel-border);
+    color: var(--text-main);
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s;
+  }
+  .btn:hover {
+    border-color: var(--mint);
+    color: var(--mint);
+  }
+  #beat-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--slate);
+    background: rgba(15, 23, 32, 0.6);
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(121, 147, 168, 0.15);
+  }
+</style>
 </head>
 <body>
-<div id="wrap">
+<div id="wrapper">
   <canvas id="c" width="1080" height="1920"></canvas>
-  <div id="ui">
-    <button class="btn" id="prev">← PREV</button>
-    <button class="btn" id="play">▶ PLAY</button>
-    <button class="btn" id="next">NEXT →</button>
+  <div id="nav">
+    <button class="btn" id="prev-btn">◀ PREV</button>
+    <div id="beat-pill">BEAT 0 / 7</div>
+    <button class="btn" id="next-btn">NEXT ▶</button>
   </div>
-  <div id="beat-label">SESI 23 / BEAT <span id="bn">1</span></div>
 </div>
 
 <script>
 const canvas = document.getElementById('c');
 const ctx = canvas.getContext('2d');
-const VW = 1080, VH = 1920;
 
-const BEATS = [
-  { id: 0, title: "SATU ANGKA · 40 FIELD", metric: "OVER-FETCHING", unit: "BANDWIDTH TERBUANG", sub: "KIRIM SEMUA, PAKAI SATU" },
-  { id: 1, title: "REST: BAHASA SEMUA ORANG", metric: "OVER-FETCH", unit: "N+1 PROBLEM", sub: "GET /users/991 → 40 FIELDS" },
-  { id: 2, title: "gRPC: KONTRAK BINER", metric: "3.5× LEBIH KECIL", unit: "PROTOBUF · HTTP/2", sub: "BINER · STREAMING · TYPED" },
-  { id: 3, title: "GRAPHQL: KLIEN MEMILIH", metric: "ZERO OVER-FETCH", unit: "SATU QUERY · DUA JAWABAN", sub: "WATCH OUT: RESOLVER N+1" },
-  { id: 4, title: "TIGA PROTOKOL · SATU SISTEM", metric: "REST · gRPC · GQL", unit: "NORTH-SOUTH · EAST-WEST", sub: "SETIAP PROTOKOL ADA TEMPAT" },
-  { id: 5, title: "3 ANGKA WAJIB TESTER", metric: "PAYLOAD 1%", unit: "QUERY DEPTH MAX 5", sub: "AUDIT SEBELUM GO-LIVE" },
-  { id: 6, title: "FORMAT = BIAYA", metric: "CHOOSE WISELY", unit: "PROTOCOL MISMATCH = LATENCY", sub: "BYTES × TRIPS × RESOLVER" },
-  { id: 7, title: "ENVOY & SERVICE MESH", metric: "SESI 24", unit: "SELANJUTNYA", sub: "CIRCUIT BREAKER · mTLS · RETRY" }
-];
+const VW = 1080;
+const VH = 1920;
 
 let currentBeat = 0;
-let playing = false;
-let bt = 0;
-let animId;
+let beatTime = 0;
+let isPlaying = true;
 
-// ─── ICON SUITE ───────────────────────────────────────────────────
+const BEATS = [
+  { id: 0, title: 'SATU ANGKA · 40 FIELD', sub: 'OVER-FETCHING — BANDWIDTH TERBUANG', duration: 18 },
+  { id: 1, title: 'REST: BAHASA SEMUA ORANG', sub: 'HTTP/1.1 · JSON · N+1 PROBLEM', duration: 20 },
+  { id: 2, title: 'gRPC: KONTRAK BINER', sub: 'PROTOBUF · HTTP/2 · 3.5× LEBIH KECIL', duration: 20 },
+  { id: 3, title: 'GRAPHQL: KLIEN MEMILIH', sub: 'ZERO OVER-FETCH · RESOLVER N+1', duration: 20 },
+  { id: 4, title: 'TIGA PROTOKOL · SATU SISTEM', sub: 'NORTH-SOUTH · EAST-WEST', duration: 20 },
+  { id: 5, title: '3 ANGKA WAJIB TESTER', sub: 'PAYLOAD RATIO · DEPTH · POOL', duration: 22 },
+  { id: 6, title: 'FORMAT = BIAYA', sub: 'BYTES × TRIPS × RESOLVER COST', duration: 20 },
+  { id: 7, title: 'SESI BERIKUTNYA', sub: 'ENVOY & SERVICE MESH — SESI 24', duration: 10 }
+];
+
+window.__BEATS = BEATS.length;
+window.__setBeat = function(n) {
+  if (n >= 0 && n < BEATS.length) {
+    currentBeat = n;
+    beatTime = 0;
+    updateNav();
+  }
+};
+window.__setPlaying = function(p) { isPlaying = p; };
+window.__setBt = function(t) { beatTime = t; };
+window.__step = function(dt) { step(dt); };
+
+// Native Vector Path2D Icons — Sesi 09 style
 const ICONS = {
-  server: (ctx, x, y, s, col) => {
-    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s * 0.06; ctx.fillStyle = 'transparent';
-    ctx.beginPath(); ctx.roundRect(x - s*0.5, y - s*0.38, s, s*0.76, s*0.08); ctx.stroke();
-    for (let i = 0; i < 3; i++) {
-      const ly = y - s*0.18 + i * s*0.22;
-      ctx.beginPath(); ctx.arc(x - s*0.32, ly, s*0.07, 0, Math.PI*2); ctx.fillStyle = col; ctx.fill();
-      ctx.beginPath(); ctx.moveTo(x - s*0.16, ly); ctx.lineTo(x + s*0.38, ly); ctx.strokeStyle = col; ctx.lineWidth = s*0.04; ctx.stroke();
-    }
+  server: (ctx, x, y, size = 48, color = '#6EB8A6') => {
+    ctx.save();
+    ctx.translate(x - size/2, y - size/2);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    const s = size / 48;
+    ctx.scale(s, s);
+    ctx.strokeRect(6, 6, 36, 14);
+    ctx.beginPath(); ctx.arc(12, 13, 2, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeRect(26, 11, 12, 4);
+    ctx.strokeRect(6, 26, 36, 14);
+    ctx.beginPath(); ctx.arc(12, 33, 2, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeRect(26, 31, 12, 4);
     ctx.restore();
   },
-  arrow: (ctx, x1, y1, x2, y2, col, s) => {
-    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-    const ang = Math.atan2(y2-y1, x2-x1);
+  globe: (ctx, x, y, size = 48, color = '#7993A8') => {
+    ctx.save();
+    ctx.translate(x - size/2, y - size/2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+    const s = size / 48;
+    ctx.scale(s, s);
+    ctx.beginPath(); ctx.arc(24, 24, 18, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(24, 24, 8, 18, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(6, 24); ctx.lineTo(42, 24); ctx.stroke();
+    ctx.restore();
+  },
+  gauge: (ctx, x, y, size = 48, color = '#D4B78A') => {
+    ctx.save();
+    ctx.translate(x - size/2, y - size/2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+    const s = size / 48;
+    ctx.scale(s, s);
+    ctx.beginPath(); ctx.arc(24, 26, 16, Math.PI * 0.8, Math.PI * 2.2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(24, 26); ctx.lineTo(34, 16); ctx.stroke();
+    ctx.restore();
+  },
+  warning: (ctx, x, y, size = 48, color = '#C97373') => {
+    ctx.save();
+    ctx.translate(x - size/2, y - size/2);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 3;
+    const s = size / 48;
+    ctx.scale(s, s);
+    ctx.beginPath(); ctx.moveTo(24, 6); ctx.lineTo(42, 38); ctx.lineTo(6, 38); ctx.closePath(); ctx.stroke();
+    ctx.fillRect(22, 18, 4, 10);
+    ctx.fillRect(22, 31, 4, 4);
+    ctx.restore();
+  },
+  doc: (ctx, x, y, size = 48, color = '#7993A8') => {
+    ctx.save();
+    ctx.translate(x - size/2, y - size/2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+    const s = size / 48;
+    ctx.scale(s, s);
     ctx.beginPath();
-    ctx.moveTo(x2, y2);
-    ctx.lineTo(x2 - 20*Math.cos(ang-0.4), y2 - 20*Math.sin(ang-0.4));
-    ctx.lineTo(x2 - 20*Math.cos(ang+0.4), y2 - 20*Math.sin(ang+0.4));
-    ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+    ctx.moveTo(8, 4); ctx.lineTo(32, 4); ctx.lineTo(44, 14); ctx.lineTo(44, 44); ctx.lineTo(8, 44); ctx.closePath(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(32, 4); ctx.lineTo(32, 14); ctx.lineTo(44, 14); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(14, 22); ctx.lineTo(38, 22); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(14, 30); ctx.lineTo(38, 30); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(14, 38); ctx.lineTo(28, 38); ctx.stroke();
     ctx.restore();
   },
-  globe: (ctx, x, y, s, col) => {
-    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s*0.06;
-    ctx.beginPath(); ctx.arc(x, y, s*0.5, 0, Math.PI*2); ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(x, y, s*0.25, s*0.5, 0, 0, Math.PI*2); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x - s*0.5, y); ctx.lineTo(x + s*0.5, y); ctx.stroke();
-    ctx.restore();
-  },
-  shield: (ctx, x, y, s, col) => {
-    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s*0.07; ctx.fillStyle = 'transparent';
+  shield: (ctx, x, y, size = 48, color = '#6EB8A6') => {
+    ctx.save();
+    ctx.translate(x - size/2, y - size/2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+    const s = size / 48;
+    ctx.scale(s, s);
     ctx.beginPath();
-    ctx.moveTo(x, y - s*0.5); ctx.lineTo(x + s*0.42, y - s*0.28);
-    ctx.lineTo(x + s*0.42, y + s*0.1); ctx.quadraticCurveTo(x + s*0.42, y + s*0.5, x, y + s*0.52);
-    ctx.quadraticCurveTo(x - s*0.42, y + s*0.5, x - s*0.42, y + s*0.1);
-    ctx.lineTo(x - s*0.42, y - s*0.28); ctx.closePath(); ctx.stroke();
+    ctx.moveTo(24, 4); ctx.lineTo(44, 12); ctx.lineTo(44, 26);
+    ctx.quadraticCurveTo(44, 42, 24, 48);
+    ctx.quadraticCurveTo(4, 42, 4, 26); ctx.lineTo(4, 12); ctx.closePath(); ctx.stroke();
     ctx.restore();
   },
-  doc: (ctx, x, y, s, col) => {
-    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s*0.06; ctx.fillStyle = 'transparent';
-    const w = s*0.7, h = s*0.88, fold = s*0.2;
-    ctx.beginPath();
-    ctx.moveTo(x - w/2, y - h/2);
-    ctx.lineTo(x + w/2 - fold, y - h/2);
-    ctx.lineTo(x + w/2, y - h/2 + fold);
-    ctx.lineTo(x + w/2, y + h/2);
-    ctx.lineTo(x - w/2, y + h/2); ctx.closePath(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x + w/2 - fold, y - h/2); ctx.lineTo(x + w/2 - fold, y - h/2 + fold); ctx.lineTo(x + w/2, y - h/2 + fold); ctx.stroke();
-    for (let i = 0; i < 3; i++) { const ly = y - s*0.12 + i*s*0.22; ctx.beginPath(); ctx.moveTo(x - w*0.32, ly); ctx.lineTo(x + w*0.32, ly); ctx.stroke(); }
-    ctx.restore();
-  },
-  gauge: (ctx, x, y, s, col) => {
-    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s*0.07;
-    ctx.beginPath(); ctx.arc(x, y, s*0.46, Math.PI, 0); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + s*0.35, y - s*0.3); ctx.stroke();
-    ctx.beginPath(); ctx.arc(x, y, s*0.1, 0, Math.PI*2); ctx.fillStyle = col; ctx.fill();
-    ctx.restore();
-  },
-  warning: (ctx, x, y, s, col) => {
-    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s*0.07;
-    ctx.beginPath(); ctx.moveTo(x, y - s*0.5); ctx.lineTo(x + s*0.46, y + s*0.38); ctx.lineTo(x - s*0.46, y + s*0.38); ctx.closePath(); ctx.stroke();
-    ctx.fillStyle = col; ctx.font = `bold ${s*0.52}px monospace`; ctx.textAlign = 'center'; ctx.fillText('!', x, y + s*0.28); ctx.restore();
-  },
-  check: (ctx, x, y, s, col) => {
-    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s*0.1; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(x - s*0.32, y); ctx.lineTo(x - s*0.08, y + s*0.28); ctx.lineTo(x + s*0.36, y - s*0.28); ctx.stroke();
+  check: (ctx, x, y, size = 48, color = '#6EB8A6') => {
+    ctx.save();
+    ctx.translate(x - size/2, y - size/2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    const s = size / 48;
+    ctx.scale(s, s);
+    ctx.beginPath(); ctx.moveTo(8, 24); ctx.lineTo(20, 36); ctx.lineTo(40, 12); ctx.stroke();
     ctx.restore();
   }
 };
 
-function rr(x, y, w, h, r) {
-  ctx.beginPath(); ctx.roundRect(x, y, w, h, r);
+function rr(x, y, w, h, r = 12) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
 }
 
-// ─── BACKGROUND ───────────────────────────────────────────────────
-function drawBackground() {
-  ctx.fillStyle = '#090D12'; ctx.fillRect(0, 0, VW, VH);
-  // subtle grid
-  ctx.strokeStyle = 'rgba(110,184,166,0.04)'; ctx.lineWidth = 1;
-  for (let x = 0; x < VW; x += 80) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, VH); ctx.stroke(); }
-  for (let y = 0; y < VH; y += 80) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(VW, y); ctx.stroke(); }
-  // top gradient
-  const g = ctx.createLinearGradient(0, 0, 0, 320);
-  g.addColorStop(0, 'rgba(110,184,166,0.06)'); g.addColorStop(1, 'transparent');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, VW, 320);
+function arrow(x1, y1, x2, y2, color = '#6EB8A6', lw = 3) {
+  ctx.save();
+  ctx.strokeStyle = color; ctx.fillStyle = color;
+  ctx.lineWidth = lw; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - 18 * Math.cos(ang - 0.4), y2 - 18 * Math.sin(ang - 0.4));
+  ctx.lineTo(x2 - 18 * Math.cos(ang + 0.4), y2 - 18 * Math.sin(ang + 0.4));
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
 }
 
-function drawHeader(b) {
-  ctx.fillStyle = '#6EB8A6'; ctx.font = '600 22px "JetBrains Mono"';
-  ctx.textAlign = 'left'; ctx.fillText('SYSTEM UNDER PRESSURE · L3', 60, 100);
-  ctx.fillStyle = '#7993A8'; ctx.font = '600 18px "JetBrains Mono"';
-  ctx.fillText(`SESI 23 / BEAT ${b.id + 1}`, 60, 140);
+function drawHeader() {
+  ctx.save();
+  ctx.fillStyle = '#1A2330';
+  ctx.font = '700 24px "JetBrains Mono"';
+  ctx.textAlign = 'left';
+  ctx.fillText('SYS // UNDER PRESSURE', 80, 120);
 
-  ctx.fillStyle = '#2A3A4A'; ctx.fillRect(60, 174, VW - 120, 2);
-
+  ctx.fillStyle = '#6EB8A6';
   ctx.textAlign = 'right';
-  ctx.fillStyle = '#D4B78A'; ctx.font = '700 22px "JetBrains Mono"';
-  ctx.fillText(b.metric, VW - 60, 100);
-  ctx.fillStyle = '#7993A8'; ctx.font = '600 16px "JetBrains Mono"';
-  ctx.fillText(b.unit, VW - 60, 128);
+  ctx.fillText('SESI 23', VW - 80, 120);
 
-  // progress dots
-  const dotY = 1840, dotR = 9, dotSpacing = 28;
-  const total = BEATS.length, startX = VW / 2 - (total - 1) * dotSpacing / 2;
-  for (let i = 0; i < total; i++) {
-    ctx.beginPath(); ctx.arc(startX + i * dotSpacing, dotY, dotR, 0, Math.PI * 2);
-    ctx.fillStyle = i === currentBeat ? '#D4B78A' : 'rgba(255,255,255,0.15)'; ctx.fill();
-  }
+  ctx.strokeStyle = 'rgba(121, 147, 168, 0.15)';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(80, 150); ctx.lineTo(VW - 80, 150); ctx.stroke();
+  ctx.restore();
 }
 
-// ─── DRAW BEATS ─────────────────────────────────────────────────
-function drawBeat0() {
-  const cx = VW / 2, cy = 760;
-  // giant metric
-  ctx.fillStyle = '#C97373'; ctx.font = '800 80px "JetBrains Mono"';
-  ctx.textAlign = 'center'; ctx.fillText('OVER-FETCH', cx, 420);
-  ctx.fillStyle = '#7993A8'; ctx.font = '600 22px "JetBrains Mono"';
-  ctx.fillText('BANDWIDTH TERBUANG TIAP REQUEST', cx, 470);
+function drawHeadline(title, sub) {
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '800 56px "Plus Jakarta Sans"';
+  ctx.fillText(title, VW / 2, 260);
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '600 22px "JetBrains Mono"';
+  ctx.fillText(sub, VW / 2, 308);
+  ctx.restore();
+}
 
-  // besar data masuk
+function drawGiantMetric(val, unit, label, y = 1420, color = '#6EB8A6') {
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = color;
+  ctx.font = '800 100px "JetBrains Mono"';
+  ctx.fillText(val, VW / 2, y);
+  if (unit) {
+    ctx.font = '700 32px "JetBrains Mono"';
+    ctx.fillStyle = '#7993A8';
+    ctx.fillText(unit, VW / 2, y + 44);
+  }
+  if (label) {
+    ctx.font = '600 22px "JetBrains Mono"';
+    ctx.fillStyle = '#8B949E';
+    ctx.fillText(label, VW / 2, y + 82);
+  }
+  ctx.restore();
+}
+
+// BEAT 0: HOOK — satu angka, 40 field dikirim
+function drawBeat0(t) {
+  drawHeadline('SATU ANGKA DIBUTUHKAN', '40 FIELD YANG DIKIRIM BALIK');
+
+  const cx = VW / 2, cy = 760;
+
   rr(cx - 340, cy - 240, 680, 480, 16);
   ctx.fillStyle = '#0F1720'; ctx.fill();
   ctx.strokeStyle = '#C97373'; ctx.lineWidth = 2; ctx.stroke();
 
-  ctx.fillStyle = '#E6EDF3'; ctx.font = '700 20px "JetBrains Mono"';
+  ctx.fillStyle = '#E6EDF3';
   ctx.textAlign = 'left';
   const fields = ['id', 'name', 'email', 'phone', 'address', 'login_at',
-    'created_at', 'avatar_url', 'tier ←', 'points', '...+30 more'];
+    'created_at', 'avatar_url', 'loyalty_tier ←', 'points', '...+30 lagi'];
   fields.forEach((f, i) => {
-    const col = f.includes('tier') ? '#D4B78A' : 'rgba(230,237,243,0.28)';
+    const col = f.includes('loyalty_tier') ? '#D4B78A' : 'rgba(230,237,243,0.28)';
     ctx.fillStyle = col;
-    ctx.font = f.includes('tier') ? '800 20px "JetBrains Mono"' : '600 18px "JetBrains Mono"';
+    ctx.font = f.includes('loyalty_tier') ? '800 20px "JetBrains Mono"' : '600 18px "JetBrains Mono"';
     const fx = cx - 300 + (i % 2) * 340;
     const fy = cy - 180 + Math.floor(i / 2) * 44;
     ctx.fillText(f, fx, fy);
@@ -190,177 +318,168 @@ function drawBeat0() {
   rr(cx - 200, cy + 290, 400, 70, 12);
   ctx.fillStyle = '#1A2A1A'; ctx.fill();
   ctx.strokeStyle = '#D4B78A'; ctx.lineWidth = 2; ctx.stroke();
-  ctx.fillStyle = '#D4B78A'; ctx.font = '800 20px "JetBrains Mono"';
-  ctx.textAlign = 'center';
+  ctx.fillStyle = '#D4B78A'; ctx.font = '800 20px "JetBrains Mono"'; ctx.textAlign = 'center';
   ctx.fillText('YANG DIPAKAI: 1 FIELD SAJA', cx, cy + 336);
 
-  ctx.fillStyle = '#C97373'; ctx.font = '700 24px "JetBrains Mono"';
-  ctx.fillText('SATU ANGKA · 40 FIELD DIKIRIM', cx, cy + 420);
+  drawGiantMetric('OVER-FETCH', 'BANDWIDTH TERBUANG', 'TIAP REQUEST KE API', 1420, '#C97373');
 }
 
-function drawBeat1() {
-  const cx = VW / 2, cy = 760;
-  ICONS.globe(ctx, cx, cy - 380, 90, '#6EB8A6');
+// BEAT 1: REST
+function drawBeat1(t) {
+  drawHeadline('REST: BAHASA SEMUA ORANG', 'HTTP/1.1 · JSON · RESOURCE-BASED');
 
-  ctx.fillStyle = '#6EB8A6'; ctx.font = '800 56px "JetBrains Mono"';
-  ctx.textAlign = 'center'; ctx.fillText('REST', cx, cy - 260);
-  ctx.fillStyle = '#7993A8'; ctx.font = '600 20px "JetBrains Mono"';
-  ctx.fillText('HTTP/1.1 · JSON · RESOURCE-BASED', cx, cy - 216);
+  const cx = VW / 2, cy = 720;
+  ICONS.globe(ctx, cx, cy - 360, 80, '#6EB8A6');
 
-  // request box
-  rr(cx - 340, cy - 180, 680, 88, 12);
+  // request
+  rr(cx - 340, cy - 260, 680, 88, 12);
   ctx.fillStyle = '#0F1720'; ctx.fill(); ctx.strokeStyle = '#6EB8A6'; ctx.lineWidth = 2; ctx.stroke();
   ctx.fillStyle = '#6EB8A6'; ctx.font = '700 22px "JetBrains Mono"'; ctx.textAlign = 'left';
-  ctx.fillText('GET /users/991', cx - 310, cy - 128);
+  ctx.fillText('GET /users/991', cx - 310, cy - 210);
   ctx.fillStyle = '#7993A8'; ctx.font = '600 16px "JetBrains Mono"';
-  ctx.fillText('Authorization: Bearer <token>', cx - 310, cy - 100);
+  ctx.fillText('Authorization: Bearer <token>', cx - 310, cy - 182);
 
-  ICONS.arrow(ctx, cx, cy - 80, cx, cy - 20, '#6EB8A6', 3);
+  arrow(cx, cy - 160, cx, cy - 100, '#6EB8A6', 3);
 
-  // response box
-  rr(cx - 340, cy - 10, 680, 240, 12);
+  // response
+  rr(cx - 340, cy - 90, 680, 240, 12);
   ctx.fillStyle = '#0F1720'; ctx.fill(); ctx.strokeStyle = '#7993A8'; ctx.lineWidth = 1; ctx.stroke();
-  const resp = ['{ "id": "U-991",', '  "name": "Rizqi Putra",', '  "email": "...",', '  "phone": "...",', '  "loyalty_tier": "GOLD",  ←', '  ... 35 fields more }'];
+  const resp = ['{ "id": "U-991",', '  "name": "Rizqi Putra",', '  "email": "...",', '  "loyalty_tier": "GOLD",  ←', '  ... 35 fields more }'];
   resp.forEach((line, i) => {
-    ctx.fillStyle = line.includes('loyalty_tier') ? '#D4B78A' : 'rgba(230,237,243,0.5)';
+    ctx.fillStyle = line.includes('loyalty_tier') ? '#D4B78A' : 'rgba(230,237,243,0.55)';
     ctx.font = line.includes('loyalty_tier') ? '700 18px "JetBrains Mono"' : '500 16px "JetBrains Mono"';
-    ctx.fillText(line, cx - 310, cy + 36 + i * 34);
+    ctx.textAlign = 'left';
+    ctx.fillText(line, cx - 310, cy - 48 + i * 34);
   });
 
-  // cons
   const cons = [{ label: 'OVER-FETCHING', col: '#C97373' }, { label: 'N+1 PROBLEM', col: '#C97373' }];
   cons.forEach((c, i) => {
-    rr(cx - 300 + i * 320, cy + 268, 280, 52, 10);
+    rr(cx - 320 + i * 340, cy + 168, 300, 52, 10);
     ctx.fillStyle = '#1A1616'; ctx.fill(); ctx.strokeStyle = c.col; ctx.lineWidth = 1.5; ctx.stroke();
     ctx.fillStyle = c.col; ctx.font = '700 18px "JetBrains Mono"'; ctx.textAlign = 'center';
-    ctx.fillText(c.label, cx - 160 + i * 320, cy + 302);
+    ctx.fillText(c.label, cx - 170 + i * 340, cy + 202);
   });
+
+  drawGiantMetric('N+1', 'QUERY PROBLEM', 'LIST 100 USER → 101 QUERIES KE DB', 1420, '#C97373');
 }
 
-function drawBeat2() {
-  const cx = VW / 2, cy = 760;
-  ICONS.doc(ctx, cx, cy - 380, 90, '#D4B78A');
+// BEAT 2: gRPC
+function drawBeat2(t) {
+  drawHeadline('gRPC: KONTRAK BINER', 'PROTOBUF · HTTP/2 · TYPED');
 
-  ctx.fillStyle = '#D4B78A'; ctx.font = '800 56px "JetBrains Mono"';
-  ctx.textAlign = 'center'; ctx.fillText('gRPC', cx, cy - 260);
-  ctx.fillStyle = '#7993A8'; ctx.font = '600 20px "JetBrains Mono"';
-  ctx.fillText('PROTOBUF · HTTP/2 · TYPED CONTRACT', cx, cy - 216);
+  const cx = VW / 2, cy = 720;
+  ICONS.doc(ctx, cx, cy - 360, 80, '#D4B78A');
 
-  // .proto box
-  rr(cx - 340, cy - 180, 680, 130, 12);
+  rr(cx - 340, cy - 260, 680, 130, 12);
   ctx.fillStyle = '#0F1720'; ctx.fill(); ctx.strokeStyle = '#D4B78A'; ctx.lineWidth = 2; ctx.stroke();
   const proto = ['service UserService {', '  rpc GetUser(UserReq)', '    returns (UserResp);', '}'];
   proto.forEach((l, i) => {
     ctx.fillStyle = i === 0 ? '#D4B78A' : 'rgba(230,237,243,0.7)';
     ctx.font = '700 18px "JetBrains Mono"'; ctx.textAlign = 'left';
-    ctx.fillText(l, cx - 310, cy - 138 + i * 30);
+    ctx.fillText(l, cx - 310, cy - 218 + i * 30);
   });
 
-  ICONS.arrow(ctx, cx, cy - 40, cx, cy + 20, '#D4B78A', 3);
+  arrow(cx, cy - 120, cx, cy - 60, '#D4B78A', 3);
 
-  // compare
   const boxes = [
     { label: 'JSON', size: '1,200 byte', col: '#C97373', note: 'REST response' },
     { label: 'PROTO', size: '340 byte', col: '#6EB8A6', note: 'gRPC response' }
   ];
   boxes.forEach((b, i) => {
     const bx = cx - 320 + i * 360;
-    rr(bx, cy + 30, 300, 160, 12);
+    rr(bx, cy - 50, 300, 160, 12);
     ctx.fillStyle = '#0F1720'; ctx.fill(); ctx.strokeStyle = b.col; ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = b.col; ctx.font = '800 28px "JetBrains Mono"'; ctx.textAlign = 'center';
-    ctx.fillText(b.label, bx + 150, cy + 90);
+    ctx.fillText(b.label, bx + 150, cy + 8);
     ctx.fillStyle = '#E6EDF3'; ctx.font = '700 22px "JetBrains Mono"';
-    ctx.fillText(b.size, bx + 150, cy + 128);
+    ctx.fillText(b.size, bx + 150, cy + 46);
     ctx.fillStyle = '#7993A8'; ctx.font = '600 14px "JetBrains Mono"';
-    ctx.fillText(b.note, bx + 150, cy + 158);
+    ctx.fillText(b.note, bx + 150, cy + 78);
   });
 
-  ctx.fillStyle = '#D4B78A'; ctx.font = '800 48px "JetBrains Mono"';
-  ctx.textAlign = 'center'; ctx.fillText('3.5× LEBIH KECIL', cx, cy + 260);
-
-  // trade-offs
   const tradeoffs = ['DEBUG SUSAH', 'BUTUH HTTP/2', 'SCHEMA EVOLUSI HATI-HATI'];
-  ctx.fillStyle = '#7993A8'; ctx.font = '600 18px "JetBrains Mono"';
-  tradeoffs.forEach((t, i) => ctx.fillText('⚠ ' + t, cx, cy + 310 + i * 34));
+  ctx.fillStyle = '#7993A8'; ctx.font = '600 18px "JetBrains Mono"'; ctx.textAlign = 'center';
+  tradeoffs.forEach((t, i) => ctx.fillText('⚠ ' + t, cx, cy + 180 + i * 34));
+
+  drawGiantMetric('3.5×', 'LEBIH KECIL', 'DARI JSON — PROTOBUF BINER', 1420, '#D4B78A');
 }
 
-function drawBeat3() {
-  const cx = VW / 2, cy = 760;
-  ICONS.globe(ctx, cx, cy - 380, 90, '#6EB8A6');
+// BEAT 3: GraphQL
+function drawBeat3(t) {
+  drawHeadline('GRAPHQL: KLIEN MEMILIH', 'SATU ENDPOINT · QUERY FLEKSIBEL');
 
-  ctx.fillStyle = '#6EB8A6'; ctx.font = '800 52px "JetBrains Mono"';
-  ctx.textAlign = 'center'; ctx.fillText('GRAPHQL', cx, cy - 260);
-  ctx.fillStyle = '#7993A8'; ctx.font = '600 20px "JetBrains Mono"';
-  ctx.fillText('KLIEN MENENTUKAN BENTUK JAWABAN', cx, cy - 216);
+  const cx = VW / 2, cy = 720;
+  ICONS.globe(ctx, cx, cy - 360, 80, '#6EB8A6');
 
-  // query
-  rr(cx - 340, cy - 180, 680, 160, 12);
+  // query box
+  rr(cx - 360, cy - 260, 720, 160, 12);
   ctx.fillStyle = '#0F1720'; ctx.fill(); ctx.strokeStyle = '#6EB8A6'; ctx.lineWidth = 2; ctx.stroke();
-  ctx.fillStyle = '#7993A8'; ctx.font = '600 15px "JetBrains Mono"'; ctx.textAlign = 'left';
-  ctx.fillText('# SATU QUERY, DUA JAWABAN SEKALIGUS', cx - 310, cy - 152);
-  const gql = ['query {', '  user(id:"U-991") { loyalty_tier }', '  voucher(code:"H20") {', '    valid expires_at remaining_quota', '  }', '}'];
+  const gql = ['query {', '  user(id: "U-991") {', '    loyalty_tier', '  }', '}'];
   gql.forEach((l, i) => {
-    ctx.fillStyle = l.includes('loyalty_tier') || l.includes('valid') ? '#D4B78A' : 'rgba(230,237,243,0.6)';
-    ctx.font = '700 17px "JetBrains Mono"';
-    ctx.fillText(l, cx - 310, cy - 118 + i * 30);
+    ctx.fillStyle = l.includes('loyalty_tier') ? '#D4B78A' : 'rgba(230,237,243,0.7)';
+    ctx.font = '700 18px "JetBrains Mono"'; ctx.textAlign = 'left';
+    ctx.fillText(l, cx - 330, cy - 218 + i * 30);
   });
 
-  ICONS.arrow(ctx, cx, cy - 12, cx, cy + 40, '#6EB8A6', 3);
+  arrow(cx, cy - 90, cx, cy - 30, '#6EB8A6', 3);
 
-  // response
-  rr(cx - 340, cy + 50, 680, 100, 12);
-  ctx.fillStyle = '#0F1720'; ctx.fill(); ctx.strokeStyle = '#D4B78A'; ctx.lineWidth = 2; ctx.stroke();
-  ctx.fillStyle = '#D4B78A'; ctx.font = '700 18px "JetBrains Mono"'; ctx.textAlign = 'left';
-  ctx.fillText('{ user: { loyalty_tier: "GOLD" },', cx - 310, cy + 92);
-  ctx.fillText('  voucher: { valid: true, ... } }', cx - 310, cy + 126);
+  rr(cx - 220, cy - 20, 440, 80, 12);
+  ctx.fillStyle = '#0F1720'; ctx.fill(); ctx.strokeStyle = '#6EB8A6'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#6EB8A6'; ctx.font = '700 22px "JetBrains Mono"'; ctx.textAlign = 'center';
+  ctx.fillText('{ "loyalty_tier": "GOLD" }', cx, cy + 32);
 
-  ctx.fillStyle = '#6EB8A6'; ctx.font = '800 52px "JetBrains Mono"';
-  ctx.textAlign = 'center'; ctx.fillText('ZERO OVER-FETCH', cx, cy + 220);
+  // N+1 warning
+  rr(cx - 400, cy + 80, 800, 200, 14);
+  ctx.fillStyle = '#180808'; ctx.fill(); ctx.strokeStyle = '#C97373'; ctx.lineWidth = 2; ctx.stroke();
+  ICONS.warning(ctx, cx - 310, cy + 180, 48, '#C97373');
+  ctx.fillStyle = '#C97373'; ctx.font = '800 22px "JetBrains Mono"'; ctx.textAlign = 'left';
+  ctx.fillText('RESOLVER N+1:', cx - 250, cy + 146);
+  ctx.fillStyle = '#7993A8'; ctx.font = '600 16px "JetBrains Mono"';
+  ctx.fillText('100 user → 100 query terpisah ke DB', cx - 250, cy + 178);
+  ctx.fillText('kalau resolver tidak di-batch dengan DataLoader', cx - 250, cy + 202);
 
-  rr(cx - 340, cy + 250, 680, 76, 12);
-  ctx.fillStyle = '#1A1616'; ctx.fill(); ctx.strokeStyle = '#C97373'; ctx.lineWidth = 1.5; ctx.stroke();
-  ctx.fillStyle = '#C97373'; ctx.font = '700 20px "JetBrains Mono"'; ctx.textAlign = 'center';
-  ctx.fillText('⚠ RESOLVER N+1 — AUDIT TIAP QUERY', cx, cy + 298);
+  drawGiantMetric('ZERO', 'OVER-FETCH', 'TAPI AWASI RESOLVER N+1', 1420, '#6EB8A6');
 }
 
-function drawBeat4() {
-  const cx = VW / 2;
-  ctx.fillStyle = '#E6EDF3'; ctx.font = '800 40px "JetBrains Mono"';
-  ctx.textAlign = 'center'; ctx.fillText('TIGA PROTOKOL · SATU SISTEM', cx, 340);
-  ctx.fillStyle = '#7993A8'; ctx.font = '600 20px "JetBrains Mono"';
-  ctx.fillText('SETIAP PROTOKOL PUNYA TEMPAT', cx, 388);
+// BEAT 4: Tiga protokol dalam satu sistem
+function drawBeat4(t) {
+  drawHeadline('TIGA PROTOKOL · SATU SISTEM', 'SETIAP PROTOKOL PUNYA TEMPAT');
 
-  const layers = [
-    { label: 'BROWSER / MOBILE', proto: 'REST API', col: '#6EB8A6', y: 500 },
-    { label: 'API GATEWAY', proto: 'GraphQL BFF', col: '#D4B78A', y: 680 },
-    { label: 'EAST-WEST INTERNAL', proto: 'gRPC Internal', col: '#7993A8', y: 860 },
-    { label: 'SERVICE ← → SERVICE', proto: 'gRPC Stream', col: '#7993A8', y: 1040 }
+  const cx = VW / 2;
+
+  const zones = [
+    { label: 'NORTH-SOUTH (client ↔ API)', col: '#6EB8A6', items: ['REST — public API, mobile', 'GraphQL — dashboard, flexible fetch'] },
+    { label: 'EAST-WEST (service ↔ service)', col: '#D4B78A', items: ['gRPC — internal calls, typed', 'gRPC Streaming — real-time events'] },
+    { label: 'ASYNC / EVENT', col: '#7993A8', items: ['Kafka / RabbitMQ — Sesi 27', 'Decoupled, retry, at-least-once'] }
   ];
 
-  layers.forEach((l, i) => {
-    ICONS.arrow(ctx, cx, l.y - 20, cx, l.y + 20, l.col, 3);
-    rr(cx - 380, l.y + 20, 760, 120, 14);
-    ctx.fillStyle = '#0F1720'; ctx.fill(); ctx.strokeStyle = l.col; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = '#E6EDF3'; ctx.font = '700 22px "JetBrains Mono"'; ctx.textAlign = 'left';
-    ctx.fillText(l.label, cx - 340, l.y + 72);
-    ctx.fillStyle = l.col; ctx.font = '800 20px "JetBrains Mono"';
-    ctx.fillText(l.proto, cx - 340, l.y + 108);
-  });
+  zones.forEach((z, i) => {
+    const y = 400 + i * 460;
+    rr(80, y, VW - 160, 420, 16);
+    ctx.fillStyle = '#0F1720'; ctx.fill();
+    ctx.strokeStyle = z.col; ctx.lineWidth = 2; ctx.stroke();
 
-  ctx.fillStyle = '#D4B78A'; ctx.font = '700 26px "JetBrains Mono"'; ctx.textAlign = 'center';
-  ctx.fillText('BUKAN SOAL MANA YANG TERBAIK', cx, 1200);
-  ctx.fillStyle = '#7993A8'; ctx.font = '600 20px "JetBrains Mono"';
-  ctx.fillText('SOAL KAPAN MASING-MASING COCOK', cx, 1240);
+    ctx.fillStyle = z.col; ctx.font = '700 22px "JetBrains Mono"'; ctx.textAlign = 'left';
+    ctx.fillText(z.label, 120, y + 48);
+
+    ctx.strokeStyle = 'rgba(121,147,168,0.15)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(120, y + 68); ctx.lineTo(VW - 120, y + 68); ctx.stroke();
+
+    z.items.forEach((item, j) => {
+      ctx.fillStyle = '#E6EDF3'; ctx.font = '600 20px "JetBrains Mono"';
+      ctx.fillText('• ' + item, 130, y + 110 + j * 56);
+    });
+  });
 }
 
-function drawBeat5() {
-  const cx = VW / 2;
-  ctx.fillStyle = '#E6EDF3'; ctx.font = '800 46px "JetBrains Mono"';
-  ctx.textAlign = 'center'; ctx.fillText('3 ANGKA WAJIB TESTER', cx, 340);
+// BEAT 5: 3 angka wajib tester
+function drawBeat5(t) {
+  drawHeadline('3 ANGKA WAJIB TESTER', 'AUDIT SEBELUM GO-LIVE');
 
+  const cx = VW / 2;
   const cards = [
-    { n: '01', label: 'PAYLOAD RATIO', detail: 'Berapa byte dikirim vs dipakai?\nTarget: < 2:1', col: '#C97373', metric: '10:1 RED FLAG', y: 520 },
-    { n: '02', label: 'CONNECTION POOL gRPC', detail: 'Apakah connection pool\nsudah dikonfigurasi?', col: '#D4B78A', metric: 'POOL = WAJIB', y: 840 },
+    { n: '01', label: 'PAYLOAD RATIO', detail: 'Berapa byte dikirim vs dipakai?\nTarget: < 2:1', col: '#C97373', metric: '10:1 RED FLAG', y: 480 },
+    { n: '02', label: 'GRPC CONN POOL', detail: 'Apakah connection pool\nsudah dikonfigurasi?', col: '#D4B78A', metric: 'POOL = WAJIB', y: 820 },
     { n: '03', label: 'QUERY DEPTH MAX', detail: 'GraphQL: batasi kedalaman query\ndari klien sebelum ke DB', col: '#6EB8A6', metric: 'DEPTH ≤ 5', y: 1160 }
   ];
 
@@ -371,7 +490,7 @@ function drawBeat5() {
     ctx.fillStyle = c.col; ctx.font = '800 22px "JetBrains Mono"'; ctx.textAlign = 'left';
     ctx.fillText(c.n + '. ' + c.label, cx - 360, c.y + 54);
 
-    ctx.fillStyle = '#E6EDF3'; ctx.font = '800 38px "JetBrains Mono"'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#E6EDF3'; ctx.font = '800 36px "JetBrains Mono"'; ctx.textAlign = 'center';
     ctx.fillText(c.metric, cx, c.y + 130);
 
     ctx.fillStyle = '#7993A8'; ctx.font = '600 17px "JetBrains Mono"';
@@ -379,98 +498,128 @@ function drawBeat5() {
   });
 }
 
-function drawBeat6() {
-  const cx = VW / 2, cy = 760;
-  ctx.fillStyle = '#E6EDF3'; ctx.font = '800 56px "JetBrains Mono"';
-  ctx.textAlign = 'center'; ctx.fillText('FORMAT = BIAYA', cx, 360);
+// BEAT 6: Format = biaya — perbandingan
+function drawBeat6(t) {
+  drawHeadline('FORMAT = BIAYA', 'BYTES × TRIPS × RESOLVER COST');
 
-  ctx.fillStyle = '#7993A8'; ctx.font = '600 22px "JetBrains Mono"';
-  ctx.fillText('BYTES × TRIPS × RESOLVER COST', cx, 412);
-
+  const cx = VW / 2;
   const rows = [
     { proto: 'REST', pro: 'Mudah debug, ekosistem luas', con: 'Over-fetch, N+1', col: '#6EB8A6' },
     { proto: 'gRPC', pro: 'Cepat, typed, streaming', con: 'Debug sulit, HTTP/2 required', col: '#D4B78A' },
-    { proto: 'GQL', pro: 'Zero over-fetch, fleksibel', con: 'Resolver N+1, query abuse', col: '#7993A8' }
+    { proto: 'GraphQL', pro: 'Zero over-fetch, fleksibel', con: 'Resolver N+1, query abuse', col: '#7993A8' }
   ];
+
   rows.forEach((r, i) => {
-    const y = 520 + i * 240;
-    rr(cx - 400, y, 800, 210, 14);
+    const y = 400 + i * 300;
+    rr(cx - 400, y, 800, 260, 14);
     ctx.fillStyle = '#0F1720'; ctx.fill(); ctx.strokeStyle = r.col; ctx.lineWidth = 2; ctx.stroke();
 
-    ctx.fillStyle = r.col; ctx.font = '800 28px "JetBrains Mono"'; ctx.textAlign = 'center';
-    ctx.fillText(r.proto, cx, y + 50);
+    ctx.fillStyle = r.col; ctx.font = '800 32px "JetBrains Mono"'; ctx.textAlign = 'center';
+    ctx.fillText(r.proto, cx, y + 54);
 
-    ctx.fillStyle = '#6EB8A6'; ctx.font = '600 16px "JetBrains Mono"'; ctx.textAlign = 'left';
-    ctx.fillText('+ ' + r.pro, cx - 360, y + 100);
-    ctx.fillStyle = '#C97373'; ctx.fillText('- ' + r.con, cx - 360, y + 132);
+    ctx.fillStyle = '#6EB8A6'; ctx.font = '600 18px "JetBrains Mono"'; ctx.textAlign = 'left';
+    ctx.fillText('+ ' + r.pro, cx - 360, y + 108);
+    ctx.fillStyle = '#C97373'; ctx.fillText('- ' + r.con, cx - 360, y + 140);
   });
 
-  ctx.fillStyle = '#D4B78A'; ctx.font = '700 24px "JetBrains Mono"';
-  ctx.textAlign = 'center'; ctx.fillText('PILIH BERDASARKAN TRADE-OFF, BUKAN TREN', cx, 1530);
+  ctx.fillStyle = '#D4B78A'; ctx.font = '700 22px "JetBrains Mono"'; ctx.textAlign = 'center';
+  ctx.fillText('PILIH BERDASARKAN TRADE-OFF, BUKAN TREN', cx, 1360);
+
+  drawGiantMetric('CHOOSE', 'WISELY', 'PROTOCOL MISMATCH = LATENCY', 1500, '#D4B78A');
 }
 
-function drawBeat7() {
-  const cx = VW / 2, cy = 680;
-  rr(cx - 380, cy - 260, 760, 520, 24);
+// BEAT 7: Teaser Sesi 24
+function drawBeat7(t) {
+  drawHeadline('LALU LINTAS ANTAR LAYANAN', 'ENVOY & SERVICE MESH — SESI 24');
+
+  const cx = VW / 2;
+
+  rr(cx - 400, 440, 800, 600, 20);
   ctx.fillStyle = '#0F1720'; ctx.fill();
   ctx.strokeStyle = '#D4B78A'; ctx.lineWidth = 3; ctx.stroke();
 
-  ICONS.shield(ctx, cx, cy - 130, 80, '#D4B78A');
+  ICONS.shield(ctx, cx, 600, 100, '#D4B78A');
 
-  ctx.fillStyle = '#D4B78A'; ctx.font = '800 36px "JetBrains Mono"';
-  ctx.textAlign = 'center'; ctx.fillText('ENVOY & SERVICE MESH', cx, cy - 20);
+  ctx.fillStyle = '#D4B78A'; ctx.font = '800 48px "JetBrains Mono"'; ctx.textAlign = 'center';
+  ctx.fillText('ENVOY', cx, 720);
 
-  ctx.fillStyle = '#E6EDF3'; ctx.font = '700 28px "Plus Jakarta Sans"';
-  ctx.fillText('SESI 24: LALU LINTAS ANTAR LAYANAN', cx, cy + 60);
+  ctx.fillStyle = '#E6EDF3'; ctx.font = '700 26px "Plus Jakarta Sans"';
+  ctx.fillText('Proxy sidecar — tanpa ubah kode', cx, 790);
 
-  ctx.fillStyle = '#7993A8'; ctx.font = '600 18px "JetBrains Mono"';
-  ctx.fillText('CIRCUIT BREAKER · mTLS · RETRY · TIMEOUT', cx, cy + 120);
+  const items = ['CIRCUIT BREAKER', 'mTLS ZERO-TRUST', 'RETRY & TIMEOUT', 'OUTLIER DETECTION'];
+  items.forEach((item, i) => {
+    ctx.fillStyle = '#7993A8'; ctx.font = '600 20px "JetBrains Mono"';
+    ctx.fillText('• ' + item, cx, 860 + i * 42);
+  });
+
+  drawGiantMetric('SESI 24', 'EAST-WEST TRAFFIC', 'BAGAIMANA LAYANAN MELINDUNGI DIRI', 1440, '#D4B78A');
 }
 
-// ─── RENDER LOOP ──────────────────────────────────────────────────
-function draw(ts) {
-  if (playing) bt += 0.016;
-  drawBackground();
-  const b = BEATS[currentBeat];
-  drawHeader(b);
+function step(dt) {
+  beatTime += dt;
+  ctx.fillStyle = '#090D12';
+  ctx.fillRect(0, 0, VW, VH);
 
-  ctx.fillStyle = '#E6EDF3'; ctx.font = '800 40px "JetBrains Mono"';
-  ctx.textAlign = 'center'; ctx.fillText(b.title, VW / 2, 260);
-  ctx.fillStyle = '#7993A8'; ctx.font = '600 18px "JetBrains Mono"';
-  ctx.fillText(b.sub, VW / 2, 302);
+  // subtle grid
+  ctx.strokeStyle = 'rgba(121, 147, 168, 0.04)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x < VW; x += 80) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, VH); ctx.stroke(); }
+  for (let y = 0; y < VH; y += 80) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(VW, y); ctx.stroke(); }
 
-  switch (currentBeat) {
-    case 0: drawBeat0(); break;
-    case 1: drawBeat1(); break;
-    case 2: drawBeat2(); break;
-    case 3: drawBeat3(); break;
-    case 4: drawBeat4(); break;
-    case 5: drawBeat5(); break;
-    case 6: drawBeat6(); break;
-    case 7: drawBeat7(); break;
+  // top gradient
+  const g = ctx.createLinearGradient(0, 0, 0, 320);
+  g.addColorStop(0, 'rgba(110,184,166,0.06)'); g.addColorStop(1, 'transparent');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, VW, 320);
+
+  drawHeader();
+
+  switch(currentBeat) {
+    case 0: drawBeat0(beatTime); break;
+    case 1: drawBeat1(beatTime); break;
+    case 2: drawBeat2(beatTime); break;
+    case 3: drawBeat3(beatTime); break;
+    case 4: drawBeat4(beatTime); break;
+    case 5: drawBeat5(beatTime); break;
+    case 6: drawBeat6(beatTime); break;
+    case 7: drawBeat7(beatTime); break;
   }
 
-  animId = requestAnimationFrame(draw);
+  // progress dots
+  const dotY = 1840, dotR = 9, dotSpacing = 28;
+  const total = BEATS.length, startX = VW / 2 - (total - 1) * dotSpacing / 2;
+  for (let i = 0; i < total; i++) {
+    ctx.beginPath(); ctx.arc(startX + i * dotSpacing, dotY, dotR, 0, Math.PI * 2);
+    ctx.fillStyle = i === currentBeat ? '#D4B78A' : 'rgba(255,255,255,0.15)'; ctx.fill();
+  }
 }
 
-// ─── CONTROLS ─────────────────────────────────────────────────────
-function goTo(i) {
-  currentBeat = Math.max(0, Math.min(BEATS.length - 1, i));
-  bt = 0;
-  document.getElementById('bn').textContent = currentBeat + 1;
+let lastTime = 0;
+function animate(ts) {
+  if (!lastTime) lastTime = ts;
+  const dt = (ts - lastTime) / 1000;
+  lastTime = ts;
+  if (isPlaying) step(dt);
+  requestAnimationFrame(animate);
 }
-document.getElementById('prev').onclick = () => goTo(currentBeat - 1);
-document.getElementById('next').onclick = () => goTo(currentBeat + 1);
-document.getElementById('play').onclick = () => {
-  playing = !playing;
-  document.getElementById('play').textContent = playing ? '⏸ PAUSE' : '▶ PLAY';
+requestAnimationFrame(animate);
+
+function updateNav() {
+  document.getElementById('beat-pill').innerText = `BEAT ${currentBeat} / ${BEATS.length - 1}`;
+}
+
+document.getElementById('prev-btn').onclick = () => {
+  if (currentBeat > 0) { currentBeat--; beatTime = 0; updateNav(); }
 };
-document.addEventListener('keydown', e => {
-  if (e.key === 'ArrowRight' || e.key === ' ') goTo(currentBeat + 1);
-  if (e.key === 'ArrowLeft') goTo(currentBeat - 1);
+document.getElementById('next-btn').onclick = () => {
+  if (currentBeat < BEATS.length - 1) { currentBeat++; beatTime = 0; updateNav(); }
+};
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'ArrowLeft' || e.code === 'KeyA') {
+    if (currentBeat > 0) { currentBeat--; beatTime = 0; updateNav(); }
+  } else if (e.code === 'ArrowRight' || e.code === 'KeyD' || e.code === 'Space') {
+    if (currentBeat < BEATS.length - 1) { currentBeat++; beatTime = 0; updateNav(); }
+  }
 });
-
-requestAnimationFrame(draw);
 </script>
 </body>
 </html>

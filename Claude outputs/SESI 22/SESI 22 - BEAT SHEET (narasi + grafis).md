@@ -85,9 +85,9 @@
 
 ### BEAT 7 — TEASER: SESI 23
 - **Durasi:** ~15 detik
-- **Narasi Voiceover:** "Apa yang terjadi saat satu service pembayaran di ujung rantai mulai ngadat selama sepuluh detik? Seluruh sistem bisa tumbang serentak. Lanjut ke Sesi 23."
+- **Narasi Voiceover:** "Tiga puluh panggilan internal per satu request. Tapi dengan bahasa apa layanan-layanan itu saling bicara — dan berapa byte yang dibayar untuk setiap kata? Lanjut ke Sesi 23."
 - **Visual Screen (9:16):**
-  - Headline: `CASCADING FAILURE`
-  - Visual: Teaser: Satu service merah memicu domino runtuh ke service lain.
+  - Headline: `BAHASA ANTAR LAYANAN`
+  - Visual: Teaser: tiga ikon layanan saling bicara dengan tiga bentuk balon bicara berbeda (REST, gRPC, GraphQL).
   - Metrik Utama: `SESI 23`
-  - Sub-label: `TIMEOUT & CIRCUIT BREAKER`
+  - Sub-label: `REST · gRPC · GRAPHQL`

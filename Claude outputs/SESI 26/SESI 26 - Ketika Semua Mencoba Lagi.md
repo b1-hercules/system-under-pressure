@@ -1,4 +1,4 @@
-# SESI 24 — Ketika Semua Mencoba Lagi: Retry Storms, Jitter, & Backoff
+# SESI 26 — Ketika Semua Mencoba Lagi: Retry Storms, Jitter, & Backoff
 
 > *Bagaimana jika niat baik aplikasi di 10.000 smartphone untuk "mencoba kembali" secara serentak justru membunuh server yang baru saja selesai restart, mengubah pemadaman 10 detik menjadi bencana 3 jam?*
 
@@ -73,4 +73,4 @@ Metrik dan pengujian krusial:
 ## 7. Pertanyaan untuk Ronde Berikutnya
 Ketika data transaksi terus masuk dan layanan harus berkomunikasi tanpa saling menunggu secara langsung, arsitektur apa yang digunakan untuk menampung jutaan event secara aman di latar belakang?
 
-Jawabannya ada di **Sesi 25: Menampung Beban Tanpa Menunggu: Message Queue, Backpressure, & DLQ**.
+Jawabannya ada di **Sesi 27: Menampung Beban Tanpa Menunggu: Message Queue, Backpressure, & DLQ**.

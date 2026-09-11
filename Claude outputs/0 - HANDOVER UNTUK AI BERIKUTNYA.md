@@ -41,21 +41,21 @@ Bentuk output ini **berubah dua kali** sepanjang percakapan. AI berikutnya harus
 
 ## 3. Struktur kurikulum
 
-**Status saat ini (2026-09-10, DIPERBARUI): 31 sesi, 5 level.** Ada draf lengkap di `00 - KURIKULUM SYSTEM UNDER PRESSURE.md` — sudah direnumbering, ini yang berlaku sekarang.
+**Status saat ini (2026-09-11, DIPERBARUI): 34 sesi, 5 level.** Ada draf lengkap di `00 - KURIKULUM SYSTEM UNDER PRESSURE.md` — sudah direnumbering secara menyeluruh, ini yang berlaku sekarang.
 
 | Level | Judul | Sesi | Pertanyaan besar |
 |---|---|---|---|
 | 0 | Membaca Tekanan | 1–6 | Apa yang sebenarnya habis ketika sistem "lambat"? |
 | 1 | Menggandakan Mesin | 7–15 | Apa harga dari kata "banyak server"? (bare metal/VM/container, HAProxy, L4/L7, reverse proxy, Redis sebagai session store, HA, GTM/LTM/co-location, OCP/Kubernetes) |
 | 2 | Database adalah Leher Botol | 16–21 | Kenapa menambah pods justru membunuh sistem? (SQL proxy, read replica, Redis cache, sharding, CQRS) |
-| 3 | Sistem yang Saling Bergantung | 22–28 | Bagaimana ratusan layanan gagal bersamaan? (ESB/API gateway, REST/gRPC/GraphQL, Envoy/service mesh, retry storm, Kafka/RabbitMQ, observability) |
-| 4 | Mata yang Tak Pernah Tidur | 29–31 | Kenapa log yang "pasti ada" tetap hilang saat insiden, dan berapa harga benar-benar melihat sistem? (sidecar/Fluent Bit/Fluentd, Elasticsearch/ILM/Kibana, Dynatrace vs OTel+Prometheus+Loki+Tempo+Grafana) |
+| 3 | Sistem yang Saling Bergantung | 22–31 | Bagaimana ratusan layanan gagal bersamaan? (ESB/API gateway, REST/gRPC/GraphQL, Envoy/service mesh, cascading failure, retry storm, Kafka/RabbitMQ, rate limiting, load & chaos test, observability, capacity planning & design doc) |
+| 4 | Mata yang Tak Pernah Tidur | 32–34 | Kenapa log yang "pasti ada" tetap hilang saat insiden, dan berapa harga benar-benar melihat sistem? (sidecar/Fluent Bit/Fluentd, Elasticsearch/ILM/Kibana, Dynatrace vs OTel+Prometheus+Loki+Tempo+Grafana) |
 
-**✅ LEVEL 4 DITAMBAHKAN (2026-09-10) — permintaan user, sudah diputuskan (pilihan 1 dari 4 opsi):**
-- User meminta materi: service sidecar untuk logging, Fluentd, Kibana/Elastic, Dynatrace.
-- Analisis gap: Sesi 24 pakai sidecar **Envoy untuk trafik** (retry/timeout/mTLS), bukan logging. Sesi 27/28 baru *teori* observability (metric/log/trace, RED/USE, SLI/SLO) — belum ada satu pun pipa log yang konkret.
-- Keputusan: **Level 4 baru = 3 sesi** — Sesi 29 (pipa log & sidecar: Fluent Bit/Fluentd), Sesi 30 (Elasticsearch & Kibana: shard, ILM, mapping explosion, disk watermark), Sesi 31 (Dynatrace vs jalur DIY).
-- Alasan 3 sesi, bukan digabung 1: tiga lapisan berbeda (pengangkut → gudang+jendela → penyedia layanan). Digabung jadi 1 sesi akan jatuh jadi "daftar nama tool" — dilarang oleh pedoman handover. Kurikulum kini **31 sesi / 5 level**.
+**✅ RESTRUKTURISASI BESAR (2026-09-11) — merespons pertanyaan user "Materi tentang redis envoy sudah ada?":**
+- Investigasi menemukan: Redis sudah ada (Sesi 12 & 19), tapi **Envoy belum ada file-nya** meski ada di kurikulum.
+- Investigasi juga menemukan **ketidakcocokan total antara kurikulum dan file di disk** (Sesi 23–28 lama).
+- Solusi: renumber Sesi 23–31 lama → 25–34 (geser +2), lalu sisipkan 3 sesi baru: **Sesi 23** (REST/gRPC/GraphQL), **Sesi 24** (Envoy & service mesh), **Sesi 31** (membaca design doc / synthesis Level 3).
+- Kurikulum kini **34 sesi / 5 level** — Level 3 menjadi 10 sesi (22–31), Level 4 bergeser ke 32–34.
 
 **✅ LUBANG KURIKULUM YANG SEMPAT DICATAT DI VERSI SEBELUMNYA — SUDAH DIPUTUSKAN USER (2026-09-07):**
 - Kafka: sudah ada (sekarang Sesi 26).
@@ -205,25 +205,28 @@ Bug nyata yang pernah lolos sampai hampir terkirim: variabel yang dipakai di lua
 | **Sesi 20** | `SESI 20 - Kalau Satu Database Tidak Cukup.md`<br>`SESI 20 - BEAT SHEET (narasi + grafis).md`<br>`SESI 20 - SHORT 9-16 (Kalau Satu Database Tidak Cukup).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
 | **Sesi 21** | `SESI 21 - Memisahkan Jalur Baca dan Jalur Tulis.md`<br>`SESI 21 - BEAT SHEET (narasi + grafis).md`<br>`SESI 21 - SHORT 9-16 (Memisahkan Jalur Baca dan Tulis).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
 | **Sesi 22** | `SESI 22 - Ketika Layanan Dipecah.md`<br>`SESI 22 - BEAT SHEET (narasi + grafis).md`<br>`SESI 22 - SHORT 9-16 (Ketika Layanan Dipecah).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
-| **Sesi 23** | `SESI 23 - Efek Domino Cascading Failure.md`<br>`SESI 23 - BEAT SHEET (narasi + grafis).md`<br>`SESI 23 - SHORT 9-16 (Efek Domino Cascading Failure).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
-| **Sesi 24** | `SESI 24 - Ketika Semua Mencoba Lagi.md`<br>`SESI 24 - BEAT SHEET (narasi + grafis).md`<br>`SESI 24 - SHORT 9-16 (Ketika Semua Mencoba Lagi).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
-| **Sesi 25** | `SESI 25 - Menampung Beban Tanpa Menunggu.md`<br>`SESI 25 - BEAT SHEET (narasi + grafis).md`<br>`SESI 25 - SHORT 9-16 (Menampung Beban Tanpa Menunggu).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
-| **Sesi 26** | `SESI 26 - Membatasi Arus.md`<br>`SESI 26 - BEAT SHEET (narasi + grafis).md`<br>`SESI 26 - SHORT 9-16 (Membatasi Arus).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
-| **Sesi 27** | `SESI 27 - Menembak Server Sendiri.md`<br>`SESI 27 - BEAT SHEET (narasi + grafis).md`<br>`SESI 27 - SHORT 9-16 (Menembak Server Sendiri).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
-| **Sesi 28** | `SESI 28 - Tiga Pilar Observability.md`<br>`SESI 28 - BEAT SHEET (narasi + grafis).md`<br>`SESI 28 - SHORT 9-16 (Tiga Pilar Observability).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
-| **Sesi 29** | `SESI 29 - Pipa yang Tak Terlihat.md`<br>`SESI 29 - BEAT SHEET (narasi + grafis).md`<br>`SESI 29 - SHORT 9-16 (Pipa yang Tak Terlihat).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
-| **Sesi 30** | `SESI 30 - Harga Sebuah Index.md`<br>`SESI 30 - BEAT SHEET (narasi + grafis).md`<br>`SESI 30 - SHORT 9-16 (Harga Sebuah Index).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
-| **Sesi 31** | `SESI 31 - Beli Mata atau Rakit Sendiri.md`<br>`SESI 31 - BEAT SHEET (narasi + grafis).md`<br>`SESI 31 - SHORT 9-16 (Beli Mata atau Rakit Sendiri).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) |
+| **Sesi 23** | `SESI 23 - Bahasa yang Dipakai Layanan untuk Bicara.md`<br>`SESI 23 - BEAT SHEET (narasi + grafis).md`<br>`SESI 23 - SHORT 9-16 (Bahasa Antar Layanan).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) — **BARU 2026-09-11** |
+| **Sesi 24** | `SESI 24 - Lalu Lintas Antar Layanan.md`<br>`SESI 24 - BEAT SHEET (narasi + grafis).md`<br>`SESI 24 - SHORT 9-16 (Lalu Lintas Antar Layanan).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) — **BARU 2026-09-11 (ENVOY / SERVICE MESH)** |
+| **Sesi 25** | `SESI 25 - Efek Domino Cascading Failure.md`<br>`SESI 25 - BEAT SHEET (narasi + grafis).md`<br>`SESI 25 - SHORT 9-16 (Efek Domino Cascading Failure).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) — *Renumber dari Sesi 23 lama* |
+| **Sesi 26** | `SESI 26 - Ketika Semua Mencoba Lagi.md`<br>`SESI 26 - BEAT SHEET (narasi + grafis).md`<br>`SESI 26 - SHORT 9-16 (Ketika Semua Mencoba Lagi).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) — *Renumber dari Sesi 24 lama* |
+| **Sesi 27** | `SESI 27 - Menampung Beban Tanpa Menunggu.md`<br>`SESI 27 - BEAT SHEET (narasi + grafis).md`<br>`SESI 27 - SHORT 9-16 (Menampung Beban Tanpa Menunggu).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) — *Renumber dari Sesi 25 lama* |
+| **Sesi 28** | `SESI 28 - Membatasi Arus.md`<br>`SESI 28 - BEAT SHEET (narasi + grafis).md`<br>`SESI 28 - SHORT 9-16 (Membatasi Arus).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) — *Renumber dari Sesi 26 lama* |
+| **Sesi 29** | `SESI 29 - Menembak Server Sendiri.md`<br>`SESI 29 - BEAT SHEET (narasi + grafis).md`<br>`SESI 29 - SHORT 9-16 (Menembak Server Sendiri).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) — *Renumber dari Sesi 27 lama* |
+| **Sesi 30** | `SESI 30 - Tiga Pilar Observability.md`<br>`SESI 30 - BEAT SHEET (narasi + grafis).md`<br>`SESI 30 - SHORT 9-16 (Tiga Pilar Observability).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) — *Renumber dari Sesi 28 lama* |
+| **Sesi 31** | `SESI 31 - Membaca Design Doc Seperti Orang Dalam.md`<br>`SESI 31 - BEAT SHEET (narasi + grafis).md`<br>`SESI 31 - SHORT 9-16 (Membaca Design Doc Seperti Orang Dalam).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) — **BARU 2026-09-11 (Level 3 Synthesis)** |
+| **Sesi 32** | `SESI 32 - Pipa yang Tak Terlihat.md`<br>`SESI 32 - BEAT SHEET (narasi + grafis).md`<br>`SESI 32 - SHORT 9-16 (Pipa yang Tak Terlihat).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) — *Renumber dari Sesi 29 lama* |
+| **Sesi 33** | `SESI 33 - Harga Sebuah Index.md`<br>`SESI 33 - BEAT SHEET (narasi + grafis).md`<br>`SESI 33 - SHORT 9-16 (Harga Sebuah Index).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) — *Renumber dari Sesi 30 lama* |
+| **Sesi 34** | `SESI 34 - Beli Mata atau Rakit Sendiri.md`<br>`SESI 34 - BEAT SHEET (narasi + grafis).md`<br>`SESI 34 - SHORT 9-16 (Beli Mata atau Rakit Sendiri).html` | **100% Selesai & Terverifikasi Playwright** (Tanpa Render) — *Renumber dari Sesi 31 lama* |
 
 ---
 
 ## 5. Ringkasan Akhir Kurikulum
-Seluruh 31 Sesi kurikulum **SYSTEM UNDER PRESSURE** telah berhasil diselesaikan secara utuh 100%:
+Seluruh 34 Sesi kurikulum **SYSTEM UNDER PRESSURE** telah berhasil diselesaikan secara utuh 100%:
 - **Level 0 (Sesi 01–06):** Anatomi Mesin Tunggal & Batas Fisik Hardware.
-- **Level 1 (Sesi 07–13):** Menggandakan Mesin (Horizontal Scaling, L4/L7 LB, Stateless, HA).
-- **Level 2 (Sesi 14–21):** Menangkal Banjir (Multi-DC, K8s, PgBouncer, Read Replica, Redis, Sharding, CQRS).
-- **Level 3 (Sesi 22–28):** Menyelamatkan Nyawa (Fan-Out, Circuit Breaker, Retry Jitter, Async Queue, Rate Limiter, Load/Chaos Test, Observability).
-- **Level 4 (Sesi 29–31):** Mata yang Tak Pernah Tidur (pipa log & sidecar, Elasticsearch & Kibana, Dynatrace vs jalur DIY).
+- **Level 1 (Sesi 07–15):** Menggandakan Mesin (Horizontal Scaling, L4/L7 LB, Stateless, HA, Multi-DC, Kubernetes).
+- **Level 2 (Sesi 16–21):** Database adalah Leher Botol (PgBouncer, Read Replica, Redis cache & session store, Sharding, CQRS).
+- **Level 3 (Sesi 22–31):** Sistem yang Saling Bergantung (ESB/API Gateway, REST/gRPC/GraphQL, Envoy/service mesh, Cascading Failure, Retry Storm & Jitter, Kafka/RabbitMQ, Rate Limiter, Load & Chaos Test, Observability 3 Pilar, Design Doc Synthesis).
+- **Level 4 (Sesi 32–34):** Mata yang Tak Pernah Tidur (pipa log & sidecar, Elasticsearch & Kibana, Dynatrace vs jalur DIY).
 
 ---
 

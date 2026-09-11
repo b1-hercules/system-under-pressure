@@ -1,4 +1,4 @@
-# SESI 31 — Beli Mata atau Rakit Sendiri (Dynatrace vs Jalur DIY)
+# SESI 34 — Beli Mata atau Rakit Sendiri (Dynatrace vs Jalur DIY)
 
 > *Bagaimana jika dua perusahaan bisa melihat gejala insiden yang persis sama, tapi satu melihatnya dalam 10 detik dan satu lagi dalam 40 menit — dan yang cepat itu membayar sepuluh kali lebih mahal?*
 
@@ -83,13 +83,13 @@ Vendor: ada pihak yang bisa dihubungi pukul tiga pagi, ada SLA, ada rilis fitur.
 
 ### 2.5 Kenapa Level 4 Ada Sebagai Level Terpisah
 
-Level 3 (Sesi 22–28) berbicara soal **kegagalan**: retry storm, circuit breaker, cascading failure, dan observability sebagai konsep. Level 4 berbicara soal **cara melihat**: siapa mengangkut, berapa harganya, siapa menampilkan.
+Level 3 (Sesi 22–31) berbicara soal **kegagalan**: retry storm, circuit breaker, cascading failure, dan observability sebagai konsep. Level 4 berbicara soal **cara melihat**: siapa mengangkut, berapa harganya, siapa menampilkan.
 
 Perbedaan itu penting bagi performance tester, karena **pipa observability sendiri bisa jadi sumber insiden**:
 
 - Agent yang kehabisan memori di node produksi.
-- Buffer log yang penuh, lalu dibuang diam-diam (Sesi 29).
-- Index log yang jadi read-only dan menjatuhkan aplikasi (Sesi 30).
+- Buffer log yang penuh, lalu dibuang diam-diam (Sesi 32).
+- Index log yang jadi read-only dan menjatuhkan aplikasi (Sesi 33).
 - Vendor yang mengirim tagihan mengikuti volume insiden.
 - Query dashboard yang membebani cluster untuk semua orang.
 
@@ -163,4 +163,4 @@ Ini sesi yang paling langsung menyentuh pekerjaan performance tester, karena **j
 
 > *"Sekarang kita bisa melihat semua yang terjadi. Pertanyaan terakhir bukan soal alat, tapi soal orang: kita punya 31 sesi pengetahuan, dan tim yang berbeda-beda tingkatnya. Bagaimana caranya ini semua benar-benar melekat — dan pertanyaan baku apa yang harus diajukan seorang performance tester setiap kali ada design doc baru mendarat di mejanya?"*
 >
-> *(Sesi 28 sudah menyiapkan daftar pertanyaan bakunya — inilah tempat seluruh Level 0–4 disatukan kembali.)*
+> *(Sesi 30 sudah menyiapkan daftar pertanyaan bakunya — inilah tempat seluruh Level 0–4 disatukan kembali.)*

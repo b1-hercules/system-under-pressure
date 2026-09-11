@@ -1,4 +1,4 @@
-# SESI 25 — Menampung Beban Tanpa Menunggu: Message Queue, Backpressure, & DLQ
+# SESI 27 — Menampung Beban Tanpa Menunggu: Message Queue, Backpressure, & DLQ
 
 > *Bagaimana jika pengguna yang baru saja menekan tombol bayar tidak perlu menunggu 15 detik sampai server selesai membuat PDF faktur, memotong stok di 4 gudang, dan mengirim 3 email notifikasi?*
 
@@ -59,4 +59,4 @@ Metrik dan pengujian krusial:
 ## 6. Pertanyaan untuk Ronde Berikutnya
 Ketika sistem backend sudah tangguh dengan message queue, bagaimana kita memastikan tidak ada satu pun hacker, bot scraper, atau serangan DDoS yang menghabiskan bandwidth dan sumber daya server kita di pintu terluar?
 
-Jawabannya ada di **Sesi 26: Membatasi Arus: Rate Limiting, Leaky Bucket, & Token Bucket**.
+Jawabannya ada di **Sesi 28: Membatasi Arus: Rate Limiting, Leaky Bucket, & Token Bucket**.

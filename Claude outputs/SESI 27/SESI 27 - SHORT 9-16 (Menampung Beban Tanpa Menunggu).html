@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SESI 25 — SHORT 9:16 (Menampung Beban Tanpa Menunggu)</title>
+<title>SESI 27 — SHORT 9:16 (Menampung Beban Tanpa Menunggu)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -73,7 +73,7 @@ const BEATS = [
   { id: 4, title: "DEAD LETTER QUEUE", metric: "DLQ ISOLATION", unit: "POISON PILL SAFE", sub: "3x RETRY -> QUARANTINE" },
   { id: 5, title: "ATURAN MAIN ASYNC", metric: "IDEMPOTENT", unit: "EVENT SAFETY", sub: "AT-LEAST-ONCE PROCESSING" },
   { id: 6, title: "ASYNC BUFFERED", metric: "100%", unit: "SHOCK ABSORBER READY", sub: "DECOUPLED DISTRIBUTED WORKERS" },
-  { id: 7, title: "SESI 26 RATE LIMIT", metric: "NEXT", unit: "MEMBATASI ARUS", sub: "RATE LIMITING & TOKEN BUCKET" }
+  { id: 7, title: "SESI 28 RATE LIMIT", metric: "NEXT", unit: "MEMBATASI ARUS", sub: "RATE LIMITING & TOKEN BUCKET" }
 ];
 
 // ICON SUITE
@@ -211,7 +211,7 @@ function drawHeader(b) {
   ctx.fillStyle = '#7993A8';
   ctx.font = '700 24px "JetBrains Mono"';
   ctx.textAlign = 'left';
-  ctx.fillText(`SESI 25 / BEAT ${b.id + 1}`, 80, 140);
+  ctx.fillText(`SESI 27 / BEAT ${b.id + 1}`, 80, 140);
 
   // Status dot
   ctx.beginPath();
@@ -498,7 +498,7 @@ function drawBeat6() {
   });
 }
 
-// BEAT 7: TEASER SESI 26
+// BEAT 7: TEASER SESI 28
 function drawBeat7() {
   const cx = VW / 2;
   const cy = 680;
@@ -516,7 +516,7 @@ function drawBeat7() {
 
   ctx.fillStyle = '#E6EDF3';
   ctx.font = '700 26px "Plus Jakarta Sans"';
-  ctx.fillText('SESI 26: RATE LIMITING & TOKEN BUCKET', cx, cy + 90);
+  ctx.fillText('SESI 28: RATE LIMITING & TOKEN BUCKET', cx, cy + 90);
 
   ctx.fillStyle = '#7993A8';
   ctx.font = '600 18px "JetBrains Mono"';

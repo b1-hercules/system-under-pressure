@@ -1,93 +1,93 @@
 # SESI 25 — BEAT SHEET (narasi + grafis)
-**Judul:** Menampung Beban Tanpa Menunggu: Message Queue, Backpressure, & DLQ
+**Judul:** Efek Domino: Cascading Failure, Timeout, & Circuit Breaker
 **Target Durasi:** 2:30–2:45
 **Jumlah Beat:** 7 beat (0–7)
 **Aspek Rasio:** 9:16 (1080×1920)
 
 ---
 
-### BEAT 0 — HOOK: JANGAN TAHAN USER
+### BEAT 0 — HOOK: SATU SERVICE MELAMBAT, SEMUA MATI
 - **Durasi:** ~15 detik
-- **Narasi Voiceover:** "User menekan tombol beli, jangan suruh dia menunggu lima belas detik sampai server selesai membuat PDF dan mengirim tiga email. Pisahkan proses sinkron dan asinkron."
+- **Narasi Voiceover:** "Satu layanan pembayaran di ujung jaringan melambat sepuluh detik. Dalam dua menit, seluruh sistem e-commerce tumbang total. Inilah efek domino kegagalan berantai."
 - **Visual Screen (9:16):**
-  - Headline: `PISAHKAN PROSES ASYNC`
-  - Visual: Sync Hot Path (20 ms response) vs Async Worker Queue.
-  - Metrik Utama: `20 ms HOT PATH`
-  - Sub-label: `IMMEDIATE 202 ACCEPTED`
+  - Headline: `EFEK DOMINO RUSAK`
+  - Visual: Payment melambat -> Order habis thread -> Gateway 504 -> All Crash.
+  - Metrik Utama: `DOMINO CRASH`
+  - Sub-label: `CASCADING FAILURE CHAIN`
 
 ---
 
-### BEAT 1 — DUA RAJA BROKER: KAFKA VS RABBITMQ
+### BEAT 1 — ANATOMI THREAD STARVATION
 - **Durasi:** ~20 detik
-- **Narasi Voiceover:** "Ada dua pola utama: RabbitMQ untuk antrean tugas berbasis pesan yang dihapus setelah selesai, dan Kafka untuk log event permanen yang bisa dibaca ulang."
+- **Narasi Voiceover:** "Tanpa batas timeout ketat, worker thread tertahan menunggu balasan. Dua ratus request masuk, dua ratus thread terkunci, dan server membeku kehabisan napas."
 - **Visual Screen (9:16):**
-  - Headline: `KAFKA VS RABBITMQ`
-  - Visual: RabbitMQ (Task Queue Pop) vs Kafka (Append-Only Commit Log Replay).
-  - Metrik Utama: `LOG VS QUEUE`
-  - Sub-label: `BROKER ARCHITECTURE`
+  - Headline: `THREAD EXHAUSTION`
+  - Visual: 200/200 worker threads status BLOCKED menunggu downstream.
+  - Metrik Utama: `100% BLOCKED`
+  - Sub-label: `THREAD POOL DEPLETED`
 
 ---
 
-### BEAT 2 — CONSUMER LAG: METRIK PALING JUJUR
+### BEAT 2 — PRINSIP CIRCUIT BREAKER (SEKRING)
 - **Durasi:** ~25 detik
-- **Narasi Voiceover:** "Metrik paling jujur di dunia asinkron adalah Consumer Lag. Selisih antara pesan yang masuk dan yang selesai diproses. Jika lag meroket, sistemmu sedang tertimbun."
+- **Narasi Voiceover:** "Solusinya adalah Circuit Breaker. Seperti sekring listrik di rumah, ia memantau rasio kegagalan. Jika bahaya, sirkuit langsung putus seketika."
 - **Visual Screen (9:16):**
-  - Headline: `CONSUMER LAG ALERT`
-  - Visual: Producer Ingress (5.000/s) vs Consumer (1.000/s) -> Lag menumpuk 40.000 items.
-  - Metrik Utama: `40,000 LAG`
-  - Sub-label: `UNPROCESSED BACKLOG`
+  - Headline: `SEKRING SISTEM`
+  - Visual: Tiga status Circuit Breaker: CLOSED (Hijau), OPEN (Merah), HALF-OPEN (Kuning).
+  - Metrik Utama: `FAIL-FAST 0ms`
+  - Sub-label: `CIRCUIT BREAKER PATTERN`
 
 ---
 
-### BEAT 3 — MEKANISME BACKPRESSURE
+### BEAT 3 — STATUS OPEN: POTONG ARUS
 - **Durasi:** ~25 detik
-- **Narasi Voiceover:** "Pasang Backpressure. Saat penampung hilir mulai sesak napas, ia mengirim sinyal rem ke produsen hulu untuk memperlambat laju semburan data."
+- **Narasi Voiceover:** "Saat status OPEN, request berikutnya langsung ditolak dalam nol milidetik dengan fallback response, memberi waktu bagi downstream untuk pulih."
 - **Visual Screen (9:16):**
-  - Headline: `SIGNAL BACKPRESSURE`
-  - Visual: Consumer overload -> Sinyal REM ke Producer -> Flow rate disesuaikan otomatis.
-  - Metrik Utama: `FLOW CONTROL`
-  - Sub-label: `UPSTREAM THROTTLING`
+  - Headline: `STATUS OPEN (TRIPPED)`
+  - Visual: Request masuk langsung mental di Gateway tanpa menyentuh service downstream yang sekarat.
+  - Metrik Utama: `0 ms REJECT`
+  - Sub-label: `PROTECT DOWNSTREAM`
 
 ---
 
-### BEAT 4 — POISON PILL & DEAD LETTER QUEUE
+### BEAT 4 — STATUS HALF-OPEN: PROBE UJI COBA
 - **Durasi:** ~25 detik
-- **Narasi Voiceover:** "Awas pesan beracun: Poison Pill! Satu payload rusak bisa membuat worker crash berulang tanpa henti. Karantina pesan gagal ke Dead Letter Queue setelah tiga percobaan."
+- **Narasi Voiceover:** "Setelah masa istirahat tiga puluh detik, status berubah menjadi Half-Open. Beberapa request uji coba dikirim untuk memastikan service hilir sudah sehat kembali."
 - **Visual Screen (9:16):**
-  - Headline: `DEAD LETTER QUEUE (DLQ)`
-  - Visual: Poison Pill (Merah) -> 3x Retry Gagal -> Diisolasi ke DLQ -> Antrean utama lancar.
-  - Metrik Utama: `3x RETRY -> DLQ`
-  - Sub-label: `POISON PILL ISOLATION`
+  - Headline: `HALF-OPEN PROBE`
+  - Visual: Sirkuit mengirim 5 request percobaan. Jika 200 OK -> Sirkuit CLOSED kembali normal.
+  - Metrik Utama: `PROBE TEST`
+  - Sub-label: `AUTO RECOVERY CHECK`
 
 ---
 
-### BEAT 5 — POLA ARSITEKTUR ASYNC AMAN
+### BEAT 5 — BULKHEAD: SEKAT KOMPARTEMEN
 - **Durasi:** ~20 detik
-- **Narasi Voiceover:** "Pastikan consumer bersifat idempotent, monitor consumer lag secara real-time, dan pisahkan DLQ alert untuk inspeksi manual engineer."
+- **Narasi Voiceover:** "Terapkan Bulkhead pattern. Sekat kolam thread untuk tiap service. Jika SMS provider macet, katalog produk tetap melaju kencang tanpa terganggu."
 - **Visual Screen (9:16):**
-  - Headline: `ATURAN MAIN ASYNC`
-  - Visual: Idempotent Consumer, Real-time Lag Dashboard, Auto-scaling Workers.
-  - Metrik Utama: `IDEMPOTENT`
-  - Sub-label: `SAFE EVENT CONSUMPTION`
+  - Headline: `BULKHEAD ISOLASI`
+  - Visual: Kompartemen kapal terisolasi: Pool Catalog (50), Pool SMS (10). SMS bocor, Catalog aman.
+  - Metrik Utama: `ISOLATED POOLS`
+  - Sub-label: `COMPARTMENTALIZATION`
 
 ---
 
 ### BEAT 6 — RINGKASAN SESI 25
 - **Durasi:** ~20 detik
-- **Narasi Voiceover:** "Message queue adalah peredam kejut terbaik sistem terdistribusi. Menampung beban lonjakan tanpa pernah membuat layar pengguna macet."
+- **Narasi Voiceover:** "Sistem tangguh bukan sistem yang tidak pernah gagal, melainkan sistem yang membatasi radius kehancuran saat kegagalan terjadi."
 - **Visual Screen (9:16):**
   - Headline: `SESI 25 SUMMARY`
-  - Visual: 3 Pilar: Async Decoupling, Consumer Lag Health, Poison Pill DLQ.
-  - Metrik Utama: `ASYNC BUFFERED`
-  - Sub-label: `SHOCK ABSORBER READY`
+  - Visual: 3 Pilar: Strict Timeout SLA, Circuit Breaker Trip, Bulkhead Compartment.
+  - Metrik Utama: `FAULT TOLERANT`
+  - Sub-label: `BLAST RADIUS CONTAINED`
 
 ---
 
 ### BEAT 7 — TEASER: SESI 26
 - **Durasi:** ~15 detik
-- **Narasi Voiceover:** "Bagaimana cara menangkis serbuan jutaan request jahat bot scraper dan serangan DDoS di pintu gerbang utama? Lanjut ke Sesi 26."
+- **Narasi Voiceover:** "Jangan buru-buru menekan tombol coba lagi! Ketika sepuluh ribu aplikasi me-retry serentak, itu adalah badai yang membunuh server. Lanjut ke Sesi 26."
 - **Visual Screen (9:16):**
-  - Headline: `MEMBATASI ARUS`
-  - Visual: Teaser: Pintu gerbang Rate Limiter & Token Bucket menangkis banjir bot.
+  - Headline: `BADAI RETRY STORM`
+  - Visual: Teaser: 10.000 retries menyerang server yang baru bangun tidur.
   - Metrik Utama: `SESI 26`
-  - Sub-label: `RATE LIMITING & TOKEN BUCKET`
+  - Sub-label: `RETRY STORMS & JITTER`

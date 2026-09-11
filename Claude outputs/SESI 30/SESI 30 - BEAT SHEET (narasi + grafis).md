@@ -1,106 +1,93 @@
-# SESI 30 — Harga Sebuah Index
-## Beat Sheet: naskah narasi + isyarat grafis · format vertikal 9:16
-
-**Durasi:** 2 menit 45 detik · **Naskah:** 385 kata · **Kecepatan:** ±145 kata/menit
-**Grafis:** `SESI 30 - SHORT 9-16 (Harga Sebuah Index).html`
-**Pendalaman:** `SESI 30 - Harga Sebuah Index.md`
-
----
-
-## Pembagian Tugas
-
-- **Di Video:** log tersebar tidak bisa dicari, inverted index (cepat baca / mahal tulis), shard & replica, mapping explosion, ILM hot-warm-cold-delete, disk watermark → read-only yang menjatuhkan aplikasi, Kibana, cliffhanger Dynatrace.
-- **Di Dokumen:** over-sharding, rollover, perhitungan field count, kebijakan query mahal, kalibrasi watermark.
-
-> **Aturan Layar TikTok:** Maksimal 3–4 kata judul per beat. Teks layar hanya berupa punchline, angka metrik raksasa, dan ikon vektor native (`ICONS.database`, `ICONS.queue`, `ICONS.warning`, `ICONS.doc`). Detail cerita 100% dipikul voiceover.
+# SESI 30 — BEAT SHEET (narasi + grafis)
+**Judul:** Melihat Apa yang Terjadi di Dalam: Tiga Pilar Observability (Logs, Metrics, & Traces)
+**Target Durasi:** 2:30–2:45
+**Jumlah Beat:** 7 beat (0–7)
+**Aspek Rasio:** 9:16 (1080×1920)
 
 ---
 
-## BEAT 1 — Tersebar Berarti Tidak Bisa Dicari
-*23 detik · 52 kata*
-
-**LAYAR** `CARI 1 REQUEST` · satu request menyebar ke 50 pod, jejaknya berserakan · **3 HARI**
-
-> Log-nya sudah terkumpul, tapi masih tersebar di puluhan node.
->
-> Sekarang bayangkan jam dua pagi, dan kamu harus menjawab satu pertanyaan: request dengan ID ini gagal di layanan mana?
->
-> Kalau kamu harus masuk ke tiap server satu per satu dan mencari manual, jawabannya butuh tiga hari. Terlambat jauh.
+### BEAT 0 — HOOK: CPU HIJAU, SISTEM HANCUR
+- **Durasi:** ~15 detik
+- **Narasi Voiceover:** "CPU dan RAM semua server menunjukkan warna hijau lima belas persen. Tapi jutaan checkout pengguna macet berputar tanpa ada pesan error. Monitoring tradisionalmu buta."
+- **Visual Screen (9:16):**
+  - Headline: `CPU 15% SISTEM HANCUR`
+  - Visual: CPU 15% Hijau tenang vs Ribuan Spinner Checkout Macet.
+  - Metrik Utama: `CPU 15% OK`
+  - Sub-label: `BLIND TRADITIONAL MONITORING`
 
 ---
 
-## BEAT 2 — Cari Instan, Tulis Mahal
-*26 detik · 60 kata*
-
-**LAYAR** `CEPAT BACA, MAHAL TULIS` · pencarian instan vs penulisan yang berat · **30× LEBIH MAHAL**
-
-> Solusinya mesin pencari khusus log: Elasticsearch. Kekuatannya adalah index terbalik — seperti daftar isi di akhir buku.
->
-> Untuk mencari satu kata, dia tidak membaca seluruh isi. Dia langsung menunjuk halaman mana yang memuatnya. Sangat cepat.
->
-> Tapi harga dari kecepatan itu dibayar di sisi lain: menulis satu dokumen baru jauh lebih mahal, bisa tiga puluh kali lipat biaya membacanya.
+### BEAT 1 — TIGA PILAR OBSERVABILITY
+- **Durasi:** ~20 detik
+- **Narasi Voiceover:** "Inilah Tiga Pilar Observability modern: Metrics untuk tahu ada yang salah, Traces untuk tahu di mana letak masalahnya, dan Logs untuk tahu penyebab pastinya."
+- **Visual Screen (9:16):**
+  - Headline: `3 PILAR OBSERVABILITY`
+  - Visual: Segitiga Emas: Metrics (Prometheus) + Traces (Jaeger) + Logs (Loki).
+  - Metrik Utama: `METRICS TRACES LOGS`
+  - Sub-label: `THE GOLDEN TRIAD`
 
 ---
 
-## BEAT 3 — Dipotong Biar Paralel
-*23 detik · 52 kata*
-
-**LAYAR** `DIPOTONG JADI SHARD` · satu index terbelah jadi banyak potongan paralel · **PARALEL**
-
-> Supaya pencarian tetap cepat saat data membengkak, satu index tidak disimpan di satu tempat.
->
-> Dia dipotong jadi banyak bagian yang bisa dicari bersamaan, dan setiap potongan punya salinan untuk keandalan.
->
-> Satu hal yang harus diingat: jumlah potongan ini ditentukan di awal, dan salah pilih berarti harus membangun ulang seluruh data.
+### BEAT 2 — METODE RED DI METRICS
+- **Durasi:** ~25 detik
+- **Narasi Voiceover:** "Gunakan metode RED: Rate untuk laju trafik masuk, Errors untuk persentase kegagalan, dan Duration untuk histogram latensi persentil p99."
+- **Visual Screen (9:16):**
+  - Headline: `METODE RED METRICS`
+  - Visual: 3 Gauge Meter: Rate (5k QPS), Errors (0.01%), Duration (p99 120ms).
+  - Metrik Utama: `p99 LATENCY`
+  - Sub-label: `RATE ERRORS DURATION`
 
 ---
 
-## BEAT 4 — Kolom yang Meledak ★
-*26 detik · 58 kata*
-
-**LAYAR** `KOLOM MELEDAK` · 40 kolom tumbuh jadi ribuan tanpa kendali · **40.000 KOLOM**
-
-> Ini kegagalan paling khas dari sistem log, dan datang dari kebiasaan yang terdengar bagus: mengirim log dalam bentuk JSON yang lengkap.
->
-> Kalau tidak dibatasi, setiap nama field baru otomatis jadi kolom baru di index. Satu hari ratusan. Setahun puluhan ribu.
->
-> Node kehabisan memori hanya untuk memegang daftar kolom. Bukan datanya yang berat — katalognya.
+### BEAT 3 — DISTRIBUTED TRACING: WATERFALL SPAN
+- **Durasi:** ~25 detik
+- **Narasi Voiceover:** "Satu Trace ID dialirkan melintasi puluhan microservices. Waterfall chart langsung membongkar bahwa kueri MySQL lock di service pembayaran memakan waktu satu detik."
+- **Visual Screen (9:16):**
+  - Headline: `WATERFALL TRACE SPAN`
+  - Visual: Span Chart: Gateway (1.2s) -> Auth (10ms) -> Cart (15ms) -> MySQL Lock (1.13s MERAH).
+  - Metrik Utama: `TRACE ID #8921`
+  - Sub-label: `OPENTELEMETRY SPAN TREE`
 
 ---
 
-## BEAT 5 — Panas, Dingin, Hapus
-*24 detik · 54 kata*
-
-**LAYAR** `HOT → WARM → COLD` · data menua berpindah kelas penyimpanan lalu dihapus · **90 HARI**
-
-> Log yang baru satu jam dan log yang berumur satu tahun tidak butuh perlakuan sama.
->
-> Karena itu ada siklus hidup index. Log terbaru disimpan di penyimpanan tercepat karena sedang aktif dibaca. Setelah seminggu, dia pindah ke penyimpanan lebih murah. Setelah tiga bulan, dia dihapus.
->
-> Berapa lama menyimpan bukan keputusan teknis — itu keputusan bisnis.
+### BEAT 4 — STRUCTURED JSON LOGS
+- **Durasi:** ~25 detik
+- **Narasi Voiceover:** "Cukup salin Trace ID yang merah ke Grafana Loki. Structured JSON log langsung menampilkan baris kode exact penyebab kegagalan dalam tempo satu detik."
+- **Visual Screen (9:16):**
+  - Headline: `STRUCTURED JSON LOG`
+  - Visual: Log Box terformat rapi: `{ trace_id: "8921", error: "Lock wait timeout", row: 9821 }`.
+  - Metrik Utama: `1s DISCOVERY`
+  - Sub-label: `EXACT ROOT CAUSE FOUND`
 
 ---
 
-## BEAT 6 — Disk Penuh, Aplikasi Ikut Mati ★
-*25 detik · 56 kata*
-
-**LAYAR** `DISK PENUH → READ ONLY` · ambang disk terlewati, index menolak tulisan, rantai ke aplikasi · **95% DISK**
-
-> Ada ambang batas disk yang harus diingat: kalau pemakaian disk melewati sembilan puluh lima persen, index log otomatis jadi hanya-baca.
->
-> Efeknya bukan cuma log tidak bisa dibaca. Aplikasi yang mencoba menulis log akan gagal, dan sebagian aplikasi menganggap itu kesalahan transaksi.
->
-> Dari satu disk penuh, jadilah insiden produksi total.
+### BEAT 5 — ALUR INVESTIGASI 60 DETIK
+- **Durasi:** ~20 detik
+- **Narasi Voiceover:** "Investigasi tuntas dalam enam puluh detik: Prometheus memicu alert, Grafana Tempo menemukan span merah, dan Loki membongkar kueri penyebab lock."
+- **Visual Screen (9:16):**
+  - Headline: `60s TRIAGE FLOW`
+  - Visual: Alert (0-10s) -> Trace Span (11-30s) -> Exact Log (31-60s) -> Fix Landed.
+  - Metrik Utama: `60s MTTR`
+  - Sub-label: `FAST INCIDENT RESOLUTION`
 
 ---
 
-## BEAT 7 — Jendela ke Dalam
-*22 detik · 42 kata*
+### BEAT 6 — PETA LEVEL: DI MANA KITA BERADA
+- **Durasi:** ~20 detik
+- **Narasi Voiceover:** "Tiga pilar observability sudah terpasang. Lima level, tiga puluh empat sesi — dan kita tinggal empat langkah lagi: satu sesi sintesis di Level 3, lalu tiga sesi pipa log di Level 4."
+- **Visual Screen (9:16):**
+  - Headline: `PETA 5 LEVEL`
+  - Visual: Lima baris level; Level 0–2 selesai, Level 3 hampir selesai, Level 4 belum.
+  - Metrik Utama: `30/34`
+  - Sub-label: `SESI SELESAI`
 
-**LAYAR** `JENDELA KE DALAM` · kibana sebagai pintu masuk pertanyaan insiden · **SESI 31**
+---
 
-> Untuk bertanya, butuh satu jendela: Kibana. Di sana kita menelusuri log, membuat dashboard, dan menyimpan pencarian yang sering dipakai.
->
-> Tapi satu catatan: query yang sembarangan bisa membebani seluruh cluster log untuk semua orang.
->
-> Lalu, ada yang memilih membeli semuanya. Kita bahas di Sesi Tiga Puluh Satu.
+### BEAT 7 — TEASER: SESI 31
+- **Durasi:** ~15 detik
+- **Narasi Voiceover:** "Satu diagram arsitektur yang belum pernah kamu lihat, dan lima belas menit untuk menemukan di mana dia akan patah. Lanjut ke Sesi 31."
+- **Visual Screen (9:16):**
+  - Headline: `DESIGN DOC DIBEDAH`
+  - Visual: Diagram kotak-panah arsitektur dengan tiga titik merah ditandai.
+  - Metrik Utama: `SESI 31`
+  - Sub-label: `CAPACITY PLANNING & CHECKLIST`

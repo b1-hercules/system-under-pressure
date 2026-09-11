@@ -1,93 +1,93 @@
 # SESI 28 — BEAT SHEET (narasi + grafis)
-**Judul:** Melihat Apa yang Terjadi di Dalam: Tiga Pilar Observability (Logs, Metrics, & Traces)
+**Judul:** Membatasi Arus: Rate Limiting, Leaky Bucket, & Token Bucket
 **Target Durasi:** 2:30–2:45
 **Jumlah Beat:** 7 beat (0–7)
 **Aspek Rasio:** 9:16 (1080×1920)
 
 ---
 
-### BEAT 0 — HOOK: CPU HIJAU, SISTEM HANCUR
+### BEAT 0 — HOOK: BERANI BILANG TIDAK
 - **Durasi:** ~15 detik
-- **Narasi Voiceover:** "CPU dan RAM semua server menunjukkan warna hijau lima belas persen. Tapi jutaan checkout pengguna macet berputar tanpa ada pesan error. Monitoring tradisionalmu buta."
+- **Narasi Voiceover:** "Kemampuan terpenting server bukan melayani semua orang, melainkan berani mengatakan TIDAK kepada sepuluh persen permintaan demi menyelamatkan sembilan puluh persen lainnya."
 - **Visual Screen (9:16):**
-  - Headline: `CPU 15% SISTEM HANCUR`
-  - Visual: CPU 15% Hijau tenang vs Ribuan Spinner Checkout Macet.
-  - Metrik Utama: `CPU 15% OK`
-  - Sub-label: `BLIND TRADITIONAL MONITORING`
+  - Headline: `BERANI BILANG TIDAK`
+  - Visual: 1.000 Request -> Rate Limiter -> 100 Lolos (Hijau), 900 Ditolak 429 (Kuning/Merah).
+  - Metrik Utama: `HTTP 429`
+  - Sub-label: `TOO MANY REQUESTS`
 
 ---
 
-### BEAT 1 — TIGA PILAR OBSERVABILITY
+### BEAT 1 — ANATOMI BOUNDARY BURST
 - **Durasi:** ~20 detik
-- **Narasi Voiceover:** "Inilah Tiga Pilar Observability modern: Metrics untuk tahu ada yang salah, Traces untuk tahu di mana letak masalahnya, dan Logs untuk tahu penyebab pastinya."
+- **Narasi Voiceover:** "Algoritma Fixed Window punya celah berbahaya: seratus request di detik lima puluh sembilan dan seratus di detik nol satu menghantam dua ratus request dalam dua detik."
 - **Visual Screen (9:16):**
-  - Headline: `3 PILAR OBSERVABILITY`
-  - Visual: Segitiga Emas: Metrics (Prometheus) + Traces (Jaeger) + Logs (Loki).
-  - Metrik Utama: `METRICS TRACES LOGS`
-  - Sub-label: `THE GOLDEN TRIAD`
+  - Headline: `BOUNDARY BURST TRAP`
+  - Visual: Window 1 (100 req) + Window 2 (100 req) bertabrakan di perbatasan menit.
+  - Metrik Utama: `2x SPIKE`
+  - Sub-label: `FIXED WINDOW FLAW`
 
 ---
 
-### BEAT 2 — METODE RED DI METRICS
+### BEAT 2 — TOKEN BUCKET: IZINKAN BURST
 - **Durasi:** ~25 detik
-- **Narasi Voiceover:** "Gunakan metode RED: Rate untuk laju trafik masuk, Errors untuk persentase kegagalan, dan Duration untuk histogram latensi persentil p99."
+- **Narasi Voiceover:** "Token Bucket: ember diisi token konstan. Request mengambil token. Sangat fleksibel karena mengizinkan burst trafik mendadak selama token masih ada."
 - **Visual Screen (9:16):**
-  - Headline: `METODE RED METRICS`
-  - Visual: 3 Gauge Meter: Rate (5k QPS), Errors (0.01%), Duration (p99 120ms).
-  - Metrik Utama: `p99 LATENCY`
-  - Sub-label: `RATE ERRORS DURATION`
+  - Headline: `TOKEN BUCKET ALGO`
+  - Visual: Ember Token terisi konstan -> Request ambil token -> Token habis = Tolak.
+  - Metrik Utama: `BURST ALLOWED`
+  - Sub-label: `TOKEN REFILL RATE`
 
 ---
 
-### BEAT 3 — DISTRIBUTED TRACING: WATERFALL SPAN
+### BEAT 3 — LEAKY BUCKET: ALIRAN KONSTAN
 - **Durasi:** ~25 detik
-- **Narasi Voiceover:** "Satu Trace ID dialirkan melintasi puluhan microservices. Waterfall chart langsung membongkar bahwa kueri MySQL lock di service pembayaran memakan waktu satu detik."
+- **Narasi Voiceover:** "Leaky Bucket: request ditampung di ember bocor dan dikeluarkan dengan kecepatan konstan. Menghasilkan aliran trafik keluar yang sangat mulus."
 - **Visual Screen (9:16):**
-  - Headline: `WATERFALL TRACE SPAN`
-  - Visual: Span Chart: Gateway (1.2s) -> Auth (10ms) -> Cart (15ms) -> MySQL Lock (1.13s MERAH).
-  - Metrik Utama: `TRACE ID #8921`
-  - Sub-label: `OPENTELEMETRY SPAN TREE`
+  - Headline: `LEAKY BUCKET ALGO`
+  - Visual: Beban masuk berombak -> Keluar lewat keran bocor konstan halus.
+  - Metrik Utama: `CONSTANT FLOW`
+  - Sub-label: `SMOOTH OUTFLOW RATE`
 
 ---
 
-### BEAT 4 — STRUCTURED JSON LOGS
+### BEAT 4 — REDIS DISTRIBUTED LIMITER
 - **Durasi:** ~25 detik
-- **Narasi Voiceover:** "Cukup salin Trace ID yang merah ke Grafana Loki. Structured JSON log langsung menampilkan baris kode exact penyebab kegagalan dalam tempo satu detik."
+- **Narasi Voiceover:** "Di sistem multi-server, simpan status limit di Redis terpusat menggunakan Lua Script agar pengecekan kuota selesai dalam nol koma lima milidetik tanpa race condition."
 - **Visual Screen (9:16):**
-  - Headline: `STRUCTURED JSON LOG`
-  - Visual: Log Box terformat rapi: `{ trace_id: "8921", error: "Lock wait timeout", row: 9821 }`.
-  - Metrik Utama: `1s DISCOVERY`
-  - Sub-label: `EXACT ROOT CAUSE FOUND`
+  - Headline: `REDIS LUA SCRIPT`
+  - Visual: Multi-Gateway memanggil Central Redis Lua Script secara atomik.
+  - Metrik Utama: `0.5 ms CHECK`
+  - Sub-label: `ATOMIC REDIS TOKEN BUCKET`
 
 ---
 
-### BEAT 5 — ALUR INVESTIGASI 60 DETIK
+### BEAT 5 — STANDAR HEADER 429
 - **Durasi:** ~20 detik
-- **Narasi Voiceover:** "Investigasi tuntas dalam enam puluh detik: Prometheus memicu alert, Grafana Tempo menemukan span merah, dan Loki membongkar kueri penyebab lock."
+- **Narasi Voiceover:** "Beri tahu klien secara sopan dengan header standar: Retry-After tiga puluh detik dan sisa kuota yang masih tersedia."
 - **Visual Screen (9:16):**
-  - Headline: `60s TRIAGE FLOW`
-  - Visual: Alert (0-10s) -> Trace Span (11-30s) -> Exact Log (31-60s) -> Fix Landed.
-  - Metrik Utama: `60s MTTR`
-  - Sub-label: `FAST INCIDENT RESOLUTION`
+  - Headline: `RESPONSE HEADERS`
+  - Visual: HTTP 429 + Retry-After: 30s + X-RateLimit-Remaining: 0.
+  - Metrik Utama: `RETRY-AFTER: 30s`
+  - Sub-label: `CLIENT POLITE GUIDANCE`
 
 ---
 
-### BEAT 6 — RANGKUMAN LENGKAP 28 SESI
+### BEAT 6 — RINGKASAN SESI 28
 - **Durasi:** ~20 detik
-- **Narasi Voiceover:** "Dua puluh delapan sesi selesai! Dari anatomi mesin tunggal, scaling multi-server, arsitektur basis data, hingga sistem terdistribusi berskala masif."
+- **Narasi Voiceover:** "Pasang rate limiting di pintu terluar untuk melindungi basis data dan backend dari serbuan scraper liar dan serangan lonjakan trafik."
 - **Visual Screen (9:16):**
-  - Headline: `28 SESI SELESAI`
-  - Visual: 4 Level Terbuka Penuh: L0 Mesin, L1 Multi-Server, L2 Database, L3 Terdistribusi.
-  - Metrik Utama: `28 SESI 100%`
-  - Sub-label: `SYSTEM UNDER PRESSURE COMPLETE`
+  - Headline: `SESI 28 SUMMARY`
+  - Visual: 3 Pilar: Token/Leaky Bucket, Redis Distributed Lua, 429 Retry-After.
+  - Metrik Utama: `INGRESS PROTECTED`
+  - Sub-label: `RATE LIMITING ACTIVE`
 
 ---
 
-### BEAT 7 — CURRICULUM MASTER GRADUATION
+### BEAT 7 — TEASER: SESI 29
 - **Durasi:** ~15 detik
-- **Narasi Voiceover:** "Kamu telah menguasai cara membangun sistem yang tidak pernah menyerah di bawah tekanan. Selamat menjadi Performance & System Architect."
+- **Narasi Voiceover:** "Bagaimana cara membuktikan sistem kita benar-benar tahan banting sebelum hari peluncuran? Kita tembak server sendiri di Sesi 29."
 - **Visual Screen (9:16):**
-  - Headline: `SYSTEM ARCHITECT`
-  - Visual: Golden Badge & Master Certificate of Completion "SYSTEM UNDER PRESSURE".
-  - Metrik Utama: `MASTERED`
-  - Sub-label: `SYSTEMS UNDER PRESSURE ARCHITECT`
+  - Headline: `TEMBAK SERVER SENDIRI`
+  - Visual: Teaser: Load test meriam k6 & Chaos Engineering menyuntikkan kegagalan.
+  - Metrik Utama: `SESI 29`
+  - Sub-label: `LOAD TESTING & CHAOS ENG`

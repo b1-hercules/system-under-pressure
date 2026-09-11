@@ -1,93 +1,93 @@
 # SESI 26 — BEAT SHEET (narasi + grafis)
-**Judul:** Membatasi Arus: Rate Limiting, Leaky Bucket, & Token Bucket
+**Judul:** Ketika Semua Mencoba Lagi: Retry Storms, Jitter, & Backoff
 **Target Durasi:** 2:30–2:45
 **Jumlah Beat:** 7 beat (0–7)
 **Aspek Rasio:** 9:16 (1080×1920)
 
 ---
 
-### BEAT 0 — HOOK: BERANI BILANG TIDAK
+### BEAT 0 — HOOK: BADAI RETRY SERENTAK
 - **Durasi:** ~15 detik
-- **Narasi Voiceover:** "Kemampuan terpenting server bukan melayani semua orang, melainkan berani mengatakan TIDAK kepada sepuluh persen permintaan demi menyelamatkan sembilan puluh persen lainnya."
+- **Narasi Voiceover:** "Niat baik aplikasi untuk mencoba kembali request yang gagal justru membunuh server yang baru saja selesai restart. Ini bencana badai retry."
 - **Visual Screen (9:16):**
-  - Headline: `BERANI BILANG TIDAK`
-  - Visual: 1.000 Request -> Rate Limiter -> 100 Lolos (Hijau), 900 Ditolak 429 (Kuning/Merah).
-  - Metrik Utama: `HTTP 429`
-  - Sub-label: `TOO MANY REQUESTS`
+  - Headline: `BADAI RETRY SERENTAK`
+  - Visual: 10.000 klien retry serentak -> Server meledak 2x QPS.
+  - Metrik Utama: `2x TRAFFIC SPIKE`
+  - Sub-label: `SYNCHRONIZED RETRY STORM`
 
 ---
 
-### BEAT 1 — ANATOMI BOUNDARY BURST
+### BEAT 1 — EXPONENTIAL BACKOFF
 - **Durasi:** ~20 detik
-- **Narasi Voiceover:** "Algoritma Fixed Window punya celah berbahaya: seratus request di detik lima puluh sembilan dan seratus di detik nol satu menghantam dua ratus request dalam dua detik."
+- **Narasi Voiceover:** "Langkah pertama: Exponential Backoff. Gandakan waktu tunggu setiap kegagalan: seratus milidetik, dua ratus, empat ratus, delapan ratus."
 - **Visual Screen (9:16):**
-  - Headline: `BOUNDARY BURST TRAP`
-  - Visual: Window 1 (100 req) + Window 2 (100 req) bertabrakan di perbatasan menit.
-  - Metrik Utama: `2x SPIKE`
-  - Sub-label: `FIXED WINDOW FLAW`
+  - Headline: `EXPONENTIAL BACKOFF`
+  - Visual: Rumus: $2^n \times \text{Base}$. Tangga waktu tunggu meningkat tajam.
+  - Metrik Utama: `2 ^ n BACKOFF`
+  - Sub-label: `EXPANDING DELAY INTERVALS`
 
 ---
 
-### BEAT 2 — TOKEN BUCKET: IZINKAN BURST
+### BEAT 2 — JEBAKAN GELOMBANG HARMONIK
 - **Durasi:** ~25 detik
-- **Narasi Voiceover:** "Token Bucket: ember diisi token konstan. Request mengambil token. Sangat fleksibel karena mengizinkan burst trafik mendadak selama token masih ada."
+- **Narasi Voiceover:** "Tapi backoff saja belum cukup. Jika ribuan klien gagal bersamaan, gelombang lonjakan trafik hanya bergeser waktu dan tetap memukul server secara harmonik."
 - **Visual Screen (9:16):**
-  - Headline: `TOKEN BUCKET ALGO`
-  - Visual: Ember Token terisi konstan -> Request ambil token -> Token habis = Tolak.
-  - Metrik Utama: `BURST ALLOWED`
-  - Sub-label: `TOKEN REFILL RATE`
+  - Headline: `HARMONIC SPIKES`
+  - Visual: Grafik gelombang kejut periodik memukul server di detik ke-1, ke-2, ke-4.
+  - Metrik Utama: `HARMONIC SPIKES`
+  - Sub-label: `SYNCHRONIZED SHOCKWAVES`
 
 ---
 
-### BEAT 3 — LEAKY BUCKET: ALIRAN KONSTAN
+### BEAT 3 — FULL JITTER: DERAU ACAK
 - **Durasi:** ~25 detik
-- **Narasi Voiceover:** "Leaky Bucket: request ditampung di ember bocor dan dikeluarkan dengan kecepatan konstan. Menghasilkan aliran trafik keluar yang sangat mulus."
+- **Narasi Voiceover:** "Suntikkan derau acak: Full Jitter. Waktu tunggu diacak antara nol hingga batas maksimal. Trafik padat seketika terurai menyebar rata."
 - **Visual Screen (9:16):**
-  - Headline: `LEAKY BUCKET ALGO`
-  - Visual: Beban masuk berombak -> Keluar lewat keran bocor konstan halus.
-  - Metrik Utama: `CONSTANT FLOW`
-  - Sub-label: `SMOOTH OUTFLOW RATE`
+  - Headline: `FULL JITTER FORMULA`
+  - Visual: Rumus $\text{Random}(0, 2^n \times \text{Base})$. Gelombang trafik berubah jadi garis datar tenang.
+  - Metrik Utama: `SMOOTH FLAT QPS`
+  - Sub-label: `RANDOMIZED SPREAD`
 
 ---
 
-### BEAT 4 — REDIS DISTRIBUTED LIMITER
+### BEAT 4 — IDEMPOTENCY KEY
 - **Durasi:** ~25 detik
-- **Narasi Voiceover:** "Di sistem multi-server, simpan status limit di Redis terpusat menggunakan Lua Script agar pengecekan kuota selesai dalam nol koma lima milidetik tanpa race condition."
+- **Narasi Voiceover:** "Jangan sampai user dipotong dua kali saat retry! Pasang Idempotency Key. Server tahu ini transaksi yang sama dan hanya memproses sekali."
 - **Visual Screen (9:16):**
-  - Headline: `REDIS LUA SCRIPT`
-  - Visual: Multi-Gateway memanggil Central Redis Lua Script secara atomik.
-  - Metrik Utama: `0.5 ms CHECK`
-  - Sub-label: `ATOMIC REDIS TOKEN BUCKET`
+  - Headline: `IDEMPOTENCY KEY`
+  - Visual: 3x Retry Bayar dengan UUID sama -> 1x Potong Saldo, 2x Replay Response.
+  - Metrik Utama: `1x ONLY CHARGE`
+  - Sub-label: `X-IDEMPOTENCY-KEY UUID`
 
 ---
 
-### BEAT 5 — STANDAR HEADER 429
+### BEAT 5 — RETRY BUDGET
 - **Durasi:** ~20 detik
-- **Narasi Voiceover:** "Beri tahu klien secara sopan dengan header standar: Retry-After tiga puluh detik dan sisa kuota yang masih tersedia."
+- **Narasi Voiceover:** "Pasang batas kuota Retry Budget di level Gateway. Maksimal hanya sepuluh persen trafik yang boleh retry agar sistem tidak kebanjiran."
 - **Visual Screen (9:16):**
-  - Headline: `RESPONSE HEADERS`
-  - Visual: HTTP 429 + Retry-After: 30s + X-RateLimit-Remaining: 0.
-  - Metrik Utama: `RETRY-AFTER: 30s`
-  - Sub-label: `CLIENT POLITE GUIDANCE`
+  - Headline: `RETRY BUDGET`
+  - Visual: Meteran kuota retry: Max 10% kuota. Sisa request langsung fail-fast.
+  - Metrik Utama: `MAX 10% RETRY`
+  - Sub-label: `ENVOY RETRY BUDGET`
 
 ---
 
 ### BEAT 6 — RINGKASAN SESI 26
 - **Durasi:** ~20 detik
-- **Narasi Voiceover:** "Pasang rate limiting di pintu terluar untuk melindungi basis data dan backend dari serbuan scraper liar dan serangan lonjakan trafik."
+- **Narasi Voiceover:** "Jangan pernah me-retry secara membabi-buta. Selalu kombinasikan Exponential Backoff, Full Jitter, Idempotency, dan Retry Budget."
 - **Visual Screen (9:16):**
   - Headline: `SESI 26 SUMMARY`
-  - Visual: 3 Pilar: Token/Leaky Bucket, Redis Distributed Lua, 429 Retry-After.
-  - Metrik Utama: `INGRESS PROTECTED`
-  - Sub-label: `RATE LIMITING ACTIVE`
+  - Visual: 4 Pilar: Backoff + Full Jitter + Idempotency Key + Retry Budget.
+  - Metrik Utama: `STORM RESILIENT`
+  - Sub-label: `SAFE CLIENT RETRY`
 
 ---
 
 ### BEAT 7 — TEASER: SESI 27
 - **Durasi:** ~15 detik
-- **Narasi Voiceover:** "Bagaimana cara membuktikan sistem kita benar-benar tahan banting sebelum hari peluncuran? Kita tembak server sendiri di Sesi 27."
+- **Narasi Voiceover:** "Bagaimana cara menampung jutaan request tanpa membuat pengguna menunggu di depan layar? Lanjut ke Sesi 27: Message Queue & Backpressure."
 - **Visual Screen (9:16):**
-  - Headline: `TEMBAK SERVER SENDIRI`
-  - Visual: Teaser: Load test meriam k6 & Chaos Engineering menyuntikkan kegagalan.
+  - Headline: `MESSAGE QUEUE BUFFER`
+  - Visual: Teaser: Antrean antarmuka Kafka / RabbitMQ menampung beban tanpa delay.
   - Metrik Utama: `SESI 27`
-  - Sub-label: `LOAD TESTING & CHAOS ENG`
+  - Sub-label: `MESSAGE QUEUE & BACKPRESSURE`

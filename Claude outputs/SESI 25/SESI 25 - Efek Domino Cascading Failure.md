@@ -1,4 +1,4 @@
-# SESI 23 — Efek Domino: Cascading Failure, Timeout, & Circuit Breaker
+# SESI 25 — Efek Domino: Cascading Failure, Timeout, & Circuit Breaker
 
 > *Bagaimana jika satu layanan microservice kecil yang melambat selama 10 detik berhasil menyedot seluruh connection pool dan worker thread di 20 server upstream hingga meruntuhkan seluruh platform e-commerce dalam tempo kurang dari 2 menit?*
 
@@ -68,4 +68,4 @@ Ketika downstream service mengembalikan error, insting pertama developer sering 
 
 Namun apa yang terjadi jika 10.000 smartphone pengguna mencoba me-retry request gagal secara bersamaan tepat saat server baru saja menyala kembali?
 
-Bencana itu bernama **Retry Storm**. Jawabannya ada di **Sesi 24: Ketika Semua Mencoba Lagi: Retry Storms, Jitter, & Backoff**.
+Bencana itu bernama **Retry Storm**. Jawabannya ada di **Sesi 26: Ketika Semua Mencoba Lagi: Retry Storms, Jitter, & Backoff**.

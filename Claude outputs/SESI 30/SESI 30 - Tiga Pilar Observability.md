@@ -1,4 +1,4 @@
-# SESI 28 — Melihat Apa yang Terjadi di Dalam: Tiga Pilar Observability (Logs, Metrics, & Traces)
+# SESI 30 — Melihat Apa yang Terjadi di Dalam: Tiga Pilar Observability (Logs, Metrics, & Traces)
 
 > *Bagaimana jika CPU dan RAM semua server menunjukkan warna hijau 15%, namun pengguna di seluruh dunia berteriak di media sosial karena tombol checkout mereka loading berputar selamanya tanpa ada satu pun pesan error di terminal?*
 
@@ -52,12 +52,13 @@ Dalam arsitektur microservices terdistribusi:
 
 ---
 
-## 5. Rangkuman Kurikulum: Dari Nol ke Skala Masif
-Selamat! Anda telah menyelesaikan seluruh perjalanan **28 Sesi SYSTEM UNDER PRESSURE**:
+## 5. Rangkuman Sementara: Di Mana Kita Sekarang
+Empat sesi lagi menuju garis akhir. Sejauh ini, seluruh perjalanan **SYSTEM UNDER PRESSURE** sudah mencakup:
 - **Level 0 (Sesi 01–06):** Anatomi mesin tunggal, latensi CPU/RAM/Disk, antrean, dan batas hukum Amdahl.
 - **Level 1 (Sesi 07–13):** Virtualisasi, scaling horizontal, Load Balancer L4/L7, Reverse Proxy, Stateless Architecture, dan High Availability.
 - **Level 2 (Sesi 14–21):** Multi-DC Anycast, Kubernetes Pods, Database Connection Storm, PgBouncer, Read Replica, Redis Cache, Sharding, dan CQRS.
-- **Level 3 (Sesi 22–28):** Microservices Fan-Out, Cascading Failure Circuit Breaker, Retry Storms Jitter, Message Queue Kafka, Rate Limiting Token Bucket, Load/Chaos Testing k6, hingga Observability OTel.
+- **Level 3 (Sesi 22–31):** Fan-out microservices, protokol antar layanan (REST/gRPC/GraphQL), service mesh, cascading failure, retry storm, message queue, rate limiting, load & chaos testing, dan tiga pilar observability. Satu sesi tersisa di level ini: sintesis membaca design doc.
+- **Level 4 (Sesi 32–34):** Belum dimulai — pipa log, Elasticsearch & Kibana, lalu Dynatrace vs jalur DIY.
 
 ---
 
@@ -66,3 +67,12 @@ Metrik dan pengujian krusial:
 1. **Trace Propagation Completeness:** Verifikasi bahwa 100% downstream microservices mempertahankan `traceparent` header tanpa ada span yang terputus.
 2. **Observability Overhead Under Load:** Pastikan agent collector OpenTelemetry mengonsumsi <2% CPU dan <50MB RAM saat trafik 20.000 QPS.
 3. **MTTD & MTTR Reduction:** Ukur waktu deteksi insiden (*Mean Time to Detect*) dan waktu pemulihan (*Mean Time to Resolve*) sebelum vs sesudah implementasi distributed tracing.
+
+---
+
+## 7. Pertanyaan untuk Ronde Berikutnya
+Alat sudah lengkap: metric, trace, dan log menyala bersamaan. Tapi alat yang lengkap belum berarti timnya siap.
+
+Pertanyaan yang tersisa bukan soal alat lagi, melainkan soal **cara membaca**: kamu diberi satu diagram arsitektur yang belum pernah kamu lihat, dan lima belas menit untuk menemukan di mana dia akan patah. Berapa kapasitas yang benar-benar dibutuhkan — dihitung dari angka bisnis, bukan dari tebakan? Dan pertanyaan baku apa yang harus diajukan seorang performance tester setiap kali ada design doc baru mendarat di mejanya?
+
+Jawabannya ada di **Sesi 31: Membaca Design Doc Seperti Orang Dalam — Capacity Planning & Daftar Pertanyaan Baku**.

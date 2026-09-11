@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SESI 31 — SHORT 9:16 (Membaca Design Doc Seperti Orang Dalam)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #000; display: flex; justify-content: center; align-items: center; min-height: 100vh; font-family: 'JetBrains Mono', 'Courier New', monospace; }
+  #wrap { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  canvas { display: block; width: 1080px; height: 1920px; }
+  #ui { position: absolute; bottom: 440px; left: 50%; transform: translateX(-50%); display: flex; gap: 24px; z-index: 10; }
+  .btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #E6EDF3; padding: 14px 28px; border-radius: 10px; font-family: inherit; font-size: 18px; cursor: pointer; }
+  .btn:hover { background: rgba(255,255,255,0.15); }
+  #beat-label { position: absolute; top: 60px; right: 60px; color: rgba(255,255,255,0.25); font-size: 14px; z-index: 10; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="ui">
+    <button class="btn" id="prev">← PREV</button>
+    <button class="btn" id="play">▶ PLAY</button>
+    <button class="btn" id="next">NEXT →</button>
+  </div>
+  <div id="beat-label">SESI 31 / BEAT <span id="bn">1</span></div>
+</div>
+
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const VW = 1080, VH = 1920;
+
+const BEATS = [
+  { id: 0, title: "15 MENIT · TEMUKAN YANG PATAH", metric: "TITIK TEKANAN", unit: "SEBELUM GO-LIVE", sub: "SATU DIAGRAM · SATU KESEMPATAN" },
+  { id: 1, title: "BACA SLO DULU", metric: "STANDAR LULUS", unit: "AVAILABILITY · LATENCY · TPS", sub: "DARI SLO, BARU ARSITEKTUR" },
+  { id: 2, title: "TITIK KONVERGENSI", metric: "CHOKE POINT", unit: "DI SINI YANG PERTAMA PATAH", sub: "GATEWAY · LB · DB PRIMER" },
+  { id: 3, title: "CAPACITY DARI ANGKA BISNIS", metric: "140 TPS PUNCAK", unit: "SPIKE 10× DARI RATA-RATA", sub: "FORMULA: PEAK TPS × RT × SAFETY" },
+  { id: 4, title: "DEPENDENSI TERSEMBUNYI", metric: "TIDAK ADA DI DIAGRAM", unit: "TANYA LANGSUNG KE TIM", sub: "LEGACY DB · THIRD PARTY NO SLA" },
+  { id: 5, title: "5 CLUSTER PERTANYAAN", metric: "CHECKLIST BAKU", unit: "SETIAP REVIEW DESIGN DOC", sub: "KAPASITAS · FAILOVER · OBS · TEST" },
+  { id: 6, title: "BLAST RADIUS", metric: "ISOLASI KEGAGALAN", unit: "CELL-BASED ARCHITECTURE", sub: "SATU CELL MATI · YANG LAIN HIDUP" },
+  { id: 7, title: "LEVEL 4 DIMULAI", metric: "SESI 32", unit: "PIPA LOG SELANJUTNYA", sub: "FLUENT BIT · SIDECAR LOG COLLECTOR" }
+];
+
+let currentBeat = 0;
+let playing = false;
+
+const ICONS = {
+  doc: (ctx, x, y, s, col) => {
+    ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=s*0.06;
+    const w=s*0.7, h=s*0.88, fold=s*0.2;
+    ctx.beginPath();
+    ctx.moveTo(x-w/2,y-h/2); ctx.lineTo(x+w/2-fold,y-h/2);
+    ctx.lineTo(x+w/2,y-h/2+fold); ctx.lineTo(x+w/2,y+h/2);
+    ctx.lineTo(x-w/2,y+h/2); ctx.closePath(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x+w/2-fold,y-h/2); ctx.lineTo(x+w/2-fold,y-h/2+fold); ctx.lineTo(x+w/2,y-h/2+fold); ctx.stroke();
+    for (let i=0;i<3;i++) { const ly=y-s*0.12+i*s*0.22; ctx.beginPath(); ctx.moveTo(x-w*0.32,ly); ctx.lineTo(x+w*0.32,ly); ctx.stroke(); }
+    ctx.restore();
+  },
+  warning: (ctx, x, y, s, col) => {
+    ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=s*0.07;
+    ctx.beginPath(); ctx.moveTo(x,y-s*0.5); ctx.lineTo(x+s*0.46,y+s*0.38); ctx.lineTo(x-s*0.46,y+s*0.38); ctx.closePath(); ctx.stroke();
+    ctx.fillStyle=col; ctx.font=`bold ${s*0.52}px monospace`; ctx.textAlign='center'; ctx.fillText('!',x,y+s*0.28); ctx.restore();
+  },
+  check: (ctx, x, y, s, col) => {
+    ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=s*0.1; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(x-s*0.32,y); ctx.lineTo(x-s*0.08,y+s*0.28); ctx.lineTo(x+s*0.36,y-s*0.28); ctx.stroke(); ctx.restore();
+  },
+  shield: (ctx, x, y, s, col) => {
+    ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=s*0.07;
+    ctx.beginPath(); ctx.moveTo(x,y-s*0.5); ctx.lineTo(x+s*0.42,y-s*0.28);
+    ctx.lineTo(x+s*0.42,y+s*0.1); ctx.quadraticCurveTo(x+s*0.42,y+s*0.5,x,y+s*0.52);
+    ctx.quadraticCurveTo(x-s*0.42,y+s*0.5,x-s*0.42,y+s*0.1);
+    ctx.lineTo(x-s*0.42,y-s*0.28); ctx.closePath(); ctx.stroke(); ctx.restore();
+  },
+  server: (ctx, x, y, s, col) => {
+    ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=s*0.07;
+    ctx.beginPath(); ctx.roundRect(x-s*0.5,y-s*0.38,s,s*0.76,s*0.08); ctx.stroke();
+    for (let i=0;i<3;i++) {
+      const ly=y-s*0.18+i*s*0.22;
+      ctx.beginPath(); ctx.arc(x-s*0.32,ly,s*0.07,0,Math.PI*2); ctx.fillStyle=col; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(x-s*0.16,ly); ctx.lineTo(x+s*0.38,ly); ctx.lineWidth=s*0.04; ctx.stroke();
+    }
+    ctx.restore();
+  }
+};
+
+function rr(x,y,w,h,r) { ctx.beginPath(); ctx.roundRect(x,y,w,h,r); }
+function arrow(x1,y1,x2,y2,col,lw) {
+  ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=lw||3; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+  const a=Math.atan2(y2-y1,x2-x1);
+  ctx.beginPath(); ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-16*Math.cos(a-0.4),y2-16*Math.sin(a-0.4));
+  ctx.lineTo(x2-16*Math.cos(a+0.4),y2-16*Math.sin(a+0.4));
+  ctx.closePath(); ctx.fillStyle=col; ctx.fill(); ctx.restore();
+}
+
+function drawBackground() {
+  ctx.fillStyle='#090D12'; ctx.fillRect(0,0,VW,VH);
+  ctx.strokeStyle='rgba(212,183,138,0.03)'; ctx.lineWidth=1;
+  for (let x=0;x<VW;x+=80) { ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,VH);ctx.stroke(); }
+  for (let y=0;y<VH;y+=80) { ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(VW,y);ctx.stroke(); }
+  const g=ctx.createLinearGradient(0,0,0,320);
+  g.addColorStop(0,'rgba(212,183,138,0.06)'); g.addColorStop(1,'transparent');
+  ctx.fillStyle=g; ctx.fillRect(0,0,VW,320);
+}
+
+function drawHeader(b) {
+  ctx.fillStyle='#D4B78A'; ctx.font='600 22px "JetBrains Mono"';
+  ctx.textAlign='left'; ctx.fillText('SYSTEM UNDER PRESSURE · L3 PENUTUP', 60, 100);
+  ctx.fillStyle='#7993A8'; ctx.font='600 18px "JetBrains Mono"';
+  ctx.fillText(`SESI 31 / BEAT ${b.id+1}`, 60, 140);
+  ctx.fillStyle='#2A3A4A'; ctx.fillRect(60,174,VW-120,2);
+  ctx.textAlign='right';
+  ctx.fillStyle='#D4B78A'; ctx.font='700 22px "JetBrains Mono"'; ctx.fillText(b.metric, VW-60, 100);
+  ctx.fillStyle='#7993A8'; ctx.font='600 16px "JetBrains Mono"'; ctx.fillText(b.unit, VW-60, 128);
+  const dotY=1840, dotR=9, dotSpacing=28, total=BEATS.length;
+  const startX=VW/2-(total-1)*dotSpacing/2;
+  for (let i=0;i<total;i++) {
+    ctx.beginPath(); ctx.arc(startX+i*dotSpacing,dotY,dotR,0,Math.PI*2);
+    ctx.fillStyle=i===currentBeat?'#D4B78A':'rgba(255,255,255,0.15)'; ctx.fill();
+  }
+}
+
+function drawBeat0() {
+  const cx=VW/2;
+  ctx.fillStyle='#D4B78A'; ctx.font='800 70px "JetBrains Mono"';
+  ctx.textAlign='center'; ctx.fillText('15 MENIT', cx, 400);
+  ctx.fillStyle='#E6EDF3'; ctx.font='800 50px "JetBrains Mono"';
+  ctx.fillText('TEMUKAN YANG PATAH', cx, 458);
+  ctx.fillStyle='#7993A8'; ctx.font='600 22px "JetBrains Mono"';
+  ctx.fillText('SEBELUM GO-LIVE, BUKAN SESUDAHNYA', cx, 506);
+
+  // architecture diagram with problem points
+  const nodes = [
+    { x: cx, y: 640, label: 'API GATEWAY', col: '#7993A8' },
+    { x: cx-280, y: 820, label: 'ORDER SVC', col: '#7993A8' },
+    { x: cx+280, y: 820, label: 'USER SVC', col: '#7993A8' },
+    { x: cx-280, y: 1000, label: 'PAYMENT SVC', col: '#7993A8' },
+    { x: cx, y: 1180, label: 'DATABASE', col: '#C97373', problem: true }
+  ];
+
+  arrow(cx, 680, cx-240, 800, '#7993A8', 2);
+  arrow(cx, 680, cx+240, 800, '#7993A8', 2);
+  arrow(cx-280, 860, cx-280, 980, '#7993A8', 2);
+  arrow(cx-280, 1040, cx-80, 1160, '#7993A8', 2);
+  arrow(cx+280, 860, cx+80, 1160, '#7993A8', 2);
+
+  nodes.forEach(n => {
+    rr(n.x-140,n.y-44,280,88,10);
+    ctx.fillStyle='#0F1720'; ctx.fill(); ctx.strokeStyle=n.col; ctx.lineWidth=n.problem?3:1.5; ctx.stroke();
+    ctx.fillStyle=n.col; ctx.font=`${n.problem?'800':'700'} 20px "JetBrains Mono"`; ctx.textAlign='center';
+    ctx.fillText(n.label, n.x, n.y+8);
+    if (n.problem) {
+      ctx.fillStyle='#C97373'; ctx.font='600 14px "JetBrains Mono"';
+      ctx.fillText('⚠ SEMUA JALUR BERTEMU DI SINI', n.x, n.y+40);
+    }
+  });
+
+  // problem markers
+  [{ x: cx, y: 640 }, { x: cx-280, y: 1000 }].forEach(p => {
+    ctx.strokeStyle='#C97373'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.arc(p.x, p.y, 70, 0, Math.PI*2); ctx.stroke();
+    ICONS.warning(ctx, p.x+60, p.y-60, 28, '#C97373');
+  });
+
+  ctx.fillStyle='#C97373'; ctx.font='700 24px "JetBrains Mono"';
+  ctx.textAlign='center'; ctx.fillText('3 TITIK TEKANAN DITEMUKAN', cx, 1340);
+  ctx.fillStyle='#7993A8'; ctx.font='600 20px "JetBrains Mono"';
+  ctx.fillText('SEBELUM SATU BARIS KODE DITULIS', cx, 1378);
+}
+
+function drawBeat1() {
+  const cx=VW/2;
+  ctx.fillStyle='#E6EDF3'; ctx.font='800 52px "JetBrains Mono"';
+  ctx.textAlign='center'; ctx.fillText('BACA SLO DULU', cx, 360);
+  ctx.fillStyle='#7993A8'; ctx.font='600 20px "JetBrains Mono"';
+  ctx.fillText('PAHAMI JANJI SEBELUM ARSITEKTUR', cx, 408);
+
+  const slos = [
+    { label: 'AVAILABILITY', value: '99.9%', unit: '~8.7 jam/tahun downtime max', col: '#6EB8A6' },
+    { label: 'LATENCY p99', value: '< 200ms', unit: 'dari request masuk ke response', col: '#D4B78A' },
+    { label: 'THROUGHPUT', value: '10.000 RPS', unit: 'di puncak beban kampanye', col: '#7993A8' }
+  ];
+
+  slos.forEach((s, i) => {
+    const y = 490 + i * 300;
+    rr(cx-400, y, 800, 260, 16);
+    ctx.fillStyle='#0F1720'; ctx.fill(); ctx.strokeStyle=s.col; ctx.lineWidth=2.5; ctx.stroke();
+    ctx.fillStyle=s.col; ctx.font='700 24px "JetBrains Mono"'; ctx.textAlign='left';
+    ctx.fillText(s.label, cx-360, y+56);
+    ctx.fillStyle='#E6EDF3'; ctx.font='800 58px "JetBrains Mono"'; ctx.textAlign='center';
+    ctx.fillText(s.value, cx, y+148);
+    ctx.fillStyle='#7993A8'; ctx.font='600 18px "JetBrains Mono"';
+    ctx.fillText(s.unit, cx, y+200);
+  });
+
+  ctx.fillStyle='#D4B78A'; ctx.font='700 26px "JetBrains Mono"'; ctx.textAlign='center';
+  ctx.fillText('SLO = BATAS KELULUSAN SISTEM', cx, 1420);
+}
+
+function drawBeat2() {
+  const cx=VW/2;
+  ctx.fillStyle='#E6EDF3'; ctx.font='800 48px "JetBrains Mono"';
+  ctx.textAlign='center'; ctx.fillText('TITIK KONVERGENSI', cx, 360);
+  ctx.fillStyle='#7993A8'; ctx.font='600 20px "JetBrains Mono"';
+  ctx.fillText('SEMUA JALUR BERTEMU DI SINI DULU', cx, 408);
+
+  const cx2=cx, baseY=640;
+  const sources = [{x:cx-380,y:baseY+20,label:'MOBILE'},{x:cx-120,y:baseY+20,label:'WEB'},{x:cx+120,y:baseY+20,label:'API'},{x:cx+380,y:baseY+20,label:'PARTNER'}];
+  sources.forEach(s => {
+    rr(s.x-90,s.y,180,80,10); ctx.fillStyle='#0F1720'; ctx.fill(); ctx.strokeStyle='#7993A8'; ctx.lineWidth=1.5; ctx.stroke();
+    ctx.fillStyle='#7993A8'; ctx.font='700 20px "JetBrains Mono"'; ctx.textAlign='center'; ctx.fillText(s.label,s.x,s.y+48);
+    arrow(s.x,s.y+80,cx2,baseY+200,  '#7993A8', 2);
+  });
+
+  // bottleneck
+  rr(cx-220, baseY+200, 440, 130, 14);
+  ctx.fillStyle='#1A0808'; ctx.fill(); ctx.strokeStyle='#C97373'; ctx.lineWidth=3; ctx.stroke();
+  ICONS.warning(ctx, cx-160, baseY+266, 40, '#C97373');
+  ctx.fillStyle='#C97373'; ctx.font='800 28px "JetBrains Mono"'; ctx.textAlign='center';
+  ctx.fillText('API GATEWAY', cx+20, baseY+254);
+  ctx.fillStyle='#7993A8'; ctx.font='600 15px "JetBrains Mono"';
+  ctx.fillText('SINGLE CHOKE POINT', cx+20, baseY+290);
+
+  arrow(cx, baseY+330, cx-280, baseY+440, '#7993A8', 2);
+  arrow(cx, baseY+330, cx+280, baseY+440, '#7993A8', 2);
+
+  const svcs = [{x:cx-280,label:'ORDER'},{x:cx+280,label:'USER'}];
+  svcs.forEach(s => {
+    rr(s.x-120,baseY+440,240,100,10); ctx.fillStyle='#0F1720'; ctx.fill(); ctx.strokeStyle='#7993A8'; ctx.lineWidth=1.5; ctx.stroke();
+    ctx.fillStyle='#7993A8'; ctx.font='700 20px "JetBrains Mono"'; ctx.textAlign='center'; ctx.fillText(s.label,s.x,baseY+498);
+    arrow(s.x,baseY+540,cx,baseY+640,  '#7993A8',2);
+  });
+
+  rr(cx-200,baseY+640,400,100,10);
+  ctx.fillStyle='#0F1720'; ctx.fill(); ctx.strokeStyle='#C97373'; ctx.lineWidth=2; ctx.stroke();
+  ctx.fillStyle='#C97373'; ctx.font='800 22px "JetBrains Mono"'; ctx.textAlign='center';
+  ctx.fillText('DATABASE', cx, baseY+698);
+  ICONS.warning(ctx, cx+160, baseY+690, 32, '#C97373');
+
+  ctx.fillStyle='#C97373'; ctx.font='700 26px "JetBrains Mono"'; ctx.textAlign='center';
+  ctx.fillText('TEMUKAN INI PERTAMA', cx, 1560);
+  ctx.fillStyle='#7993A8'; ctx.font='600 20px "JetBrains Mono"';
+  ctx.fillText('SEBELUM BACA BAGIAN LAINNYA', cx, 1598);
+}
+
+function drawBeat3() {
+  const cx=VW/2;
+  ctx.fillStyle='#E6EDF3'; ctx.font='800 44px "JetBrains Mono"';
+  ctx.textAlign='center'; ctx.fillText('CAPACITY DARI ANGKA BISNIS', cx, 340);
+
+  // formula
+  rr(cx-420,400,840,160,14); ctx.fillStyle='#0A1218'; ctx.fill(); ctx.strokeStyle='#D4B78A'; ctx.lineWidth=2; ctx.stroke();
+  ctx.fillStyle='#D4B78A'; ctx.font='700 22px "JetBrains Mono"'; ctx.textAlign='center';
+  ctx.fillText('FORMULA CAPACITY PLANNING', cx, 450);
+  ctx.fillStyle='#E6EDF3'; ctx.font='800 24px "JetBrains Mono"';
+  ctx.fillText('PEAK TPS × AVG RT / 1000 × SAFETY', cx, 506);
+
+  arrow(cx, 560, cx, 610, '#D4B78A', 3);
+
+  // calculation steps
+  const steps = [
+    { label: 'VOLUME BISNIS', value: '50.000 TRX/JAM', note: 'dari data historis kampanye', col: '#7993A8' },
+    { label: 'KONVERSI TPS', value: '14 TPS rata-rata', note: 'tapi spike 10× = 140 TPS puncak', col: '#D4B78A' },
+    { label: 'KONEKSI DB', value: '140 × 0.08s = 12', note: 'koneksi aktif bersamaan', col: '#D4B78A' },
+    { label: 'SAFETY FACTOR 3×', value: 'POOL 40 koneksi', note: 'minimal sebelum go-live', col: '#6EB8A6' }
+  ];
+
+  let y = 630;
+  steps.forEach((s, i) => {
+    rr(cx-400,y,800,170,12); ctx.fillStyle='#0F1720'; ctx.fill(); ctx.strokeStyle=s.col; ctx.lineWidth=2; ctx.stroke();
+    ctx.fillStyle=s.col; ctx.font='700 20px "JetBrains Mono"'; ctx.textAlign='left'; ctx.fillText(s.label, cx-360, y+46);
+    ctx.fillStyle='#E6EDF3'; ctx.font='800 32px "JetBrains Mono"'; ctx.textAlign='center'; ctx.fillText(s.value, cx, y+100);
+    ctx.fillStyle='#7993A8'; ctx.font='600 16px "JetBrains Mono"'; ctx.fillText(s.note, cx, y+138);
+    y += 200;
+  });
+
+  ctx.fillStyle='#C97373'; ctx.font='700 24px "JetBrains Mono"'; ctx.textAlign='center';
+  ctx.fillText('ANGKA BISNIS DULU, BARU INFRASTRUKTUR', cx, 1500);
+}
+
+function drawBeat4() {
+  const cx=VW/2;
+  ctx.fillStyle='#E6EDF3'; ctx.font='800 44px "JetBrains Mono"';
+  ctx.textAlign='center'; ctx.fillText('DEPENDENSI TERSEMBUNYI', cx, 340);
+
+  // DESIGN DOC diagram (clean)
+  const cleanY=440;
+  rr(cx-460,cleanY,400,80,10); ctx.fillStyle='#0F1720'; ctx.fill(); ctx.strokeStyle='#7993A8'; ctx.lineWidth=1.5; ctx.stroke();
+  ctx.fillStyle='#7993A8'; ctx.font='600 17px "JetBrains Mono"'; ctx.textAlign='center'; ctx.fillText('DIAGRAM DI DESIGN DOC', cx-260, cleanY+48);
+
+  const cleanNodes = [{x:cx-400,y:cleanY+160,l:'SERVICE A'},{x:cx-200,y:cleanY+160,l:'SERVICE B'},{x:cx-300,y:cleanY+300,l:'DATABASE'}];
+  cleanNodes.forEach(n=>{rr(n.x-70,n.y,140,70,8);ctx.fillStyle='#0F1720';ctx.fill();ctx.strokeStyle='#6EB8A6';ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle='#6EB8A6';ctx.font='700 16px "JetBrains Mono"';ctx.textAlign='center';ctx.fillText(n.l,n.x,n.y+44);});
+  ctx.strokeStyle='#6EB8A6';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx-400,cleanY+230);ctx.lineTo(cx-300,cleanY+300);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx-200,cleanY+230);ctx.lineTo(cx-300,cleanY+300);ctx.stroke();
+
+  // REAL diagram (with hidden deps)
+  const realY=440;
+  rr(cx+60,realY,400,80,10);ctx.fillStyle='#0F1720';ctx.fill();ctx.strokeStyle='#C97373';ctx.lineWidth=1.5;ctx.stroke();
+  ctx.fillStyle='#C97373';ctx.font='600 17px "JetBrains Mono"';ctx.textAlign='center';ctx.fillText('KENYATAANNYA', cx+260, realY+48);
+
+  const realNodes = [{x:cx+120,y:realY+160,l:'SERVICE A'},{x:cx+320,y:realY+160,l:'SERVICE B'},{x:cx+220,y:realY+300,l:'DATABASE'}];
+  realNodes.forEach(n=>{rr(n.x-70,n.y,140,70,8);ctx.fillStyle='#0F1720';ctx.fill();ctx.strokeStyle='#7993A8';ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle='#7993A8';ctx.font='700 16px "JetBrains Mono"';ctx.textAlign='center';ctx.fillText(n.l,n.x,n.y+44);});
+  ctx.strokeStyle='#7993A8';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx+120,realY+230);ctx.lineTo(cx+220,realY+300);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx+320,realY+230);ctx.lineTo(cx+220,realY+300);ctx.stroke();
+
+  // hidden deps
+  const hidden = [{x:cx+130,y:realY+460,l:'LEGACY DB','note':'shared!'},{x:cx+330,y:realY+380,l:'3RD PARTY',note:'no SLA'}];
+  hidden.forEach(h=>{
+    rr(h.x-80,h.y,160,80,8);ctx.fillStyle='#180808';ctx.fill();ctx.strokeStyle='#C97373';ctx.lineWidth=2;ctx.setLineDash([8,4]);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#C97373';ctx.font='700 16px "JetBrains Mono"';ctx.textAlign='center';ctx.fillText(h.l,h.x,h.y+34);
+    ctx.fillStyle='#D4B78A';ctx.font='600 13px "JetBrains Mono"';ctx.fillText(h.note,h.x,h.y+62);
+  });
+  ctx.setLineDash([6,4]);ctx.strokeStyle='#C97373';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(cx+220,realY+370);ctx.lineTo(cx+130,realY+460);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx+320,realY+230);ctx.lineTo(cx+330,realY+380);ctx.stroke();
+  ctx.setLineDash([]);
+
+  const deps = ['Layanan eksternal tanpa SLA?', 'Database bersama yang tidak tampil?', 'Legacy sistem tanpa circuit breaker?', 'Third-party dengan rate limit?'];
+  ctx.fillStyle='#D4B78A'; ctx.font='800 28px "JetBrains Mono"'; ctx.textAlign='center';
+  ctx.fillText('PERTANYAAN YANG HARUS DITANYAKAN:', cx, 1300);
+  deps.forEach((d,i)=>{
+    ctx.fillStyle='rgba(201,115,115,0.15)';ctx.fillRect(cx-400,1330+i*74,800,64);
+    ctx.fillStyle='#E6EDF3';ctx.font='600 18px "JetBrains Mono"';ctx.textAlign='left';
+    ctx.fillText('→ '+ d,cx-360,1370+i*74);
+  });
+}
+
+function drawBeat5() {
+  const cx=VW/2;
+  ctx.fillStyle='#E6EDF3'; ctx.font='800 44px "JetBrains Mono"';
+  ctx.textAlign='center'; ctx.fillText('5 CLUSTER PERTANYAAN', cx, 340);
+  ctx.fillStyle='#7993A8'; ctx.font='600 20px "JetBrains Mono"';
+  ctx.fillText('BAWA KE SETIAP REVIEW DESIGN DOC', cx, 388);
+
+  const clusters = [
+    { label: '01 KAPASITAS', qs: ['TPS puncak dari data apa?', 'Safety factor berapa?', 'Kalau 5× naik, apa yang kolaps?'], col: '#6EB8A6' },
+    { label: '02 DEPENDENSI', qs: ['SLA layanan eksternal?', 'Circuit breaker ada?', 'Connection pool DB?'], col: '#D4B78A' },
+    { label: '03 FAILOVER', qs: ['Zone mati → redirect ke mana?', 'Health check sudah ada?', 'Perilaku saat cache miss 100%?'], col: '#7993A8' },
+    { label: '04 OBSERVABILITY', qs: ['Metrik deteksi degradasi awal?', 'Alert untuk p99 bukan hanya uptime?', 'MTTD/MTTR target?'], col: '#C97373' },
+    { label: '05 UJI BEBAN', qs: ['Load test sebelum go-live?', 'Skenario chaos yang sudah diuji?', 'Hasil load test terakhir ada?'], col: '#D4B78A' }
+  ];
+
+  clusters.forEach((c,i) => {
+    const y = 430 + i * 266;
+    rr(cx-420,y,840,234,12); ctx.fillStyle='#0F1720'; ctx.fill(); ctx.strokeStyle=c.col; ctx.lineWidth=2; ctx.stroke();
+    ctx.fillStyle=c.col; ctx.font='800 22px "JetBrains Mono"'; ctx.textAlign='left'; ctx.fillText(c.label, cx-380, y+46);
+    c.qs.forEach((q,qi)=>{
+      ctx.fillStyle='#E6EDF3'; ctx.font='600 16px "JetBrains Mono"';
+      ctx.fillText('→ '+q, cx-380, y+90 + qi*44);
+    });
+  });
+}
+
+function drawBeat6() {
+  const cx=VW/2;
+  ctx.fillStyle='#E6EDF3'; ctx.font='800 44px "JetBrains Mono"';
+  ctx.textAlign='center'; ctx.fillText('BLAST RADIUS', cx, 340);
+  ctx.fillStyle='#7993A8'; ctx.font='600 20px "JetBrains Mono"';
+  ctx.fillText('SEBERAPA LUAS DAMPAK SATU KEGAGALAN', cx, 388);
+
+  // bad: monolith
+  rr(cx-440,440,360,420,14); ctx.fillStyle='#0F1720'; ctx.fill(); ctx.strokeStyle='#7993A8'; ctx.lineWidth=1.5; ctx.stroke();
+  ctx.fillStyle='#7993A8'; ctx.font='600 18px "JetBrains Mono"'; ctx.textAlign='center'; ctx.fillText('TANPA CELL', cx-260, 474);
+  rr(cx-420,490,320,340,10); ctx.fillStyle='#180808'; ctx.fill(); ctx.strokeStyle='#C97373'; ctx.lineWidth=2; ctx.stroke();
+  ctx.fillStyle='#C97373'; ctx.font='800 22px "JetBrains Mono"'; ctx.fillText('SISTEM', cx-260, 644);
+  ctx.fillStyle='#C97373'; ctx.font='800 68px "JetBrains Mono"'; ctx.fillText('100%', cx-260, 720);
+  ctx.fillStyle='#C97373'; ctx.font='700 20px "JetBrains Mono"'; ctx.fillText('TERDAMPAK', cx-260, 792);
+
+  // good: cell based
+  rr(cx+80,440,360,420,14); ctx.fillStyle='#0F1720'; ctx.fill(); ctx.strokeStyle='#6EB8A6'; ctx.lineWidth=1.5; ctx.stroke();
+  ctx.fillStyle='#6EB8A6'; ctx.font='600 18px "JetBrains Mono"'; ctx.textAlign='center'; ctx.fillText('CELL-BASED', cx+260, 474);
+  const cells=[{x:cx+130,y:510},{x:cx+250,y:510},{x:cx+370,y:510},{x:cx+130,y:610},{x:cx+250,y:610},{x:cx+370,y:610},{x:cx+130,y:710},{x:cx+250,y:710},{x:cx+370,y:710}];
+  cells.forEach((c,i)=>{
+    rr(c.x-44,c.y,88,80,8);
+    ctx.fillStyle = i===4 ? '#180808':'#0F1720'; ctx.fill();
+    ctx.strokeStyle = i===4 ? '#C97373':'#6EB8A6'; ctx.lineWidth=i===4?2.5:1.5; ctx.stroke();
+    if (i===4) { ctx.fillStyle='#C97373'; ctx.font='700 14px "JetBrains Mono"'; ctx.textAlign='center'; ctx.fillText('✘',c.x+4,c.y+48); }
+    else { ICONS.check(ctx, c.x+4, c.y+47, 22, '#6EB8A6'); }
+  });
+  ctx.fillStyle='#6EB8A6'; ctx.font='800 22px "JetBrains Mono"'; ctx.textAlign='center';
+  ctx.fillText('1/9 CELL', cx+260, 812);
+  ctx.fillStyle='#6EB8A6'; ctx.font='700 18px "JetBrains Mono"'; ctx.fillText('YANG LAIN TETAP HIDUP', cx+260, 842);
+
+  ctx.fillStyle='#D4B78A'; ctx.font='800 40px "JetBrains Mono"'; ctx.textAlign='center';
+  ctx.fillText('ISOLASI = BATAS KERUSAKAN', cx, 1000);
+
+  const terms = [
+    { label: 'BLAST RADIUS', detail: 'Berapa persen pengguna terdampak\nkalau satu cell atau zone mati.' },
+    { label: 'CELL-BASED ARCH', detail: 'Infrastruktur dibagi unit independen.\nKegagalan satu cell tidak menyebar.' }
+  ];
+  terms.forEach((t,i) => {
+    const y = 1060 + i * 280;
+    rr(cx-420,y,840,240,12); ctx.fillStyle='#0F1720'; ctx.fill(); ctx.strokeStyle='#D4B78A'; ctx.lineWidth=1.5; ctx.stroke();
+    ctx.fillStyle='#D4B78A'; ctx.font='700 22px "JetBrains Mono"'; ctx.textAlign='left'; ctx.fillText(t.label, cx-380, y+52);
+    ctx.fillStyle='#E6EDF3'; ctx.font='600 18px "JetBrains Mono"';
+    t.detail.split('\n').forEach((line,li) => ctx.fillText(line, cx-380, y+104+li*36));
+  });
+}
+
+function drawBeat7() {
+  const cx=VW/2, cy=680;
+  rr(cx-380,cy-260,760,520,24); ctx.fillStyle='#0F1720'; ctx.fill(); ctx.strokeStyle='#6EB8A6'; ctx.lineWidth=3; ctx.stroke();
+
+  // 5 level progress
+  const levels = [
+    {label:'LEVEL 0: ANATOMI', range:'01–06', done:true},
+    {label:'LEVEL 1: MULTI-SERVER', range:'07–15', done:true},
+    {label:'LEVEL 2: DATABASE', range:'16–21', done:true},
+    {label:'LEVEL 3: TERDISTRIBUSI', range:'22–31', done:true},
+    {label:'LEVEL 4: MATA TAK TIDUR', range:'32–34', done:false}
+  ];
+
+  ctx.fillStyle='#E6EDF3'; ctx.font='800 28px "JetBrains Mono"'; ctx.textAlign='center';
+  ctx.fillText('PETA KURIKULUM', cx, cy-196);
+
+  levels.forEach((l,i) => {
+    const y = cy-156+i*88;
+    const col = l.done ? '#6EB8A6' : '#D4B78A';
+    ctx.fillStyle = l.done ? col : '#D4B78A';
+    ctx.font = `${l.done?'700':'800'} 17px "JetBrains Mono"`;
+    ctx.textAlign='center';
+    ctx.fillText((l.done?'✓ ':'→ ')+l.label+' ('+l.range+')', cx, y);
+  });
+
+  ctx.fillStyle='#D4B78A'; ctx.font='800 44px "JetBrains Mono"'; ctx.textAlign='center';
+  ctx.fillText('SESI 32 MULAI', cx, cy+210);
+  ctx.fillStyle='#E6EDF3'; ctx.font='700 26px "Plus Jakarta Sans"';
+  ctx.fillText('PIPA LOG · FLUENT BIT · SIDECAR', cx, cy+268);
+}
+
+function draw() {
+  drawBackground();
+  const b=BEATS[currentBeat];
+  drawHeader(b);
+  ctx.fillStyle='#E6EDF3'; ctx.font='800 36px "JetBrains Mono"'; ctx.textAlign='center';
+  ctx.fillText(b.title, VW/2, 255);
+  ctx.fillStyle='#7993A8'; ctx.font='600 17px "JetBrains Mono"';
+  ctx.fillText(b.sub, VW/2, 295);
+  switch(currentBeat) {
+    case 0: drawBeat0(); break; case 1: drawBeat1(); break;
+    case 2: drawBeat2(); break; case 3: drawBeat3(); break;
+    case 4: drawBeat4(); break; case 5: drawBeat5(); break;
+    case 6: drawBeat6(); break; case 7: drawBeat7(); break;
+  }
+  requestAnimationFrame(draw);
+}
+
+function goTo(i) {
+  currentBeat=Math.max(0,Math.min(BEATS.length-1,i));
+  document.getElementById('bn').textContent=currentBeat+1;
+}
+document.getElementById('prev').onclick=()=>goTo(currentBeat-1);
+document.getElementById('next').onclick=()=>goTo(currentBeat+1);
+document.getElementById('play').onclick=()=>{playing=!playing;document.getElementById('play').textContent=playing?'⏸ PAUSE':'▶ PLAY';};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')goTo(currentBeat+1);if(e.key==='ArrowLeft')goTo(currentBeat-1);});
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

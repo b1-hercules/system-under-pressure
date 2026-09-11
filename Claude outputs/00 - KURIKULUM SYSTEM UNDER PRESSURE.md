@@ -217,7 +217,7 @@ Partitioning dan sharding. Memilih shard key dan akibat memilih yang salah (hot 
 ---
 
 # LEVEL 3 — SISTEM YANG SALING BERGANTUNG
-*Sesi 22–28 · Ketika ada ratusan layanan, dan semuanya bisa gagal bersamaan*
+*Sesi 22–31 · Ketika ada ratusan layanan, dan semuanya bisa gagal bersamaan*
 
 Level ini adalah dunia produksi berskala besar yang sebenarnya: banyak layanan, banyak tim, banyak jalur, dan kegagalan yang menular.
 
@@ -242,7 +242,7 @@ Sekarang setelah tahu layanan-layanan ini terpecah (Sesi 22), pertanyaan berikut
 
 **Istilah yang akan dikenali:** Envoy, sidecar, service mesh, data plane vs control plane, circuit breaker, outlier detection, mTLS.
 
-### Sesi 25 — Retry yang Membunuh
+### Sesi 25 — Efek Domino: Cascading Failure
 > *Bagaimana jika sistem sudah sekarat, dan setiap klien merespons dengan mencoba lagi tiga kali? Apakah kita sedang menolong, atau sedang menghabisi?*
 
 Pola kegagalan berantai: retry storm, thundering herd, dan cascading failure. Penawarnya: exponential backoff dengan jitter, bulkhead, backpressure, load shedding, dan degradasi anggun. Sesi ini mengubah cara tim mendesain skenario uji negatif.
@@ -256,47 +256,66 @@ Message queue dan arsitektur event-driven. Sinkron vs asinkron: apa yang boleh d
 
 **Istilah yang akan dikenali:** message queue, Kafka, RabbitMQ, broker vs log, exchange/routing key, producer/consumer, consumer lag, at-least-once, idempotent consumer, dead letter queue.
 
-### Sesi 27 — Melihat yang Tak Terlihat
+### Sesi 27 — Satu Pintu yang Terlalu Populer: Rate Limiting
+> *Bagaimana jika satu pengguna yang request-nya datang 10.000 kali per menit bisa menghabiskan seluruh kapasitas yang sebenarnya milik ribuan pengguna lain?*
+
+**Token Bucket** dan **Leaky Bucket** sebagai mekanisme pembatasan laju yang berbeda perilakunya. Sliding window vs fixed window: mengapa fixed window bisa dijebol di batas menit. Bagaimana rate limiter yang salah ditempatkan tidak melindungi—di klien, di edge, atau di sisi database. Pengaruh terhadap desain uji: cara mengukur apakah limitnya cukup dan apakah responsnya benar saat dilanggar.
+
+**Istilah yang akan dikenali:** rate limiting, token bucket, leaky bucket, sliding window, throttle, 429 Too Many Requests, burst allowance.
+
+### Sesi 28 — Menembak Server Sendiri: Load & Chaos Testing
+> *Bagaimana jika kita baru tahu batas kapasitas sistem saat pengguna nyata yang merasakannya, bukan saat kita yang mengujinya?*
+
+**k6** sebagai tool pengujian beban berbasis kode: virtual users, ramp-up, threshold, dan check. Perbedaan load test, stress test, soak test, dan spike test — dan kapan masing-masing dipakai. **Chaos engineering**: mematikan pod, memperlambat jaringan, menghabiskan disk — bukan untuk merusak, tapi untuk membuktikan sistem sudah punya cadangan yang dibutuhkan. Kenapa setiap perubahan arsitektur butuh satu siklus uji lengkap sebelum ke produksi.
+
+**Istilah yang akan dikenali:** k6, virtual user, ramp-up, threshold, load test, stress test, soak test, spike test, chaos monkey, fault injection, steady state hypothesis.
+
+### Sesi 29 — Rata-Rata Menipu: Observability Tiga Pilar
 > *Bagaimana jika rata-rata response time 200ms, tapi 1 dari 100 pengguna menunggu 9 detik? Apakah dashboard kita akan memberi tahu?*
 
-Observability: metric, log, dan trace. Kenapa rata-rata menipu dan persentil (p95, p99) adalah bahasa yang benar. Metode RED dan USE untuk membaca dashboard sistem yang belum pernah kita lihat. SLI, SLO, dan error budget sebagai jembatan antara tim performa dan bisnis.
+Observability: metric, log, dan trace. Kenapa rata-rata menipu dan persentil (p95, p99) adalah bahasa yang benar. Metode RED dan USE untuk membaca dashboard sistem yang belum pernah kita lihat. **OpenTelemetry** sebagai standar pengiriman sinyal lintas bahasa dan vendor. SLI, SLO, dan error budget sebagai jembatan antara tim performa dan bisnis. Skenario insiden nyata: CPU hijau, pengguna beku — bagaimana trace mengungkap apa yang metric sembunyikan.
 
-**Istilah yang akan dikenali:** observability, metric/log/trace, distributed tracing, p50/p95/p99, RED method, USE method, SLI/SLO, error budget.
+**Istilah yang akan dikenali:** observability, metric/log/trace, distributed tracing, p50/p95/p99, RED method, USE method, OpenTelemetry, SLI/SLO, error budget, MTTD/MTTR.
 
-### Sesi 28 — Membaca Design Doc Seperti Orang Dalam
+### Sesi 30 — Kapan Database Pertama Kali Tidak Cukup Lagi
+> *Bagaimana jika menyimpan satu log lebih mahal daripada menjalankan satu transaksi bisnis — dan tim baru sadar setelah tagihan bulan ketiga datang?*
+
+**Elasticsearch**: inverted index (kenapa pencarian kata bisa instan, dan kenapa dia harus membayar mahal saat menulis), shard dan replica, dan bagian yang tak terhindarkan — **mapping explosion**, ketika developer menaruh sembarang field ke JSON log dan jumlah kolom index meledak tanpa terkendali. **ILM (Index Lifecycle Management)**: hot, warm, cold, delete — cara satu index berpindah kelas penyimpanan seiring usianya, dan kenapa disk watermark yang terlewat akan membuat index tiba-tiba **read-only**. **Kibana**: Discover, dashboard, dan saved search. Berapa lama log harus disimpan, dan apa yang sebenarnya dibeli dari retensi yang panjang.
+
+**Istilah yang akan dikenali:** Elasticsearch, inverted index, shard, replica, mapping explosion, index template, ILM, hot-warm-cold, disk watermark, read-only index, Kibana, Discover, ELK vs EFK.
+
+### Sesi 31 — Membaca Design Doc Seperti Orang Dalam
 > *Bayangkan jika kamu diberi satu diagram arsitektur yang belum pernah kamu lihat, dan hanya punya 15 menit untuk menemukan di mana dia akan patah.*
 
-Sesi sintesis. Membedah satu arsitektur berlapis dari ujung ke ujung dan menandai setiap titik tekanan. Capacity planning: menghitung kebutuhan dari angka bisnis, bukan dari tebakan. Cell-based architecture sebagai bulkhead tingkat sistem. Ditutup dengan **daftar pertanyaan baku** yang harus diajukan seorang performance tester pada setiap dokumen desain yang mendarat di mejanya.
+Sesi sintesis Level 3. Membedah satu arsitektur berlapis dari ujung ke ujung dan menandai setiap titik tekanan. Capacity planning: menghitung kebutuhan dari angka bisnis, bukan dari tebakan. Cell-based architecture sebagai bulkhead tingkat sistem. Ditutup dengan **daftar pertanyaan baku** yang harus diajukan seorang performance tester pada setiap dokumen desain yang mendarat di mejanya.
 
 **Istilah yang akan dikenali:** capacity planning, headroom, cell-based architecture, blast radius, chaos engineering, peak factor.
 
 ---
 
 # LEVEL 4 — MATA YANG TAK PERNAH TIDUR
-*Sesi 29–31 · Dari "log itu penting" sampai log benar-benar bisa dibaca saat insiden*
+*Sesi 32–34 · Dari "log itu penting" sampai log benar-benar bisa dibaca saat insiden*
 
 Level 3 menutup dengan observability sebagai konsep: metric, log, trace, p95/p99, SLI/SLO. Tapi konsep itu tidak mengangkut dirinya sendiri. Level ini menjawab pertanyaan yang selalu muncul begitu tim benar-benar memasangnya: **siapa yang mengambil log dari container, lewat mana dia bepergian, di mana dia disimpan, berapa harganya, dan siapa yang menampilkannya saat jam tiga pagi.**
 
-### Sesi 29 — Pipa yang Tak Terlihat
+### Sesi 32 — Pipa yang Tak Terlihat
 > *Bagaimana jika aplikasi sudah menulis log dengan benar, tapi saat insiden tiba, log dari pod yang sudah mati ikut hilang bersamanya — dan tidak ada satu orang pun yang tahu file itu pernah ada?*
 
-**Sidecar** sebagai pola, bukan produk: kontainer pendamping yang mengambil alih satu tanggung jawab — log, proxy trafik, atau pemburu serangan — supaya kontainer utama tetap fokus. Kenapa log diambil dari **stdout** dan bukan dari file di dalam pod, dan apa yang terjadi pada log begitu pod dibunuh. Cara pod yang terus mati-tumbuh membuat pengambilan log dari *file* jadi tidak mungkin, sementara *agent yang ditempelkan di node* melihat semuanya. Tiga pola penempatan yang berbeda konsekuensinya: **sidecar** (satu per pod, isolasi bersih, boros), **DaemonSet / node agent** (satu per node, hemat, tapi berbagi sumber daya), dan **library langsung di aplikasi** (paling hemat, tapi mencampur urusan bisnis dengan pipa log). Lalu alatnya: **Fluent Bit** sebagai forwarder ringan di tepi (~1 MB, hemat RAM, cocok di node), **Fluentd** sebagai aggregator di tengah (plugin ratusan, kaya transformasi, lebih berat). Arsitektur dua tingkat *forwarder → aggregator*, dan kenapa menaruh Fluentd di setiap node adalah pilihan yang mahal.
-
-Yang paling penting: **kegagalan yang senyap**. Buffer yang penuh lalu log dibuang tanpa ada yang sadar, retry tanpa batas yang menahan memory, disk node habis karena file buffer, dan multi-line log (stack trace Java yang pecah jadi 40 baris terpisah) yang memaksa parser menebak awal sebuah peristiwa.
+**Sidecar** sebagai pola, bukan produk: kontainer pendamping yang mengambil alih satu tanggung jawab — log, proxy trafik, atau pemburu serangan — supaya kontainer utama tetap fokus. Kenapa log diambil dari **stdout** dan bukan dari file di dalam pod, dan apa yang terjadi pada log begitu pod dibunuh. Tiga pola penempatan yang berbeda konsekuensinya: **sidecar** (satu per pod, isolasi bersih, boros), **DaemonSet / node agent** (satu per node, hemat, tapi berbagi sumber daya), dan **library langsung di aplikasi** (paling hemat, tapi mencampur urusan bisnis dengan pipa log). Lalu alatnya: **Fluent Bit** sebagai forwarder ringan di tepi (~1 MB, hemat RAM, cocok di node), **Fluentd** sebagai aggregator di tengah (plugin ratusan, kaya transformasi, lebih berat). Kegagalan yang senyap: buffer penuh, log dibuang, multi-line log yang pecah jadi puluhan baris terpisah.
 
 **Istilah yang akan dikenali:** sidecar, DaemonSet, node agent, stdout/stderr, log driver, Fluent Bit, Fluentd, forwarder vs aggregator, buffer, flush interval, multiline parser, backpressure, log loss.
 
-### Sesi 30 — Harga Sebuah Index
+### Sesi 33 — Harga Sebuah Index
 > *Bagaimana jika menyimpan satu log lebih mahal daripada menjalankan satu transaksi bisnis — dan tim baru sadar setelah tagihan bulan ketiga datang?*
 
-Log sudah lengkap sampai titik ini, tapi masih tersebar. Sekarang harus **disimpan supaya bisa dicari dalam hitungan detik**, dan di situlah harga sebenarnya muncul. **Elasticsearch**: inverted index (kenapa pencarian kata bisa instan, dan kenapa dia harus membayar mahal saat menulis), shard dan replica, dan bagian yang tak terhindarkan — **mapping explosion**, ketika developer menaruh sembarang field ke JSON log dan jumlah kolom index meledak tanpa terkendali. Setiap kolom baru punya harga; setiap field yang dikosongkan tetap menempati ruang. **ILM (Index Lifecycle Management)**: hot, warm, cold, delete — cara satu index berpindah kelas penyimpanan seiring usianya, dan kenapa disk watermark yang terlewat akan membuat index tiba-tiba **read-only**, yang efeknya bukan cuma "log tidak bisa dibaca" tapi "aplikasi ikut gagal menulis log". Jembatan antara Elastic dan aplikasi: **Kibana**, tempat Discover, dashboard, dan saved search hidup. Dan pertanyaan yang selalu ditanyakan manajemen: berapa lama log harus disimpan, dan apa yang sebenarnya dibeli dari retensi yang panjang.
+Log sudah lengkap sampai titik ini, tapi masih tersebar. Sekarang harus **disimpan supaya bisa dicari dalam hitungan detik**, dan di situlah harga sebenarnya muncul. **Elasticsearch**: inverted index, shard dan replica, dan **mapping explosion**. **ILM**: hot, warm, cold, delete — kenapa disk watermark yang terlewat akan membuat index tiba-tiba **read-only**, yang efeknya bukan cuma "log tidak bisa dibaca" tapi "aplikasi ikut gagal menulis log". **Kibana**: Discover, dashboard, dan saved search. Berapa lama log harus disimpan, dan apa yang sebenarnya dibeli dari retensi yang panjang.
 
 **Istilah yang akan dikenali:** Elasticsearch, inverted index, shard, replica, mapping explosion, index template, ILM, hot-warm-cold, disk watermark, read-only index, Kibana, Discover, ELK vs EFK.
 
-### Sesi 31 — Beli Mata atau Rakit Sendiri
+### Sesi 34 — Beli Mata atau Rakit Sendiri
 > *Bagaimana jika dua perusahaan bisa melihat gejala insiden yang persis sama, tapi satu melihatnya dalam 10 detik dan satu lagi dalam 40 menit — dan yang cepat itu membayar sepuluh kali lebih mahal?*
 
-Sesi penutup yang meletakkan dua jalur berdampingan. Jalur **beli**: **Dynatrace** dengan OneAgent yang menyuntik dirinya ke aplikasi tanpa mengubah satu baris pun kode, PurePath yang memotret satu request utuh lintas layanan, **Davis AI** yang menelusuri akar masalah secara kausal (bukan sekadar memberi alert), Grail/DQL untuk query data yang sangat besar, dan harga per host per GB yang membuat setiap penambahan node terasa di tagihan. Jalur **rakit sendiri**: OpenTelemetry + Prometheus + Loki + Tempo + Grafana — bebas vendor lock-in, biaya infrastruktur lebih rendah, tapi seluruh beban operasional (upgrade, scaling index, alert tuning) ada di tim sendiri. Yang dibandingkan bukan "mana yang lebih baik", tapi tiga sumbu trade-off yang nyata: **auto-instrumentation vs instrumentasi manual**, **capture penuh vs sampling**, dan **dukungan vendor vs kemandirian tim**. Ditutup dari lensa performance tester: mengukur overhead agent di bawah beban dan mengukur apakah MTTD/MTTR benar-benar turun, bukan sekadar diklaim turun.
+Sesi penutup yang meletakkan dua jalur berdampingan. Jalur **beli**: **Dynatrace** dengan OneAgent yang menyuntik dirinya ke aplikasi tanpa mengubah satu baris pun kode, PurePath yang memotret satu request utuh lintas layanan, **Davis AI** yang menelusuri akar masalah secara kausal, Grail/DQL untuk query data yang sangat besar, dan harga per host per GB yang membuat setiap penambahan node terasa di tagihan. Jalur **rakit sendiri**: OpenTelemetry + Prometheus + Loki + Tempo + Grafana — bebas vendor lock-in, biaya infrastruktur lebih rendah, tapi seluruh beban operasional ada di tim sendiri. Yang dibandingkan bukan "mana yang lebih baik", tapi tiga sumbu trade-off yang nyata: **auto-instrumentation vs instrumentasi manual**, **capture penuh vs sampling**, dan **dukungan vendor vs kemandirian tim**.
 
 **Istilah yang akan dikenali:** Dynatrace, OneAgent, auto-instrumentation, PurePath, Davis AI, Grail/DQL, vendor lock-in, OpenTelemetry, Prometheus, Loki, Tempo, Grafana, sampling, MTTD/MTTR, observability overhead.
 
@@ -318,15 +337,15 @@ Semua materi mengikuti tujuh bagian yang sama, supaya tim tahu apa yang mereka b
 
 **6. Lensa performance tester —** angka apa yang harus diminta, metrik apa yang harus dipantau, dan skenario uji apa yang menjadi masuk akal setelah memahami sesi ini.
 
-**7. Pertanyaan untuk ronde berikutnya —** satu pertanyaan menggantung yang jawabannya ada di sesi selanjutnya. Ini yang menyambung 31 sesi menjadi satu cerita, bukan 31 dokumen terpisah.
+**7. Pertanyaan untuk ronde berikutnya —** satu pertanyaan menggantung yang jawabannya ada di sesi selanjutnya. Ini yang menyambung 34 sesi menjadi satu cerita, bukan 34 dokumen terpisah.
 
 ---
 
 ## Cara memakai seri ini
 
-**Ritme.** Satu sesi per minggu selama 31 minggu terasa masuk akal untuk tim yang punya pekerjaan utama. Anggota tim membaca mandiri di awal minggu, lalu 30 menit diskusi bersama di akhir minggu membahas bagian "lensa performance tester" — karena di situlah materi berubah jadi pekerjaan.
+**Ritme.** Satu sesi per minggu selama 34 minggu terasa masuk akal untuk tim yang punya pekerjaan utama. Anggota tim membaca mandiri di awal minggu, lalu 30 menit diskusi bersama di akhir minggu membahas bagian "lensa performance tester" — karena di situlah materi berubah jadi pekerjaan.
 
-**Urutan.** Level 0 tidak boleh dilompati, walaupun terasa paling mendasar. Seluruh Level 2 bertumpu pada Sesi 3 dan Sesi 6. Setelah Level 0 selesai, Level 1 sampai 4 bisa disesuaikan urutannya dengan kebutuhan proyek yang sedang berjalan. Level 4 berdiri di atas Sesi 24 (sidecar) dan Sesi 27 (tiga pilar observability) — jangan dibaca lebih dulu.
+**Urutan.** Level 0 tidak boleh dilompati, walaupun terasa paling mendasar. Seluruh Level 2 bertumpu pada Sesi 3 dan Sesi 6. Setelah Level 0 selesai, Level 1 sampai 4 bisa disesuaikan urutannya dengan kebutuhan proyek yang sedang berjalan. Level 4 berdiri di atas Sesi 24 (service mesh) dan Sesi 29 (tiga pilar observability) — jangan dibaca lebih dulu.
 
 **Untuk anggota tim yang sudah senior.** Mereka bisa mulai dari Sesi 16 dan memakai Level 0–1 sebagai rujukan. Tapi ajak mereka membaca Sesi 6 — Universal Scalability Law adalah bagian yang paling sering belum pernah ditemui bahkan oleh orang yang sudah lama di bidang ini.
 

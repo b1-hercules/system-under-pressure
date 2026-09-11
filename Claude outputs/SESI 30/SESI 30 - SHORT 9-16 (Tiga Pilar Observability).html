@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SESI 28 — SHORT 9:16 (Tiga Pilar Observability)</title>
+<title>SESI 30 — SHORT 9:16 (Tiga Pilar Observability)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -72,8 +72,8 @@ const BEATS = [
   { id: 3, title: "WATERFALL TRACE SPAN", metric: "TRACE #8921", unit: "OPEN-TELEMETRY", sub: "MYSQL LOCK DETECTED 1.13s" },
   { id: 4, title: "STRUCTURED JSON LOG", metric: "1s SPEED", unit: "EXACT ROOT CAUSE", sub: "CORRELATED VIA TRACE ID" },
   { id: 5, title: "60s TRIAGE FLOW", metric: "60s MTTR", unit: "INCIDENT TRIAGE", sub: "ALERT -> TRACE -> LOG -> FIX" },
-  { id: 6, title: "28 SESI SELESAI", metric: "28 SESI 100%", unit: "ALL LEVELS COMPLETE", sub: "L0 L1 L2 L3 FULLY MASTERED" },
-  { id: 7, title: "SYSTEM ARCHITECT", metric: "MASTERED", unit: "GRADUATION HONORS", sub: "SYSTEM UNDER PRESSURE ARCHITECT" }
+  { id: 6, title: "PETA 5 LEVEL", metric: "30/34", unit: "SESI SELESAI", sub: "TINGGAL 4 LANGKAH LAGI" },
+  { id: 7, title: "DESIGN DOC DIBEDAH", metric: "SESI 31", unit: "SELANJUTNYA", sub: "CAPACITY PLANNING & CHECKLIST" }
 ];
 
 // ICON SUITE
@@ -228,7 +228,7 @@ function drawHeader(b) {
   ctx.fillStyle = '#7993A8';
   ctx.font = '700 24px "JetBrains Mono"';
   ctx.textAlign = 'left';
-  ctx.fillText(`SESI 28 / BEAT ${b.id + 1}`, 80, 140);
+  ctx.fillText(`SESI 30 / BEAT ${b.id + 1}`, 80, 140);
 
   // Status dot
   ctx.beginPath();
@@ -492,34 +492,51 @@ function drawBeat5() {
   ctx.fillText('DARI INSIDEN KE PENYELESAIAN DALAM 60 DETIK', cx, cy + 175);
 }
 
-// BEAT 6: 28 SESI SELESAI
+// BEAT 6: PETA 5 LEVEL
 function drawBeat6() {
   const cx = VW / 2;
   const levels = [
-    { l: 'LEVEL 0: ANATOMI MESIN', s: 'SESI 01 - 06', c: '#6EB8A6' },
-    { l: 'LEVEL 1: MULTI-SERVER', s: 'SESI 07 - 13', c: '#6EB8A6' },
-    { l: 'LEVEL 2: DATABASE SCALE', s: 'SESI 14 - 21', c: '#6EB8A6' },
-    { l: 'LEVEL 3: TERDISTRIBUSI', s: 'SESI 22 - 28', c: '#D4B78A' }
+    { l: 'LEVEL 0: ANATOMI MESIN',   s: 'SESI 01–06', c: '#6EB8A6', done: true },
+    { l: 'LEVEL 1: MULTI-SERVER',    s: 'SESI 07–13', c: '#6EB8A6', done: true },
+    { l: 'LEVEL 2: DATABASE SCALE',  s: 'SESI 14–21', c: '#6EB8A6', done: true },
+    { l: 'LEVEL 3: TERDISTRIBUSI',   s: 'SESI 22–31', c: '#D4B78A', done: false },
+    { l: 'LEVEL 4: MATA TAK TIDUR',  s: 'SESI 32–34', c: '#7993A8', done: false }
   ];
 
+  ctx.fillStyle = '#E6EDF3';
+  ctx.font = '800 30px "JetBrains Mono"';
+  ctx.textAlign = 'center';
+  ctx.fillText('PETA 5 LEVEL', cx, 340);
+
+  ctx.fillStyle = '#D4B78A';
+  ctx.font = '700 68px "JetBrains Mono"';
+  ctx.fillText('30/34', cx, 440);
+
+  ctx.fillStyle = '#7993A8';
+  ctx.font = '600 18px "JetBrains Mono"';
+  ctx.fillText('SESI SELESAI', cx, 480);
+
   levels.forEach((lv, idx) => {
-    const y = 440 + idx * 160;
-    rr(cx - 360, y - 60, 720, 120, 16);
+    const y = 580 + idx * 124;
+    rr(cx - 360, y - 52, 720, 100, 12);
     ctx.fillStyle = '#0F1720'; ctx.fill();
-    ctx.strokeStyle = lv.c; ctx.lineWidth = 2; ctx.stroke();
+    ctx.strokeStyle = lv.done ? lv.c : (idx === 3 ? '#D4B78A' : '#3A4555');
+    ctx.lineWidth = lv.done ? 2 : 1;
+    ctx.stroke();
 
-    ctx.fillStyle = '#E6EDF3';
-    ctx.font = '800 22px "JetBrains Mono"';
+    ctx.fillStyle = lv.done ? '#E6EDF3' : lv.c;
+    ctx.font = '700 18px "JetBrains Mono"';
     ctx.textAlign = 'left';
-    ctx.fillText(lv.l, cx - 320, y - 5);
+    ctx.fillText(lv.l, cx - 316, y - 12);
 
-    ctx.fillStyle = lv.c;
-    ctx.font = '700 16px "JetBrains Mono"';
-    ctx.fillText(lv.s + ' · 100% SELESAI', cx - 320, y + 30);
+    ctx.fillStyle = lv.done ? lv.c : '#7993A8';
+    ctx.font = '600 14px "JetBrains Mono"';
+    const status = lv.done ? '· SELESAI' : (idx === 3 ? '· DALAM PENGERJAAN' : '· BELUM DIMULAI');
+    ctx.fillText(lv.s + ' ' + status, cx - 316, y + 20);
   });
 }
 
-// BEAT 7: GRADUATION
+// BEAT 7: TEASER SESI 31
 function drawBeat7() {
   const cx = VW / 2;
   const cy = 680;
@@ -528,20 +545,20 @@ function drawBeat7() {
   ctx.fillStyle = '#0F1720'; ctx.fill();
   ctx.strokeStyle = '#D4B78A'; ctx.lineWidth = 3; ctx.stroke();
 
-  ICONS.globe(ctx, cx, cy - 110, 88, '#D4B78A');
+  ICONS.doc(ctx, cx, cy - 130, 80, '#D4B78A');
 
   ctx.fillStyle = '#D4B78A';
   ctx.font = '800 36px "JetBrains Mono"';
   ctx.textAlign = 'center';
-  ctx.fillText('SYSTEM ARCHITECT', cx, cy + 20);
+  ctx.fillText('DESIGN DOC DIBEDAH', cx, cy - 20);
 
   ctx.fillStyle = '#E6EDF3';
-  ctx.font = '800 28px "Plus Jakarta Sans"';
-  ctx.fillText('SYSTEM UNDER PRESSURE MASTER', cx, cy + 90);
+  ctx.font = '700 28px "Plus Jakarta Sans"';
+  ctx.fillText('SESI 31: KAPASITAS & CHECKLIST', cx, cy + 60);
 
   ctx.fillStyle = '#7993A8';
-  ctx.font = '700 18px "JetBrains Mono"';
-  ctx.fillText('28 SESI · PRODUCTION READY ARCHITECTURE', cx, cy + 140);
+  ctx.font = '600 18px "JetBrains Mono"';
+  ctx.fillText('CAPACITY PLANNING · DAFTAR PERTANYAAN BAKU', cx, cy + 120);
 }
 
 function draw(ts) {

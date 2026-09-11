@@ -1,93 +1,93 @@
 # SESI 27 — BEAT SHEET (narasi + grafis)
-**Judul:** Menembak Server Sendiri: Load Testing, Spike Testing, & Chaos Engineering
+**Judul:** Menampung Beban Tanpa Menunggu: Message Queue, Backpressure, & DLQ
 **Target Durasi:** 2:30–2:45
 **Jumlah Beat:** 7 beat (0–7)
 **Aspek Rasio:** 9:16 (1080×1920)
 
 ---
 
-### BEAT 0 — HOOK: BUNUH SERVER SENDIRI
+### BEAT 0 — HOOK: JANGAN TAHAN USER
 - **Durasi:** ~15 detik
-- **Narasi Voiceover:** "Jangan tunggu flash sale jam dua belas malam untuk tahu servermu bakal meledak. Tembak dan bunuh servermu sendiri secara sengaja saat jam kerja siang hari."
+- **Narasi Voiceover:** "User menekan tombol beli, jangan suruh dia menunggu lima belas detik sampai server selesai membuat PDF dan mengirim tiga email. Pisahkan proses sinkron dan asinkron."
 - **Visual Screen (9:16):**
-  - Headline: `TEMBAK SERVER SENDIRI`
-  - Visual: Meriam Load Test k6 menembakkan 10.000 QPS ke server target.
-  - Metrik Utama: `10,000 QPS`
-  - Sub-label: `SIMULATED PRODUCTION LOAD`
+  - Headline: `PISAHKAN PROSES ASYNC`
+  - Visual: Sync Hot Path (20 ms response) vs Async Worker Queue.
+  - Metrik Utama: `20 ms HOT PATH`
+  - Sub-label: `IMMEDIATE 202 ACCEPTED`
 
 ---
 
-### BEAT 1 — KEHANCURAN STAGING ENVIRONMENT
+### BEAT 1 — DUA RAJA BROKER: KAFKA VS RABBITMQ
 - **Durasi:** ~20 detik
-- **Narasi Voiceover:** "Testing di localhost sering menipu: data kosong, latensi nol milidetik, dan konkurensi satu orang. Di production, lima puluh juta baris data akan memakan habis memorimu."
+- **Narasi Voiceover:** "Ada dua pola utama: RabbitMQ untuk antrean tugas berbasis pesan yang dihapus setelah selesai, dan Kafka untuk log event permanen yang bisa dibaca ulang."
 - **Visual Screen (9:16):**
-  - Headline: `ILUSI LOCALHOST`
-  - Visual: Staging (100 rows, 0 ms) vs Production (50M rows, 30 ms network hop).
-  - Metrik Utama: `50M ROWS`
-  - Sub-label: `REAL WORLD PRODUCTION GAP`
+  - Headline: `KAFKA VS RABBITMQ`
+  - Visual: RabbitMQ (Task Queue Pop) vs Kafka (Append-Only Commit Log Replay).
+  - Metrik Utama: `LOG VS QUEUE`
+  - Sub-label: `BROKER ARCHITECTURE`
 
 ---
 
-### BEAT 2 — TAKSONOMI 5 UJI BEBAN
+### BEAT 2 — CONSUMER LAG: METRIK PALING JUJUR
 - **Durasi:** ~25 detik
-- **Narasi Voiceover:** "Ada lima jenis uji beban: Smoke untuk fungsi dasar, Load untuk beban normal, Stress untuk mencari titik patah, Spike untuk lonjakan kilat, dan Soak untuk mencari kebocoran memori."
+- **Narasi Voiceover:** "Metrik paling jujur di dunia asinkron adalah Consumer Lag. Selisih antara pesan yang masuk dan yang selesai diproses. Jika lag meroket, sistemmu sedang tertimbun."
 - **Visual Screen (9:16):**
-  - Headline: `5 JENIS UJI BEBAN`
-  - Visual: 5 Pola Beban: Smoke, Load, Stress, Spike, Soak (24h).
-  - Metrik Utama: `5 TEST TYPES`
-  - Sub-label: `COMPREHENSIVE TEST SUITE`
+  - Headline: `CONSUMER LAG ALERT`
+  - Visual: Producer Ingress (5.000/s) vs Consumer (1.000/s) -> Lag menumpuk 40.000 items.
+  - Metrik Utama: `40,000 LAG`
+  - Sub-label: `UNPROCESSED BACKLOG`
 
 ---
 
-### BEAT 3 — SOAK TEST: PEMBURU MEMORY LEAK
+### BEAT 3 — MEKANISME BACKPRESSURE
 - **Durasi:** ~25 detik
-- **Narasi Voiceover:** "Soak test menahan beban konstan selama dua puluh empat jam. Jika grafik RAM naik terus menyerupai anak tangga, ada memory leak tersembunyi yang akan meledak minggu depan."
+- **Narasi Voiceover:** "Pasang Backpressure. Saat penampung hilir mulai sesak napas, ia mengirim sinyal rem ke produsen hulu untuk memperlambat laju semburan data."
 - **Visual Screen (9:16):**
-  - Headline: `SOAK TEST LEAK HUNTER`
-  - Visual: Grafik RAM menanjak pelan (Staircase) -> OOM Crash di jam ke-20.
-  - Metrik Utama: `24h SOAK`
-  - Sub-label: `MEMORY LEAK DETECTION`
+  - Headline: `SIGNAL BACKPRESSURE`
+  - Visual: Consumer overload -> Sinyal REM ke Producer -> Flow rate disesuaikan otomatis.
+  - Metrik Utama: `FLOW CONTROL`
+  - Sub-label: `UPSTREAM THROTTLING`
 
 ---
 
-### BEAT 4 — CHAOS ENGINEERING: NETFLIX MONKEY
+### BEAT 4 — POISON PILL & DEAD LETTER QUEUE
 - **Durasi:** ~25 detik
-- **Narasi Voiceover:** "Dipelopori Netflix: Chaos Monkey mematikan pod dan memutuskan kabel jaringan secara acak. Tujuannya membuktikan bahwa sistem bisa pulih otomatis tanpa bantuan manusia."
+- **Narasi Voiceover:** "Awas pesan beracun: Poison Pill! Satu payload rusak bisa membuat worker crash berulang tanpa henti. Karantina pesan gagal ke Dead Letter Queue setelah tiga percobaan."
 - **Visual Screen (9:16):**
-  - Headline: `CHAOS MONKEY ATTACK`
-  - Visual: 1 Pod mati mendadak -> K8s Auto-Heal & Traffic Reroute dalam 800 ms.
-  - Metrik Utama: `800 ms HEAL`
-  - Sub-label: `CHAOS INJECTION EXPERIMENT`
+  - Headline: `DEAD LETTER QUEUE (DLQ)`
+  - Visual: Poison Pill (Merah) -> 3x Retry Gagal -> Diisolasi ke DLQ -> Antrean utama lancar.
+  - Metrik Utama: `3x RETRY -> DLQ`
+  - Sub-label: `POISON PILL ISOLATION`
 
 ---
 
-### BEAT 5 — THRESHOLD CI/CD K6
+### BEAT 5 — POLA ARSITEKTUR ASYNC AMAN
 - **Durasi:** ~20 detik
-- **Narasi Voiceover:** "Tulis load test sebagai kode di k6. Kunci batas toleransi: p95 di bawah dua ratus milidetik dan error rate di bawah satu persen di pipeline CI/CD."
+- **Narasi Voiceover:** "Pastikan consumer bersifat idempotent, monitor consumer lag secara real-time, dan pisahkan DLQ alert untuk inspeksi manual engineer."
 - **Visual Screen (9:16):**
-  - Headline: `K6 AS CODE`
-  - Visual: Script k6: p95 < 200ms, Error < 1%. Integrasi otomatis di Git PR.
-  - Metrik Utama: `p95 < 200ms`
-  - Sub-label: `CI/CD PERFORMANCE GATES`
+  - Headline: `ATURAN MAIN ASYNC`
+  - Visual: Idempotent Consumer, Real-time Lag Dashboard, Auto-scaling Workers.
+  - Metrik Utama: `IDEMPOTENT`
+  - Sub-label: `SAFE EVENT CONSUMPTION`
 
 ---
 
 ### BEAT 6 — RINGKASAN SESI 27
 - **Durasi:** ~20 detik
-- **Narasi Voiceover:** "Uji sistemmu sampai patah. Ketahui batas kapasitas maksimum arsitekturmu sebelum pengguna yang membuktikannya padamu."
+- **Narasi Voiceover:** "Message queue adalah peredam kejut terbaik sistem terdistribusi. Menampung beban lonjakan tanpa pernah membuat layar pengguna macet."
 - **Visual Screen (9:16):**
   - Headline: `SESI 27 SUMMARY`
-  - Visual: 3 Pilar: Stress & Spike Testing, 24h Soak Test, Chaos Simulation.
-  - Metrik Utama: `BATTLE TESTED`
-  - Sub-label: `PRODUCTION CONFIDENCE`
+  - Visual: 3 Pilar: Async Decoupling, Consumer Lag Health, Poison Pill DLQ.
+  - Metrik Utama: `ASYNC BUFFERED`
+  - Sub-label: `SHOCK ABSORBER READY`
 
 ---
 
-### BEAT 7 — TEASER: SESI 28 (FINAL GRAND FINALE)
+### BEAT 7 — TEASER: SESI 28
 - **Durasi:** ~15 detik
-- **Narasi Voiceover:** "Bagaimana cara membedah isi perut ratusan microservices saat terjadi keanehan di tengah malam? Lanjut ke Sesi 28: Tiga Pilar Observability."
+- **Narasi Voiceover:** "Bagaimana cara menangkis serbuan jutaan request jahat bot scraper dan serangan DDoS di pintu gerbang utama? Lanjut ke Sesi 28."
 - **Visual Screen (9:16):**
-  - Headline: `SESI 28: THE FINALE`
-  - Visual: Dashboard Grafana & Tracing Span menyala di ruang gelap.
-  - Metrik Utama: `GRAND FINALE`
-  - Sub-label: `LOGS, METRICS, & TRACES`
+  - Headline: `MEMBATASI ARUS`
+  - Visual: Teaser: Pintu gerbang Rate Limiter & Token Bucket menangkis banjir bot.
+  - Metrik Utama: `SESI 28`
+  - Sub-label: `RATE LIMITING & TOKEN BUCKET`

@@ -66,8 +66,12 @@ Metrik dan pengujian krusial:
 ---
 
 ## 7. Pertanyaan untuk Ronde Berikutnya
-Ketika 30 microservices saling memanggil melalui jaringan, apa yang terjadi ketika satu service paling bawah (seperti Payment Gateway) mulai merespons lambat selama 10 detik? 
+Tiga puluh panggilan internal per satu request sudah jadi kenyataan sehari-hari. Tapi ada pertanyaan yang lebih dalam daripada "berapa panggilannya": **dengan bahasa apa layanan-layanan itu saling bicara?**
 
-Semua server di atasnya akan kehabisan worker thread karena menunggu, hingga akhirnya seluruh platform runtuh bersamaan.
+Lihat satu contoh kecil. Sebuah layanan hanya butuh **satu angka** — nama pelanggan — tapi yang dikirim balik oleh service di sebelahnya adalah seluruh baris datanya: alamat, riwayat transaksi, 40 kolom yang tidak dia perlukan. Layanan lain mengalami kebalikannya: dia harus memanggil tiga kali hanya untuk mengumpulkan data yang seharusnya bisa diminta sekaligus.
 
-Jawabannya ada di **Sesi 23: Efek Domino: Cascading Failure, Timeout, & Circuit Breaker**.
+Dua gejala itu punya nama: **over-fetching** dan **under-fetching**. Dan pilihan bahasa — REST, gRPC, atau GraphQL — menentukan berapa byte yang berjalan di kabel setiap detik, berapa panggilan yang tercipta, dan seberapa mudah pipeline itu dilacak saat jam tiga pagi.
+
+Bahasa yang salah membuat fan-out yang kita hitung di sesi ini jadi dua kali lebih mahal tanpa ada yang sadar.
+
+Jawabannya ada di **Sesi 23: Bahasa yang Dipakai Layanan untuk Bicara — REST, gRPC, & GraphQL**.

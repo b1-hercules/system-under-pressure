@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SESI 24 — SHORT 9:16 (Lalu Lintas Antar Layanan)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #000; display: flex; justify-content: center; align-items: center; min-height: 100vh; font-family: 'JetBrains Mono', 'Courier New', monospace; }
+  #wrap { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  canvas { display: block; width: 1080px; height: 1920px; }
+  #ui { position: absolute; bottom: 440px; left: 50%; transform: translateX(-50%); display: flex; gap: 24px; z-index: 10; }
+  .btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #E6EDF3; padding: 14px 28px; border-radius: 10px; font-family: inherit; font-size: 18px; cursor: pointer; }
+  .btn:hover { background: rgba(255,255,255,0.15); }
+  #beat-label { position: absolute; top: 60px; right: 60px; color: rgba(255,255,255,0.25); font-size: 14px; z-index: 10; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="ui">
+    <button class="btn" id="prev">← PREV</button>
+    <button class="btn" id="play">▶ PLAY</button>
+    <button class="btn" id="next">NEXT →</button>
+  </div>
+  <div id="beat-label">SESI 24 / BEAT <span id="bn">1</span></div>
+</div>
+
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const VW = 1080, VH = 1920;
+
+const BEATS = [
+  { id: 0, title: "SATU LAMBAT · SEMUA MATI", metric: "CASCADE FAIL", unit: "TANPA PENJAGA JALUR", sub: "THREAD POOL HABIS · SISTEM MATI" },
+  { id: 1, title: "ENVOY: PROXY YANG BERPIKIR", metric: "ZERO CODE CHANGE", unit: "L7 EAST-WEST PROXY", sub: "HTTP2 · gRPC · METRICS NATIVE" },
+  { id: 2, title: "SIDECAR: 1 PROXY PER POD", metric: "1 PROXY / POD", unit: "APP TIDAK TAHU ADA PROXY", sub: "NETWORK NAMESPACE SHARED" },
+  { id: 3, title: "4 KEMAMPUAN ENVOY", metric: "ZERO APP CODE", unit: "KONFIGURASI YAML", sub: "RETRY · TIMEOUT · CB · mTLS" },
+  { id: 4, title: "CONTROL vs DATA PLANE", metric: "1 CONFIG · N SIDECAR", unit: "ISTIOD DISTRIBUSI OTOMATIS", sub: "ISTIO · LINKERD · CONSUL" },
+  { id: 5, title: "CIRCUIT BREAKER IN ACTION", metric: "10s ALERT", unit: "503 LANGSUNG TANPA TUNGGU", sub: "BUKAN 30 MENIT DOWNTIME" },
+  { id: 6, title: "4 ANGKA SEBELUM LOADTEST", metric: "AUDIT CONFIG", unit: "TIMEOUT · RETRY · CB · RAM", sub: "SEBELUM, BUKAN SETELAH INSIDEN" },
+  { id: 7, title: "RETRY STORM", metric: "SESI 25", unit: "SELANJUTNYA", sub: "CASCADING FAILURE · JITTER · BACKOFF" }
+];
+
+let currentBeat = 0;
+let playing = false;
+let bt = 0;
+
+const ICONS = {
+  server: (ctx, x, y, s, col) => {
+    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s*0.07;
+    ctx.beginPath(); ctx.roundRect(x-s*0.5, y-s*0.38, s, s*0.76, s*0.08); ctx.stroke();
+    for (let i=0; i<3; i++) {
+      const ly = y - s*0.18 + i*s*0.22;
+      ctx.beginPath(); ctx.arc(x-s*0.32, ly, s*0.07, 0, Math.PI*2); ctx.fillStyle=col; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(x-s*0.16, ly); ctx.lineTo(x+s*0.38, ly); ctx.lineWidth=s*0.04; ctx.stroke();
+    }
+    ctx.restore();
+  },
+  shield: (ctx, x, y, s, col) => {
+    ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=s*0.07;
+    ctx.beginPath();
+    ctx.moveTo(x, y-s*0.5); ctx.lineTo(x+s*0.42, y-s*0.28);
+    ctx.lineTo(x+s*0.42, y+s*0.1); ctx.quadraticCurveTo(x+s*0.42, y+s*0.5, x, y+s*0.52);
+    ctx.quadraticCurveTo(x-s*0.42, y+s*0.5, x-s*0.42, y+s*0.1);
+    ctx.lineTo(x-s*0.42, y-s*0.28); ctx.closePath(); ctx.stroke();
+    ctx.restore();
+  },
+  warning: (ctx, x, y, s, col) => {
+    ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=s*0.07;
+    ctx.beginPath(); ctx.moveTo(x, y-s*0.5); ctx.lineTo(x+s*0.46, y+s*0.38); ctx.lineTo(x-s*0.46, y+s*0.38); ctx.closePath(); ctx.stroke();
+    ctx.fillStyle=col; ctx.font=`bold ${s*0.52}px monospace`; ctx.textAlign='center'; ctx.fillText('!', x, y+s*0.28); ctx.restore();
+  },
+  check: (ctx, x, y, s, col) => {
+    ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=s*0.1; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(x-s*0.32, y); ctx.lineTo(x-s*0.08, y+s*0.28); ctx.lineTo(x+s*0.36, y-s*0.28); ctx.stroke(); ctx.restore();
+  },
+  globe: (ctx, x, y, s, col) => {
+    ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=s*0.06;
+    ctx.beginPath(); ctx.arc(x, y, s*0.5, 0, Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(x, y, s*0.25, s*0.5, 0, 0, Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x-s*0.5, y); ctx.lineTo(x+s*0.5, y); ctx.stroke(); ctx.restore();
+  },
+  gauge: (ctx, x, y, s, col) => {
+    ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=s*0.07;
+    ctx.beginPath(); ctx.arc(x, y, s*0.46, Math.PI, 0); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x+s*0.35, y-s*0.3); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y, s*0.1, 0, Math.PI*2); ctx.fillStyle=col; ctx.fill(); ctx.restore();
+  }
+};
+
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function arrow(x1, y1, x2, y2, col, lw) {
+  ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=lw||3; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+  const a = Math.atan2(y2-y1, x2-x1);
+  ctx.beginPath(); ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-18*Math.cos(a-0.4), y2-18*Math.sin(a-0.4));
+  ctx.lineTo(x2-18*Math.cos(a+0.4), y2-18*Math.sin(a+0.4));
+  ctx.closePath(); ctx.fillStyle=col; ctx.fill(); ctx.restore();
+}
+
+function drawBackground() {
+  ctx.fillStyle='#090D12'; ctx.fillRect(0,0,VW,VH);
+  ctx.strokeStyle='rgba(121,147,168,0.04)'; ctx.lineWidth=1;
+  for (let x=0;x<VW;x+=80) { ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,VH);ctx.stroke(); }
+  for (let y=0;y<VH;y+=80) { ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(VW,y);ctx.stroke(); }
+  const g = ctx.createLinearGradient(0,0,0,320);
+  g.addColorStop(0,'rgba(201,115,115,0.06)'); g.addColorStop(1,'transparent');
+  ctx.fillStyle=g; ctx.fillRect(0,0,VW,320);
+}
+
+function drawHeader(b) {
+  ctx.fillStyle='#C97373'; ctx.font='600 22px "JetBrains Mono"';
+  ctx.textAlign='left'; ctx.fillText('SYSTEM UNDER PRESSURE · L3', 60, 100);
+  ctx.fillStyle='#7993A8'; ctx.font='600 18px "JetBrains Mono"';
+  ctx.fillText(`SESI 24 / BEAT ${b.id+1}`, 60, 140);
+  ctx.fillStyle='#2A3A4A'; ctx.fillRect(60, 174, VW-120, 2);
+  ctx.textAlign='right';
+  ctx.fillStyle='#D4B78A'; ctx.font='700 22px "JetBrains Mono"'; ctx.fillText(b.metric, VW-60, 100);
+  ctx.fillStyle='#7993A8'; ctx.font='600 16px "JetBrains Mono"'; ctx.fillText(b.unit, VW-60, 128);
+
+  const dotY=1840, dotR=9, dotSpacing=28, total=BEATS.length;
+  const startX = VW/2 - (total-1)*dotSpacing/2;
+  for (let i=0;i<total;i++) {
+    ctx.beginPath(); ctx.arc(startX+i*dotSpacing, dotY, dotR, 0, Math.PI*2);
+    ctx.fillStyle = i===currentBeat ? '#D4B78A' : 'rgba(255,255,255,0.15)'; ctx.fill();
+  }
+}
+
+// ─── BEATS ──────────────────────────────────────────────────────
+function drawBeat0() {
+  const cx = VW/2;
+  ctx.fillStyle='#C97373'; ctx.font='800 70px "JetBrains Mono"';
+  ctx.textAlign='center'; ctx.fillText('CASCADE FAILURE', cx, 400);
+  ctx.fillStyle='#7993A8'; ctx.font='600 22px "JetBrains Mono"';
+  ctx.fillText('TANPA PENJAGA JALUR', cx, 450);
+
+  // chain of services
+  const svcs = ['GATEWAY', 'ORDER', 'PAYMENT', 'INVENTORY'];
+  svcs.forEach((s, i) => {
+    const y = 550 + i * 240;
+    const col = i === 3 ? '#C97373' : (i===2 ? '#D4B78A' : '#7993A8');
+    rr(cx-280, y, 560, 120, 12);
+    ctx.fillStyle='#0F1720'; ctx.fill(); ctx.strokeStyle=col; ctx.lineWidth=i===3?3:1.5; ctx.stroke();
+    ctx.fillStyle=col; ctx.font='700 24px "JetBrains Mono"'; ctx.textAlign='center';
+    ctx.fillText(s, cx, y+56);
+    ctx.fillStyle='#7993A8'; ctx.font='600 16px "JetBrains Mono"';
+    ctx.fillText(i===3 ? '⚠ TIMEOUT — TIDAK MERESPONS' : (i===2 ? 'MENUNGGU... MENUNGGU...' : 'THREAD HABIS'), cx, y+92);
+    if (i < 3) arrow(cx, y+120, cx, y+240-16, i===2?'#C97373':'#7993A8', 2);
+  });
+
+  ctx.fillStyle='#C97373'; ctx.font='700 26px "JetBrains Mono"';
+  ctx.fillText('SATU LAMBAT → SEMUA IKUT MATI', cx, 1540);
+}
+
+function drawBeat1() {
+  const cx = VW/2, cy = 820;
+  ICONS.globe(ctx, cx, cy-380, 90, '#D4B78A');
+  ctx.fillStyle='#D4B78A'; ctx.font='800 64px "JetBrains Mono"';
+  ctx.textAlign='center'; ctx.fillText('ENVOY', cx, cy-260);
+  ctx.fillStyle='#7993A8'; ctx.font='600 20px "JetBrains Mono"';
+  ctx.fillText('L7 PROXY · EAST-WEST · TANPA UBAH KODE', cx, cy-216);
+
+  // two services with envoy in between
+  const items = [
+    { label: 'SERVICE A', y: cy-160 },
+    { label: 'ENVOY', y: cy-10, special: true },
+    { label: 'SERVICE B', y: cy+140 }
+  ];
+  items.forEach(item => {
+    const col = item.special ? '#D4B78A' : '#7993A8';
+    rr(cx-240, item.y, 480, 100, 12);
+    ctx.fillStyle = item.special ? '#1A1510' : '#0F1720'; ctx.fill();
+    ctx.strokeStyle=col; ctx.lineWidth=item.special?3:1.5; ctx.stroke();
+    ctx.fillStyle=col; ctx.font=`${item.special?'800':'700'} 24px "JetBrains Mono"`;
+    ctx.textAlign='center'; ctx.fillText(item.label, cx, item.y+56);
+    if (item.special) {
+      ctx.fillStyle='#7993A8'; ctx.font='600 16px "JetBrains Mono"';
+      ctx.fillText('RETRY · TIMEOUT · CB · mTLS', cx, item.y+86);
+    }
+    if (item.label === 'SERVICE A') arrow(cx, item.y+100, cx, item.y+148, '#D4B78A', 3);
+    if (item.label === 'ENVOY') {
+      arrow(cx, item.y+100, cx, item.y+148, '#D4B78A', 3);
+    }
+  });
+
+  const feats = ['HTTP/2 Native', 'gRPC Proto', 'OTel Metrics', 'Zero Code'];
+  feats.forEach((f, i) => {
+    rr(cx-380+i*200, cy+300, 180, 72, 10);
+    ctx.fillStyle='#0F1720'; ctx.fill(); ctx.strokeStyle='#D4B78A'; ctx.lineWidth=1.5; ctx.stroke();
+    ctx.fillStyle='#D4B78A'; ctx.font='700 17px "JetBrains Mono"'; ctx.textAlign='center';
+    ctx.fillText(f, cx-290+i*200, cy+346);
+  });
+}
+
+function drawBeat2() {
+  const cx = VW/2, cy = 760;
+  ctx.fillStyle='#6EB8A6'; ctx.font='800 52px "JetBrains Mono"';
+  ctx.textAlign='center'; ctx.fillText('SIDECAR PATTERN', cx, 360);
+  ctx.fillStyle='#7993A8'; ctx.font='600 20px "JetBrains Mono"';
+  ctx.fillText('SATU PROXY PER POD · SHARED NETWORK', cx, 406);
+
+  // POD outer box
+  rr(cx-400, 480, 800, 500, 20);
+  ctx.fillStyle='#0D1218'; ctx.fill(); ctx.strokeStyle='#3A5A6A'; ctx.lineWidth=2; ctx.stroke();
+  ctx.fillStyle='#3A5A6A'; ctx.font='600 18px "JetBrains Mono"'; ctx.textAlign='left';
+  ctx.fillText('POD', cx-360, 520);
+
+  // APP container
+  rr(cx-360, 540, 320, 380, 12);
+  ctx.fillStyle='#0F1720'; ctx.fill(); ctx.strokeStyle='#7993A8'; ctx.lineWidth=2; ctx.stroke();
+  ICONS.server(ctx, cx-200, 680, 60, '#7993A8');
+  ctx.fillStyle='#E6EDF3'; ctx.font='700 22px "JetBrains Mono"'; ctx.textAlign='center';
+  ctx.fillText('APP', cx-200, 776);
+  ctx.fillStyle='#7993A8'; ctx.font='600 14px "JetBrains Mono"';
+  ctx.fillText('localhost:8080', cx-200, 808);
+  ctx.fillText('(app code)', cx-200, 832);
+
+  // ENVOY container
+  rr(cx+40, 540, 320, 380, 12);
+  ctx.fillStyle='#150F08'; ctx.fill(); ctx.strokeStyle='#D4B78A'; ctx.lineWidth=2; ctx.stroke();
+  ICONS.shield(ctx, cx+200, 680, 60, '#D4B78A');
+  ctx.fillStyle='#D4B78A'; ctx.font='700 22px "JetBrains Mono"'; ctx.textAlign='center';
+  ctx.fillText('ENVOY', cx+200, 776);
+  ctx.fillStyle='#7993A8'; ctx.font='600 14px "JetBrains Mono"';
+  ctx.fillText('localhost:15001', cx+200, 808);
+  ctx.fillText('(proxy)', cx+200, 832);
+
+  // traffic flow
+  arrow(cx-400, 1040, cx+40, 1040, '#D4B78A', 3);
+  ctx.fillStyle='#D4B78A'; ctx.font='600 16px "JetBrains Mono"'; ctx.textAlign='center';
+  ctx.fillText('TRAFFIC', cx-180, 1030);
+
+  // external arrow
+  arrow(cx-480, 1040, cx-400, 1040, '#E6EDF3', 3);
+  ctx.fillStyle='#7993A8'; ctx.font='600 16px "JetBrains Mono"';
+  ctx.fillText('REQUEST', cx-480, 1030);
+
+  ctx.fillStyle='#E6EDF3'; ctx.font='700 26px "JetBrains Mono"';
+  ctx.fillText('APP CUKUP BICARA HTTP KE localhost', cx, 1160);
+  ctx.fillStyle='#D4B78A'; ctx.font='700 22px "JetBrains Mono"';
+  ctx.fillText('ENVOY YANG MENGURUS SISANYA', cx, 1200);
+}
+
+function drawBeat3() {
+  const cx = VW/2;
+  ctx.fillStyle='#E6EDF3'; ctx.font='800 44px "JetBrains Mono"';
+  ctx.textAlign='center'; ctx.fillText('4 KEMAMPUAN ENVOY', cx, 340);
+
+  const caps = [
+    { n:'01', title:'RETRY', detail:'Max 3x · Hanya 503\nJangan retry semua error', col:'#6EB8A6', icon:(x,y)=>ICONS.gauge(ctx,x,y,50,'#6EB8A6') },
+    { n:'02', title:'TIMEOUT', detail:'Per-request & per-connection\nStop tunggu setelah batas', col:'#D4B78A', icon:(x,y)=>ICONS.gauge(ctx,x,y,50,'#D4B78A') },
+    { n:'03', title:'CIRCUIT BREAKER', detail:'X error berturut-turut\nHost keluar dari rotation', col:'#C97373', icon:(x,y)=>ICONS.warning(ctx,x,y,50,'#C97373') },
+    { n:'04', title:'mTLS', detail:'Setiap layanan pegang cert\nZero-trust east-west', col:'#7993A8', icon:(x,y)=>ICONS.shield(ctx,x,y,50,'#7993A8') }
+  ];
+
+  caps.forEach((c, i) => {
+    const y = 420 + i * 320;
+    rr(cx-420, y, 840, 288, 14);
+    ctx.fillStyle='#0F1720'; ctx.fill(); ctx.strokeStyle=c.col; ctx.lineWidth=2; ctx.stroke();
+    c.icon(cx-320, y+144);
+    ctx.fillStyle=c.col; ctx.font='800 28px "JetBrains Mono"'; ctx.textAlign='left';
+    ctx.fillText(c.n+'. '+c.title, cx-230, y+96);
+    ctx.fillStyle='#7993A8'; ctx.font='600 17px "JetBrains Mono"';
+    c.detail.split('\n').forEach((line, li) => ctx.fillText(line, cx-230, y+140+li*28));
+    ctx.fillStyle='rgba(255,255,255,0.1)'; ctx.font='800 80px "JetBrains Mono"'; ctx.textAlign='right';
+    ctx.fillText(c.n, cx+400, y+196);
+  });
+}
+
+function drawBeat4() {
+  const cx = VW/2;
+  ctx.fillStyle='#E6EDF3'; ctx.font='800 44px "JetBrains Mono"';
+  ctx.textAlign='center'; ctx.fillText('CONTROL vs DATA PLANE', cx, 340);
+
+  // control plane
+  rr(cx-360, 420, 720, 140, 14);
+  ctx.fillStyle='#100820'; ctx.fill(); ctx.strokeStyle='#C97373'; ctx.lineWidth=2.5; ctx.stroke();
+  ctx.fillStyle='#C97373'; ctx.font='800 24px "JetBrains Mono"'; ctx.textAlign='center';
+  ctx.fillText('ISTIOD — CONTROL PLANE', cx, 476);
+  ctx.fillStyle='#7993A8'; ctx.font='600 16px "JetBrains Mono"';
+  ctx.fillText('Distribute config · Cert authority · xDS API', cx, 510);
+  ctx.fillText('UBAH SATU YAML → SEMUA ENVOY UPDATE', cx, 538);
+
+  // distribution arrows
+  const pods = [{x:cx-360,label:'Pod A'},{x:cx-120,label:'Pod B'},{x:cx+120,label:'Pod C'},{x:cx+360,label:'Pod D'}];
+  pods.forEach(p => {
+    arrow(cx, 560, p.x+80, 680, '#C97373', 2);
+  });
+
+  // pods with envoy
+  pods.forEach(p => {
+    rr(p.x, 680, 200, 180, 10);
+    ctx.fillStyle='#0F1720'; ctx.fill(); ctx.strokeStyle='#D4B78A'; ctx.lineWidth=1.5; ctx.stroke();
+    ICONS.shield(ctx, p.x+100, 740, 40, '#D4B78A');
+    ctx.fillStyle='#D4B78A'; ctx.font='700 18px "JetBrains Mono"'; ctx.textAlign='center';
+    ctx.fillText('ENVOY', p.x+100, 800);
+    ctx.fillStyle='#7993A8'; ctx.font='600 12px "JetBrains Mono"';
+    ctx.fillText(p.label, p.x+100, 830);
+  });
+
+  ctx.fillStyle='#D4B78A'; ctx.font='800 40px "JetBrains Mono"'; ctx.textAlign='center';
+  ctx.fillText('1 CONFIG → N SIDECAR', cx, 960);
+
+  const meshes = ['Istio', 'Linkerd', 'Consul Connect', 'Kuma'];
+  meshes.forEach((m, i) => {
+    rr(cx-380+i*200, 1010, 180, 70, 10);
+    ctx.fillStyle='#0F1720'; ctx.fill(); ctx.strokeStyle='#7993A8'; ctx.lineWidth=1.5; ctx.stroke();
+    ctx.fillStyle='#7993A8'; ctx.font='700 17px "JetBrains Mono"'; ctx.textAlign='center';
+    ctx.fillText(m, cx-290+i*200, 1054);
+  });
+
+  ctx.fillStyle='#7993A8'; ctx.font='600 20px "JetBrains Mono"';
+  ctx.fillText('DATA PLANE: ENVOY (memindahkan paket)', cx, 1140);
+  ctx.fillStyle='#C97373'; ctx.font='600 20px "JetBrains Mono"';
+  ctx.fillText('CONTROL PLANE: ISTIOD (memberi perintah)', cx, 1176);
+}
+
+function drawBeat5() {
+  const cx = VW/2;
+  ctx.fillStyle='#E6EDF3'; ctx.font='800 44px "JetBrains Mono"';
+  ctx.textAlign='center'; ctx.fillText('CIRCUIT BREAKER', cx, 340);
+  ctx.fillStyle='#7993A8'; ctx.font='600 20px "JetBrains Mono"';
+  ctx.fillText('IN ACTION — ENVOY OUTLIER DETECTION', cx, 388);
+
+  // timeline
+  const states = [
+    { label: 'CLOSED', detail: 'Normal — traffic lewat', col: '#6EB8A6', y: 480 },
+    { label: 'ERR #1', detail: 'Inventory timeout', col: '#D4B78A', y: 640 },
+    { label: 'ERR #2', detail: 'Timeout lagi', col: '#C97373', y: 800 },
+    { label: 'ERR #3', detail: '3 berurut → CIRCUIT OPEN', col: '#C97373', y: 960 },
+    { label: 'OPEN', detail: '503 langsung · tanpa tunggu\nAlert dalam 10 detik', col: '#C97373', y: 1120, big: true },
+    { label: 'HALF-OPEN', detail: 'Test satu request setelah 60s', col: '#D4B78A', y: 1340 },
+    { label: 'CLOSED', detail: '✓ Pulih — traffic normal kembali', col: '#6EB8A6', y: 1500 }
+  ];
+
+  states.forEach((s, i) => {
+    const w = s.big ? 820 : 680;
+    rr(cx-w/2, s.y, w, s.big ? 160 : 110, 12);
+    ctx.fillStyle = s.label==='OPEN' ? '#180808' : '#0F1720'; ctx.fill();
+    ctx.strokeStyle=s.col; ctx.lineWidth=s.big?3:1.5; ctx.stroke();
+
+    ctx.fillStyle=s.col; ctx.font=`${s.big?'800':'700'} ${s.big?28:22}px "JetBrains Mono"`;
+    ctx.textAlign='left'; ctx.fillText(s.label, cx-w/2+30, s.y+(s.big?54:44));
+    ctx.fillStyle='#E6EDF3'; ctx.font=`600 ${s.big?18:15}px "JetBrains Mono"`;
+    s.detail.split('\n').forEach((line, li) => ctx.fillText(line, cx-w/2+30, s.y+(s.big?94:74)+li*26));
+
+    if (i < states.length-1) arrow(cx, s.y+(s.big?160:110), cx, states[i+1].y-8, s.col, 2);
+  });
+}
+
+function drawBeat6() {
+  const cx = VW/2;
+  ctx.fillStyle='#E6EDF3'; ctx.font='800 40px "JetBrains Mono"';
+  ctx.textAlign='center'; ctx.fillText('4 ANGKA SEBELUM LOAD TEST', cx, 340);
+  ctx.fillStyle='#7993A8'; ctx.font='600 20px "JetBrains Mono"';
+  ctx.fillText('CEK ENVOY CONFIG DULU', cx, 388);
+
+  const cards = [
+    { n:'01', label:'TIMEOUT ≤ SLO', detail:'Upstream call timeout harus\n≤ SLO layanan itu sendiri', metric:'Jangan 30s jika SLO 500ms', col:'#6EB8A6', y:460 },
+    { n:'02', label:'RETRY BUDGET 20%', detail:'Max total retry = 20% dari\nconcurrent request aktif', metric:'Default Envoy — jangan naikkan', col:'#D4B78A', y:740 },
+    { n:'03', label:'CB THRESHOLD', detail:'consecutiveGatewayErrors:\nTerlalu rendah = false positive', metric:'Terlalu tinggi = lambat bereaksi', col:'#C97373', y:1020 },
+    { n:'04', label:'SIDECAR RAM/CPU', detail:'1000 pod = 1000 sidecar\nUkur overhead sebelum mesh', metric:'Biasanya +10-50MB per pod', col:'#7993A8', y:1300 }
+  ];
+
+  cards.forEach(c => {
+    rr(cx-420, c.y, 840, 248, 14);
+    ctx.fillStyle='#0F1720'; ctx.fill(); ctx.strokeStyle=c.col; ctx.lineWidth=2; ctx.stroke();
+    ctx.fillStyle=c.col; ctx.font='800 22px "JetBrains Mono"'; ctx.textAlign='left';
+    ctx.fillText(c.n+'. '+c.label, cx-380, c.y+50);
+    ctx.fillStyle='#E6EDF3'; ctx.font='700 20px "JetBrains Mono"'; ctx.textAlign='center';
+    ctx.fillText(c.metric, cx, c.y+116);
+    ctx.fillStyle='#7993A8'; ctx.font='600 16px "JetBrains Mono"';
+    c.detail.split('\n').forEach((line, i) => ctx.fillText(line, cx, c.y+158+i*26));
+  });
+}
+
+function drawBeat7() {
+  const cx = VW/2, cy = 680;
+  rr(cx-380, cy-260, 760, 520, 24);
+  ctx.fillStyle='#0F1720'; ctx.fill(); ctx.strokeStyle='#C97373'; ctx.lineWidth=3; ctx.stroke();
+
+  ICONS.warning(ctx, cx, cy-130, 86, '#C97373');
+
+  ctx.fillStyle='#C97373'; ctx.font='800 44px "JetBrains Mono"';
+  ctx.textAlign='center'; ctx.fillText('RETRY STORM', cx, cy-20);
+
+  ctx.fillStyle='#E6EDF3'; ctx.font='700 28px "Plus Jakarta Sans"';
+  ctx.fillText('SESI 25: EFEK DOMINO', cx, cy+60);
+
+  ctx.fillStyle='#7993A8'; ctx.font='600 18px "JetBrains Mono"';
+  ctx.fillText('CASCADING FAILURE · JITTER · BACKOFF', cx, cy+110);
+}
+
+// ─── RENDER ──────────────────────────────────────────────────────
+function draw() {
+  drawBackground();
+  const b = BEATS[currentBeat];
+  drawHeader(b);
+  ctx.fillStyle='#E6EDF3'; ctx.font='800 38px "JetBrains Mono"'; ctx.textAlign='center';
+  ctx.fillText(b.title, VW/2, 258);
+  ctx.fillStyle='#7993A8'; ctx.font='600 18px "JetBrains Mono"';
+  ctx.fillText(b.sub, VW/2, 298);
+  switch(currentBeat) {
+    case 0: drawBeat0(); break; case 1: drawBeat1(); break;
+    case 2: drawBeat2(); break; case 3: drawBeat3(); break;
+    case 4: drawBeat4(); break; case 5: drawBeat5(); break;
+    case 6: drawBeat6(); break; case 7: drawBeat7(); break;
+  }
+  requestAnimationFrame(draw);
+}
+
+function goTo(i) {
+  currentBeat = Math.max(0, Math.min(BEATS.length-1, i));
+  document.getElementById('bn').textContent = currentBeat+1;
+}
+document.getElementById('prev').onclick = () => goTo(currentBeat-1);
+document.getElementById('next').onclick = () => goTo(currentBeat+1);
+document.getElementById('play').onclick = () => { playing=!playing; document.getElementById('play').textContent=playing?'⏸ PAUSE':'▶ PLAY'; };
+document.addEventListener('keydown', e => {
+  if (e.key==='ArrowRight'||e.key===' ') goTo(currentBeat+1);
+  if (e.key==='ArrowLeft') goTo(currentBeat-1);
+});
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

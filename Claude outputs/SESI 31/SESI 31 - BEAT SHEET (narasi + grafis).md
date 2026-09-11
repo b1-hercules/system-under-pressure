@@ -1,106 +1,91 @@
-# SESI 31 — Beli Mata atau Rakit Sendiri
-## Beat Sheet: naskah narasi + isyarat grafis · format vertikal 9:16
-
-**Durasi:** 2 menit 42 detik · **Naskah:** 380 kata · **Kecepatan:** ±145 kata/menit
-**Grafis:** `SESI 31 - SHORT 9-16 (Beli Mata atau Rakit Sendiri).html`
-**Pendalaman:** `SESI 31 - Beli Mata atau Rakit Sendiri.md`
+# BEAT SHEET — SESI 31
+**Judul:** Membaca Design Doc Seperti Orang Dalam
+**Topik:** Capacity Planning, Daftar Pertanyaan Baku, Cell-Based Architecture, Blast Radius
 
 ---
 
-## Pembagian Tugas
-
-- **Di Video:** insiden sama dua kecepatan, OneAgent tanpa ubah kode, PurePath satu request lintas layanan, Davis AI akar masalah kausal, harga per host per GB, jalur DIY OTel+Prometheus+Loki+Tempo+Grafana, tiga sumbu trade-off, overhead agent & MTTD/MTTR.
-- **Di Dokumen:** komparasi tabel lengkap, kapan tiap jalur menang, strategi hibrida, daftar pertanyaan sebelum memilih, uji negatif pipa observability.
-
-> **Aturan Layar TikTok:** Maksimal 3–4 kata judul per beat. Teks layar hanya berupa punchline, angka metrik raksasa, dan ikon vektor native (`ICONS.server`, `ICONS.globe`, `ICONS.database`, `ICONS.gauge`, `ICONS.warning`). Detail cerita 100% dipikul voiceover.
-
----
-
-## BEAT 1 — Insiden Sama, Dua Kecepatan
-*23 detik · 52 kata*
-
-**LAYAR** `10 DETIK vs 40 MENIT` · dua jalur dari gejala yang sama ke akar masalah · **50× LEBIH CEPAT**
-
-> Dua perusahaan menghadapi insiden yang gejalanya persis sama: sistem lambat, tidak ada pesan error jelas.
->
-> Yang pertama menemukan akar masalahnya dalam sepuluh detik. Yang kedua butuh empat puluh menit, karena timnya harus menyusun sendiri potongan-potongan bukti.
->
-> Bedanya bukan kepintaran timnya. Bedanya alat yang mereka pilih.
+### BEAT 0 — HOOK: 15 MENIT DAN SATU DIAGRAM
+- **Durasi:** ~15 detik
+- **Narasi Voiceover:** "Satu diagram arsitektur yang belum pernah kamu lihat. Lima belas menit untuk menemukan di mana dia akan patah. Dan satu daftar pertanyaan yang sama setiap kali."
+- **Visual Screen (9:16):**
+  - Headline: `15 MENIT · TEMUKAN YANG PATAH`
+  - Visual: Diagram arsitektur kotak-kotak dengan 3 titik merah ditandai sebagai titik tekanan.
+  - Metrik Utama: `TITIK TEKANAN`
+  - Sub-label: `SEBELUM GO-LIVE, BUKAN SESUDAHNYA`
 
 ---
 
-## BEAT 2 — Menyuntik Diri Tanpa Ubah Kode ★
-*25 detik · 56 kata*
-
-**LAYAR** `TANPA UBAH KODE` · satu agen masuk ke dalam layanan tanpa menyentuh baris kode · **0 BARIS KODE**
-
-> Jalur pertama adalah membeli. Ada platform yang menaruh satu agen di setiap host, dan agen itu menyuntikkan alat ukur ke dalam aplikasi secara otomatis.
->
-> Engineer tidak menambah satu baris kode pun. Tidak ada rilis ulang, tidak ada proyek instrumentasi berbulan-bulan.
->
-> Itu keuntungan terbesarnya — bukan fitur dashboardnya, tapi pekerjaan yang tidak perlu dikerjakan.
+### BEAT 1 — BACA SLO DULU
+- **Durasi:** ~20 detik
+- **Narasi Voiceover:** "Sebelum memahami arsitektur, pahami janji yang dibuat ke pengguna: SLO. Availability, latency p99, throughput. Ini yang menentukan kapan sistem dianggap lulus."
+- **Visual Screen (9:16):**
+  - Headline: `SLO DULU`
+  - Visual: Tiga kotak SLO: `99.9% UPTIME` · `p99 < 200ms` · `10.000 RPS MAX`.
+  - Metrik Utama: `STANDAR KELULUSAN`
+  - Sub-label: `AVAILABILITY · LATENCY · THROUGHPUT`
 
 ---
 
-## BEAT 3 — Satu Request, Seluruh Jejaknya
-*24 detik · 54 kata*
-
-**LAYAR** `SATU REQUEST UTUH` · jejak satu request melintasi 12 layanan dalam satu pandangan · **12 LAYANAN**
-
-> Begitu terpasang, sistem itu merekam perjalanan satu request dari ujung ke ujung, melintasi semua layanan yang dia singgahi.
->
-> Jadi ketika sesuatu lambat, kamu tidak menebak. Kamu melihat langsung layanan mana yang menahan, seberapa lama, dan sejak kapan.
->
-> Ditambah analisis kausal yang menunjuk akar masalah, bukan sekadar mengirim alarm.
+### BEAT 2 — TEMUKAN TITIK KONVERGENSI
+- **Durasi:** ~20 detik
+- **Narasi Voiceover:** "Di diagram, mana semua jalur bertemu? API Gateway, load balancer, database primer — itu kandidat pertama yang kolaps saat beban naik. Cari dulu titik ini."
+- **Visual Screen (9:16):**
+  - Headline: `TITIK KONVERGENSI`
+  - Visual: Diagram dengan banyak garis panah bertemu di satu kotak tengah yang dilingkari merah.
+  - Metrik Utama: `SINGLE CHOKE POINT`
+  - Sub-label: `DI SINI YANG PERTAMA PATAH`
 
 ---
 
-## BEAT 4 — Bayarnya Mengikuti Pertumbuhan
-*23 detik · 52 kata*
-
-**LAYAR** `PER HOST, PER GB` · tagihan naik seiring node dan volume log bertambah · **LINEAR**
-
-> Tapi ada harga yang harus dihitung jujur: biayanya mengikuti jumlah host dan jumlah data yang dikirim.
->
-> Artinya setiap node baru dan setiap lonjakan log langsung terasa di tagihan. Makin besar sistemmu, makin besar biayanya.
->
-> Dan keluar dari platform itu nanti bukan pekerjaan satu hari.
+### BEAT 3 — CAPACITY DARI ANGKA BISNIS
+- **Durasi:** ~25 detik
+- **Narasi Voiceover:** "Bukan dari server yang kita punya. Dari transaksi per jam di puncak kampanye dikali waktu proses dikali faktor keamanan. Angka bisnis dulu, lalu infrastruktur."
+- **Visual Screen (9:16):**
+  - Headline: `CAPACITY PLANNING`
+  - Visual: Formula: `PEAK TPS × AVG RT / 1000 × SAFETY`. Contoh angka: 140 TPS → 12 koneksi aktif → pool 40 koneksi.
+  - Metrik Utama: `140 TPS PUNCAK`
+  - Sub-label: `50.000 TRX/JAM → SPIKE 10×`
 
 ---
 
-## BEAT 5 — Jalur Rakit Sendiri
-*26 detik · 60 kata*
-
-**LAYAR** `RAKIT SENDIRI` · lima komponen terbuka disusun bertumpuk jadi satu jendela · **5 KOMPONEN**
-
-> Jalur kedua adalah merakit sendiri, dari komponen terbuka. Standar instrumentasi untuk menghasilkan data. Penyimpanan metrik. Penyimpanan log. Penyimpanan jejak. Dan satu jendela yang menyatukan semuanya.
->
-> Biaya infrastrukturnya jauh lebih murah, dan datanya tetap milikmu sepenuhnya.
->
-> Tapi bebannya juga nyata: memasang alat ukurnya dilakukan manual, dan merawat seluruh pipanya jadi pekerjaan timmu sendiri.
+### BEAT 4 — DEPENDENSI TERSEMBUNYI
+- **Durasi:** ~20 detik
+- **Narasi Voiceover:** "Yang paling berbahaya tidak ada di diagram: layanan eksternal tanpa SLA, database bersama yang 'sudah ada dari dulu', legacy system tanpa circuit breaker."
+- **Visual Screen (9:16):**
+  - Headline: `DEPENDENSI TERSEMBUNYI`
+  - Visual: Diagram bersih di kiri, diagram real di kanan dengan garis putus-putus ke kotak "LEGACY DB" dan "THIRD PARTY API (no SLA)".
+  - Metrik Utama: `TIDAK ADA DI DIAGRAM`
+  - Sub-label: `TANYA LANGSUNG KE TIM`
 
 ---
 
-## BEAT 6 — Tiga Pilihan yang Tidak Bisa Dihindari
-*24 detik · 54 kata*
-
-**LAYAR** `TIGA SUMBU KEPUTUSAN` · otomatis vs manual, penuh vs sampel, vendor vs mandiri · **PILIH SATU**
-
-> Pilihannya sebenarnya bukan cepat lawan murah. Ada tiga sumbu.
->
-> Pertama, alat ukur dipasang otomatis atau manual? Kedua, rekam semuanya atau cukup sebagian, karena menyimpan semuanya mahal?
->
-> Ketiga, mau ada vendor yang bisa dihubungi jam tiga pagi, atau mau mandiri sepenuhnya tanpa tagihan kejutan?
+### BEAT 5 — DAFTAR PERTANYAAN BAKU
+- **Durasi:** ~25 detik
+- **Narasi Voiceover:** "Lima pertanyaan yang selalu sama, tidak peduli sistem apa yang ada di depan. Kapasitas — dependensi — failover — observability — uji beban. Kalau semua terjawab, kamu siap sign off."
+- **Visual Screen (9:16):**
+  - Headline: `5 CLUSTER PERTANYAAN`
+  - Visual: Lima baris vertikal: KAPASITAS · DEPENDENSI · FAILOVER · OBSERVABILITY · UJI BEBAN.
+  - Metrik Utama: `CHECKLIST BAKU`
+  - Sub-label: `SETIAP REVIEW DESIGN DOC`
 
 ---
 
-## BEAT 7 — Yang Harus Diukur dari Pipa Ini
-*23 detik · 52 kata*
+### BEAT 6 — BLAST RADIUS & CELL-BASED ARCH
+- **Durasi:** ~20 detik
+- **Narasi Voiceover:** "Blast radius: seberapa luas kerusakan satu kegagalan. Cell-based architecture membatasinya: tiap cell independen, satu cell mati tidak membunuh yang lain."
+- **Visual Screen (9:16):**
+  - Headline: `BLAST RADIUS`
+  - Visual: Grid sel hexagonal, satu sel merah — sel lain tetap hijau. vs satu diagram tunggal yang semua merah.
+  - Metrik Utama: `ISOLASI KEGAGALAN`
+  - Sub-label: `CELL-BASED ARCHITECTURE`
 
-**LAYAR** `OVERHEAD & MTTD` · agen diukur saat beban puncak, waktu deteksi turun · **< 2% CPU**
+---
 
-> Dan inilah bagian yang paling sering lupa: pipa penglihatan itu sendiri adalah beban tambahan pada sistem yang sedang diuji.
->
-> Jadi ukur dia seperti layanan produksi lain. Berapa CPU dan memorinya saat beban puncak? Berapa lama dia bertahan kalau penyimpanannya mati?
->
-> Dan buktikan waktunya benar-benar turun — dengan angka, bukan klaim.
+### BEAT 7 — TEASER: LEVEL 4
+- **Durasi:** ~15 detik
+- **Narasi Voiceover:** "Level 3 selesai. Tiga puluh satu sesi, lima level hampir penuh. Pertanyaan terakhir: bagaimana log dari pod yang mati benar-benar sampai ke tempat yang bisa dibaca? Mulai Level 4."
+- **Visual Screen (9:16):**
+  - Headline: `LEVEL 4 DIMULAI`
+  - Visual: Peta 5 level — Level 0–3 selesai (hijau), Level 4 menyala amber.
+  - Metrik Utama: `SESI 32`
+  - Sub-label: `PIPA LOG · FLUENT BIT · SIDECAR`

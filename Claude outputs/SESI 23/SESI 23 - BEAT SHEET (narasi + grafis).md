@@ -1,93 +1,91 @@
-# SESI 23 — BEAT SHEET (narasi + grafis)
-**Judul:** Efek Domino: Cascading Failure, Timeout, & Circuit Breaker
-**Target Durasi:** 2:30–2:45
-**Jumlah Beat:** 7 beat (0–7)
-**Aspek Rasio:** 9:16 (1080×1920)
+# BEAT SHEET — SESI 23
+**Judul:** Bahasa yang Dipakai Layanan untuk Bicara
+**Topik:** REST vs gRPC vs GraphQL — over-fetching, under-fetching, N+1, resolver
 
 ---
 
-### BEAT 0 — HOOK: SATU SERVICE MELAMBAT, SEMUA MATI
+### BEAT 0 — HOOK: SATU ANGKA, SATU HALAMAN PENUH DIKIRIM
 - **Durasi:** ~15 detik
-- **Narasi Voiceover:** "Satu layanan pembayaran di ujung jaringan melambat sepuluh detik. Dalam dua menit, seluruh sistem e-commerce tumbang total. Inilah efek domino kegagalan berantai."
+- **Narasi Voiceover:** "Kamu cuma butuh satu angka: tier pelanggan. Yang dikirim: empat puluh field lengkap. Bandwidth habis, latency naik, dan kamu buang tiga puluh sembilan field ke tempat sampah."
 - **Visual Screen (9:16):**
-  - Headline: `EFEK DOMINO RUSAK`
-  - Visual: Payment melambat -> Order habis thread -> Gateway 504 -> All Crash.
-  - Metrik Utama: `DOMINO CRASH`
-  - Sub-label: `CASCADING FAILURE CHAIN`
+  - Headline: `SATU ANGKA · 40 FIELD DIKIRIM`
+  - Visual: Sebuah paket data besar masuk, satu kotak kecil `loyalty_tier` diambil, sisanya dicoret.
+  - Metrik Utama: `OVER-FETCHING`
+  - Sub-label: `BANDWIDTH TERBUANG`
 
 ---
 
-### BEAT 1 — ANATOMI THREAD STARVATION
+### BEAT 1 — REST: BAHASA YANG SEMUA ORANG PAHAM
 - **Durasi:** ~20 detik
-- **Narasi Voiceover:** "Tanpa batas timeout ketat, worker thread tertahan menunggu balasan. Dua ratus request masuk, dua ratus thread terkunci, dan server membeku kehabisan napas."
+- **Narasi Voiceover:** "REST berbicara dalam resource dan HTTP verb. Mudah — buka browser, lihat hasilnya. Tapi dia mengirim seluruh baris data, tidak peduli berapa banyak yang kamu butuhkan."
 - **Visual Screen (9:16):**
-  - Headline: `THREAD EXHAUSTION`
-  - Visual: 200/200 worker threads status BLOCKED menunggu downstream.
-  - Metrik Utama: `100% BLOCKED`
-  - Sub-label: `THREAD POOL DEPLETED`
+  - Headline: `REST`
+  - Visual: Kotak `GET /users/991` → respons JSON besar, field `loyalty_tier` dilingkari merah sebagai satu-satunya yang dipakai.
+  - Metrik Utama: `OVER-FETCH`
+  - Sub-label: `N+1 PROBLEM`
 
 ---
 
-### BEAT 2 — PRINSIP CIRCUIT BREAKER (SEKRING)
-- **Durasi:** ~25 detik
-- **Narasi Voiceover:** "Solusinya adalah Circuit Breaker. Seperti sekring listrik di rumah, ia memantau rasio kegagalan. Jika bahaya, sirkuit langsung putus seketika."
-- **Visual Screen (9:16):**
-  - Headline: `SEKRING SISTEM`
-  - Visual: Tiga status Circuit Breaker: CLOSED (Hijau), OPEN (Merah), HALF-OPEN (Kuning).
-  - Metrik Utama: `FAIL-FAST 0ms`
-  - Sub-label: `CIRCUIT BREAKER PATTERN`
-
----
-
-### BEAT 3 — STATUS OPEN: POTONG ARUS
-- **Durasi:** ~25 detik
-- **Narasi Voiceover:** "Saat status OPEN, request berikutnya langsung ditolak dalam nol milidetik dengan fallback response, memberi waktu bagi downstream untuk pulih."
-- **Visual Screen (9:16):**
-  - Headline: `STATUS OPEN (TRIPPED)`
-  - Visual: Request masuk langsung mental di Gateway tanpa menyentuh service downstream yang sekarat.
-  - Metrik Utama: `0 ms REJECT`
-  - Sub-label: `PROTECT DOWNSTREAM`
-
----
-
-### BEAT 4 — STATUS HALF-OPEN: PROBE UJI COBA
-- **Durasi:** ~25 detik
-- **Narasi Voiceover:** "Setelah masa istirahat tiga puluh detik, status berubah menjadi Half-Open. Beberapa request uji coba dikirim untuk memastikan service hilir sudah sehat kembali."
-- **Visual Screen (9:16):**
-  - Headline: `HALF-OPEN PROBE`
-  - Visual: Sirkuit mengirim 5 request percobaan. Jika 200 OK -> Sirkuit CLOSED kembali normal.
-  - Metrik Utama: `PROBE TEST`
-  - Sub-label: `AUTO RECOVERY CHECK`
-
----
-
-### BEAT 5 — BULKHEAD: SEKAT KOMPARTEMEN
+### BEAT 2 — gRPC: KONTRAK KETAT, FORMAT BINER
 - **Durasi:** ~20 detik
-- **Narasi Voiceover:** "Terapkan Bulkhead pattern. Sekat kolam thread untuk tiap service. Jika SMS provider macet, katalog produk tetap melaju kencang tanpa terganggu."
+- **Narasi Voiceover:** "gRPC mendefinisikan kontrak dulu: kamu buat schema, kode di-generate otomatis. Data dikemas biner lewat HTTP/2 — lebih kecil, lebih cepat. Tapi tidak bisa dibaca manusia, dan browser butuh proxy."
 - **Visual Screen (9:16):**
-  - Headline: `BULKHEAD ISOLASI`
-  - Visual: Kompartemen kapal terisolasi: Pool Catalog (50), Pool SMS (10). SMS bocor, Catalog aman.
-  - Metrik Utama: `ISOLATED POOLS`
-  - Sub-label: `COMPARTMENTALIZATION`
+  - Headline: `gRPC`
+  - Visual: File `.proto` → panah → binary stream → service lain. Dibandingkan JSON vs protobuf: `1200 byte` vs `340 byte`.
+  - Metrik Utama: `3.5× LEBIH KECIL`
+  - Sub-label: `PROTOBUF · HTTP/2 · STREAMING`
 
 ---
 
-### BEAT 6 — RINGKASAN SESI 23
+### BEAT 3 — GraphQL: KLIEN YANG MEMILIH
 - **Durasi:** ~20 detik
-- **Narasi Voiceover:** "Sistem tangguh bukan sistem yang tidak pernah gagal, melainkan sistem yang membatasi radius kehancuran saat kegagalan terjadi."
+- **Narasi Voiceover:** "GraphQL membaliknya: klien yang menentukan bentuk jawaban. Satu query, tiga jawaban tepat sasaran. Tapi kalau resolver tidak dioptimasi, satu query bisa memicu ribuan hit ke database."
 - **Visual Screen (9:16):**
-  - Headline: `SESI 23 SUMMARY`
-  - Visual: 3 Pilar: Strict Timeout SLA, Circuit Breaker Trip, Bulkhead Compartment.
-  - Metrik Utama: `FAULT TOLERANT`
-  - Sub-label: `BLAST RADIUS CONTAINED`
+  - Headline: `GRAPHQL`
+  - Visual: Query `{ user { loyalty_tier } voucher { valid } }` → panah ke dua kotak kecil data — bukan seluruh tabel.
+  - Metrik Utama: `ZERO OVER-FETCH`
+  - Sub-label: `RESOLVER N+1 WATCH OUT`
+
+---
+
+### BEAT 4 — KAPAN MASING-MASING DIPAKAI
+- **Durasi:** ~20 detik
+- **Narasi Voiceover:** "Bukan soal mana yang terbaik. REST di API publik, gRPC di east-west internal, GraphQL di layer BFF untuk mobile. Ketiganya hidup bersamaan di satu sistem."
+- **Visual Screen (9:16):**
+  - Headline: `TIGA PROTOKOL · SATU SISTEM`
+  - Visual: Tiga jalur berbeda dari diagram: Browser → REST → Gateway → gRPC antar service → GraphQL BFF → Mobile.
+  - Metrik Utama: `REST · gRPC · GRAPHQL`
+  - Sub-label: `NORTH-SOUTH · EAST-WEST · BFF`
+
+---
+
+### BEAT 5 — LENSA TESTER: PAYLOAD RATIO & RESOLVER DEPTH
+- **Durasi:** ~20 detik
+- **Narasi Voiceover:** "Tiga angka yang harus kamu tanyakan: payload ratio, connection overhead, dan seberapa dalam query GraphQL paling dalam bisa masuk — sebelum dia menyentuh database."
+- **Visual Screen (9:16):**
+  - Headline: `3 ANGKA WAJIB`
+  - Visual: Tiga kartu: `PAYLOAD RATIO 10:1`, `CONNECTION POOL gRPC`, `QUERY DEPTH MAX 5`.
+  - Metrik Utama: `PAYLOAD 1%`
+  - Sub-label: `AUDIT SEBELUM GO-LIVE`
+
+---
+
+### BEAT 6 — RINGKASAN: FORMAT MENENTUKAN BIAYA
+- **Durasi:** ~15 detik
+- **Narasi Voiceover:** "Format percakapan menentukan berapa byte yang berpindah, berapa kali perjalanan yang dilakukan, dan di mana bottleneck pertama muncul saat beban naik."
+- **Visual Screen (9:16):**
+  - Headline: `FORMAT = BIAYA`
+  - Visual: Tabel sederhana: REST Over-fetch · gRPC Biner/Cepat · GraphQL Presisi.
+  - Metrik Utama: `CHOOSE WISELY`
+  - Sub-label: `PROTOCOL MISMATCH = LATENCY`
 
 ---
 
 ### BEAT 7 — TEASER: SESI 24
 - **Durasi:** ~15 detik
-- **Narasi Voiceover:** "Jangan buru-buru menekan tombol coba lagi! Ketika sepuluh ribu aplikasi me-retry serentak, itu adalah badai yang membunuh server. Lanjut ke Sesi 24."
+- **Narasi Voiceover:** "Sekarang kamu tahu bahasa antar layanan. Tapi siapa yang memastikan kalau satu layanan lambat — tidak ada yang ikut terseret? Lanjut ke Sesi 24: Envoy dan Service Mesh."
 - **Visual Screen (9:16):**
-  - Headline: `BADAI RETRY STORM`
-  - Visual: Teaser: 10.000 retries menyerang server yang baru bangun tidur.
+  - Headline: `ENVOY & SERVICE MESH`
+  - Visual: Sidecar proxy di samping setiap kotak layanan — shield kecil berwarna amber di tiap node.
   - Metrik Utama: `SESI 24`
-  - Sub-label: `RETRY STORMS & JITTER`
+  - Sub-label: `CIRCUIT BREAKER · mTLS · RETRY`

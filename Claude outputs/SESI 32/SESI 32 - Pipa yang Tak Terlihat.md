@@ -1,4 +1,4 @@
-# SESI 29 — Pipa yang Tak Terlihat (Sidecar, Fluent Bit, & Fluentd)
+# SESI 32 — Pipa yang Tak Terlihat (Sidecar, Fluent Bit, & Fluentd)
 
 > *Bagaimana jika aplikasi sudah menulis log dengan benar, tapi saat insiden tiba, log dari pod yang sudah mati ikut hilang bersamanya — dan tidak ada satu orang pun yang tahu file itu pernah ada?*
 
@@ -95,7 +95,7 @@ Ini adalah cara orang bekerja sebelum ada pipa log. Konsekuensinya: kamu butuh a
 
 **"Satu vendor, satu alat, semua beres."**
 
-Tergoda, dan terkadang benar. Tapi itulah pertanyaan yang kita bahas di Sesi 31 — dengan harga yang harus dibayar lebih dulu di Sesi 30.
+Tergoda, dan terkadang benar. Tapi itulah pertanyaan yang kita bahas di Sesi 34 — dengan harga yang harus dibayar lebih dulu di Sesi 33.
 
 ---
 
@@ -151,4 +151,4 @@ Angka yang harus diminta begitu melihat pipa log di sebuah design doc:
 
 > *"Log-nya sudah terkumpul rapi di satu tempat. Tapi menyimpan semua itu supaya bisa dicari dalam 1 detik — berapa sebenarnya harganya? Dan kenapa para engineer tiba-tiba tidak bisa menulis log sama sekali begitu disk penuh?"*
 >
-> *(Lanjut ke Sesi 30: Harga Sebuah Index — Elasticsearch & Kibana)*
+> *(Lanjut ke Sesi 33: Harga Sebuah Index — Elasticsearch & Kibana)*

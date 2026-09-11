@@ -1,4 +1,4 @@
-# SESI 26 — Membatasi Arus: Rate Limiting, Leaky Bucket, & Token Bucket
+# SESI 28 — Membatasi Arus: Rate Limiting, Leaky Bucket, & Token Bucket
 
 > *Bagaimana jika kemampuan paling penting dari sebuah sistem berkapasitas tinggi bukanlah kemampuannya melayani semua permintaan, melainkan keberaniannya mengatakan "TIDAK" kepada 10% permintaan berlebih demi menyelamatkan 90% pengguna lainnya?*
 
@@ -79,4 +79,4 @@ Metrik dan pengujian krusial:
 ## 8. Pertanyaan untuk Ronde Berikutnya
 Ketika sistem kita sudah terlindungi dari banjir request, bagaimana jika kita ingin menguji batas kekuatannya sebelum bencana nyata terjadi di hari peluncuran produk?
 
-Jawabannya ada di **Sesi 27: Menembak Server Sendiri: Load Testing, Spike Testing, & Chaos Engineering**.
+Jawabannya ada di **Sesi 29: Menembak Server Sendiri: Load Testing, Spike Testing, & Chaos Engineering**.

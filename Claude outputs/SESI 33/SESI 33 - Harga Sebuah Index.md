@@ -1,4 +1,4 @@
-# SESI 30 — Harga Sebuah Index (Elasticsearch, ILM, & Kibana)
+# SESI 33 — Harga Sebuah Index (Elasticsearch, ILM, & Kibana)
 
 > *Bagaimana jika menyimpan satu log lebih mahal daripada menjalankan satu transaksi bisnis — dan tim baru sadar setelah tagihan bulan ketiga datang?*
 
@@ -20,7 +20,7 @@ Itulah Elasticsearch. Kekuatannya (cari instan) dan bebannya (tulis mahal, simpa
 
 ### 2.1 Log Sudah Terkumpul — Sekarang Harus Bisa Dicari
 
-Sampai Sesi 29, log sudah berhasil diangkut keluar dari pod. Tapi masih tersebar di puluhan node. Pertanyaan insiden selalu sama: *"request dengan ID ini gagal di layanan mana?"*
+Sampai Sesi 32, log sudah berhasil diangkut keluar dari pod. Tapi masih tersebar di puluhan node. Pertanyaan insiden selalu sama: *"request dengan ID ini gagal di layanan mana?"*
 
 Kalau log cuma file teks di server, jawabannya butuh **berjam-jam**: masuk ke tiap server, `grep`, tunggu, ulangi. Elasticsearch mengubah ini jadi satu query.
 
@@ -89,7 +89,7 @@ Efeknya bukan "log tidak bisa dibaca". Efeknya:
 
 1. Aplikasi mencoba menulis log → ditolak.
 2. **Aplikasi ikut gagal**, karena sebagian aplikasi menunggu log terkirim dan menandai request itu gagal.
-3. Pipa log (Sesi 29) menumpuk di buffer.
+3. Pipa log (Sesi 32) menumpuk di buffer.
 4. Buffer penuh → log dibuang diam-diam, atau memori node habis.
 
 Jadi satu disk yang penuh di cluster log bisa berantai jadi **insiden produksi total**. Yang harus ada: pemantauan disk cluster sebagai alarm tingkat pertama, dan kebijakan retensi yang cukup agresif supaya watermark tidak pernah didekati.
@@ -174,4 +174,4 @@ Angka yang harus diminta ketika ada Elasticsearch di design doc:
 
 > *"Kita sudah tahu berapa harganya kalau merakit semuanya sendiri. Tapi ada perusahaan yang membayar sepuluh kali lipat dan mendapat jawaban akar masalah dalam sepuluh detik. Apa sebenarnya yang mereka beli — dan apa yang mereka korbankan?"*
 >
-> *(Lanjut ke Sesi 31: Beli Mata atau Rakit Sendiri — Dynatrace vs Jalur DIY)*
+> *(Lanjut ke Sesi 34: Beli Mata atau Rakit Sendiri — Dynatrace vs Jalur DIY)*

@@ -1,4 +1,4 @@
-# SESI 27 — Menembak Server Sendiri: Load Testing, Spike Testing, & Chaos Engineering
+# SESI 29 — Menembak Server Sendiri: Load Testing, Spike Testing, & Chaos Engineering
 
 > *Bagaimana jika cara terbaik memastikan sistem tidak mati di tangan pengguna saat flash sale jam 12 malam adalah dengan menembak dan membunuh server kita sendiri secara sengaja saat jam kerja siang hari?*
 
@@ -63,4 +63,4 @@ Metrik dan pengujian krusial:
 ## 8. Pertanyaan untuk Ronde Berikutnya
 Ketika sistem kita sudah diuji dengan ribuan request dan siap bertarung di dunia nyata, bagaimana tim engineer tahu apa yang sedang terjadi di dalam perut ratusan microservices saat terjadi keanehan di tengah malam?
 
-Jawabannya ada di sesi pamungkas kurikulum: **Sesi 28: Melihat Apa yang Terjadi di Dalam: Tiga Pilar Observability (Logs, Metrics, & Traces)**.
+Jawabannya ada di sesi pamungkas kurikulum: **Sesi 30: Melihat Apa yang Terjadi di Dalam: Tiga Pilar Observability (Logs, Metrics, & Traces)**.

@@ -73,7 +73,7 @@ const BEATS = [
   { id: 4, title: "GRACEFUL DEGRADATION", metric: "PARTIAL", unit: "FALLBACK READY", sub: "RESCUE SLOW DOWNSTREAMS" },
   { id: 5, title: "ATURAN MAIN FAN-OUT", metric: "ASYNC", unit: "NON-BLOCKING", sub: "STRICT TIMEOUT & PARALLEL" },
   { id: 6, title: "CONTROLLED ARCH", metric: "100%", unit: "MICROSERVICES READY", sub: "SAFE DISTRIBUTED CALLS" },
-  { id: 7, title: "SESI 23 DOMINO EFFECT", metric: "NEXT", unit: "CASCADING FAILURE", sub: "TIMEOUT & CIRCUIT BREAKER" }
+  { id: 7, title: "BAHASA ANTAR LAYANAN", metric: "SESI 23", unit: "REST · gRPC · GRAPHQL", sub: "OVER & UNDER-FETCHING" }
 ];
 
 // ICON SUITE
@@ -502,20 +502,46 @@ function drawBeat7() {
   ctx.fillStyle = '#0F1720'; ctx.fill();
   ctx.strokeStyle = '#6EB8A6'; ctx.lineWidth = 2; ctx.stroke();
 
-  ICONS.warning(ctx, cx, cy - 110, 80, '#C97373');
+  ICONS.globe(ctx, cx, cy - 130, 72, '#D4B78A');
 
-  ctx.fillStyle = '#C97373';
-  ctx.font = '800 36px "JetBrains Mono"';
+  ctx.fillStyle = '#D4B78A';
+  ctx.font = '800 34px "JetBrains Mono"';
   ctx.textAlign = 'center';
-  ctx.fillText('DOMINO CASCADING FAILURE', cx, cy + 20);
+  ctx.fillText('BAHASA ANTAR LAYANAN', cx, cy - 40);
 
-  ctx.fillStyle = '#E6EDF3';
+  // tiga layanan, tiga bentuk balon bicara
+  const nodes = [
+    { x: cx - 220, label: 'REST', shape: 'rect' },
+    { x: cx, label: 'gRPC', shape: 'diamond' },
+    { x: cx + 220, label: 'GRAPHQL', shape: 'ellipse' }
+  ];
+  nodes.forEach((n) => {
+    const by = cy + 20;
+    ctx.strokeStyle = '#D4B78A'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    if (n.shape === 'rect') {
+      ctx.roundRect(n.x - 78, by - 40, 156, 62, 10);
+    } else if (n.shape === 'diamond') {
+      ctx.moveTo(n.x, by - 46); ctx.lineTo(n.x + 76, by - 9);
+      ctx.lineTo(n.x, by + 28); ctx.lineTo(n.x - 76, by - 9);
+      ctx.closePath();
+    } else {
+      ctx.ellipse(n.x, by - 9, 82, 37, 0, 0, Math.PI * 2);
+    }
+    ctx.stroke();
+    ctx.fillStyle = '#E6EDF3';
+    ctx.font = '700 20px "JetBrains Mono"';
+    ctx.fillText(n.label, n.x, by + 2);
+    ICONS.server(ctx, n.x, by + 96, 48, '#6EB8A6');
+  });
+
+  ctx.strokeStyle = '#E6EDF3';
   ctx.font = '700 26px "Plus Jakarta Sans"';
-  ctx.fillText('SESI 23: TIMEOUT & CIRCUIT BREAKER', cx, cy + 90);
+  ctx.fillText('SESI 23: REST · gRPC · GRAPHQL', cx, cy + 170);
 
   ctx.fillStyle = '#7993A8';
   ctx.font = '600 18px "JetBrains Mono"';
-  ctx.fillText('MEMUTUS ARUS SEBELUM SEMUA SERVER TUMBANG', cx, cy + 140);
+  ctx.fillText('BUTUH SATU ANGKA, YANG DIKIRIM SELURUH BARIS', cx, cy + 216);
 }
 
 function draw(ts) {

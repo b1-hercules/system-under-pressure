@@ -1,7 +1,7 @@
 # SYSTEM UNDER PRESSURE — Pipeline Content Creation
 
 > Dokumen living. Update setiap ada progres, temuan, atau keputusan baru.
-> Last updated: 2026-09-12
+> Last updated: 2026-09-12 (rev 2)
 
 ---
 
@@ -54,11 +54,16 @@ Menghasilkan konten edukasi sistem terdistribusi (34 sesi) yang **profesional da
 ## 📋 TODO
 
 ### Pipeline: Voiceover
-- [ ] **Pilih TTS engine** — ElevenLabs (clone suara) vs HyperFrames built-in `/media-use`
-- [ ] Generate voiceover Sesi 09 (test) dari beat sheet narasi
-- [ ] Mix voiceover ke dalam composition HyperFrames (`/hyperframes-audio` voiceover carve)
-- [ ] Evaluasi kualitas + naturalness hasil TTS
-- [ ] Kalau ElevenLabs: setup API key + clone voice workflow
+- [ ] **Engine terpilih: Mimo v2.5-TTS** (gratis, OpenAI-compatible, natural, support style control)
+  - Model: `mimo-v2.5-tts` (built-in voices) atau `mimo-v2.5-tts-voicedesign` (custom prompt)
+  - Rekomendasi voice design prompt: *"Young male Indonesian educator, confident and clear, moderate pace, warm tone"*
+  - API: `https://api.xiaomimimo.com/v1` — sama persis format OpenAI
+  - Output: WAV/MP3, streaming support 24kHz PCM16
+- [ ] Daftar + ambil API key di `mimo.mi.com` (saat ini FREE)
+- [ ] Test generate VO Sesi 09 Beat 0 (intro) — evaluasi naturalness
+- [ ] Tulis script generate VO per-beat dari beat sheet narasi
+- [ ] Mix VO ke dalam HyperFrames composition (`/hyperframes-audio`)
+- [ ] Evaluasi apakah perlu `voiceclone` (rekam suara sendiri sebagai referensi)
 
 ### Pipeline: Background Music
 - [ ] Generate 1 track ambient/lo-fi techno via Suno AI atau HyperFrames `/generate-music`
@@ -75,6 +80,23 @@ Menghasilkan konten edukasi sistem terdistribusi (34 sesi) yang **profesional da
 - [ ] Gunakan HyperFrames `/hyperframes-animation` shader transitions
 - [ ] Test di Sesi 09 dulu, baru template ke sesi lain
 
+### Pipeline: Icon Catalog (REVISI)
+- [ ] **Ganti Path2D custom icon dengan SVG berwarna open source**
+- [ ] Kandidat utama:
+  - **`homarr-labs/dashboard-icons`** — 1800+ ikon, Apache 2.0, termasuk nginx, redis, kafka, postgres, docker, k8s, dll. CDN: `https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/<name>.svg`
+  - **`loganmarchione/homelab-svg-assets`** — 600+ full-color SVG, MIT, fokus homelab/self-hosted infra
+  - **`network-automation/networking-icons`** — networking spesifik: router, switch, server, firewall, load balancer. Dari Red Hat Ansible.
+  - **TitanUI System Design Icons** — 63 komponen CC BY 4.0: database, cache, load balancer, API gateway, message queue, Kubernetes, CDN, server rack
+- [ ] Pilih 30+ icon relevan untuk topik SUP: server, database, queue, cache, load balancer, API gateway, DNS, CDN, proxy, container, pod, orchestrator, monitoring, circuit breaker, service mesh
+- [ ] Buat `ICON-CATALOG-V2.html` — galeri preview icon berwarna + kode SVG embed
+- [ ] Update pedoman visual untuk menggunakan inline SVG icon (bukan Path2D)
+
+### Pipeline: Visual Guidelines (REVISI)
+- [ ] **Teks di visual: Bahasa Inggris** (judul beat, label diagram, metric)
+- [ ] **Narasi voice over + beat sheet: Bahasa Indonesia** (pertahankan istilah teknis EN: server, service, load balancer, queue, cache, pod, replica, timeout, fallback, dll)
+- [ ] Update pedoman warna agar icon berwarna tetap harmonis dengan dark palette `#090D12`
+- [ ] Update `00 - PEDOMAN VISUAL SCREEN.md` dengan aturan baru ini
+- [ ] Rebuild Sesi 09 sebagai proof of concept dengan icon berwarna + teks EN
 ### Pipeline: Konversi Sesi Lain ke HyperFrames
 - [ ] Convert Sesi 01–08 (sudah ada MP4 versi Canvas lama — pertimbangkan re-render atau skip)
 - [ ] Convert Sesi 10–34 ke format HyperFrames secara batch

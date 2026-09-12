@@ -58,14 +58,14 @@ Menghasilkan konten edukasi sistem terdistribusi (34 sesi) yang **profesional da
 ## 🔄 IN PROGRESS
 
 ### Sesi 09 v3 — Rebuild dengan Icon SVG + Teks EN
-- [ ] Baca beat sheet Sesi 09 untuk mapping konten → icon
-- [ ] Rebuild `sesi-09/index.html` + 7 sub-compositions dengan:
-  - Teks semua beralih ke Bahasa Inggris
-  - Icon SVG berwarna dari `_icons/homarr/` menggantikan Path2D
-  - Layout `space-evenly`, punchline 76px, metrik 140px
-- [ ] Lint: 0 errors
-- [ ] Snapshot untuk review visual sebelum render
-- [ ] Render v3 MP4
+- [x] Baca beat sheet Sesi 09 untuk mapping konten → icon
+- [x] Rebuild `sesi-09/compositions/b0–b6.html` dengan:
+  - Semua teks → Bahasa Inggris
+  - Icon SVG berwarna (nginx, haproxy, server, redis, postgresql, kafka, prometheus, grafana)
+  - Layout `space-evenly`, punchline 72–76px, metrik 120–140px
+- [x] Lint: **0 errors**, 2 warnings (non-blocking) ✅
+- [x] Snapshot v3: 5 frame PNG + contact-sheet.jpg ✅
+- [ ] Render v3 MP4 — background (proc_3c8ac5bd5b6d)
 
 ---
 

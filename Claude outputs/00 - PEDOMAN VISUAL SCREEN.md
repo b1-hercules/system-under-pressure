@@ -1,74 +1,223 @@
-# PEDOMAN VISUAL LAYAR (SYSTEM UNDER PRESSURE)
+# PEDOMAN VISUAL LAYAR — SYSTEM UNDER PRESSURE (v2)
 
-Pedoman ini mengikat seluruh visual HTML 9:16 (1080x1920) agar bersih, fokus pada motion/diagram, menggunakan ikon visual, dan tidak membebani penonton dengan teks bacaan di TikTok & YouTube Shorts.
+> Revisi: 2026-09-12 — Icon catalog V2 (SVG berwarna), teks visual English, VO Bahasa Indonesia.
+
+Pedoman ini mengikat seluruh visual HyperFrames 9:16 (1080×1920) agar bersih, fokus motion/diagram, menggunakan icon SVG berwarna, dan tidak membebani penonton di TikTok & YouTube Shorts.
 
 ---
 
 ## 1. Prinsip Utama: Visual Bergerak, Bukan Slide Presentasi
 
-- **Voiceover (Audio):** Membawa 100% narasi, analogi, penjelasan konsep, dan alur cerita. Durasi bebas (2–3 menit per sesi tetap dipertahankan).
-- **Layar (Canvas):** Menampilkan simulasi interaktif, aliran paket data, meteran beban, perubahan angka metrik, ikon grafis, dan perbandingan visual.
+- **Voiceover (Audio):** Menanggung 100% narasi, analogi, penjelasan konsep, dan alur cerita. Bahasa Indonesia. Istilah teknis tetap dalam bahasa Inggris.
+- **Layar (Canvas):** Menampilkan simulasi interaktif, aliran data, metrik, icon, dan diagram arsitektur. **Semua teks di layar dalam Bahasa Inggris.**
 - **Dokumen (Markdown):** Tempat teks lengkap, istilah teknis resmi, rumus, dan arsitektur mendalam.
 
 ---
 
-## 2. Aturan Teks di Layar (Strict Screen Text Budget)
+## 2. Aturan Bahasa
 
-| Elemen | Batasan | Contoh yang Benar | Yang Dilarang |
+### Teks di Layar → Bahasa Inggris (WAJIB)
+
+| Elemen | Contoh Benar (EN) | Yang Dilarang |
+|---|---|---|
+| Judul beat / punchline | `EIGHT NEIGHBORS, ONE CPU` | `SERVER BELUM LIHAT APA PUN` |
+| Label komponen | `Load Balancer`, `Redis Cache`, `Message Queue` | `Penyeimbang Beban`, `Antrean` |
+| Angka & satuan | `1,400 ms`, `98%`, `4× slower` | Teks deskripsi angka berbahasa Indonesia |
+| State / status | `SATURATED`, `HEALTHY`, `TIMEOUT` | `Jenuh`, `Sehat`, `Habis Waktu` |
+| Tombol navigasi | `NEXT →`, `← PREV` | `Selanjutnya` |
+
+### Narasi Voiceover → Bahasa Indonesia
+
+Semua narasi diucapkan dalam Bahasa Indonesia. Istilah teknis **tidak diterjemahkan** — dipertahankan persis dalam bahasa Inggris:
+
+> Berikut ini adalah istilah yang wajib dipertahankan dalam bentuk aslinya:
+> `server`, `service`, `load balancer`, `cache`, `queue`, `pod`, `replica`,
+> `timeout`, `fallback`, `circuit breaker`, `retry`, `rate limit`, `deploy`,
+> `container`, `cluster`, `node`, `shard`, `partition`, `replication`,
+> `throughput`, `latency`, `availability`, `consistency`, `durability`,
+> `health check`, `graceful shutdown`, `backpressure`, `idempotent`.
+
+---
+
+## 3. Aturan Teks di Layar (Strict Screen Text Budget)
+
+| Elemen | Batasan | Contoh Benar | Yang Dilarang |
 |---|---|---|---|
-| **Punchline / Judul Beat** | Maks 3–4 kata (Font 54–68px) | `SERVER BELUM LIHAT APA PUN`, `DIPEREBUTKAN 8 TETANGGA` | Paragraf judul bertingkat 3 baris |
-| **Sub-label** | Maks 2–3 kata (Font 24–28px) | `LATENCY JARINGAN`, `OVERCOMMIT RATIO` | Penjelasan definisi konsep |
-| **Angka & Satuan** | Sangat besar (Font 80–120px) | `1.400 ms`, `98%`, `38% STEAL`, `4×` | Angka kecil tertimbun tabel |
-| **Label Komponen** | 1 kata per node (Font 20–26px) | `DNS`, `WEB`, `APP`, `DB`, `HYPERVISOR` | Deskripsi fungsi di dalam kotak |
-| **Paragraf / Teks Narasi** | **0 KATA (DILARANG)** | *(Nol teks paragraf)* | Kotak teks penjelasan cara kerja |
+| **Punchline / Beat Title** | Maks 4–5 kata (Font 72–80px, bold) | `EIGHT NEIGHBORS, ONE CPU` | Judul bertingkat 3 baris |
+| **Sub-label** | Maks 3 kata (Font 24–28px) | `Network Latency`, `Overcommit Ratio` | Kalimat penjelasan |
+| **Angka & Satuan** | Sangat besar (Font 100–140px) | `1,400 ms`, `98%`, `4×` | Angka kecil tertimbun tabel |
+| **Label Komponen** | 1–2 kata per node (Font 20–26px) | `DNS`, `Web Server`, `Redis` | Deskripsi fungsi di dalam kotak |
+| **Paragraf / Narasi** | **0 KATA — DILARANG** | *(nol teks paragraf)* | Kotak teks penjelasan cara kerja |
 
 ---
 
-## 3. Standar Ikonografi Layar (Native Vector Icons)
+## 4. Icon SVG Berwarna (V2 — Menggantikan Path2D)
 
-Setiap komponen atau status di layar **wajib menggunakan ikon vektor visual**, bukan hanya kotak polos atau teks. Seluruh ikon digambar native via canvas path (tanpa dependensi file gambar luar).
+Icon catalog baru: **`ICON-CATALOG-V2.html`** — 57 SVG berwarna, Apache 2.0, dari `homarr-labs/dashboard-icons`.
 
-Katalog acuan: **`Claude outputs/00 - ICON CATALOG.html`** (`icon_catalog.png`).
+### Cara Embed Icon
 
-### Mapping Komponen ke Ikon:
-- **Klien / Ponsel:** `ICONS.phone` / `ICONS.user` (menggantikan teks "Pak Andi / Pengguna")
-- **DNS / Network Global:** `ICONS.globe` (ikon bola dunia garis bujur/lintang)
-- **Web & App Server:** `ICONS.server` (ikon rack blade 3 slot + LED indikator)
-- **Database / Storage:** `ICONS.database` (tabung silinder bersusun + glow)
-- **CPU / Compute Bound:** `ICONS.cpu` (chip prosesor dengan pin kontak luar)
-- **Memori / RAM:** `ICONS.ram` (modul memori dengan notch & golden pin)
-- **Utilisasi / Kecepatan:** `ICONS.gauge` (speedometer dial dengan jarum merah)
-- **Antrean / Buffer:** `ICONS.queue` (pipa antrean dengan elemen kotak FIFO)
-- **Keamanan / TLS:** `ICONS.lock` (gembok enkripsi)
-- **Bottleneck / Alert:** `ICONS.warning` (segitiga bahaya dengan tanda seru)
-- **Container / Pod:** `ICONS.container` (peti kontainer Docker bergaris rusuk)
+**Opsi A — Inline SVG (direkomendasikan untuk HyperFrames):**
+```html
+<!-- Salin SVG code dari ICON-CATALOG-V2.html, paste langsung -->
+<div class="icon-wrap">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="...">...</svg>
+</div>
+```
+
+**Opsi B — CDN URL (untuk prototyping cepat):**
+```html
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/redis.svg"
+     width="48" height="48" />
+```
+
+### Mapping Komponen SUP → Icon
+
+| Konsep / Komponen | Icon | CDN Slug |
+|---|---|---|
+| Web / App Server | Server rack | `server` |
+| Database (relasional) | PostgreSQL | `postgresql` |
+| Database (dokumen) | MongoDB | `mongodb` |
+| Database (relasional alt) | MySQL | `mysql` |
+| In-memory Cache | Redis | `redis` |
+| Message Queue (heavy) | Kafka | `kafka` |
+| Message Queue (classic) | RabbitMQ | `rabbitmq` |
+| Message Queue (lightweight) | NATS | `nats` |
+| Load Balancer / Reverse Proxy | Nginx | `nginx` |
+| Load Balancer (alt) | HAProxy | `haproxy` |
+| API Gateway / Edge Proxy | Traefik | `traefik` |
+| Service Proxy / Sidecar | Envoy | `envoy` |
+| Container Runtime | Docker | `docker` |
+| Orchestration | Kubernetes | `kubernetes` |
+| Service Mesh | Istio | `istio` |
+| Service Discovery | Consul | `consul` |
+| Config / Secrets | Vault | `vault` |
+| Cluster State Store | etcd | `etcd` |
+| Metrics / Monitoring | Prometheus | `prometheus` |
+| Dashboarding | Grafana | `grafana` |
+| Log Aggregation | Loki | `loki` |
+| Distributed Tracing | Jaeger | `jaeger` |
+| Error Tracking | Sentry | `sentry` |
+| CDN / Edge Network | Cloudflare | `cloudflare` |
+| Search Engine | Elasticsearch | `elasticsearch` |
+| Object Storage | MinIO | `minio` |
+| IaC / Provisioning | Terraform | `terraform` |
+| Config Management | Ansible | `ansible` |
+| CI/CD | Jenkins | `jenkins` |
+
+### Aturan Ukuran Icon di Canvas
+
+| Konteks | Ukuran |
+|---|---|
+| Icon utama (hero, node tunggal) | 80×80px |
+| Icon dalam flow diagram | 48×48px |
+| Icon dalam card / list | 36×36px |
+| Icon navigasi / pill | 20×20px |
+
+### Aturan Warna Icon di Dark Background
+
+- Icon SVG berwarna **tidak dimodifikasi** — tampilkan as-is di atas panel `#0F1720`.
+- Beri container `border-radius: 10px; background: rgba(255,255,255,0.04)` agar icon "float" di atas dark bg tanpa glare.
+- Hindari white-fill icon tanpa background — akan hilang di dark panel.
+- Icon dengan warna terlalu terang (putih total/kuning terang): tambahkan `filter: brightness(0.85)`.
 
 ---
 
-## 4. Aturan Penggantian Elemen Visual
+## 5. Safe Zone TikTok / Shorts (1080×1920)
 
-1. **Ganti Tabel Teks dengan Komparator Visual:**
-   - Jangan buat tabel 3 kolom berisi teks deskripsi.
-   - Gunakan diagram split (kiri vs kanan) atau stack bar dengan warna pembeda + ikon + angka metrik.
+```
+┌─────────────────────────────┐  Y: 0
+│  ⚠ AVOID: TikTok username   │  Y: 0–200
+├─────────────────────────────┤  Y: 200
+│                             │
+│   VISUAL UTAMA              │
+│   X: 60 – 960               │
+│   Y: 200 – 1480             │
+│                             │
+│               ⚠ AVOID:      │
+│               Like / Share  │
+│               X: 920–1080   │
+├─────────────────────────────┤  Y: 1480
+│  ⚠ AVOID: Caption & Audio   │  Y: 1480–1920
+└─────────────────────────────┘  Y: 1920
+```
 
-2. **Ganti Daftar/List Sesi dengan Badge/Progress:**
-   - Dilarang menulis daftar teks sesi yang panjang di layar.
-   - Gunakan bar progress, badge level ringkas, atau ikon gateway.
-
-3. **Safe Zone TikTok / Shorts (1080×1920):**
-   - **Atas (0–180px):** Hindari elemen interaktif / teks penting.
-   - **Bawah (1520–1920px):** Area tertutup caption, username, dan judul audio TikTok.
-   - **Kanan (920–1080px):** Area tombol like, komentar, share.
-   - **Zona Visual Utama:** Y: 220px s/d Y: 1480px, X: 100px s/d X: 980px.
+**Zona visual aman:** X: `60px` – `960px`, Y: `200px` – `1480px`
 
 ---
 
-## 5. Palet Warna Baku (Strict Dark Mode)
+## 6. Palet Warna Baku (Strict Dark Mode)
 
-- **Latar belakang (Void):** `#090D12` (hitam kebiruan pekat, zero glare)
-- **Panel / Kotak:** `#0F1720` dan `#141E28`
-- **Garis & Batas:** `#1C2936` dan `#2B3D4F`
-- **Aksen Mint (Aliran normal / respons cepat):** `#6EB8A6` (glowing `#6EB8A6`)
-- **Aksen Amber (Komputasi lokal / server / DB):** `#D4B78A`
-- **Aksen Slate (Jaringan eksternal / network latency):** `#7993A8`
-- **Aksen Rose (Bottleneck / saturasi / CPU steal / bahaya):** `#C97373`
+| Token | Hex | Penggunaan |
+|---|---|---|
+| `--bg` | `#090D12` | Background canvas utama (void) |
+| `--panel` | `#0F1720` | Card, panel, box background |
+| `--panel2` | `#141E28` | Panel secondary / nested |
+| `--border` | `#1C2936` | Garis border tipis |
+| `--border2` | `#2B3D4F` | Border tebal / separator |
+| `--txt` | `#E8E8E8` | Teks utama |
+| `--dim` | `#8A9BB0` | Teks sekunder / label dim |
+| `--mint` | `#6EB8A6` | Aliran normal, healthy, response cepat |
+| `--amber` | `#D4B78A` | Compute lokal, server, DB, warning ringan |
+| `--slate` | `#7993A8` | Network, eksternal, latency |
+| `--rose` | `#C97373` | Error, bottleneck, saturasi, CPU steal |
+
+**Aturan warna ketat:**
+- Background & panel: HARUS gelap — `#090D12` / `#0F1720`. Zero bright fills.
+- Warna terang (`--mint`, `--amber`, `--rose`) **hanya** untuk: teks tipografi bold, stroke/border aksen, icon glow, highlight angka metrik.
+- Icon SVG berwarna dikecualikan dari aturan ini — tampilkan as-is.
+
+---
+
+## 7. Layout Canvas 9:16 (1080×1920)
+
+### Prinsip Distribusi Vertikal
+
+Konten harus **merentang penuh** dari top ke bottom zona aman (Y:200–Y:1480). Gunakan `justify-content: space-evenly` atau `space-between` — bukan `center` atau `flex-start`.
+
+### Ukuran Font Standar
+
+| Elemen | Font Size | Weight |
+|---|---|---|
+| Beat title / punchline | `72–80px` | 800 |
+| Metric angka besar | `120–140px` | 800 |
+| Sub-label / keterangan | `24–28px` | 500 |
+| Label node / komponen | `20–24px` | 600 |
+| Flow arrow label | `18px` | 500 |
+| Navigation pill | `20–22px` | 600 |
+
+### Card / Container
+
+```css
+.card {
+  width: 960px;           /* hampir full 1080px */
+  padding: 40px 48px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+```
+
+---
+
+## 8. Aturan Animasi (HyperFrames / GSAP)
+
+- Setiap beat memiliki timeline GSAP yang di-register ke `window.__timelines[compositionId]`.
+- Durasi per beat: **20–25 detik**. Total sesi: **140–160 detik**.
+- Transisi antar beat: `gsap.to({opacity: 0}, {duration: 0.3})` fade out, lalu beat baru fade in.
+- Angka metrik: gunakan `gsap.to({textContent: target}, {duration: 1.5, snap: 'textContent'})` untuk counting animation.
+- Icon SVG: fade in dari `opacity:0, y:20` ke `opacity:1, y:0` dengan `stagger: 0.08`.
+
+---
+
+## 9. Checklist Sebelum Render
+
+- [ ] Semua teks di layar → Bahasa Inggris
+- [ ] Tidak ada teks paragraf / narasi di layar (0 kata narasi)
+- [ ] Semua node menggunakan icon SVG dari ICON-CATALOG-V2.html
+- [ ] Icon container: `background: rgba(255,255,255,0.04); border-radius: 10px`
+- [ ] Layout: `justify-content: space-evenly`, konten merentang Y:200–Y:1480
+- [ ] Beat title: min 72px, bold, kontras tinggi di atas dark bg
+- [ ] Metrik angka: min 120px, menggunakan warna aksen (`--mint`/`--amber`/`--rose`)
+- [ ] Lint HyperFrames: 0 errors sebelum render
+- [ ] Render: `--experimental-fast-capture=false` wajib

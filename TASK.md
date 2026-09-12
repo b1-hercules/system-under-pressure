@@ -1,7 +1,7 @@
 # SYSTEM UNDER PRESSURE — Pipeline Content Creation
 
 > Dokumen living. Update setiap ada progres, temuan, atau keputusan baru.
-> Last updated: 2026-09-12 (rev 2)
+> Last updated: 2026-09-12 (rev 3)
 
 ---
 
@@ -41,13 +41,31 @@ Menghasilkan konten edukasi sistem terdistribusi (34 sesi) yang **profesional da
 ### Temuan Teknis HyperFrames
 - [x] Catat di TEMUAN section bawah
 
+### Visual Guidelines & Icon Catalog (rev 2026-09-12)
+- [x] `ICON-CATALOG-V2.html` — 57 SVG berwarna, 7 kategori, Apache 2.0 (homarr-labs)
+- [x] Icon tersimpan di `_icons/homarr/*.svg` — 57 file siap pakai
+- [x] CDN endpoint: `cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/<name>.svg`
+- [x] `00 - PEDOMAN VISUAL SCREEN.md` diupdate ke v2:
+  - Teks di layar → Bahasa Inggris (wajib)
+  - VO / narasi → Bahasa Indonesia + pertahankan istilah teknis EN
+  - Icon Path2D digantikan inline SVG berwarna dari catalog
+  - Mapping 29 komponen SUP → icon slug
+  - Layout: `space-evenly`, punchline 72–80px, metrik 120–140px
+  - Checklist 9 poin sebelum render
+
 ---
 
 ## 🔄 IN PROGRESS
 
-### Render v2
-- [ ] `renders/sesi-09-v2.mp4` — sedang render background (proc_14544e0891e8)
-- [ ] Verifikasi hasil visual v2 vs v1 (feedback: v1 terlalu banyak space kosong)
+### Sesi 09 v3 — Rebuild dengan Icon SVG + Teks EN
+- [ ] Baca beat sheet Sesi 09 untuk mapping konten → icon
+- [ ] Rebuild `sesi-09/index.html` + 7 sub-compositions dengan:
+  - Teks semua beralih ke Bahasa Inggris
+  - Icon SVG berwarna dari `_icons/homarr/` menggantikan Path2D
+  - Layout `space-evenly`, punchline 76px, metrik 140px
+- [ ] Lint: 0 errors
+- [ ] Snapshot untuk review visual sebelum render
+- [ ] Render v3 MP4
 
 ---
 
@@ -81,22 +99,15 @@ Menghasilkan konten edukasi sistem terdistribusi (34 sesi) yang **profesional da
 - [ ] Test di Sesi 09 dulu, baru template ke sesi lain
 
 ### Pipeline: Icon Catalog (REVISI)
-- [ ] **Ganti Path2D custom icon dengan SVG berwarna open source**
-- [ ] Kandidat utama:
-  - **`homarr-labs/dashboard-icons`** — 1800+ ikon, Apache 2.0, termasuk nginx, redis, kafka, postgres, docker, k8s, dll. CDN: `https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/<name>.svg`
-  - **`loganmarchione/homelab-svg-assets`** — 600+ full-color SVG, MIT, fokus homelab/self-hosted infra
-  - **`network-automation/networking-icons`** — networking spesifik: router, switch, server, firewall, load balancer. Dari Red Hat Ansible.
-  - **TitanUI System Design Icons** — 63 komponen CC BY 4.0: database, cache, load balancer, API gateway, message queue, Kubernetes, CDN, server rack
-- [ ] Pilih 30+ icon relevan untuk topik SUP: server, database, queue, cache, load balancer, API gateway, DNS, CDN, proxy, container, pod, orchestrator, monitoring, circuit breaker, service mesh
-- [ ] Buat `ICON-CATALOG-V2.html` — galeri preview icon berwarna + kode SVG embed
-- [ ] Update pedoman visual untuk menggunakan inline SVG icon (bukan Path2D)
+- [x] ~~Ganti Path2D custom icon dengan SVG berwarna open source~~ **SELESAI**
+- [x] ~~Buat `ICON-CATALOG-V2.html`~~ **SELESAI — 57 icon, 7 kategori**
+- [x] ~~Update pedoman visual~~ **SELESAI — lihat DONE section**
 
 ### Pipeline: Visual Guidelines (REVISI)
-- [ ] **Teks di visual: Bahasa Inggris** (judul beat, label diagram, metric)
-- [ ] **Narasi voice over + beat sheet: Bahasa Indonesia** (pertahankan istilah teknis EN: server, service, load balancer, queue, cache, pod, replica, timeout, fallback, dll)
-- [ ] Update pedoman warna agar icon berwarna tetap harmonis dengan dark palette `#090D12`
-- [ ] Update `00 - PEDOMAN VISUAL SCREEN.md` dengan aturan baru ini
-- [ ] Rebuild Sesi 09 sebagai proof of concept dengan icon berwarna + teks EN
+- [x] ~~Teks di visual: Bahasa Inggris~~ **SELESAI — tercantum di pedoman v2**
+- [x] ~~Narasi VO: Bahasa Indonesia + istilah teknis EN~~ **SELESAI**
+- [x] ~~Update `00 - PEDOMAN VISUAL SCREEN.md`~~ **SELESAI**
+- [ ] Rebuild Sesi 09 sebagai proof of concept (→ IN PROGRESS di atas)
 ### Pipeline: Konversi Sesi Lain ke HyperFrames
 - [ ] Convert Sesi 01–08 (sudah ada MP4 versi Canvas lama — pertimbangkan re-render atau skip)
 - [ ] Convert Sesi 10–34 ke format HyperFrames secara batch
@@ -157,3 +168,6 @@ npx hyperframes render --output "../renders/sesi-XX.mp4" --fps 30 --experimental
 | 2026-09-12 | HyperFrames dipilih sebagai engine baru untuk pipeline profesional (seekable GSAP, built-in render, lint, Studio). |
 | 2026-09-12 | Prioritas pipeline: Voiceover → BGM → Caption → Transisi → Upload automation. |
 | 2026-09-12 | Quality gate: Sesi 09 harus selesai end-to-end (VO+BGM+caption) sebelum batch convert 34 sesi. |
+| 2026-09-12 | Icon catalog: ganti Path2D dengan SVG berwarna open source (homarr-labs, Apache 2.0). |
+| 2026-09-12 | Bahasa: teks di layar → English, narasi VO → Bahasa Indonesia + istilah teknis tetap EN. |
+| 2026-09-12 | Voiceover engine: Mimo v2.5-TTS (gratis, OpenAI-compatible). API key tersimpan di `mimo-api-key.txt`. |

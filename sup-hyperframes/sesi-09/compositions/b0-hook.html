@@ -1,52 +1,70 @@
-<!-- Beat 0: Hook — Satu Server Tidak Cukup -->
-<template data-composition-id="sup-sesi-09-b0">
-<div
-  id="root"
-  data-composition-id="sup-sesi-09-b0"
-  data-start="0"
-  data-duration="22"
-  data-width="1080"
-  data-height="1660"
->
-  <div class="scene clip active" id="b0"
-       data-start="0" data-duration="22" data-track-index="1"
-       style="position:absolute;top:0;left:0;width:1080px;height:1660px;display:flex;flex-direction:column;align-items:center;">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#090D12;--panel:#0F1720;--border:rgba(121,147,168,0.18);
+    --mint:#6EB8A6;--amber:#D4B78A;--slate:#7993A8;--rose:#C97373;
+    --txt:#E6EDF3;--dim:#8B949E;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html,body{width:1080px;height:1660px;overflow:hidden;background:var(--bg);
+    font-family:'JetBrains Mono',monospace;}
+</style>
+</head>
+<body>
+<template data-composition-id="sup-sesi-09-b0" data-width="1080" data-height="1660">
+<div data-composition-id="sup-sesi-09-b0" data-width="1080" data-height="1660"
+     style="width:1080px;height:1660px;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;padding:40px 60px;position:relative;overflow:hidden;">
 
-    <div class="punchline amber" id="b0-title"
-         style="margin-top:60px">SATU SERVER</div>
+  <!-- Beat pill -->
+  <div style="position:absolute;top:20px;right:50px;font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--dim);letter-spacing:0.1em;">BEAT 0/6</div>
 
-    <div class="punchline" id="b0-sub1"
-         style="opacity:0">TIDAK CUKUP</div>
+  <!-- Dot nav -->
+  <div style="position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;gap:10px;"><div style="width:14px;height:14px;border-radius:50%;background:var(--amber);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div></div>
 
-    <div class="sub" id="b0-sub2"
-         style="opacity:0;margin-top:32px">TAPI DUA SERVER — SIAPA YANG MEMUTUSKAN?</div>
 
-    <div class="flow" id="b0-flow" style="opacity:0;margin-top:48px">
-      <div class="flow-node highlight-amber">CLIENT</div>
-      <div class="flow-arrow"></div>
-      <div class="flow-node" style="border-color:var(--rose);color:var(--rose)">SIAPA?</div>
-      <div class="flow-arrow"></div>
-      <div style="display:flex;gap:32px">
-        <div class="flow-node highlight-mint">SERVER A</div>
-        <div class="flow-node highlight-mint">SERVER B</div>
-      </div>
-    </div>
+  <!-- Punchline -->
+  <div style="font-family:'JetBrains Mono',monospace;font-size:76px;font-weight:800;color:var(--txt);text-align:center;line-height:1.1;">
+    TWO SERVERS.<br><span style="color:var(--mint);">WHO DECIDES?</span>
   </div>
+
+  <!-- Two servers side by side -->
+  <div style="display:flex;gap:60px;align-items:flex-start;justify-content:center;">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+  <div style="width:96px;height:96px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.05);border-radius:14px;">Couldn't find the requested file /svg/server.svg in homarr-labs/dashboard-icons.</div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--mint);text-align:center;">SERVER A</div>
+  <div style="font-size:18px;color:var(--dim);margin-top:2px;">Backend</div>
 </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+  <div style="width:96px;height:96px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.05);border-radius:14px;">Couldn't find the requested file /svg/server.svg in homarr-labs/dashboard-icons.</div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--mint);text-align:center;">SERVER B</div>
+  <div style="font-size:18px;color:var(--dim);margin-top:2px;">Backend</div>
+</div>
+  </div>
 
+  <!-- Metric -->
+  <div style="font-family:'JetBrains Mono',monospace;font-size:140px;font-weight:800;color:var(--mint);line-height:1;">2</div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:28px;color:var(--slate);letter-spacing:0.15em;">SERVERS · ONE DOMAIN</div>
+
+  <!-- Icon globe pointing down -->
+  <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+    <svg width="72" height="72" style="display:block;flex-shrink:0;" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="31.76 0 448.51 512"><path d="M255 0h1.2c6.1 2.9 12 6.1 17.8 9.7 66.2 38.1 132.4 76.1 198.6 114.2 5.2 2.8 8.2 8.5 7.6 14.4-.1 80.3 0 160.5-.1 240.7-.9 3.8-3.2 7.2-6.5 9.3L262.4 509.8c-3.5 2.7-8.2 2.9-12 .7-70.5-40.4-140.9-80.9-211.3-121.5-4.7-2.2-7.6-7-7.3-12.2V136.1c-.4-5.1 2.4-10 7.1-12.3 66.1-37.9 132.2-76 198.3-114 5.9-3.4 11.7-6.9 17.8-9.8" style="fill:#019639"/><path d="M123.7 156.1v198.6c-.2 7.4 2.6 14.6 7.8 19.9 10.1 10 25.8 11.5 37.7 3.8 7.8-5.3 12.5-14.2 12.5-23.6 0-47.9-.1-95.8 0-143.7 43.7 52.3 87.5 104.5 131.3 156.7 12.4 12.5 30.3 17.9 47.5 14.3 12.3-2.4 21.6-12.6 22.9-25.1.1-67.6.1-135.1 0-202.6-1.4-15.9-15.4-27.7-31.3-26.3-14 1.2-25.1 12.3-26.3 26.3 0 48.7-.3 97.3 0 146-42.9-50.6-85.3-101.6-128-152.4-11.5-14.7-30-22.1-48.4-19.2-14.2 1.4-25.1 13.1-25.7 27.3" style="fill:#fff"/></svg>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--amber);font-weight:700;">NGINX · HAProxy</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--dim);">decides who handles each request</div>
+  </div>
+
+
+</div>
 <script>
-  (function() {
-    const tl = gsap.timeline({ paused: true });
-    window.__timelines = window.__timelines || {};
-    window.__timelines['sup-sesi-09-b0'] = tl;
-
-    tl.from('#b0-title',      { y:60, opacity:0, duration:0.6, ease:'power3.out' }, 0.3);
-    tl.set('#b0-title',       { opacity:1 }, 0.3);
-    tl.to('#b0-sub1',         { opacity:1, y:0, duration:0.5 }, 1.2);
-    tl.from('#b0-sub1',       { y:30 }, 1.2);
-    tl.to('#b0-sub2',         { opacity:1, duration:0.4 }, 2.4);
-    tl.to('#b0-flow',         { opacity:1, duration:0.5 }, 4.0);
-    tl.from('#b0-flow .flow-node', { y:30, opacity:0, stagger:0.18, duration:0.5, ease:'back.out(1.4)' }, 4.2);
-  })();
+(function(){
+  var tl = gsap.timeline({ paused: true });
+  window.__timelines = window.__timelines || {};
+  window.__timelines['sup-sesi-09-b0'] = tl;
+  tl.play();
+})();
 </script>
 </template>
+</body>
+</html>

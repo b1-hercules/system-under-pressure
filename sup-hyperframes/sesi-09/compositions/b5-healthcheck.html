@@ -1,61 +1,67 @@
-<!-- Beat 5: Health check — failover otomatis -->
-<template data-composition-id="sup-sesi-09-b5">
-<div id="root"
-  data-composition-id="sup-sesi-09-b5"
-  data-start="0" data-duration="22" data-width="1080" data-height="1660">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#090D12;--panel:#0F1720;--border:rgba(121,147,168,0.18);
+    --mint:#6EB8A6;--amber:#D4B78A;--slate:#7993A8;--rose:#C97373;
+    --txt:#E6EDF3;--dim:#8B949E;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html,body{width:1080px;height:1660px;overflow:hidden;background:var(--bg);
+    font-family:'JetBrains Mono',monospace;}
+</style>
+</head>
+<body>
+<template data-composition-id="sup-sesi-09-b5" data-width="1080" data-height="1660">
+<div data-composition-id="sup-sesi-09-b5" data-width="1080" data-height="1660"
+     style="width:1080px;height:1660px;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;padding:40px 60px;position:relative;overflow:hidden;">
 
-  <div class="clip" id="b5-scene" data-start="0" data-duration="22" data-track-index="1"
-       style="position:absolute;top:0;left:0;width:1080px;height:1660px;
-              display:flex;flex-direction:column;align-items:center;">
+  <!-- Beat pill -->
+  <div style="position:absolute;top:20px;right:50px;font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--dim);letter-spacing:0.1em;">BEAT 5/6</div>
 
-    <div class="punchline rose" id="b5-t" style="margin-top:60px;opacity:0">KALAU SERVER MATI</div>
-    <div class="sub" style="margin-top:16px;opacity:0" id="b5-s">HEALTH CHECK MENDETEKSI</div>
+  <!-- Dot nav -->
+  <div style="position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;gap:10px;"><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:14px;height:14px;border-radius:50%;background:var(--amber);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div></div>
 
-    <div class="flow" id="b5-flow" style="opacity:0;margin-top:40px">
-      <div class="flow-node" style="border-color:var(--mint);color:var(--mint);width:460px">
-        LOAD BALANCER<br>
-        <span style="font-size:20px;color:var(--dim)">ping tiap 5 detik</span>
-      </div>
-      <div style="display:flex;gap:60px;margin-top:0">
-        <div style="display:flex;flex-direction:column;align-items:center">
-          <div class="flow-arrow" style="background:var(--mint)"></div>
-          <div class="flow-node highlight-mint">SERVER A<br>
-            <span style="font-size:18px;color:var(--mint)">✓ HIDUP</span>
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column;align-items:center">
-          <div class="flow-arrow" style="background:var(--rose)"></div>
-          <div class="flow-node" style="border-color:var(--rose);color:var(--rose)">SERVER B<br>
-            <span style="font-size:18px">✗ MATI</span>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <div class="card rose-border" id="b5-card" style="opacity:0;margin-top:40px;text-align:center">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;color:var(--rose)">
-        TRAFFIC OTOMATIS 100% → SERVER A
-      </div>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:20px;color:var(--dim);margin-top:12px">
-        tanpa intervensi manual
-      </div>
-    </div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:72px;font-weight:800;color:var(--txt);text-align:center;line-height:1.1;">
+    HEALTH CHECK<br><span style="color:var(--mint);">AND DRAIN</span>
   </div>
-</div>
 
+  <div style="width:900px;background:var(--panel);border:2px solid var(--border);border-radius:20px;padding:36px 44px;display:flex;flex-direction:column;gap:20px;">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--slate);letter-spacing:0.1em;margin-bottom:4px;">DEEP HEALTH CHECK · GET /healthz</div>
+    <div style="display:flex;align-items:center;gap:24px;background:rgba(110,184,166,0.06);border:1px solid var(--mint);border-radius:12px;padding:20px 28px;">
+      Couldn't find the requested file /svg/server.svg in homarr-labs/dashboard-icons.
+      <div style="flex:1;font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:var(--txt);">SERVER A</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:800;color:var(--mint);">200 OK ✓</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:24px;background:rgba(201,115,115,0.06);border:1px solid var(--rose);border-radius:12px;padding:20px 28px;">
+      Couldn't find the requested file /svg/server.svg in homarr-labs/dashboard-icons.
+      <div style="flex:1;font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:var(--txt);">SERVER B</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:800;color:var(--rose);">TIMEOUT ✗ — DRAINED</div>
+    </div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--dim);">Checks: DB · Redis · disk — not just process alive</div>
+  </div>
+
+  <div style="width:900px;background:var(--panel);border:2px solid var(--amber);border-radius:20px;padding:32px 44px;">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--amber);margin-bottom:20px;letter-spacing:0.1em;">GRACEFUL DRAIN · DEPLOY SEQUENCE</div>
+    <div style="display:flex;gap:0;align-items:center;"><div style="flex:1;text-align:center;"><div style="font-family:'JetBrains Mono',monospace;font-size:16px;color:var(--dim);margin-bottom:8px;">DRAIN START</div><div style="height:4px;background:var(--amber);border-radius:2px;"></div></div><div style="flex:1;text-align:center;"><div style="font-family:'JetBrains Mono',monospace;font-size:16px;color:var(--dim);margin-bottom:8px;">CONN: 23→0</div><div style="height:4px;background:var(--slate);border-radius:2px;"></div></div><div style="flex:1;text-align:center;"><div style="font-family:'JetBrains Mono',monospace;font-size:16px;color:var(--dim);margin-bottom:8px;">DEPLOY</div><div style="height:4px;background:var(--rose);border-radius:2px;"></div></div><div style="flex:1;text-align:center;"><div style="font-family:'JetBrains Mono',monospace;font-size:16px;color:var(--dim);margin-bottom:8px;">HEALTH PASS</div><div style="height:4px;background:var(--mint);border-radius:2px;"></div></div></div>
+  </div>
+
+  <div style="font-family:'JetBrains Mono',monospace;font-size:120px;font-weight:800;color:var(--mint);line-height:1;">0</div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:26px;color:var(--dim);">dropped connections during deploy</div>
+
+
+</div>
 <script>
 (function(){
-  const tl = gsap.timeline({ paused: true });
+  var tl = gsap.timeline({ paused: true });
   window.__timelines = window.__timelines || {};
   window.__timelines['sup-sesi-09-b5'] = tl;
-
-  tl.to('#b5-t',  { opacity:1, duration:0.5, ease:'power3.out' }, 0.3);
-  tl.from('#b5-t',{ y:50 }, 0.3);
-  tl.to('#b5-s',  { opacity:1, duration:0.4 }, 0.9);
-  tl.to('#b5-flow', { opacity:1, duration:0.5 }, 1.3);
-  tl.from('#b5-flow .flow-node', { y:30, opacity:0, stagger:0.15, duration:0.4, ease:'back.out(1.2)' }, 1.5);
-  tl.to('#b5-card',  { opacity:1, duration:0.4 }, 4.0);
-  tl.from('#b5-card',{ y:20, scale:0.97 }, 4.0);
+  tl.play();
 })();
 </script>
 </template>
+</body>
+</html>

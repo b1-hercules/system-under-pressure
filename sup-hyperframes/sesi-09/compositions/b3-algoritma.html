@@ -1,54 +1,81 @@
-<!-- Beat 3: Algoritma distribusi -->
-<template data-composition-id="sup-sesi-09-b3">
-<div id="root"
-  data-composition-id="sup-sesi-09-b3"
-  data-start="0" data-duration="22" data-width="1080" data-height="1660">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#090D12;--panel:#0F1720;--border:rgba(121,147,168,0.18);
+    --mint:#6EB8A6;--amber:#D4B78A;--slate:#7993A8;--rose:#C97373;
+    --txt:#E6EDF3;--dim:#8B949E;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html,body{width:1080px;height:1660px;overflow:hidden;background:var(--bg);
+    font-family:'JetBrains Mono',monospace;}
+</style>
+</head>
+<body>
+<template data-composition-id="sup-sesi-09-b3" data-width="1080" data-height="1660">
+<div data-composition-id="sup-sesi-09-b3" data-width="1080" data-height="1660"
+     style="width:1080px;height:1660px;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;padding:40px 60px;position:relative;overflow:hidden;">
 
-  <div class="clip" id="b3-scene" data-start="0" data-duration="22" data-track-index="1"
-       style="position:absolute;top:0;left:0;width:1080px;height:1660px;
-              display:flex;flex-direction:column;align-items:center;">
+  <!-- Beat pill -->
+  <div style="position:absolute;top:20px;right:50px;font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--dim);letter-spacing:0.1em;">BEAT 3/6</div>
 
-    <div class="punchline" id="b3-t" style="margin-top:60px;opacity:0">3 CARA MEMILIH</div>
-    <div class="sub" style="margin-top:16px;opacity:0" id="b3-s">ALGORITMA DISTRIBUSI TRAFFIC</div>
+  <!-- Dot nav -->
+  <div style="position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;gap:10px;"><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:14px;height:14px;border-radius:50%;background:var(--amber);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div></div>
 
-    <div style="display:flex;flex-direction:column;gap:28px;margin-top:60px;width:920px">
-      <div class="card mint-border" id="b3-c0" style="opacity:0">
-        <div style="display:flex;align-items:center;gap:24px">
-          <span class="pill mint" style="min-width:180px;text-align:center">ROUND ROBIN</span>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--dim)">giliran → A, B, A, B, ...</span>
-        </div>
+
+  <div style="font-family:'JetBrains Mono',monospace;font-size:72px;font-weight:800;color:var(--txt);text-align:center;line-height:1.1;">
+    SMARTER<br><span style="color:var(--mint);">ALGORITHMS</span>
+  </div>
+
+  <!-- Least Connections -->
+  <div style="width:900px;background:var(--panel);border:2px solid var(--mint);border-radius:20px;padding:36px 44px;">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:var(--mint);letter-spacing:0.1em;margin-bottom:24px;">LEAST CONNECTIONS</div>
+    <div style="display:flex;gap:40px;justify-content:center;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+        Couldn't find the requested file /svg/server.svg in homarr-labs/dashboard-icons.
+        <div style="font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--dim);">SERVER A</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:56px;font-weight:800;color:var(--rose);">47</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--rose);">BUSY ⚠</div>
       </div>
-      <div class="card amber-border" id="b3-c1" style="opacity:0">
-        <div style="display:flex;align-items:center;gap:24px">
-          <span class="pill amber" style="min-width:180px;text-align:center">LEAST CONN</span>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--dim)">pilih yang paling sepi</span>
-        </div>
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:32px;color:var(--dim);">→</div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+        Couldn't find the requested file /svg/server.svg in homarr-labs/dashboard-icons.
+        <div style="font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--dim);">SERVER B</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:56px;font-weight:800;color:var(--mint);">12</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--mint);">FREE ✓</div>
       </div>
-      <div class="card" id="b3-c2" style="opacity:0;border-color:var(--slate)">
-        <div style="display:flex;align-items:center;gap:24px">
-          <span class="pill slate" style="min-width:180px;text-align:center">IP HASH</span>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--dim)">IP sama → server sama</span>
-        </div>
+    </div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:20px;color:var(--dim);text-align:center;margin-top:20px;">New request → routes to B (lowest active connections)</div>
+  </div>
+
+  <!-- Weighted -->
+  <div style="width:900px;background:var(--panel);border:2px solid var(--amber);border-radius:20px;padding:32px 44px;">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:var(--amber);letter-spacing:0.1em;margin-bottom:20px;">WEIGHTED · IP HASH</div>
+    <div style="display:flex;gap:40px;justify-content:center;align-items:center;">
+      <div style="text-align:center;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:20px;color:var(--dim);">8-core A</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:48px;font-weight:800;color:var(--amber);">WEIGHT 2</div>
+      </div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:28px;color:var(--dim);">vs</div>
+      <div style="text-align:center;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:20px;color:var(--dim);">4-core B</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:48px;font-weight:800;color:var(--slate);">WEIGHT 1</div>
       </div>
     </div>
   </div>
-</div>
 
+
+</div>
 <script>
 (function(){
-  const tl = gsap.timeline({ paused: true });
+  var tl = gsap.timeline({ paused: true });
   window.__timelines = window.__timelines || {};
   window.__timelines['sup-sesi-09-b3'] = tl;
-
-  tl.to('#b3-t', { opacity:1, duration:0.5 }, 0.3);
-  tl.from('#b3-t',{ y:50 }, 0.3);
-  tl.to('#b3-s',  { opacity:1, duration:0.4 }, 0.9);
-  tl.to('#b3-c0', { opacity:1, duration:0.4 }, 1.0);
-  tl.from('#b3-c0',{ x:-40 }, 1.0);
-  tl.to('#b3-c1', { opacity:1, duration:0.4 }, 2.0);
-  tl.from('#b3-c1',{ x:-40 }, 2.0);
-  tl.to('#b3-c2', { opacity:1, duration:0.4 }, 3.0);
-  tl.from('#b3-c2',{ x:-40 }, 3.0);
+  tl.play();
 })();
 </script>
 </template>
+</body>
+</html>

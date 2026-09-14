@@ -1,57 +1,129 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#090D12;--panel:#0F1720;--border:rgba(121,147,168,0.18);
-    --mint:#6EB8A6;--amber:#D4B78A;--slate:#7993A8;--rose:#C97373;
-    --txt:#E6EDF3;--dim:#8B949E;}
+  :root{--bg:#090D12;--panel:#0F1720;--mint:#6EB8A6;--amber:#D4B78A;--slate:#7993A8;--rose:#C97373;--txt:#E6EDF3;--dim:#8B949E;}
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
   html,body{width:1080px;height:1660px;overflow:hidden;background:var(--bg);font-family:'JetBrains Mono',monospace;}
+  .world{position:absolute;inset:0;width:1080px;height:1660px;transform-origin:center center;}
+  canvas.bg{position:absolute;inset:0;width:1080px;height:1660px;}
 </style>
-</head><body><template data-composition-id="sup-sesi-09-b4" data-width="1080" data-height="1660">
-<div data-composition-id="sup-sesi-09-b4" data-width="1080" data-height="1660"
-     style="width:1080px;height:1660px;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;padding:40px 60px;position:relative;overflow:hidden;">
+</head>
+<body>
+<template data-composition-id="sup-sesi-09-b4" data-width="1080" data-height="1660">
+<div data-composition-id="sup-sesi-09-b4" data-width="1080" data-height="1660" style="position:relative;overflow:hidden;width:1080px;height:1660px;background:var(--bg);">
+  <div class="world" id="world-b4">
+    <canvas class="bg" id="grid-b4"></canvas>
+    <canvas class="bg" id="dust-b4"></canvas>
+    <div style="position:absolute;bottom:0;left:0;width:100%;height:420px;background:radial-gradient(ellipse 80% 55% at 50% 100%,rgba(212,183,138,0.10) 0%,transparent 70%);pointer-events:none;"></div>
 
-  <!-- Beat pill -->
-  <div style="position:absolute;top:20px;right:50px;font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--dim);letter-spacing:0.1em;">BEAT 4/6</div>
-
-  <!-- Dot nav -->
-  <div style="position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;gap:10px;"><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:14px;height:14px;border-radius:50%;background:var(--amber);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div></div>
-
-
-  <div style="font-family:'JetBrains Mono',monospace;font-size:72px;font-weight:800;color:var(--txt);text-align:center;line-height:1.1;">
-    IP HASH<br><span style="color:var(--rose);">HOTSPOT</span>
-  </div>
-
-  <!-- Diagram NAT trap -->
-  <div style="width:900px;background:var(--panel);border:2px solid var(--rose);border-radius:20px;padding:40px 48px;">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--rose);margin-bottom:28px;letter-spacing:0.1em;">⚠ NAT OFFICE PROBLEM</div>
-    <div style="display:flex;flex-direction:column;gap:16px;align-items:center;">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:20px;color:var(--dim);">1,000 users · same office NAT</div>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:72px;font-weight:800;color:var(--rose);">1 IP</div>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:24px;color:var(--amber);">hash(203.0.113.5) → SERVER A</div>
-      <div style="height:3px;width:100%;background:var(--rose);border-radius:2px;"></div>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;color:var(--rose);">ALL 1,000 USERS → SERVER A 🔥</div>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:20px;color:var(--dim);">Server B: idle. Server A: saturated.</div>
+    <div style="position:absolute;top:56px;right:60px;font-size:15px;color:var(--dim);letter-spacing:2px;opacity:0;" id="bl-b4">BEAT 4 / 6</div>
+    <div style="position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;gap:10px;">
+      <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:var(--amber);"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);"></div>
     </div>
+
+    <!-- through-line servers -->
+    <div style="position:absolute;top:100px;left:50%;transform:translateX(-50%);display:flex;gap:40px;align-items:center;opacity:0;" id="srv-b4">
+      <div style="display:flex;align-items:center;gap:10px;"><svg width="36" height="36" viewBox="0 0 64 64"><rect x="4" y="8" width="56" height="22" rx="5" fill="#1C2936" stroke="#6EB8A6" stroke-width="2.5"/><circle cx="50" cy="19" r="5" fill="#6EB8A6"/><rect x="4" y="34" width="56" height="22" rx="5" fill="#1C2936" stroke="#6EB8A6" stroke-width="2.5"/><circle cx="50" cy="45" r="5" fill="#6EB8A6"/></svg><span style="font-size:15px;font-weight:700;color:var(--mint);">SRV A</span></div>
+      <div style="font-size:18px;color:var(--dim);">+</div>
+      <div style="display:flex;align-items:center;gap:10px;"><svg width="36" height="36" viewBox="0 0 64 64"><rect x="4" y="8" width="56" height="22" rx="5" fill="#1C2936" stroke="#7993A8" stroke-width="2.5"/><circle cx="50" cy="19" r="5" fill="#7993A8"/><rect x="4" y="34" width="56" height="22" rx="5" fill="#1C2936" stroke="#7993A8" stroke-width="2.5"/><circle cx="50" cy="45" r="5" fill="#7993A8"/></svg><span style="font-size:15px;font-weight:700;color:var(--slate);">SRV B</span></div>
+    </div>
+
+    <!-- punchline area: 3 algo cards -->
+    <div style="position:absolute;top:240px;left:50%;transform:translateX(-50%);text-align:center;width:940px;">
+      <div style="font-size:36px;color:var(--dim);letter-spacing:2px;opacity:0;" id="eyebrow-b4">LEBIH BANYAK PILIHAN</div>
+      <div style="font-size:92px;font-weight:800;color:var(--txt);line-height:1;letter-spacing:-2px;opacity:0;margin-top:10px;" id="title-b4">Pilih yang <span style="color:var(--amber);">pas.</span></div>
+    </div>
+
+    <!-- 3 algo cards: Weighted / IP Hash / Generic -->
+    <div style="position:absolute;top:570px;left:50%;transform:translateX(-50%);width:940px;display:flex;flex-direction:column;gap:22px;">
+      <!-- Weighted RR -->
+      <div style="background:var(--panel);border:2px solid var(--mint);border-radius:18px;padding:26px 36px;display:flex;align-items:center;gap:24px;opacity:0;" id="card-w">
+        <div style="font-size:28px;font-weight:800;color:var(--mint);width:52px;text-align:center;">W</div>
+        <div style="flex:1;">
+          <div style="font-size:22px;font-weight:700;color:var(--txt);">Weighted RR</div>
+          <div style="font-size:15px;color:var(--dim);margin-top:4px;">Server kuat → bobot lebih tinggi → lebih banyak giliran</div>
+        </div>
+        <div style="font-size:15px;color:var(--mint);font-weight:700;">weight 3 vs 1</div>
+      </div>
+      <!-- IP Hash -->
+      <div style="background:var(--panel);border:2px solid var(--amber);border-radius:18px;padding:26px 36px;display:flex;align-items:center;gap:24px;opacity:0;" id="card-ip">
+        <div style="font-size:28px;font-weight:800;color:var(--amber);width:52px;text-align:center;">#</div>
+        <div style="flex:1;">
+          <div style="font-size:22px;font-weight:700;color:var(--txt);">IP Hash</div>
+          <div style="font-size:15px;color:var(--dim);margin-top:4px;">1 IP → selalu 1 server yang sama (sticky session)</div>
+        </div>
+        <div style="font-size:15px;color:var(--amber);font-weight:700;">1 IP : 1 SRV</div>
+      </div>
+      <!-- Generic -->
+      <div style="background:var(--panel);border:2px solid var(--slate);border-radius:18px;padding:26px 36px;display:flex;align-items:center;gap:24px;opacity:0;" id="card-gen">
+        <div style="font-size:28px;font-weight:800;color:var(--slate);width:52px;text-align:center;">∑</div>
+        <div style="flex:1;">
+          <div style="font-size:22px;font-weight:700;color:var(--txt);">Random / URI</div>
+          <div style="font-size:15px;color:var(--dim);margin-top:4px;">Distribusi berdasar URL atau acak — khusus kasus edge</div>
+        </div>
+        <div style="font-size:15px;color:var(--slate);font-weight:700;">edge case</div>
+      </div>
+    </div>
+
+    <!-- stat raksasa -->
+    <div style="position:absolute;top:1180px;left:50%;transform:translateX(-50%);text-align:center;opacity:0;" id="stat-b4">
+      <div style="font-size:36px;color:var(--dim);">HAProxy mendukung</div>
+      <div style="font-size:120px;font-weight:800;color:var(--amber);line-height:1;"><span style="background:rgba(212,183,138,0.10);padding:0 20px;border-radius:16px;">6+</span></div>
+      <div style="font-size:30px;color:var(--txt);margin-top:8px;">mode balance</div>
+    </div>
+
+    <!-- config snippet -->
+    <div style="position:absolute;top:1460px;left:50%;transform:translateX(-50%);width:860px;background:var(--panel);border:1.5px solid rgba(121,147,168,0.25);border-radius:14px;padding:18px 30px;font-size:17px;color:var(--slate);opacity:0;" id="cfg-b4">
+      <span style="color:var(--dim);">haproxy.cfg →</span>
+      <span style="color:var(--mint);margin-left:12px;">balance ip_hash</span>
+    </div>
+
   </div>
-
-  <!-- Metric -->
-  <div style="font-family:'JetBrains Mono',monospace;font-size:120px;font-weight:800;color:var(--rose);line-height:1;">1,000×</div>
-  <div style="font-family:'JetBrains Mono',monospace;font-size:26px;color:var(--dim);text-align:center;">imbalance — use Least Conn instead</div>
-
-
 </div>
 <script>
 (function(){
-  var tl = gsap.timeline({ paused: true });
-  window.__timelines = window.__timelines || {};
-  window.__timelines['sup-sesi-09-b4'] = tl;
+  var gc=document.getElementById('grid-b4'),ctx=gc.getContext('2d');
+  var seed=677;function rng(){seed=(seed*1664525+1013904223)&0xffffffff;return(seed>>>0)/4294967296;}
+  var N=14,pts=[];for(var i=0;i<N;i++){pts.push({x:rng()*1080,y:rng()*1660,r:1+rng()*2,spd:0.19+rng()*0.26,a:0.12+rng()*0.2});}
+  var dc=document.getElementById('dust-b4'),dctx=dc.getContext('2d');
+  var world=document.getElementById('world-b4');
+  var startT=null;
+  gsap.ticker.add(function(time){
+    if(!startT)startT=time;var t=time-startT;
+    var a=0.03+0.013*Math.sin(t*0.28);ctx.clearRect(0,0,1080,1660);ctx.strokeStyle='rgba(212,183,138,'+a+')';ctx.lineWidth=1;
+    for(var x=0;x<=1080;x+=72){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,1660);ctx.stroke();}
+    for(var y=0;y<=1660;y+=72){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(1080,y);ctx.stroke();}
+    dctx.clearRect(0,0,1080,1660);
+    pts.forEach(function(p){p.y-=p.spd;if(p.y<-10)p.y=1670;dctx.beginPath();dctx.arc(p.x,p.y,p.r,0,Math.PI*2);dctx.fillStyle='rgba(212,183,138,'+p.a+')';dctx.fill();});
+    world.style.transform='translate('+(3*Math.sin(t*0.2))+'px,'+(2*Math.cos(t*0.16))+'px) scale('+(1+0.012*Math.sin(t*0.27))+')';
+  });
+
+  var tl=gsap.timeline({paused:true});
+  window.__timelines=window.__timelines||{};window.__timelines['sup-sesi-09-b4']=tl;
+
+  tl.to('#bl-b4',{opacity:1,duration:0.3},0.1);
+  tl.to('#srv-b4',{opacity:1,y:0,duration:0.5,ease:'power3.out'},0.2);tl.from('#srv-b4',{y:-20},0.2);
+  tl.to('#eyebrow-b4',{opacity:1,duration:0.4},0.6);
+  tl.to('#title-b4',{opacity:1,y:0,duration:0.7,ease:'power4.out'},0.85);tl.from('#title-b4',{y:30},0.85);
+  tl.to('#card-w',{opacity:1,x:0,duration:0.5,ease:'back.out(1.7)'},1.8);tl.from('#card-w',{x:-36},1.8);
+  tl.to('#card-ip',{opacity:1,x:0,duration:0.5,ease:'back.out(1.7)'},2.15);tl.from('#card-ip',{x:-36},2.15);
+  tl.to('#card-gen',{opacity:1,x:0,duration:0.5,ease:'back.out(1.7)'},2.5);tl.from('#card-gen',{x:-36},2.5);
+  tl.to('#stat-b4',{opacity:1,y:0,duration:0.65,ease:'power3.out'},3.3);tl.from('#stat-b4',{y:28},3.3);
+  tl.to('#cfg-b4',{opacity:1,duration:0.4},4.1);
+
   tl.play();
 })();
 </script>
 </template>
-</body></html>
+</body>
+</html>

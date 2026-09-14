@@ -1,77 +1,135 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#090D12;--panel:#0F1720;--border:rgba(121,147,168,0.18);
-    --mint:#6EB8A6;--amber:#D4B78A;--slate:#7993A8;--rose:#C97373;
-    --txt:#E6EDF3;--dim:#8B949E;}
+  :root{--bg:#090D12;--panel:#0F1720;--mint:#6EB8A6;--amber:#D4B78A;--slate:#7993A8;--rose:#C97373;--txt:#E6EDF3;--dim:#8B949E;}
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
   html,body{width:1080px;height:1660px;overflow:hidden;background:var(--bg);font-family:'JetBrains Mono',monospace;}
+  .world{position:absolute;inset:0;width:1080px;height:1660px;transform-origin:center center;}
+  canvas.bg{position:absolute;inset:0;width:1080px;height:1660px;}
 </style>
-</head><body><template data-composition-id="sup-sesi-09-b5" data-width="1080" data-height="1660">
-<div data-composition-id="sup-sesi-09-b5" data-width="1080" data-height="1660"
-     style="width:1080px;height:1660px;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;padding:40px 60px;position:relative;overflow:hidden;">
+</head>
+<body>
+<template data-composition-id="sup-sesi-09-b5" data-width="1080" data-height="1660">
+<div data-composition-id="sup-sesi-09-b5" data-width="1080" data-height="1660" style="position:relative;overflow:hidden;width:1080px;height:1660px;background:var(--bg);">
+  <div class="world" id="world-b5">
+    <canvas class="bg" id="grid-b5"></canvas>
+    <canvas class="bg" id="dust-b5"></canvas>
+    <!-- SPECIAL MOMENT: mint glow pulse centre — zero downtime climax -->
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(110,184,166,0.09) 0%,transparent 70%);pointer-events:none;" id="climax-glow"></div>
 
-  <!-- Beat pill -->
-  <div style="position:absolute;top:20px;right:50px;font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--dim);letter-spacing:0.1em;">BEAT 5/6</div>
-
-  <!-- Dot nav -->
-  <div style="position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;gap:10px;"><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:14px;height:14px;border-radius:50%;background:var(--amber);"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);"></div></div>
-
-
-  <div style="font-family:'JetBrains Mono',monospace;font-size:72px;font-weight:800;color:var(--txt);text-align:center;line-height:1.1;">
-    HEALTH CHECK<br><span style="color:var(--mint);">AND DRAIN</span>
-  </div>
-
-  <div style="width:900px;background:var(--panel);border:2px solid var(--border);border-radius:20px;padding:36px 44px;display:flex;flex-direction:column;gap:20px;">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--slate);letter-spacing:0.1em;margin-bottom:4px;">DEEP HEALTH CHECK · GET /healthz</div>
-    <div style="display:flex;align-items:center;gap:24px;background:rgba(110,184,166,0.06);border:1px solid var(--mint);border-radius:12px;padding:20px 28px;">
-      <svg width="40" height="40" style="display:block;flex-shrink:0;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="4" y="8" rx="5" fill="#2a3f52" stroke="#6EB8A6" stroke-width="2"/>
-  <circle cx="50" cy="18" r="4" fill="#6EB8A6"/>
-  <rect x="10" y="14" rx="2" fill="#1C2936"/>
-  <rect x="4" y="36" rx="5" fill="#2a3f52" stroke="#7993A8" stroke-width="2"/>
-  <circle cx="50" cy="46" r="4" fill="#7993A8"/>
-  <rect x="10" y="42" rx="2" fill="#1C2936"/>
-</svg>
-      <div style="flex:1;font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:var(--txt);">SERVER A</div>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:800;color:var(--mint);">200 OK ✓</div>
+    <div style="position:absolute;top:56px;right:60px;font-size:15px;color:var(--dim);letter-spacing:2px;opacity:0;" id="bl-b5">BEAT 5 / 6</div>
+    <div style="position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;gap:10px;">
+      <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:var(--amber);"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);"></div>
     </div>
-    <div style="display:flex;align-items:center;gap:24px;background:rgba(201,115,115,0.06);border:1px solid var(--rose);border-radius:12px;padding:20px 28px;">
-      <svg width="40" height="40" style="display:block;flex-shrink:0;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="4" y="8" rx="5" fill="#2a3f52" stroke="#6EB8A6" stroke-width="2"/>
-  <circle cx="50" cy="18" r="4" fill="#6EB8A6"/>
-  <rect x="10" y="14" rx="2" fill="#1C2936"/>
-  <rect x="4" y="36" rx="5" fill="#2a3f52" stroke="#7993A8" stroke-width="2"/>
-  <circle cx="50" cy="46" r="4" fill="#7993A8"/>
-  <rect x="10" y="42" rx="2" fill="#1C2936"/>
-</svg>
-      <div style="flex:1;font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:var(--txt);">SERVER B</div>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:800;color:var(--rose);">TIMEOUT ✗ — DRAINED</div>
+
+    <!-- through-line servers (small, top) — HEALTHY now (both mint) -->
+    <div style="position:absolute;top:100px;left:50%;transform:translateX(-50%);display:flex;gap:40px;align-items:center;opacity:0;" id="srv-b5">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px var(--mint);"></div>
+        <svg width="36" height="36" viewBox="0 0 64 64"><rect x="4" y="8" width="56" height="22" rx="5" fill="#1C2936" stroke="#6EB8A6" stroke-width="2.5"/><circle cx="50" cy="19" r="5" fill="#6EB8A6"/><rect x="4" y="34" width="56" height="22" rx="5" fill="#1C2936" stroke="#6EB8A6" stroke-width="2.5"/><circle cx="50" cy="45" r="5" fill="#6EB8A6"/></svg>
+        <span style="font-size:15px;font-weight:700;color:var(--mint);">SRV A ✓</span>
+      </div>
+      <div style="font-size:18px;color:var(--dim);">+</div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px var(--mint);"></div>
+        <svg width="36" height="36" viewBox="0 0 64 64"><rect x="4" y="8" width="56" height="22" rx="5" fill="#1C2936" stroke="#6EB8A6" stroke-width="2.5"/><circle cx="50" cy="19" r="5" fill="#6EB8A6"/><rect x="4" y="34" width="56" height="22" rx="5" fill="#1C2936" stroke="#6EB8A6" stroke-width="2.5"/><circle cx="50" cy="45" r="5" fill="#6EB8A6"/></svg>
+        <span style="font-size:15px;font-weight:700;color:var(--mint);">SRV B ✓</span>
+      </div>
     </div>
-    <div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--dim);">Checks: DB · Redis · disk — not just process alive</div>
+
+    <!-- Health check label -->
+    <div style="position:absolute;top:240px;left:50%;transform:translateX(-50%);text-align:center;width:940px;">
+      <div style="font-size:38px;color:var(--dim);letter-spacing:2px;opacity:0;" id="eyebrow-b5">HEALTH CHECK</div>
+      <div style="font-size:92px;font-weight:800;color:var(--txt);line-height:1;opacity:0;margin-top:8px;" id="title-b5">Server <span style="color:var(--rose);">mati?</span></div>
+      <div style="font-size:92px;font-weight:800;color:var(--mint);line-height:1;opacity:0;" id="title2-b5">Dibuang <span style="background:rgba(110,184,166,0.15);border-radius:10px;padding:0 14px;">otomatis.</span></div>
+    </div>
+
+    <!-- Health check flow: LB → ping → server A & B -->
+    <div style="position:absolute;top:720px;left:50%;transform:translateX(-50%);width:900px;">
+      <!-- LB sends pulse -->
+      <div style="background:rgba(212,183,138,0.10);border:2.5px solid var(--amber);border-radius:18px;padding:22px 40px;text-align:center;opacity:0;" id="lb-hc">
+        <div style="font-size:20px;font-weight:700;color:var(--amber);">⚖ LOAD BALANCER</div>
+        <div style="font-size:14px;color:var(--dim);margin-top:4px;">Setiap 2 detik → ping ke semua server</div>
+      </div>
+      <!-- arrows -->
+      <div style="display:flex;justify-content:space-around;margin-top:10px;opacity:0;" id="hc-arrows">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:3px;"><div style="width:2px;height:36px;background:var(--mint);"></div><div style="width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid var(--mint);"></div><div style="font-size:13px;color:var(--dim);margin-top:4px;">PING</div></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:3px;"><div style="width:2px;height:36px;background:var(--mint);"></div><div style="width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid var(--mint);"></div><div style="font-size:13px;color:var(--dim);margin-top:4px;">PING</div></div>
+      </div>
+      <!-- server status cards side by side -->
+      <div style="display:flex;gap:20px;margin-top:10px;">
+        <div style="flex:1;background:rgba(110,184,166,0.08);border:2px solid var(--mint);border-radius:16px;padding:22px;text-align:center;opacity:0;" id="hc-a">
+          <div style="font-size:16px;color:var(--dim);">SRV A</div>
+          <div style="font-size:28px;font-weight:700;color:var(--mint);margin-top:6px;">200 OK ✓</div>
+          <div style="font-size:13px;color:var(--dim);margin-top:4px;">Tetap di pool</div>
+        </div>
+        <div style="flex:1;background:rgba(201,115,115,0.08);border:2px solid var(--rose);border-radius:16px;padding:22px;text-align:center;opacity:0;" id="hc-b">
+          <div style="font-size:16px;color:var(--dim);">SRV B</div>
+          <div style="font-size:28px;font-weight:700;color:var(--rose);margin-top:6px;">TIMEOUT ✕</div>
+          <div style="font-size:13px;color:var(--rose);margin-top:4px;">Dikeluarkan dari pool</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ★ SPECIAL MOMENT: angka raksasa "0" zero downtime -->
+    <div style="position:absolute;top:1180px;left:50%;transform:translateX(-50%);text-align:center;opacity:0;" id="zero-moment">
+      <div style="font-size:30px;color:var(--dim);">Downtime dirasakan user?</div>
+      <div style="font-size:200px;font-weight:800;line-height:0.9;color:var(--mint);text-shadow:0 0 40px rgba(110,184,166,0.45),0 0 80px rgba(110,184,166,0.2);" id="zero-num">0</div>
+      <div style="font-size:28px;color:var(--mint);margin-top:8px;letter-spacing:2px;">ZERO DOWNTIME</div>
+    </div>
+
   </div>
-
-  <div style="width:900px;background:var(--panel);border:2px solid var(--amber);border-radius:20px;padding:32px 44px;">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--amber);margin-bottom:20px;letter-spacing:0.1em;">GRACEFUL DRAIN · DEPLOY SEQUENCE</div>
-    <div style="display:flex;gap:0;align-items:center;"><div style="flex:1;text-align:center;"><div style="font-family:'JetBrains Mono',monospace;font-size:16px;color:var(--dim);margin-bottom:8px;">DRAIN START</div><div style="height:4px;background:var(--amber);border-radius:2px;"></div></div><div style="flex:1;text-align:center;"><div style="font-family:'JetBrains Mono',monospace;font-size:16px;color:var(--dim);margin-bottom:8px;">CONN: 23→0</div><div style="height:4px;background:var(--slate);border-radius:2px;"></div></div><div style="flex:1;text-align:center;"><div style="font-family:'JetBrains Mono',monospace;font-size:16px;color:var(--dim);margin-bottom:8px;">DEPLOY</div><div style="height:4px;background:var(--rose);border-radius:2px;"></div></div><div style="flex:1;text-align:center;"><div style="font-family:'JetBrains Mono',monospace;font-size:16px;color:var(--dim);margin-bottom:8px;">HEALTH PASS</div><div style="height:4px;background:var(--mint);border-radius:2px;"></div></div></div>
-  </div>
-
-  <div style="font-family:'JetBrains Mono',monospace;font-size:120px;font-weight:800;color:var(--mint);line-height:1;">0</div>
-  <div style="font-family:'JetBrains Mono',monospace;font-size:26px;color:var(--dim);">dropped connections during deploy</div>
-
-
 </div>
 <script>
 (function(){
-  var tl = gsap.timeline({ paused: true });
-  window.__timelines = window.__timelines || {};
-  window.__timelines['sup-sesi-09-b5'] = tl;
+  var gc=document.getElementById('grid-b5'),ctx=gc.getContext('2d');
+  var seed=811;function rng(){seed=(seed*1664525+1013904223)&0xffffffff;return(seed>>>0)/4294967296;}
+  var N=14,pts=[];for(var i=0;i<N;i++){pts.push({x:rng()*1080,y:rng()*1660,r:1+rng()*2,spd:0.19+rng()*0.27,a:0.12+rng()*0.22});}
+  var dc=document.getElementById('dust-b5'),dctx=dc.getContext('2d');
+  var world=document.getElementById('world-b5');
+  var glow=document.getElementById('climax-glow');
+  var startT=null;
+  gsap.ticker.add(function(time){
+    if(!startT)startT=time;var t=time-startT;
+    var a=0.03+0.014*Math.sin(t*0.3);ctx.clearRect(0,0,1080,1660);ctx.strokeStyle='rgba(110,184,166,'+a+')';ctx.lineWidth=1;
+    for(var x=0;x<=1080;x+=72){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,1660);ctx.stroke();}
+    for(var y=0;y<=1660;y+=72){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(1080,y);ctx.stroke();}
+    dctx.clearRect(0,0,1080,1660);
+    pts.forEach(function(p){p.y-=p.spd;if(p.y<-10)p.y=1670;dctx.beginPath();dctx.arc(p.x,p.y,p.r,0,Math.PI*2);dctx.fillStyle='rgba(110,184,166,'+p.a+')';dctx.fill();});
+    world.style.transform='translate('+(2.5*Math.sin(t*0.18))+'px,'+(2*Math.cos(t*0.23))+'px) scale('+(1+0.012*Math.sin(t*0.28))+')';
+    // climax glow pulse after 4.5s
+    if(t>4.5){var gp=0.09+0.055*Math.sin((t-4.5)*2.2);glow.style.background='radial-gradient(circle,rgba(110,184,166,'+gp+') 0%,transparent 70%)';}
+  });
+
+  var tl=gsap.timeline({paused:true});
+  window.__timelines=window.__timelines||{};window.__timelines['sup-sesi-09-b5']=tl;
+
+  tl.to('#bl-b5',{opacity:1,duration:0.3},0.1);
+  tl.to('#srv-b5',{opacity:1,y:0,duration:0.5,ease:'power3.out'},0.2);tl.from('#srv-b5',{y:-20},0.2);
+  tl.to('#eyebrow-b5',{opacity:1,duration:0.4},0.6);
+  tl.to('#title-b5',{opacity:1,y:0,duration:0.65,ease:'power4.out'},0.85);tl.from('#title-b5',{y:28},0.85);
+  tl.to('#title2-b5',{opacity:1,y:0,duration:0.65,ease:'power4.out'},1.25);tl.from('#title2-b5',{y:28},1.25);
+  tl.to('#lb-hc',{opacity:1,y:0,duration:0.55,ease:'power3.out'},2.2);tl.from('#lb-hc',{y:20},2.2);
+  tl.to('#hc-arrows',{opacity:1,duration:0.35},2.75);
+  tl.to('#hc-a',{opacity:1,x:0,duration:0.5,ease:'back.out(1.7)'},3.1);tl.from('#hc-a',{x:-24},3.1);
+  tl.to('#hc-b',{opacity:1,x:0,duration:0.5,ease:'back.out(1.7)'},3.35);tl.from('#hc-b',{x:24},3.35);
+  // special moment: zero
+  tl.to('#zero-moment',{opacity:1,duration:0.3},4.3);
+  tl.from('#zero-num',{scale:0.6,ease:'back.out(2)',duration:0.7},4.3);
+
   tl.play();
 })();
 </script>
 </template>
-</body></html>
+</body>
+</html>

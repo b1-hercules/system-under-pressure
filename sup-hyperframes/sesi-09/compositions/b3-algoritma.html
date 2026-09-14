@@ -1,74 +1,132 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#090D12;--panel:#0F1720;--border:rgba(121,147,168,0.18);
-    --mint:#6EB8A6;--amber:#D4B78A;--slate:#7993A8;--rose:#C97373;
-    --txt:#E6EDF3;--dim:#8B949E;}
+  :root{--bg:#090D12;--panel:#0F1720;--mint:#6EB8A6;--amber:#D4B78A;--slate:#7993A8;--rose:#C97373;--txt:#E6EDF3;--dim:#8B949E;}
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
   html,body{width:1080px;height:1660px;overflow:hidden;background:var(--bg);font-family:'JetBrains Mono',monospace;}
+  .world{position:absolute;inset:0;width:1080px;height:1660px;transform-origin:center center;}
+  canvas.bg{position:absolute;inset:0;width:1080px;height:1660px;}
 </style>
-</head><body><template data-composition-id="sup-sesi-09-b3" data-width="1080" data-height="1660">
-<div data-composition-id="sup-sesi-09-b3" data-width="1080" data-height="1660"
-     style="width:1080px;height:1660px;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;padding:40px 60px;position:relative;overflow:hidden;">
-  <div style="position:absolute;top:20px;right:50px;font-family:'JetBrains Mono',monospace;font-size:16px;color:var(--dim);">BEAT 3/6</div>
-  <div style="position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:10px;"><div style="width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:12px;height:12px;border-radius:50%;background:var(--amber);"></div><div style="width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.15);"></div></div>
+</head>
+<body>
+<template data-composition-id="sup-sesi-09-b3" data-width="1080" data-height="1660">
+<div data-composition-id="sup-sesi-09-b3" data-width="1080" data-height="1660" style="position:relative;overflow:hidden;width:1080px;height:1660px;background:var(--bg);">
+  <div class="world" id="world-b3">
+    <canvas class="bg" id="grid-b3"></canvas>
+    <canvas class="bg" id="dust-b3"></canvas>
+    <div style="position:absolute;bottom:0;left:0;width:100%;height:440px;background:radial-gradient(ellipse 78% 55% at 50% 100%,rgba(110,184,166,0.12) 0%,transparent 70%);pointer-events:none;"></div>
 
-  <div style="font-family:'JetBrains Mono',monospace;font-size:72px;font-weight:800;color:var(--txt);text-align:center;line-height:1.1;">
-    SMARTER<br><span style="color:var(--mint);">ALGORITHMS</span>
-  </div>
-  <div style="width:900px;background:var(--panel);border:2px solid var(--mint);border-radius:20px;padding:36px 44px;">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--mint);letter-spacing:0.08em;margin-bottom:24px;">LEAST CONNECTIONS</div>
-    <div style="display:flex;gap:40px;justify-content:center;align-items:center;">
-      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
-        <svg width="52" height="52" style="display:block;flex-shrink:0;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="4" y="8" rx="5" fill="#2a3f52" stroke="#6EB8A6" stroke-width="2"/>
-  <circle cx="50" cy="18" r="4" fill="#6EB8A6"/>
-  <rect x="10" y="14" rx="2" fill="#1C2936"/>
-  <rect x="4" y="36" rx="5" fill="#2a3f52" stroke="#7993A8" stroke-width="2"/>
-  <circle cx="50" cy="46" r="4" fill="#7993A8"/>
-  <rect x="10" y="42" rx="2" fill="#1C2936"/>
-</svg>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:20px;color:var(--dim);">SERVER A</div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:52px;font-weight:800;color:var(--rose);">47</div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--rose);">BUSY ⚠</div>
+    <div style="position:absolute;top:56px;right:60px;font-size:15px;color:var(--dim);letter-spacing:2px;opacity:0;" id="bl-b3">BEAT 3 / 6</div>
+    <div style="position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;gap:10px;">
+      <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:var(--amber);"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);"></div>
+    </div>
+
+    <!-- through-line servers -->
+    <div style="position:absolute;top:100px;left:50%;transform:translateX(-50%);display:flex;gap:40px;align-items:center;opacity:0;" id="srv-b3">
+      <div style="display:flex;align-items:center;gap:10px;"><svg width="36" height="36" viewBox="0 0 64 64"><rect x="4" y="8" width="56" height="22" rx="5" fill="#1C2936" stroke="#6EB8A6" stroke-width="2.5"/><circle cx="50" cy="19" r="5" fill="#6EB8A6"/><rect x="4" y="34" width="56" height="22" rx="5" fill="#1C2936" stroke="#6EB8A6" stroke-width="2.5"/><circle cx="50" cy="45" r="5" fill="#6EB8A6"/></svg><span style="font-size:15px;font-weight:700;color:var(--mint);">SRV A</span></div>
+      <div style="font-size:18px;color:var(--dim);">+</div>
+      <div style="display:flex;align-items:center;gap:10px;"><svg width="36" height="36" viewBox="0 0 64 64"><rect x="4" y="8" width="56" height="22" rx="5" fill="#1C2936" stroke="#7993A8" stroke-width="2.5"/><circle cx="50" cy="19" r="5" fill="#7993A8"/><rect x="4" y="34" width="56" height="22" rx="5" fill="#1C2936" stroke="#7993A8" stroke-width="2.5"/><circle cx="50" cy="45" r="5" fill="#7993A8"/></svg><span style="font-size:15px;font-weight:700;color:var(--slate);">SRV B</span></div>
+    </div>
+
+    <!-- punchline -->
+    <div style="position:absolute;top:250px;left:50%;transform:translateX(-50%);text-align:center;width:940px;">
+      <div style="font-size:38px;color:var(--dim);letter-spacing:2px;opacity:0;" id="eyebrow-b3">ALGORITMA 2</div>
+      <div style="font-size:96px;font-weight:800;color:var(--txt);line-height:1;letter-spacing:-2px;opacity:0;margin-top:8px;" id="lc-title">LEAST <span style="color:var(--mint);">CONN</span></div>
+      <div style="font-size:30px;color:var(--dim);margin-top:16px;opacity:0;" id="lc-sub">Yang paling santai dapat giliran.</div>
+    </div>
+
+    <!-- comparison: Round Robin vs Least Conn -->
+    <div style="position:absolute;top:680px;left:50%;transform:translateX(-50%);width:940px;display:flex;gap:24px;">
+      <!-- RR -->
+      <div style="flex:1;background:rgba(201,115,115,0.07);border:2px solid var(--rose);border-radius:20px;padding:28px 28px;opacity:0;" id="rr-col">
+        <div style="font-size:18px;font-weight:700;color:var(--rose);margin-bottom:16px;">Round Robin</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="background:rgba(110,184,166,0.12);border-radius:10px;padding:10px 16px;">
+            <div style="font-size:14px;color:var(--dim);">SRV A</div>
+            <div style="font-size:22px;font-weight:700;color:var(--rose);">12 conn</div>
+          </div>
+          <div style="background:rgba(121,147,168,0.12);border-radius:10px;padding:10px 16px;">
+            <div style="font-size:14px;color:var(--dim);">SRV B</div>
+            <div style="font-size:22px;font-weight:700;color:var(--rose);">12 conn</div>
+          </div>
+          <div style="font-size:13px;color:var(--dim);margin-top:6px;">→ REQ berat masih bisa tumpuk</div>
+        </div>
       </div>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:36px;color:var(--mint);">→</div>
-      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
-        <svg width="52" height="52" style="display:block;flex-shrink:0;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="4" y="8" rx="5" fill="#2a3f52" stroke="#6EB8A6" stroke-width="2"/>
-  <circle cx="50" cy="18" r="4" fill="#6EB8A6"/>
-  <rect x="10" y="14" rx="2" fill="#1C2936"/>
-  <rect x="4" y="36" rx="5" fill="#2a3f52" stroke="#7993A8" stroke-width="2"/>
-  <circle cx="50" cy="46" r="4" fill="#7993A8"/>
-  <rect x="10" y="42" rx="2" fill="#1C2936"/>
-</svg>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:20px;color:var(--dim);">SERVER B</div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:52px;font-weight:800;color:var(--mint);">12</div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--mint);">FREE ✓</div>
+      <!-- LC -->
+      <div style="flex:1;background:rgba(110,184,166,0.07);border:2.5px solid var(--mint);border-radius:20px;padding:28px 28px;opacity:0;" id="lc-col">
+        <div style="font-size:18px;font-weight:700;color:var(--mint);margin-bottom:16px;">Least Conn ✓</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="background:rgba(110,184,166,0.12);border-radius:10px;padding:10px 16px;">
+            <div style="font-size:14px;color:var(--dim);">SRV A</div>
+            <div style="font-size:22px;font-weight:700;color:var(--mint);">3 conn</div>
+          </div>
+          <div style="background:rgba(121,147,168,0.12);border-radius:10px;padding:10px 16px;">
+            <div style="font-size:14px;color:var(--dim);">SRV B</div>
+            <div style="font-size:22px;font-weight:700;color:var(--slate);">9 conn</div>
+          </div>
+          <div style="font-size:13px;color:var(--mint);margin-top:6px;">→ REQ baru ke SRV A</div>
+        </div>
       </div>
     </div>
-  </div>
-  <div style="width:900px;background:var(--panel);border:2px solid var(--amber);border-radius:20px;padding:32px 44px;">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--amber);margin-bottom:20px;letter-spacing:0.08em;">WEIGHTED ROUND ROBIN</div>
-    <div style="display:flex;gap:40px;justify-content:center;align-items:center;">
-      <div style="text-align:center;"><div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--dim);">8-core</div><div style="font-family:'JetBrains Mono',monospace;font-size:48px;font-weight:800;color:var(--amber);">WEIGHT 2</div></div>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:26px;color:var(--dim);">vs</div>
-      <div style="text-align:center;"><div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--dim);">4-core</div><div style="font-family:'JetBrains Mono',monospace;font-size:48px;font-weight:800;color:var(--slate);">WEIGHT 1</div></div>
-    </div>
-  </div>
 
+    <!-- punchline number -->
+    <div style="position:absolute;top:1180px;left:50%;transform:translateX(-50%);text-align:center;opacity:0;" id="punch-b3">
+      <div style="font-size:34px;color:var(--dim);">Server ringan selalu</div>
+      <div style="font-size:80px;font-weight:800;color:var(--amber);margin-top:6px;"><span style="background:rgba(212,183,138,0.12);padding:4px 24px;border-radius:12px;">diprioritaskan</span></div>
+    </div>
+
+    <!-- haproxy config hint -->
+    <div style="position:absolute;top:1430px;left:50%;transform:translateX(-50%);width:860px;background:var(--panel);border:1.5px solid rgba(121,147,168,0.25);border-radius:14px;padding:20px 30px;font-size:18px;color:var(--slate);opacity:0;" id="cfg-b3">
+      <span style="color:var(--dim);">haproxy.cfg →</span>
+      <span style="color:var(--mint);margin-left:12px;">balance leastconn</span>
+    </div>
+
+  </div>
 </div>
 <script>
 (function(){
+  var gc=document.getElementById('grid-b3'),ctx=gc.getContext('2d');
+  var seed=503;function rng(){seed=(seed*1664525+1013904223)&0xffffffff;return(seed>>>0)/4294967296;}
+  var N=14,pts=[];for(var i=0;i<N;i++){pts.push({x:rng()*1080,y:rng()*1660,r:1+rng()*2,spd:0.18+rng()*0.26,a:0.12+rng()*0.2});}
+  var dc=document.getElementById('dust-b3'),dctx=dc.getContext('2d');
+  var world=document.getElementById('world-b3');
+  var startT=null;
+  gsap.ticker.add(function(time){
+    if(!startT)startT=time;var t=time-startT;
+    var a=0.03+0.013*Math.sin(t*0.31);ctx.clearRect(0,0,1080,1660);ctx.strokeStyle='rgba(110,184,166,'+a+')';ctx.lineWidth=1;
+    for(var x=0;x<=1080;x+=72){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,1660);ctx.stroke();}
+    for(var y=0;y<=1660;y+=72){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(1080,y);ctx.stroke();}
+    dctx.clearRect(0,0,1080,1660);
+    pts.forEach(function(p){p.y-=p.spd;if(p.y<-10)p.y=1670;dctx.beginPath();dctx.arc(p.x,p.y,p.r,0,Math.PI*2);dctx.fillStyle='rgba(110,184,166,'+p.a+')';dctx.fill();});
+    world.style.transform='translate('+(2.5*Math.sin(t*0.19))+'px,'+(2*Math.cos(t*0.25))+'px) scale('+(1+0.012*Math.sin(t*0.29))+')';
+  });
+
   var tl=gsap.timeline({paused:true});
-  window.__timelines=window.__timelines||{};
-  window.__timelines['sup-sesi-09-b3']=tl;
+  window.__timelines=window.__timelines||{};window.__timelines['sup-sesi-09-b3']=tl;
+
+  tl.to('#bl-b3',{opacity:1,duration:0.3},0.1);
+  tl.to('#srv-b3',{opacity:1,y:0,duration:0.5,ease:'power3.out'},0.2);tl.from('#srv-b3',{y:-20},0.2);
+  tl.to('#eyebrow-b3',{opacity:1,duration:0.4},0.6);
+  tl.to('#lc-title',{opacity:1,y:0,duration:0.7,ease:'power4.out'},0.85);tl.from('#lc-title',{y:30},0.85);
+  tl.to('#lc-sub',{opacity:1,duration:0.5},1.4);
+  tl.to('#rr-col',{opacity:1,x:0,duration:0.55,ease:'power3.out'},2.0);tl.from('#rr-col',{x:-30},2.0);
+  tl.to('#lc-col',{opacity:1,x:0,duration:0.55,ease:'power3.out'},2.25);tl.from('#lc-col',{x:30},2.25);
+  tl.to('#punch-b3',{opacity:1,y:0,duration:0.6,ease:'power3.out'},3.2);tl.from('#punch-b3',{y:24},3.2);
+  tl.to('#cfg-b3',{opacity:1,duration:0.45},4.0);
+
   tl.play();
 })();
 </script>
 </template>
-</body></html>
+</body>
+</html>

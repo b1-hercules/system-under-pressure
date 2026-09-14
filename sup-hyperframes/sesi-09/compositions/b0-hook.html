@@ -1,67 +1,189 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#090D12;--panel:#0F1720;--border:rgba(121,147,168,0.18);
-    --mint:#6EB8A6;--amber:#D4B78A;--slate:#7993A8;--rose:#C97373;
-    --txt:#E6EDF3;--dim:#8B949E;}
+  :root{--bg:#090D12;--panel:#0F1720;--mint:#6EB8A6;--amber:#D4B78A;--slate:#7993A8;--rose:#C97373;--txt:#E6EDF3;--dim:#8B949E;}
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
   html,body{width:1080px;height:1660px;overflow:hidden;background:var(--bg);font-family:'JetBrains Mono',monospace;}
+  .world{position:absolute;inset:0;width:1080px;height:1660px;transform-origin:center center;}
+  canvas{position:absolute;inset:0;width:1080px;height:1660px;}
+  .glow-horizon{position:absolute;bottom:0;left:0;width:100%;height:420px;background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(110,184,166,0.13) 0%,transparent 70%);pointer-events:none;}
 </style>
-</head><body><template data-composition-id="sup-sesi-09-b0" data-width="1080" data-height="1660">
-<div data-composition-id="sup-sesi-09-b0" data-width="1080" data-height="1660"
-     style="width:1080px;height:1660px;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;padding:40px 60px;position:relative;overflow:hidden;">
-  <div style="position:absolute;top:20px;right:50px;font-family:'JetBrains Mono',monospace;font-size:16px;color:var(--dim);">BEAT 0/6</div>
-  <div style="position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:10px;"><div style="width:12px;height:12px;border-radius:50%;background:var(--amber);"></div><div style="width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.15);"></div><div style="width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.15);"></div></div>
+</head>
+<body>
+<template data-composition-id="sup-sesi-09-b0" data-width="1080" data-height="1660">
+<div data-composition-id="sup-sesi-09-b0" data-width="1080" data-height="1660" style="position:relative;overflow:hidden;width:1080px;height:1660px;background:var(--bg);">
 
-  <div style="font-family:'JetBrains Mono',monospace;font-size:76px;font-weight:800;color:var(--txt);text-align:center;line-height:1.1;">
-    TWO SERVERS.<br><span style="color:var(--mint);">WHO DECIDES?</span>
-  </div>
-  <div style="display:flex;gap:80px;align-items:flex-start;justify-content:center;">
-    <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
-  <div style="width:96px;height:96px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.05);border-radius:14px;"><svg width="80" height="80" style="display:block;flex-shrink:0;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="4" y="8" rx="5" fill="#2a3f52" stroke="#6EB8A6" stroke-width="2"/>
-  <circle cx="50" cy="18" r="4" fill="#6EB8A6"/>
-  <rect x="10" y="14" rx="2" fill="#1C2936"/>
-  <rect x="4" y="36" rx="5" fill="#2a3f52" stroke="#7993A8" stroke-width="2"/>
-  <circle cx="50" cy="46" r="4" fill="#7993A8"/>
-  <rect x="10" y="42" rx="2" fill="#1C2936"/>
-</svg></div>
-  <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--mint);text-align:center;">SERVER A</div>
-  <div style="font-size:18px;color:var(--dim);margin-top:2px;">Backend</div>
-</div>
-    <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
-  <div style="width:96px;height:96px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.05);border-radius:14px;"><svg width="80" height="80" style="display:block;flex-shrink:0;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="4" y="8" rx="5" fill="#2a3f52" stroke="#6EB8A6" stroke-width="2"/>
-  <circle cx="50" cy="18" r="4" fill="#6EB8A6"/>
-  <rect x="10" y="14" rx="2" fill="#1C2936"/>
-  <rect x="4" y="36" rx="5" fill="#2a3f52" stroke="#7993A8" stroke-width="2"/>
-  <circle cx="50" cy="46" r="4" fill="#7993A8"/>
-  <rect x="10" y="42" rx="2" fill="#1C2936"/>
-</svg></div>
-  <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--mint);text-align:center;">SERVER B</div>
-  <div style="font-size:18px;color:var(--dim);margin-top:2px;">Backend</div>
-</div>
-  </div>
-  <div style="font-family:'JetBrains Mono',monospace;font-size:140px;font-weight:800;color:var(--mint);line-height:1;">2</div>
-  <div style="font-family:'JetBrains Mono',monospace;font-size:28px;color:var(--slate);letter-spacing:0.12em;">SERVERS · ONE DOMAIN</div>
-  <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
-    <svg width="72" height="72" style="display:block;flex-shrink:0;" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="31.76 0 448.51 512"><path d="M255 0h1.2c6.1 2.9 12 6.1 17.8 9.7 66.2 38.1 132.4 76.1 198.6 114.2 5.2 2.8 8.2 8.5 7.6 14.4-.1 80.3 0 160.5-.1 240.7-.9 3.8-3.2 7.2-6.5 9.3L262.4 509.8c-3.5 2.7-8.2 2.9-12 .7-70.5-40.4-140.9-80.9-211.3-121.5-4.7-2.2-7.6-7-7.3-12.2V136.1c-.4-5.1 2.4-10 7.1-12.3 66.1-37.9 132.2-76 198.3-114 5.9-3.4 11.7-6.9 17.8-9.8" style="fill:#019639"/><path d="M123.7 156.1v198.6c-.2 7.4 2.6 14.6 7.8 19.9 10.1 10 25.8 11.5 37.7 3.8 7.8-5.3 12.5-14.2 12.5-23.6 0-47.9-.1-95.8 0-143.7 43.7 52.3 87.5 104.5 131.3 156.7 12.4 12.5 30.3 17.9 47.5 14.3 12.3-2.4 21.6-12.6 22.9-25.1.1-67.6.1-135.1 0-202.6-1.4-15.9-15.4-27.7-31.3-26.3-14 1.2-25.1 12.3-26.3 26.3 0 48.7-.3 97.3 0 146-42.9-50.6-85.3-101.6-128-152.4-11.5-14.7-30-22.1-48.4-19.2-14.2 1.4-25.1 13.1-25.7 27.3" style="fill:#fff"/></svg>
-    <div style="font-family:'JetBrains Mono',monospace;font-size:24px;color:var(--amber);font-weight:700;">NGINX · HAProxy</div>
-    <div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--dim);">decides who handles each request</div>
-  </div>
+  <!-- WORLD — camera breathes on this -->
+  <div class="world" id="world-b0">
 
+    <!-- breathing grid canvas -->
+    <canvas id="grid-b0" width="1080" height="1660"></canvas>
+
+    <!-- rising data-dust particles canvas -->
+    <canvas id="dust-b0" width="1080" height="1660"></canvas>
+
+    <!-- mint glow horizon -->
+    <div class="glow-horizon" id="glow-b0"></div>
+
+    <!-- beat label -->
+    <div style="position:absolute;top:56px;right:60px;font-size:15px;color:var(--dim);letter-spacing:2px;opacity:0;" id="beat-label-b0">BEAT 0 / 6</div>
+
+    <!-- dot indicators -->
+    <div style="position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;gap:10px;" id="dots-b0">
+      <div style="width:10px;height:10px;border-radius:50%;background:var(--amber);"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);"></div>
+    </div>
+
+    <!-- THROUGH-LINE: 2 server hero (persists every beat) -->
+    <div style="position:absolute;top:130px;left:50%;transform:translateX(-50%);display:flex;gap:60px;align-items:center;" id="servers-b0">
+      <!-- Server A -->
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;" id="srv-a">
+        <svg width="88" height="88" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="8" width="56" height="22" rx="5" fill="#1C2936" stroke="#6EB8A6" stroke-width="2.5"/>
+          <circle cx="50" cy="19" r="5" fill="#6EB8A6"/>
+          <rect x="10" y="14" width="26" height="4" rx="2" fill="#2a3f52"/>
+          <rect x="4" y="34" width="56" height="22" rx="5" fill="#1C2936" stroke="#6EB8A6" stroke-width="2.5"/>
+          <circle cx="50" cy="45" r="5" fill="#6EB8A6"/>
+          <rect x="10" y="40" width="26" height="4" rx="2" fill="#2a3f52"/>
+        </svg>
+        <div style="font-size:18px;font-weight:700;color:var(--mint);letter-spacing:1px;">SERVER A</div>
+      </div>
+      <!-- question mark -->
+      <div style="font-size:80px;font-weight:800;color:var(--amber);opacity:0;line-height:1;" id="qmark">?</div>
+      <!-- Server B -->
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;" id="srv-b">
+        <svg width="88" height="88" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="8" width="56" height="22" rx="5" fill="#1C2936" stroke="#7993A8" stroke-width="2.5"/>
+          <circle cx="50" cy="19" r="5" fill="#7993A8"/>
+          <rect x="10" y="14" width="26" height="4" rx="2" fill="#2a3f52"/>
+          <rect x="4" y="34" width="56" height="22" rx="5" fill="#1C2936" stroke="#7993A8" stroke-width="2.5"/>
+          <circle cx="50" cy="45" r="5" fill="#7993A8"/>
+          <rect x="10" y="40" width="26" height="4" rx="2" fill="#2a3f52"/>
+        </svg>
+        <div style="font-size:18px;font-weight:700;color:var(--slate);letter-spacing:1px;">SERVER B</div>
+      </div>
+    </div>
+
+    <!-- HOOK punchline -->
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;width:960px;" id="hook-text">
+      <div style="font-size:96px;font-weight:800;color:var(--txt);line-height:1.05;letter-spacing:-1px;opacity:0;" id="hook-line1">Dua server.</div>
+      <div style="font-size:96px;font-weight:800;line-height:1.05;letter-spacing:-1px;opacity:0;margin-top:8px;" id="hook-line2">
+        <span style="color:var(--txt);">Siapa yang </span><span style="background:var(--amber);color:#090D12;border-radius:10px;padding:0 18px;">milih?</span>
+      </div>
+      <div style="font-size:26px;color:var(--dim);margin-top:36px;letter-spacing:1px;opacity:0;" id="hook-sub">Load Balancer & HAProxy</div>
+    </div>
+
+    <!-- request rain (3 arrows pointing down from top, stagger in) -->
+    <div style="position:absolute;top:860px;left:50%;transform:translateX(-50%);display:flex;gap:44px;align-items:flex-end;" id="req-rain">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;" class="req-arrow">
+        <div style="width:3px;height:48px;background:var(--slate);border-radius:2px;"></div>
+        <div style="width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:14px solid var(--slate);"></div>
+        <div style="font-size:14px;color:var(--dim);">REQ</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;" class="req-arrow">
+        <div style="width:3px;height:48px;background:var(--slate);border-radius:2px;"></div>
+        <div style="width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:14px solid var(--slate);"></div>
+        <div style="font-size:14px;color:var(--dim);">REQ</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;" class="req-arrow">
+        <div style="width:3px;height:48px;background:var(--slate);border-radius:2px;"></div>
+        <div style="width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:14px solid var(--slate);"></div>
+        <div style="font-size:14px;color:var(--dim);">REQ</div>
+      </div>
+    </div>
+
+  </div><!-- /world -->
 </div>
 <script>
 (function(){
+  // --- breathing grid ---
+  var gc=document.getElementById('grid-b0'),ctx=gc.getContext('2d');
+  var gState={phase:0};
+  function drawGrid(phase){
+    ctx.clearRect(0,0,1080,1660);
+    var a=0.035+0.015*Math.sin(phase);
+    ctx.strokeStyle='rgba(121,147,168,'+a+')';
+    ctx.lineWidth=1;
+    var step=72;
+    for(var x=0;x<=1080;x+=step){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,1660);ctx.stroke();}
+    for(var y=0;y<=1660;y+=step){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(1080,y);ctx.stroke();}
+  }
+
+  // --- dust particles (seeded) ---
+  var dc=document.getElementById('dust-b0'),dctx=dc.getContext('2d');
+  var N=14;
+  var seed=42;
+  function rng(){seed=(seed*1664525+1013904223)&0xffffffff;return(seed>>>0)/4294967296;}
+  var pts=[];for(var i=0;i<N;i++){pts.push({x:rng()*1080,y:rng()*1660,r:1+rng()*2,spd:0.18+rng()*0.28,a:0.15+rng()*0.25});}
+  function drawDust(dt){
+    dctx.clearRect(0,0,1080,1660);
+    pts.forEach(function(p){
+      p.y-=p.spd;if(p.y<-10)p.y=1670;
+      dctx.beginPath();dctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      dctx.fillStyle='rgba(121,147,168,'+p.a+')';dctx.fill();
+    });
+  }
+
+  // --- camera breath on world ---
+  var world=document.getElementById('world-b0');
+  var cam={scale:1,tx:0,ty:0};
+  function applyCam(){world.style.transform='translate('+cam.tx+'px,'+cam.ty+'px) scale('+cam.scale+')';}
+
+  // --- GSAP timeline ---
   var tl=gsap.timeline({paused:true});
   window.__timelines=window.__timelines||{};
   window.__timelines['sup-sesi-09-b0']=tl;
+
+  // beat label
+  tl.to('#beat-label-b0',{opacity:1,duration:0.4},0.1);
+
+  // dots
+  tl.from('#dots-b0',{opacity:0,duration:0.4},0.1);
+
+  // servers enter from top — stagger
+  tl.to('#srv-a',{opacity:1,y:0,duration:0.7,ease:'power4.out'},0.3);
+  tl.from('#srv-a',{y:-40},0.3);
+  tl.to('#qmark',{opacity:1,duration:0.5,ease:'back.out(2)'},0.55);
+  tl.to('#srv-b',{opacity:1,y:0,duration:0.7,ease:'power4.out'},0.45);
+  tl.from('#srv-b',{y:-40},0.45);
+
+  // punchline lines
+  tl.to('#hook-line1',{opacity:1,y:0,duration:0.7,ease:'power4.out'},0.9);
+  tl.from('#hook-line1',{y:30},0.9);
+  tl.to('#hook-line2',{opacity:1,y:0,duration:0.7,ease:'power4.out'},1.15);
+  tl.from('#hook-line2',{y:30},1.15);
+  tl.to('#hook-sub',{opacity:1,duration:0.5},1.6);
+
+  // request rain — stagger
+  tl.to('.req-arrow',{opacity:1,y:0,stagger:0.15,duration:0.5,ease:'power3.out'},2.0);
+  tl.from('.req-arrow',{y:-20,stagger:0.15},2.0);
+
+  // camera breath (continuous via ticker)
+  var startT=null;
+  gsap.ticker.add(function(time){
+    if(startT===null)startT=time;
+    var t=time-startT;
+    gState.phase=t*0.35;
+    drawGrid(gState.phase);
+    drawDust(t);
+    cam.scale=1+0.012*Math.sin(t*0.28);
+    cam.tx=3*Math.sin(t*0.19);
+    cam.ty=2*Math.cos(t*0.23);
+    applyCam();
+  });
+
   tl.play();
 })();
 </script>
 </template>
-</body></html>
+</body>
+</html>

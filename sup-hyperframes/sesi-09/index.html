@@ -30,77 +30,77 @@
     color: var(--txt);
   }
 
-  /* ── shared design tokens for sub-compositions ─── */
+  /* ── shared design tokens for sub-compositions (optimized for 9:16 full canvas) ─── */
   .punchline {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 62px; font-weight: 800;
+    font-size: 76px; font-weight: 800;
     color: var(--txt); text-align: center;
-    line-height: 1.1; padding: 0 60px;
+    line-height: 1.1; padding: 0 40px;
   }
   .punchline.amber { color: var(--amber); }
   .punchline.mint  { color: var(--mint); }
   .punchline.rose  { color: var(--rose); }
   .sub {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 22px; color: var(--slate);
+    font-size: 28px; color: var(--slate);
     text-align: center; letter-spacing: 0.08em;
   }
   .card {
     background: var(--panel);
-    border: 1.5px solid var(--border);
-    border-radius: 20px; padding: 40px 48px; width: 920px;
+    border: 2px solid var(--border);
+    border-radius: 24px; padding: 52px 60px; width: 980px;
   }
   .card.mint-border  { border-color: var(--mint); }
   .card.amber-border { border-color: var(--amber); }
   .card.rose-border  { border-color: var(--rose); }
-  .flow { display:flex; flex-direction:column; align-items:center; gap:0; }
+  .flow { display:flex; flex-direction:column; align-items:center; gap:0; width:100%; }
   .flow-node {
     background: var(--panel); border: 2px solid var(--border);
-    border-radius: 14px; padding: 22px 48px;
+    border-radius: 18px; padding: 30px 56px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 30px; font-weight: 700; color: var(--txt);
-    text-align: center; width: 400px;
+    font-size: 36px; font-weight: 700; color: var(--txt);
+    text-align: center; width: 500px;
   }
   .flow-node.highlight-mint  { border-color: var(--mint);  color: var(--mint); }
   .flow-node.highlight-amber { border-color: var(--amber); color: var(--amber); }
   .flow-node.highlight-rose  { border-color: var(--rose);  color: var(--rose); }
   .flow-arrow {
-    width: 4px; height: 60px; background: var(--border); position: relative;
+    width: 4px; height: 80px; background: var(--border); position: relative;
   }
   .flow-arrow::after {
-    content:''; position:absolute; bottom:-12px; left:50%;
+    content:''; position:absolute; bottom:-14px; left:50%;
     transform:translateX(-50%);
-    border-left:12px solid transparent; border-right:12px solid transparent;
-    border-top:16px solid var(--border);
+    border-left:14px solid transparent; border-right:14px solid transparent;
+    border-top:18px solid var(--border);
   }
-  .compare { display:flex; gap:32px; width:920px; }
+  .compare { display:flex; gap:36px; width:980px; }
   .compare-col {
-    flex:1; background:var(--panel); border:1.5px solid var(--border);
-    border-radius:16px; padding:32px 28px;
-    display:flex; flex-direction:column; align-items:center; gap:16px;
+    flex:1; background:var(--panel); border:2px solid var(--border);
+    border-radius:22px; padding:48px 36px;
+    display:flex; flex-direction:column; align-items:center; gap:24px;
   }
-  .compare-col .col-label { font-family:'JetBrains Mono',monospace; font-size:20px; font-weight:700; letter-spacing:0.1em; color:var(--dim); }
-  .compare-col .col-value { font-family:'JetBrains Mono',monospace; font-size:52px; font-weight:800; }
-  .compare-col .col-note  { font-family:'JetBrains Mono',monospace; font-size:18px; color:var(--dim); text-align:center; }
-  .server-pair { display:flex; gap:60px; align-items:flex-start; }
+  .compare-col .col-label { font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:700; letter-spacing:0.1em; color:var(--dim); }
+  .compare-col .col-value { font-family:'JetBrains Mono',monospace; font-size:72px; font-weight:800; }
+  .compare-col .col-note  { font-family:'JetBrains Mono',monospace; font-size:22px; color:var(--dim); text-align:center; }
+  .server-pair { display:flex; gap:40px; align-items:flex-start; width:980px; justify-content:center; }
   .server-box {
-    width:360px; background:var(--panel); border:2px solid var(--border);
-    border-radius:16px; padding:32px;
-    display:flex; flex-direction:column; align-items:center; gap:16px;
+    width:460px; background:var(--panel); border:2px solid var(--border);
+    border-radius:22px; padding:44px;
+    display:flex; flex-direction:column; align-items:center; gap:24px;
   }
-  .server-box .s-label { font-family:'JetBrains Mono',monospace; font-size:22px; font-weight:700; color:var(--dim); letter-spacing:0.1em; }
-  .server-box .s-icon  { font-size:56px; line-height:1; }
-  .server-box .s-traffic { font-family:'JetBrains Mono',monospace; font-size:44px; font-weight:800; }
+  .server-box .s-label { font-family:'JetBrains Mono',monospace; font-size:26px; font-weight:700; color:var(--dim); letter-spacing:0.1em; }
+  .server-box .s-icon  { font-size:72px; line-height:1; }
+  .server-box .s-traffic { font-family:'JetBrains Mono',monospace; font-size:60px; font-weight:800; }
   .pill {
-    display:inline-block; padding:8px 20px; border-radius:40px;
-    font-family:'JetBrains Mono',monospace; font-size:20px; font-weight:700; border:1.5px solid;
+    display:inline-block; padding:12px 28px; border-radius:40px;
+    font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:700; border:2px solid;
   }
   .pill.mint  { color:var(--mint);  border-color:var(--mint);  background:rgba(110,184,166,0.08); }
   .pill.amber { color:var(--amber); border-color:var(--amber); background:rgba(212,183,138,0.08); }
   .pill.rose  { color:var(--rose);  border-color:var(--rose);  background:rgba(201,115,115,0.08); }
   .pill.slate { color:var(--slate); border-color:var(--slate); background:rgba(121,147,168,0.08); }
-  .metric { font-family:'JetBrains Mono',monospace; font-size:110px; font-weight:800; line-height:1; }
-  .metric-unit { font-family:'JetBrains Mono',monospace; font-size:30px; font-weight:700; color:var(--slate); margin-top:8px; text-align:center; }
+  .metric { font-family:'JetBrains Mono',monospace; font-size:140px; font-weight:800; line-height:1; }
+  .metric-unit { font-family:'JetBrains Mono',monospace; font-size:36px; font-weight:700; color:var(--slate); margin-top:14px; text-align:center; }
 </style>
 </head>
 <body>

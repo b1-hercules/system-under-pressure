@@ -1,7 +1,7 @@
 # SYSTEM UNDER PRESSURE — Pipeline Content Creation
 
 > Dokumen living. Update setiap ada progres, temuan, atau keputusan baru.
-> Last updated: 2026-09-12 (rev 3)
+> Last updated: 2026-09-12 (rev 4)
 
 ---
 
@@ -41,6 +41,20 @@ Menghasilkan konten edukasi sistem terdistribusi (34 sesi) yang **profesional da
 ### Temuan Teknis HyperFrames
 - [x] Catat di TEMUAN section bawah
 
+### Sesi 09 HyperFrames v5 — Complete ✅
+- [x] Rebuild compositions dengan icon SVG berwarna + teks EN
+- [x] Fix bug icon SVG "couldn't find file" (CDN error string)
+- [x] Snapshot bersih v5 (5 frame + contact sheet)
+- [x] Render MP4 v5: 160s, 30fps, 1080×1920, **1.9MB**
+- [x] Generate VO 7 beat via Mimo v2.5-TTS → `vo/*.wav`
+- [x] Mux VO → `renders/sesi-09-v5-vo.mp4` (160s, 3.3MB, h264+aac)
+
+### Voiceover Engine — Mimo v2.5-TTS ✅
+- [x] API ditemukan & terkonfirmasi (endpoint `chat/completions`, header `api-key`, OpenAI-compatible)
+- [x] Generate 7 narasi Bahasa Indonesia sukses
+- [x] Style control (role user) + text (role assistant) jalan
+- [x] Mux ke video dengan timestamp presisi per beat
+
 ### Visual Guidelines & Icon Catalog (rev 2026-09-12)
 - [x] `ICON-CATALOG-V2.html` — 57 SVG berwarna, 7 kategori, Apache 2.0 (homarr-labs)
 - [x] Icon tersimpan di `_icons/homarr/*.svg` — 57 file siap pakai
@@ -57,30 +71,40 @@ Menghasilkan konten edukasi sistem terdistribusi (34 sesi) yang **profesional da
 
 ## 🔄 IN PROGRESS
 
-### Sesi 09 v3 — Rebuild dengan Icon SVG + Teks EN
-- [x] Baca beat sheet Sesi 09 untuk mapping konten → icon
-- [x] Rebuild `sesi-09/compositions/b0–b6.html` dengan:
-  - Semua teks → Bahasa Inggris
-  - Icon SVG berwarna (nginx, haproxy, server, redis, postgresql, kafka, prometheus, grafana)
-  - Layout `space-evenly`, punchline 72–76px, metrik 120–140px
-- [x] Lint: **0 errors**, 2 warnings (non-blocking) ✅
-- [x] Snapshot v3: 5 frame PNG + contact-sheet.jpg ✅
-- [ ] Render v3 MP4 — background (proc_3c8ac5bd5b6d)
+### Sesi 09 v5 — Complete (Render + VO)
+> Sesi 09 HyperFrames **selesai end-to-end** (render + voiceover). Quality gate berikutnya: BGM, caption, transisi.
+
+- [x] Rebuild `sesi-09/compositions/b0–b6.html` dengan icon SVG + teks EN
+- [x] Fix bug icon SVG "couldn't find file" (CDN error string bukan SVG valid)
+- [x] Snapshot v5 bersih (5 frame + contact sheet) — semua icon muncul ✅
+- [x] Render MP4 v5: `renders/sesi-09-v5.mp4` — 160s, 30fps, **1.9MB** ✅
+- [x] Generate VO 7 beat via Mimo v2.5-TTS → `sup-hyperframes/vo/*.wav`
+- [x] Mux VO ke video: `renders/sesi-09-v5-vo.mp4` — **160s, 3.3MB, h264 + aac** ✅
+- [ ] Tambah BGM (duck di bawah VO)
+- [ ] Tambah caption SRT (+ karaoke highlight)
+- [ ] Tambah transisi antar beat (sekarang hard cut)
+
+### Timestamp VO (sudah disetel presisi)
+| Beat | Offset | Durasi | Alur |
+|-----|--------|--------|------|
+| b0 Hook | 0:00 | 17.4s | Hook, 2 server |
+| b1 Masalah | 0:22 | 17.1s | VIP + Load Balancer |
+| b2 Round Robin | 0:44 | 14.7s | Algoritma 1 |
+| b3 Least Conn | 1:06 | 10.1s | Algoritma 2 |
+| b4 Weighted/IP Hash | 1:28 | 14.6s | Algoritma 3 |
+| b5 Health Check | 1:50 | 21.4s | Health + Drain |
+| b6 CTA | 2:12 | 17.1s | Ringkasan + next session |
 
 ---
 
 ## 📋 TODO
 
 ### Pipeline: Voiceover
-- [ ] **Engine terpilih: Mimo v2.5-TTS** (gratis, OpenAI-compatible, natural, support style control)
-  - Model: `mimo-v2.5-tts` (built-in voices) atau `mimo-v2.5-tts-voicedesign` (custom prompt)
-  - Rekomendasi voice design prompt: *"Young male Indonesian educator, confident and clear, moderate pace, warm tone"*
-  - API: `https://api.xiaomimimo.com/v1` — sama persis format OpenAI
-  - Output: WAV/MP3, streaming support 24kHz PCM16
-- [ ] Daftar + ambil API key di `mimo.mi.com` (saat ini FREE)
-- [ ] Test generate VO Sesi 09 Beat 0 (intro) — evaluasi naturalness
-- [ ] Tulis script generate VO per-beat dari beat sheet narasi
-- [ ] Mix VO ke dalam HyperFrames composition (`/hyperframes-audio`)
+- [x] **Engine terpilih: Mimo v2.5-TTS** (gratis, OpenAI-compatible, natural, support style control) ✅
+- [x] Daftar + ambil API key di `mimo.mi.com` (FREE) — tersimpan `mimo-api-key.txt`
+- [x] Test generate VO Sesi 09 Beat 0 (intro) — **berhasil, natural**
+- [x] Script generate VO per-beat dari beat sheet narasi — **berhasil 7 beat**
+- [x] Mix VO ke video HyperFrames — **`sesi-09-v5-vo.mp4` (160s)**
 - [ ] Evaluasi apakah perlu `voiceclone` (rekam suara sendiri sebagai referensi)
 
 ### Pipeline: Background Music
@@ -151,6 +175,29 @@ Menghasilkan konten edukasi sistem terdistribusi (34 sesi) yang **profesional da
 | 1 | v1 terlalu banyak space kosong — elemen numpuk di tengah atas, bawah kosong. Fix: `justify-content:space-evenly` + font/card lebih besar (76px punchline, 980px card, 140px metric). | 🔄 v2 rendering |
 | 2 | CSS design tokens (`.punchline`, `.card`, `.flow-node`, dll) harus ada di `sesi-XX/index.html` karena sub-compositions inherit CSS dari parent via template mounting. | ✅ Confirmed |
 
+### Voiceover Mimo v2.5-TTS
+| # | Temuan | Status |
+|---|--------|--------|
+| 1 | **Endpoint benar:** `POST https://api.xiaomimimo.com/v1/chat/completions` (bukan `/audio/speech`). Header: `api-key: <KEY>`. | ✅ Solved |
+| 2 | **Format:** OpenAI-compatible. Model `mimo-v2.5-tts`. Text SAKTI di `role: assistant` `content`; style control di `role: user` `content`. Audio balik base64 di `choices[0].message.audio.data`, `format: wav`. | ✅ Solved |
+| 3 | **Live check:** berhasil generate 7 beat (8.3s–26.9s per beat). Gratis untuk saat ini. | ✅ Solved |
+| 4 | Beat sheet default 7 narasi, tapi window beat bisa berubah → **pastikan durasi VO < durasi beat window**, kalau lebih pakai narasi ringkas + style "lebih cepat". | 📝 Info |
+
+### ffmpeg Mux VO
+| # | Temuan | Status |
+|---|--------|--------|
+| 1 | `-map 0:v?` salah saat video jadi input terakhir — gunakan `-map 7:v:0` (index video). Penting: hitung indeks input dengan benar. | ✅ Solved |
+| 2 | `apad` + `-shortest` bareng — video kecepotong durasi audio. Fix: `apad=whole_dur=160` **di dalam filter_complex**, tanpa `-shortest`. | ✅ Solved |
+| 3 | Audio mono 24kHz sample rate — output dipaksa aac 192k mono. | 📝 Info |
+| 4 | **Amix normalize=false** wajib — tanpa ini volume 7 track di-attenuate 1/7. | ✅ Solved |
+
+### Icon SVG Error (CDN)
+| # | Temuan | Status |
+|---|--------|--------|
+| 1 | Beberapa file `_icons/homarr/*.svg` berisi string error ``"Couldn't find the requested file"`` dari CDN (bukan SVG valid) — disk bilang 200, isi salah. Deteksi: `grep "Couldn't find"`. | ✅ Solved (fallback SVG) |
+| 2 | Sebagian slug homarr-labs tidak ada (`load-balancer`, `ubuntu`, dll) — ganti fallback SVG custom geometric yang berwarna. | ✅ Solved |
+| 3 | **Lesson:** selalu grep broken-string setelah download icon SVG dari CDN, jangan asumsi 200-clean. | 🔴 Important |
+
 ### Render Command Standar
 ```bash
 cd "D:/SYSTEM-UNDER-PRESSURE/sup-hyperframes/sesi-XX"
@@ -171,3 +218,4 @@ npx hyperframes render --output "../renders/sesi-XX.mp4" --fps 30 --experimental
 | 2026-09-12 | Icon catalog: ganti Path2D dengan SVG berwarna open source (homarr-labs, Apache 2.0). |
 | 2026-09-12 | Bahasa: teks di layar → English, narasi VO → Bahasa Indonesia + istilah teknis tetap EN. |
 | 2026-09-12 | Voiceover engine: Mimo v2.5-TTS (gratis, OpenAI-compatible). API key tersimpan di `mimo-api-key.txt`. |
+| 2026-09-12 | **Quality gate HALF met:** Sesi 09 selesai render MP4 + VO (via Mimo). Belum BGM + caption. Lanjut BGM → caption → thumbnail sebelum batch convert. |

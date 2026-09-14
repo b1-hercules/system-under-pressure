@@ -1,1 +1,4 @@
-Couldn't find the requested file /svg/linkerd.svg in homarr-labs/dashboard-icons.
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <polygon points="32,4 58,18 58,46 32,60 6,46 6,18" fill="#2a3f52" stroke="#4A90D9" stroke-width="2"/>
+  <text x="32" y="37" font-size="13" font-weight="bold" fill="#4A90D9" text-anchor="middle" font-family="monospace">LNK</text>
+</svg>

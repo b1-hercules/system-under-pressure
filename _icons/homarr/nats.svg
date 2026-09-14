@@ -1,1 +1,4 @@
-Couldn't find the requested file /svg/nats.svg in homarr-labs/dashboard-icons.
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="28" fill="#2a3f52" stroke="#D4B78A" stroke-width="2"/>
+  <text x="32" y="40" font-size="18" font-weight="bold" fill="#D4B78A" text-anchor="middle" font-family="monospace">NATS</text>
+</svg>

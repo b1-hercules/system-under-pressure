@@ -1,1 +1,5 @@
-Couldn't find the requested file /svg/calico.svg in homarr-labs/dashboard-icons.
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="28" fill="#2a3f52" stroke="#F97316" stroke-width="2"/>
+  <path d="M20 32 Q32 12 44 32 Q32 52 20 32Z" fill="#F97316" opacity="0.8"/>
+  <text x="32" y="50" font-size="10" fill="#F97316" text-anchor="middle" font-family="monospace">CALICO</text>
+</svg>

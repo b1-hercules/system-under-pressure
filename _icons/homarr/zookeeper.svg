@@ -1,1 +1,5 @@
-Couldn't find the requested file /svg/zookeeper.svg in homarr-labs/dashboard-icons.
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="4" y="4" width="56" height="56" rx="8" fill="#2a3f52" stroke="#D4B78A" stroke-width="2"/>
+  <text x="32" y="30" font-size="11" font-weight="bold" fill="#D4B78A" text-anchor="middle" font-family="monospace">ZOO</text>
+  <text x="32" y="46" font-size="11" font-weight="bold" fill="#D4B78A" text-anchor="middle" font-family="monospace">KEEPER</text>
+</svg>

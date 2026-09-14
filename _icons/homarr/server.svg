@@ -1,1 +1,8 @@
-Couldn't find the requested file /svg/server.svg in homarr-labs/dashboard-icons.
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="4" y="8" width="56" height="20" rx="5" fill="#2a3f52" stroke="#6EB8A6" stroke-width="2"/>
+  <circle cx="50" cy="18" r="4" fill="#6EB8A6"/>
+  <rect x="10" y="14" width="24" height="8" rx="2" fill="#1C2936"/>
+  <rect x="4" y="36" width="56" height="20" rx="5" fill="#2a3f52" stroke="#7993A8" stroke-width="2"/>
+  <circle cx="50" cy="46" r="4" fill="#7993A8"/>
+  <rect x="10" y="42" width="24" height="8" rx="2" fill="#1C2936"/>
+</svg>

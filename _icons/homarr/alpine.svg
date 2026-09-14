@@ -1,1 +1,5 @@
-Couldn't find the requested file /svg/alpine.svg in homarr-labs/dashboard-icons.
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="28" fill="#2a3f52" stroke="#0D597F" stroke-width="2"/>
+  <polygon points="32,14 50,48 14,48" fill="none" stroke="#0D597F" stroke-width="3"/>
+  <polygon points="32,22 44,44 20,44" fill="#0D597F" opacity="0.5"/>
+</svg>

@@ -1,0 +1,345 @@
+npm notice run npx
+npm notice run hyperframes render --output ./renders/sesi-09-v6.mp4 --fps 30 --experimental-fast-capture=false
+
+◆  Rendering sesi-09 → D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-09\renders\sesi-09-v6.mp4
+   30fps · standard · auto workers (12 cores detected)
+   GPU: browser GPU (auto-detect)
+
+[?25l│
+◇  Browser: cache
+[?25h
+  ⚠ [index.html] studio_missing_editable_id: <div data-start="0" data-track-index="0"> has no id, so Studio cannot use a stable edit target for its timeline and canvas controls.
+    Fix: Add a stable, human-readable id such as id="hero-title" or id="scene-1-card" to every timeline-visible element you want agents or Studio to edit.
+  ⚠ [index.html] studio_missing_editable_id: <div data-start="0" data-track-index="1"> has no id, so Studio cannot use a stable edit target for its timeline and canvas controls.
+    Fix: Add a stable, human-readable id such as id="hero-title" or id="scene-1-card" to every timeline-visible element you want agents or Studio to edit.
+  ✗ [compositions/b1-masalah.html] gsap_css_transform_conflict: "#srv-b1" has CSS `transform: translateX(-50%)` and a GSAP tween animates y. GSAP will overwrite the full CSS transform, discarding any translateX(-50%) centering or CSS scale value.
+    Fix: Remove `transform: translateX(-50%)` from CSS and replace with GSAP properties: xPercent: -50. Example: tl.fromTo('#srv-b1', { xPercent: -50 }, { xPercent: -50, ...yourAnimation }). tl.fromTo is exempt from this rule.
+  ✗ [compositions/b1-masalah.html] gsap_css_transform_conflict: "#consequence" has CSS `transform: translateX(-50%)` and a GSAP tween animates y. GSAP will overwrite the full CSS transform, discarding any translateX(-50%) centering or CSS scale value.
+    Fix: Remove `transform: translateX(-50%)` from CSS and replace with GSAP properties: xPercent: -50. Example: tl.fromTo('#consequence', { xPercent: -50 }, { xPercent: -50, ...yourAnimation }). tl.fromTo is exempt from this rule.
+  ✗ [compositions/b2-lb.html] gsap_css_transform_conflict: "#srv-b2" has CSS `transform: translateX(-50%)` and a GSAP tween animates y. GSAP will overwrite the full CSS transform, discarding any translateX(-50%) centering or CSS scale value.
+    Fix: Remove `transform: translateX(-50%)` from CSS and replace with GSAP properties: xPercent: -50. Example: tl.fromTo('#srv-b2', { xPercent: -50 }, { xPercent: -50, ...yourAnimation }). tl.fromTo is exempt from this rule.
+  ✗ [compositions/b2-lb.html] gsap_css_transform_conflict: "#warn-b2" has CSS `transform: translateX(-50%)` and a GSAP tween animates y. GSAP will overwrite the full CSS transform, discarding any translateX(-50%) centering or CSS scale value.
+    Fix: Remove `transform: translateX(-50%)` from CSS and replace with GSAP properties: xPercent: -50. Example: tl.fromTo('#warn-b2', { xPercent: -50 }, { xPercent: -50, ...yourAnimation }). tl.fromTo is exempt from this rule.
+  ✗ [compositions/b3-algoritma.html] gsap_css_transform_conflict: "#srv-b3" has CSS `transform: translateX(-50%)` and a GSAP tween animates y. GSAP will overwrite the full CSS transform, discarding any translateX(-50%) centering or CSS scale value.
+    Fix: Remove `transform: translateX(-50%)` from CSS and replace with GSAP properties: xPercent: -50. Example: tl.fromTo('#srv-b3', { xPercent: -50 }, { xPercent: -50, ...yourAnimation }). tl.fromTo is exempt from this rule.
+  ✗ [compositions/b3-algoritma.html] gsap_css_transform_conflict: "#punch-b3" has CSS `transform: translateX(-50%)` and a GSAP tween animates y. GSAP will overwrite the full CSS transform, discarding any translateX(-50%) centering or CSS scale value.
+    Fix: Remove `transform: translateX(-50%)` from CSS and replace with GSAP properties: xPercent: -50. Example: tl.fromTo('#punch-b3', { xPercent: -50 }, { xPercent: -50, ...yourAnimation }). tl.fromTo is exempt from this rule.
+  ✗ [compositions/b4-hasil.html] gsap_css_transform_conflict: "#srv-b4" has CSS `transform: translateX(-50%)` and a GSAP tween animates y. GSAP will overwrite the full CSS transform, discarding any translateX(-50%) centering or CSS scale value.
+    Fix: Remove `transform: translateX(-50%)` from CSS and replace with GSAP properties: xPercent: -50. Example: tl.fromTo('#srv-b4', { xPercent: -50 }, { xPercent: -50, ...yourAnimation }). tl.fromTo is exempt from this rule.
+  ✗ [compositions/b4-hasil.html] gsap_css_transform_conflict: "#stat-b4" has CSS `transform: translateX(-50%)` and a GSAP tween animates y. GSAP will overwrite the full CSS transform, discarding any translateX(-50%) centering or CSS scale value.
+    Fix: Remove `transform: translateX(-50%)` from CSS and replace with GSAP properties: xPercent: -50. Example: tl.fromTo('#stat-b4', { xPercent: -50 }, { xPercent: -50, ...yourAnimation }). tl.fromTo is exempt from this rule.
+  ✗ [compositions/b5-healthcheck.html] gsap_css_transform_conflict: "#srv-b5" has CSS `transform: translateX(-50%)` and a GSAP tween animates y. GSAP will overwrite the full CSS transform, discarding any translateX(-50%) centering or CSS scale value.
+    Fix: Remove `transform: translateX(-50%)` from CSS and replace with GSAP properties: xPercent: -50. Example: tl.fromTo('#srv-b5', { xPercent: -50 }, { xPercent: -50, ...yourAnimation }). tl.fromTo is exempt from this rule.
+  ✗ [compositions/b6-cta.html] gsap_css_transform_conflict: "#srv-b6" has CSS `transform: translateX(-50%)` and a GSAP tween animates y. GSAP will overwrite the full CSS transform, discarding any translateX(-50%) centering or CSS scale value.
+    Fix: Remove `transform: translateX(-50%)` from CSS and replace with GSAP properties: xPercent: -50. Example: tl.fromTo('#srv-b6', { xPercent: -50 }, { xPercent: -50, ...yourAnimation }). tl.fromTo is exempt from this rule.
+  ✗ [compositions/b6-cta.html] gsap_css_transform_conflict: "#cta-main" has CSS `transform: translateX(-50%)` and a GSAP tween animates y. GSAP will overwrite the full CSS transform, discarding any translateX(-50%) centering or CSS scale value.
+    Fix: Remove `transform: translateX(-50%)` from CSS and replace with GSAP properties: xPercent: -50. Example: tl.fromTo('#cta-main', { xPercent: -50 }, { xPercent: -50, ...yourAnimation }). tl.fromTo is exempt from this rule.
+  ✗ [compositions/b6-cta.html] gsap_css_transform_conflict: "#cta-follow" has CSS `transform: translateX(-50%)` and a GSAP tween animates y. GSAP will overwrite the full CSS transform, discarding any translateX(-50%) centering or CSS scale value.
+    Fix: Remove `transform: translateX(-50%)` from CSS and replace with GSAP properties: xPercent: -50. Example: tl.fromTo('#cta-follow', { xPercent: -50 }, { xPercent: -50, ...yourAnimation }). tl.fromTo is exempt from this rule.
+  Continuing render despite lint issues. Use --strict to block errors.
+
+  Parallel drawElement capture stays off for this install (a previous render had to fall back). Re-enable with HF_DE_PARALLEL_ROUTER=true.
+[INFO] [Render] Pipeline started {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","platform":"win32","arch":"x64","nodeVersion":"v22.23.2","fps":{"num":30,"den":1},"format":"mp4","quality":"standard","browserGpuMode":"auto","forceScreenshot":false,"protocolTimeout":300000,"browserTimeout":120000,"pageNavigationTimeout":60000,"playerReadyTimeout":45000}
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"pipeline","status":"checkpoint","elapsedMs":7,"message":"started","format":"mp4","quality":"standard","browserGpuMode":"auto","forceScreenshot":false,"protocolTimeoutMs":300000,"pageNavigationTimeoutMs":60000,"playerReadyTimeoutMs":45000,"requestedWorkers":"auto"}
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"compile","status":"start","elapsedMs":9,"needsAlpha":false}
+  █░░░░░░░░░░░░░░░░░░░░░░░░  5%  Compiling composition
+[INFO] [Compiler] Fetched 9 font face(s) for "Plus Jakarta Sans" from Google Fonts (cached to C:\Users\home\.cache\hyperframes\fonts\plus-jakarta-sans)
+[INFO] [Compiler] Fetched 10 font face(s) for "JetBrains Mono" from Google Fonts (cached to C:\Users\home\.cache\hyperframes\fonts\jetbrains-mono)
+[INFO] [Compiler] Injected deterministic @font-face rules for 2 requested font families
+[INFO] [Compiler] Inlined CDN script: https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js
+[INFO] Compiled composition metadata {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","entryFile":"index.html","staticDuration":180,"width":1080,"height":1920,"videoCount":0,"audioCount":0,"renderModeHints":{"recommendScreenshot":false,"reasons":[]}}
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"compile","status":"end","elapsedMs":1398,"durationMs":1389,"needsAlpha":false}
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"compile","status":"checkpoint","elapsedMs":1399,"message":"composition metadata resolved","width":1080,"height":1920,"videoCount":0,"audioCount":0,"imageCount":0,"deviceScaleFactor":1,"forceScreenshot":false,"compositionHash":"8393579a8501d064"}
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"browser_probe","status":"start","elapsedMs":1399,"forceScreenshot":false,"stagePhase":"calibrating"}
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"browser_probe","status":"end","elapsedMs":1471,"durationMs":72,"forceScreenshot":false,"stagePhase":"calibrating"}
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"browser_probe","status":"checkpoint","elapsedMs":1473,"message":"duration resolved","durationSeconds":180,"totalFrames":5400,"compositionHash":"8393579a8501d064","beginFrameStalled":false}
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"video_extract","status":"start","elapsedMs":1473,"videoCount":0}
+  ██░░░░░░░░░░░░░░░░░░░░░░░  10%  Extracting video frames
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"video_extract","status":"end","elapsedMs":1474,"durationMs":1,"videoCount":0}
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"video_extract","status":"checkpoint","elapsedMs":1484,"message":"frames resolved","videoCount":0,"extractedVideoCount":0,"totalFramesExtracted":0,"maxFramesPerVideo":0,"avgFramesPerExtractedVideo":null,"vfrPreflightCount":null,"vfrPreflightMs":null,"cacheHits":null,"cacheMisses":null,"transientRetries":null,"minVideoFrameCoverageRatio":null,"authoredTimedClipCount":12}
+[INFO] [Render] No HDR sources detected — rendering SDR {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c"}
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"hdr_detection","status":"checkpoint","elapsedMs":1484,"message":"resolved","requestedHdrMode":"auto","effectiveHdr":"sdr","nativeHdrVideoCount":0,"nativeHdrImageCount":0}
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"audio_process","status":"start","elapsedMs":1484,"audioCount":0}
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"audio_process","status":"end","elapsedMs":1485,"durationMs":0,"audioCount":0}
+  █████░░░░░░░░░░░░░░░░░░░░  20%  Processing audio tracks
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"file_server","status":"start","elapsedMs":1485,"reused":false}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"file_server","status":"end","elapsedMs":1490,"durationMs":5}
+[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Intel)" renderer="ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)")
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"capture_calibration","status":"start","elapsedMs":1795,"stagePhase":"calibrating","forceScreenshot":false,"totalFrames":5400,"framesCompleted":0,"captureMode":"beginframe","captureOperation":"beginFrame"}
+[INFO] [Render] Calibration config {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","protocolTimeout":30000,"parentProtocolTimeout":300000,"forceScreenshot":false,"totalFrames":5400}
+[INFO] Launching browser for capture calibration... {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c"}
+[BrowserManager] Browser launched (HeadlessChrome/152.0.7977.30, screenshot, gl=--use-gl=angle --use-angle=d3d11, headlessShell=true, platform=win32)
+[INFO] Initializing calibration session... {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c"}
+[initSession:screenshot] page.goto start (1ms)
+[HyperFrames] render runtime fps [object Object]
+[initSession:screenshot] page.goto complete (923ms)
+[initSession:screenshot] GSAP proxy flush complete (947ms)
+[initSession:screenshot] pollHfReady complete (949ms)
+[initSession:screenshot] pollSubCompositionTimelines complete (ready) (953ms)
+[initSession:screenshot] applyVideoMetadataHints complete (954ms)
+[initSession:screenshot] media + fonts + tailwind ready (961ms)
+[initSession:screenshot] static-frame dedup: disabled (canvas/webgl+tl.call() side effect (not seek-safe)) (973ms)
+[INFO] Calibration session ready, capturing test frames... {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c"}
+[INFO] Calibration: capturing test frame 1/5... {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c"}
+[INFO] Calibration: capturing test frame 2/5... {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c"}
+[INFO] Calibration: capturing test frame 3/5... {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c"}
+[INFO] Calibration: capturing test frame 4/5... {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c"}
+[INFO] Calibration: capturing test frame 5/5... {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c"}
+[INFO] Calibration complete, estimated cost: 89ms/frame (p95) {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c"}
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"capture_calibration","status":"end","elapsedMs":5076,"durationMs":3281,"stagePhase":"calibrating","forceScreenshot":false,"totalFrames":5400,"framesCompleted":0,"captureMode":"beginframe","captureOperation":"beginFrame"}
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"capture_calibration","status":"checkpoint","elapsedMs":5076,"message":"resolved","forceScreenshot":false,"multiplier":1,"p95Ms":89}
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"worker_resolution","status":"checkpoint","elapsedMs":5078,"message":"resolved","workerCount":4}
+[INFO] streaming-encode gate {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","enabled":false,"configFlag":true,"outputFormat":"mp4","workerCount":4,"durationSeconds":180,"maxDurationSeconds":240}
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"capture_strategy","status":"checkpoint","elapsedMs":5079,"message":"resolved","workerCount":4,"forceScreenshot":false,"captureBeyondViewport":null,"useStreamingEncode":false,"useLayeredComposite":false,"usePageSideCompositing":false,"hasHdrContent":false,"hasShaderTransitions":false,"isPngSequence":false}
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"capture_disk","status":"start","elapsedMs":5080,"stagePhase":"capturing","needsAlpha":false,"workerCount":4,"forceScreenshot":false,"totalFrames":5400,"framesCompleted":0,"captureMode":"beginframe","captureOperation":"beginFrame"}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 0/5400 (4 workers)
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 0/5400 (4 workers)
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 0/5400 (4 workers)
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 0/5400 (4 workers)
+[BrowserManager] Browser launched (HeadlessChrome/152.0.7977.30, screenshot, gl=--use-gl=angle --use-angle=d3d11, headlessShell=true, platform=win32)
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 0/5400 (4 workers)
+[initSession:screenshot] page.goto start (0ms)
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 0/5400 (4 workers)
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 0/5400 (4 workers)
+[initSession:screenshot] page.goto start (0ms)
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 0/5400 (4 workers)
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 0/5400 (4 workers)
+[initSession:screenshot] page.goto start (0ms)
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 0/5400 (4 workers)
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 0/5400 (4 workers)
+[initSession:screenshot] page.goto start (0ms)
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 0/5400 (4 workers)
+[HyperFrames] render runtime fps [object Object]
+[HyperFrames] render runtime fps [object Object]
+[HyperFrames] render runtime fps [object Object]
+[HyperFrames] render runtime fps [object Object]
+[initSession:screenshot] page.goto complete (722ms)
+[initSession:screenshot] page.goto complete (771ms)
+[initSession:screenshot] page.goto complete (752ms)
+[initSession:screenshot] GSAP proxy flush complete (762ms)
+[initSession:screenshot] pollHfReady complete (764ms)
+[initSession:screenshot] page.goto complete (747ms)
+[initSession:screenshot] pollSubCompositionTimelines complete (ready) (768ms)
+[initSession:screenshot] applyVideoMetadataHints complete (769ms)
+[initSession:screenshot] media + fonts + tailwind ready (771ms)
+[initSession:screenshot] GSAP proxy flush complete (802ms)
+[initSession:screenshot] pollHfReady complete (803ms)
+[initSession:screenshot] pollSubCompositionTimelines complete (ready) (807ms)
+[initSession:screenshot] applyVideoMetadataHints complete (807ms)
+[initSession:screenshot] static-frame dedup: disabled (canvas/webgl+tl.call() side effect (not seek-safe)) (780ms)
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 0/5400 (4 workers)
+[initSession:screenshot] media + fonts + tailwind ready (810ms)
+[initSession:screenshot] static-frame dedup: disabled (canvas/webgl+tl.call() side effect (not seek-safe)) (818ms)
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 0/5400 (4 workers)
+[initSession:screenshot] GSAP proxy flush complete (785ms)
+[initSession:screenshot] pollHfReady complete (786ms)
+[initSession:screenshot] pollSubCompositionTimelines complete (ready) (791ms)
+[initSession:screenshot] applyVideoMetadataHints complete (791ms)
+[initSession:screenshot] media + fonts + tailwind ready (793ms)
+[initSession:screenshot] GSAP proxy flush complete (785ms)
+[initSession:screenshot] pollHfReady complete (786ms)
+[initSession:screenshot] static-frame dedup: disabled (canvas/webgl+tl.call() side effect (not seek-safe)) (802ms)
+[initSession:screenshot] pollSubCompositionTimelines complete (ready) (790ms)
+[initSession:screenshot] applyVideoMetadataHints complete (790ms)
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 0/5400 (4 workers)
+[initSession:screenshot] media + fonts + tailwind ready (792ms)
+[initSession:screenshot] static-frame dedup: disabled (canvas/webgl+tl.call() side effect (not seek-safe)) (800ms)
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 0/5400 (4 workers)
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 30/5400 (4 workers)
+  ██████░░░░░░░░░░░░░░░░░░░  26%  Capturing frame 60/5400 (4 workers)
+  ██████░░░░░░░░░░░░░░░░░░░  26%  Capturing frame 90/5400 (4 workers)
+  ██████░░░░░░░░░░░░░░░░░░░  26%  Capturing frame 120/5400 (4 workers)
+  ██████░░░░░░░░░░░░░░░░░░░  26%  Capturing frame 150/5400 (4 workers)
+  ██████░░░░░░░░░░░░░░░░░░░  27%  Capturing frame 180/5400 (4 workers)
+  ██████░░░░░░░░░░░░░░░░░░░  27%  Capturing frame 210/5400 (4 workers)
+  ██████░░░░░░░░░░░░░░░░░░░  27%  Capturing frame 240/5400 (4 workers)
+  ██████░░░░░░░░░░░░░░░░░░░  27%  Capturing frame 270/5400 (4 workers)
+  ███████░░░░░░░░░░░░░░░░░░  28%  Capturing frame 300/5400 (4 workers)
+  ███████░░░░░░░░░░░░░░░░░░  28%  Capturing frame 330/5400 (4 workers)
+  ███████░░░░░░░░░░░░░░░░░░  28%  Capturing frame 360/5400 (4 workers)
+  ███████░░░░░░░░░░░░░░░░░░  28%  Capturing frame 390/5400 (4 workers)
+  ███████░░░░░░░░░░░░░░░░░░  29%  Capturing frame 420/5400 (4 workers)
+  ███████░░░░░░░░░░░░░░░░░░  29%  Capturing frame 450/5400 (4 workers)
+  ███████░░░░░░░░░░░░░░░░░░  29%  Capturing frame 480/5400 (4 workers)
+  ███████░░░░░░░░░░░░░░░░░░  29%  Capturing frame 510/5400 (4 workers)
+  ███████░░░░░░░░░░░░░░░░░░  30%  Capturing frame 540/5400 (4 workers)
+  ███████░░░░░░░░░░░░░░░░░░  30%  Capturing frame 570/5400 (4 workers)
+  ███████░░░░░░░░░░░░░░░░░░  30%  Capturing frame 600/5400 (4 workers)
+  ███████░░░░░░░░░░░░░░░░░░  30%  Capturing frame 630/5400 (4 workers)
+  ███████░░░░░░░░░░░░░░░░░░  31%  Capturing frame 660/5400 (4 workers)
+  ███████░░░░░░░░░░░░░░░░░░  31%  Capturing frame 690/5400 (4 workers)
+  ███████░░░░░░░░░░░░░░░░░░  31%  Capturing frame 720/5400 (4 workers)
+  ███████░░░░░░░░░░░░░░░░░░  31%  Capturing frame 750/5400 (4 workers)
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"capture_disk","status":"checkpoint","elapsedMs":35092,"message":"stage still running","stagePhase":"capturing","needsAlpha":false,"workerCount":4,"forceScreenshot":false,"totalFrames":5400,"framesCompleted":755,"captureMode":"beginframe","captureOperation":"beginFrame","heartbeatIndex":1,"stageElapsedMs":30012}
+  ████████░░░░░░░░░░░░░░░░░  32%  Capturing frame 780/5400 (4 workers)
+  ████████░░░░░░░░░░░░░░░░░  32%  Capturing frame 810/5400 (4 workers)
+  ████████░░░░░░░░░░░░░░░░░  32%  Capturing frame 840/5400 (4 workers)
+  ████████░░░░░░░░░░░░░░░░░  32%  Capturing frame 870/5400 (4 workers)
+  ████████░░░░░░░░░░░░░░░░░  33%  Capturing frame 900/5400 (4 workers)
+  ████████░░░░░░░░░░░░░░░░░  33%  Capturing frame 930/5400 (4 workers)
+  ████████░░░░░░░░░░░░░░░░░  33%  Capturing frame 960/5400 (4 workers)
+  ████████░░░░░░░░░░░░░░░░░  33%  Capturing frame 990/5400 (4 workers)
+  ████████░░░░░░░░░░░░░░░░░  34%  Capturing frame 1020/5400 (4 workers)
+  ████████░░░░░░░░░░░░░░░░░  34%  Capturing frame 1050/5400 (4 workers)
+  ████████░░░░░░░░░░░░░░░░░  34%  Capturing frame 1080/5400 (4 workers)
+  ████████░░░░░░░░░░░░░░░░░  34%  Capturing frame 1110/5400 (4 workers)
+  ████████░░░░░░░░░░░░░░░░░  35%  Capturing frame 1140/5400 (4 workers)
+  ████████░░░░░░░░░░░░░░░░░  35%  Capturing frame 1170/5400 (4 workers)
+  ████████░░░░░░░░░░░░░░░░░  35%  Capturing frame 1200/5400 (4 workers)
+  ████████░░░░░░░░░░░░░░░░░  35%  Capturing frame 1230/5400 (4 workers)
+  █████████░░░░░░░░░░░░░░░░  36%  Capturing frame 1260/5400 (4 workers)
+  █████████░░░░░░░░░░░░░░░░  36%  Capturing frame 1290/5400 (4 workers)
+  █████████░░░░░░░░░░░░░░░░  36%  Capturing frame 1320/5400 (4 workers)
+  █████████░░░░░░░░░░░░░░░░  36%  Capturing frame 1350/5400 (4 workers)
+  █████████░░░░░░░░░░░░░░░░  37%  Capturing frame 1380/5400 (4 workers)
+  █████████░░░░░░░░░░░░░░░░  37%  Capturing frame 1410/5400 (4 workers)
+  █████████░░░░░░░░░░░░░░░░  37%  Capturing frame 1440/5400 (4 workers)
+  █████████░░░░░░░░░░░░░░░░  37%  Capturing frame 1470/5400 (4 workers)
+  █████████░░░░░░░░░░░░░░░░  38%  Capturing frame 1500/5400 (4 workers)
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"capture_disk","status":"checkpoint","elapsedMs":65105,"message":"stage still running","stagePhase":"capturing","needsAlpha":false,"workerCount":4,"forceScreenshot":false,"totalFrames":5400,"framesCompleted":1519,"captureMode":"beginframe","captureOperation":"beginFrame","heartbeatIndex":2,"stageElapsedMs":60025}
+  █████████░░░░░░░░░░░░░░░░  38%  Capturing frame 1530/5400 (4 workers)
+  █████████░░░░░░░░░░░░░░░░  38%  Capturing frame 1560/5400 (4 workers)
+  █████████░░░░░░░░░░░░░░░░  38%  Capturing frame 1590/5400 (4 workers)
+  █████████░░░░░░░░░░░░░░░░  39%  Capturing frame 1620/5400 (4 workers)
+  █████████░░░░░░░░░░░░░░░░  39%  Capturing frame 1650/5400 (4 workers)
+  █████████░░░░░░░░░░░░░░░░  39%  Capturing frame 1680/5400 (4 workers)
+  █████████░░░░░░░░░░░░░░░░  39%  Capturing frame 1710/5400 (4 workers)
+  ██████████░░░░░░░░░░░░░░░  40%  Capturing frame 1740/5400 (4 workers)
+  ██████████░░░░░░░░░░░░░░░  40%  Capturing frame 1770/5400 (4 workers)
+  ██████████░░░░░░░░░░░░░░░  40%  Capturing frame 1800/5400 (4 workers)
+  ██████████░░░░░░░░░░░░░░░  40%  Capturing frame 1830/5400 (4 workers)
+  ██████████░░░░░░░░░░░░░░░  41%  Capturing frame 1860/5400 (4 workers)
+  ██████████░░░░░░░░░░░░░░░  41%  Capturing frame 1890/5400 (4 workers)
+  ██████████░░░░░░░░░░░░░░░  41%  Capturing frame 1920/5400 (4 workers)
+  ██████████░░░░░░░░░░░░░░░  41%  Capturing frame 1950/5400 (4 workers)
+  ██████████░░░░░░░░░░░░░░░  42%  Capturing frame 1980/5400 (4 workers)
+  ██████████░░░░░░░░░░░░░░░  42%  Capturing frame 2010/5400 (4 workers)
+  ██████████░░░░░░░░░░░░░░░  42%  Capturing frame 2040/5400 (4 workers)
+  ██████████░░░░░░░░░░░░░░░  42%  Capturing frame 2070/5400 (4 workers)
+  ██████████░░░░░░░░░░░░░░░  43%  Capturing frame 2100/5400 (4 workers)
+  ██████████░░░░░░░░░░░░░░░  43%  Capturing frame 2130/5400 (4 workers)
+  ██████████░░░░░░░░░░░░░░░  43%  Capturing frame 2160/5400 (4 workers)
+  ██████████░░░░░░░░░░░░░░░  43%  Capturing frame 2190/5400 (4 workers)
+  ███████████░░░░░░░░░░░░░░  44%  Capturing frame 2220/5400 (4 workers)
+  ███████████░░░░░░░░░░░░░░  44%  Capturing frame 2250/5400 (4 workers)
+  ███████████░░░░░░░░░░░░░░  44%  Capturing frame 2280/5400 (4 workers)
+  ███████████░░░░░░░░░░░░░░  44%  Capturing frame 2310/5400 (4 workers)
+  ███████████░░░░░░░░░░░░░░  45%  Capturing frame 2340/5400 (4 workers)
+  ███████████░░░░░░░░░░░░░░  45%  Capturing frame 2370/5400 (4 workers)
+  ███████████░░░░░░░░░░░░░░  45%  Capturing frame 2400/5400 (4 workers)
+  ███████████░░░░░░░░░░░░░░  45%  Capturing frame 2430/5400 (4 workers)
+  ███████████░░░░░░░░░░░░░░  46%  Capturing frame 2460/5400 (4 workers)
+  ███████████░░░░░░░░░░░░░░  46%  Capturing frame 2490/5400 (4 workers)
+  ███████████░░░░░░░░░░░░░░  46%  Capturing frame 2520/5400 (4 workers)
+  ███████████░░░░░░░░░░░░░░  46%  Capturing frame 2550/5400 (4 workers)
+  ███████████░░░░░░░░░░░░░░  47%  Capturing frame 2580/5400 (4 workers)
+  ███████████░░░░░░░░░░░░░░  47%  Capturing frame 2610/5400 (4 workers)
+  ███████████░░░░░░░░░░░░░░  47%  Capturing frame 2640/5400 (4 workers)
+  ███████████░░░░░░░░░░░░░░  47%  Capturing frame 2670/5400 (4 workers)
+  ████████████░░░░░░░░░░░░░  48%  Capturing frame 2700/5400 (4 workers)
+  ████████████░░░░░░░░░░░░░  48%  Capturing frame 2730/5400 (4 workers)
+  ████████████░░░░░░░░░░░░░  48%  Capturing frame 2760/5400 (4 workers)
+  ████████████░░░░░░░░░░░░░  48%  Capturing frame 2790/5400 (4 workers)
+  ████████████░░░░░░░░░░░░░  49%  Capturing frame 2820/5400 (4 workers)
+  ████████████░░░░░░░░░░░░░  49%  Capturing frame 2850/5400 (4 workers)
+  ████████████░░░░░░░░░░░░░  49%  Capturing frame 2880/5400 (4 workers)
+  ████████████░░░░░░░░░░░░░  49%  Capturing frame 2910/5400 (4 workers)
+  ████████████░░░░░░░░░░░░░  50%  Capturing frame 2940/5400 (4 workers)
+  ████████████░░░░░░░░░░░░░  50%  Capturing frame 2970/5400 (4 workers)
+  ████████████░░░░░░░░░░░░░  50%  Capturing frame 3000/5400 (4 workers)
+  ████████████░░░░░░░░░░░░░  50%  Capturing frame 3030/5400 (4 workers)
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"capture_disk","status":"checkpoint","elapsedMs":125107,"message":"stage still running","stagePhase":"capturing","needsAlpha":false,"workerCount":4,"forceScreenshot":false,"totalFrames":5400,"framesCompleted":3056,"captureMode":"beginframe","captureOperation":"beginFrame","heartbeatIndex":3,"stageElapsedMs":120027}
+  ████████████░░░░░░░░░░░░░  51%  Capturing frame 3060/5400 (4 workers)
+  ████████████░░░░░░░░░░░░░  51%  Capturing frame 3090/5400 (4 workers)
+  ████████████░░░░░░░░░░░░░  51%  Capturing frame 3120/5400 (4 workers)
+  ████████████░░░░░░░░░░░░░  51%  Capturing frame 3150/5400 (4 workers)
+  █████████████░░░░░░░░░░░░  52%  Capturing frame 3180/5400 (4 workers)
+  █████████████░░░░░░░░░░░░  52%  Capturing frame 3210/5400 (4 workers)
+  █████████████░░░░░░░░░░░░  52%  Capturing frame 3240/5400 (4 workers)
+  █████████████░░░░░░░░░░░░  52%  Capturing frame 3270/5400 (4 workers)
+  █████████████░░░░░░░░░░░░  53%  Capturing frame 3300/5400 (4 workers)
+  █████████████░░░░░░░░░░░░  53%  Capturing frame 3330/5400 (4 workers)
+  █████████████░░░░░░░░░░░░  53%  Capturing frame 3360/5400 (4 workers)
+  █████████████░░░░░░░░░░░░  53%  Capturing frame 3390/5400 (4 workers)
+  █████████████░░░░░░░░░░░░  54%  Capturing frame 3420/5400 (4 workers)
+  █████████████░░░░░░░░░░░░  54%  Capturing frame 3450/5400 (4 workers)
+  █████████████░░░░░░░░░░░░  54%  Capturing frame 3480/5400 (4 workers)
+  █████████████░░░░░░░░░░░░  54%  Capturing frame 3510/5400 (4 workers)
+  █████████████░░░░░░░░░░░░  55%  Capturing frame 3540/5400 (4 workers)
+  █████████████░░░░░░░░░░░░  55%  Capturing frame 3570/5400 (4 workers)
+  █████████████░░░░░░░░░░░░  55%  Capturing frame 3600/5400 (4 workers)
+  █████████████░░░░░░░░░░░░  55%  Capturing frame 3630/5400 (4 workers)
+  ██████████████░░░░░░░░░░░  56%  Capturing frame 3660/5400 (4 workers)
+  ██████████████░░░░░░░░░░░  56%  Capturing frame 3690/5400 (4 workers)
+  ██████████████░░░░░░░░░░░  56%  Capturing frame 3720/5400 (4 workers)
+  ██████████████░░░░░░░░░░░  56%  Capturing frame 3750/5400 (4 workers)
+  ██████████████░░░░░░░░░░░  57%  Capturing frame 3780/5400 (4 workers)
+  ██████████████░░░░░░░░░░░  57%  Capturing frame 3810/5400 (4 workers)
+  ██████████████░░░░░░░░░░░  57%  Capturing frame 3840/5400 (4 workers)
+  ██████████████░░░░░░░░░░░  57%  Capturing frame 3870/5400 (4 workers)
+  ██████████████░░░░░░░░░░░  58%  Capturing frame 3900/5400 (4 workers)
+  ██████████████░░░░░░░░░░░  58%  Capturing frame 3930/5400 (4 workers)
+  ██████████████░░░░░░░░░░░  58%  Capturing frame 3960/5400 (4 workers)
+  ██████████████░░░░░░░░░░░  58%  Capturing frame 3990/5400 (4 workers)
+  ██████████████░░░░░░░░░░░  59%  Capturing frame 4020/5400 (4 workers)
+  ██████████████░░░░░░░░░░░  59%  Capturing frame 4050/5400 (4 workers)
+  ██████████████░░░░░░░░░░░  59%  Capturing frame 4080/5400 (4 workers)
+  ██████████████░░░░░░░░░░░  59%  Capturing frame 4110/5400 (4 workers)
+  ███████████████░░░░░░░░░░  60%  Capturing frame 4140/5400 (4 workers)
+  ███████████████░░░░░░░░░░  60%  Capturing frame 4170/5400 (4 workers)
+  ███████████████░░░░░░░░░░  60%  Capturing frame 4200/5400 (4 workers)
+  ███████████████░░░░░░░░░░  60%  Capturing frame 4230/5400 (4 workers)
+  ███████████████░░░░░░░░░░  61%  Capturing frame 4260/5400 (4 workers)
+  ███████████████░░░░░░░░░░  61%  Capturing frame 4290/5400 (4 workers)
+  ███████████████░░░░░░░░░░  61%  Capturing frame 4320/5400 (4 workers)
+  ███████████████░░░░░░░░░░  61%  Capturing frame 4350/5400 (4 workers)
+  ███████████████░░░░░░░░░░  62%  Capturing frame 4380/5400 (4 workers)
+  ███████████████░░░░░░░░░░  62%  Capturing frame 4410/5400 (4 workers)
+  ███████████████░░░░░░░░░░  62%  Capturing frame 4440/5400 (4 workers)
+  ███████████████░░░░░░░░░░  62%  Capturing frame 4470/5400 (4 workers)
+  ███████████████░░░░░░░░░░  63%  Capturing frame 4500/5400 (4 workers)
+  ███████████████░░░░░░░░░░  63%  Capturing frame 4530/5400 (4 workers)
+  ███████████████░░░░░░░░░░  63%  Capturing frame 4560/5400 (4 workers)
+  ███████████████░░░░░░░░░░  63%  Capturing frame 4590/5400 (4 workers)
+  ████████████████░░░░░░░░░  64%  Capturing frame 4620/5400 (4 workers)
+  ████████████████░░░░░░░░░  64%  Capturing frame 4650/5400 (4 workers)
+  ████████████████░░░░░░░░░  64%  Capturing frame 4680/5400 (4 workers)
+  ████████████████░░░░░░░░░  64%  Capturing frame 4710/5400 (4 workers)
+  ████████████████░░░░░░░░░  65%  Capturing frame 4740/5400 (4 workers)
+  ████████████████░░░░░░░░░  65%  Capturing frame 4770/5400 (4 workers)
+  ████████████████░░░░░░░░░  65%  Capturing frame 4800/5400 (4 workers)
+  ████████████████░░░░░░░░░  65%  Capturing frame 4830/5400 (4 workers)
+  ████████████████░░░░░░░░░  66%  Capturing frame 4860/5400 (4 workers)
+  ████████████████░░░░░░░░░  66%  Capturing frame 4890/5400 (4 workers)
+  ████████████████░░░░░░░░░  66%  Capturing frame 4920/5400 (4 workers)
+  ████████████████░░░░░░░░░  66%  Capturing frame 4950/5400 (4 workers)
+  ████████████████░░░░░░░░░  67%  Capturing frame 4980/5400 (4 workers)
+  ████████████████░░░░░░░░░  67%  Capturing frame 5010/5400 (4 workers)
+  ████████████████░░░░░░░░░  67%  Capturing frame 5040/5400 (4 workers)
+  ████████████████░░░░░░░░░  67%  Capturing frame 5070/5400 (4 workers)
+  █████████████████░░░░░░░░  68%  Capturing frame 5100/5400 (4 workers)
+  █████████████████░░░░░░░░  68%  Capturing frame 5130/5400 (4 workers)
+  █████████████████░░░░░░░░  68%  Capturing frame 5160/5400 (4 workers)
+  █████████████████░░░░░░░░  68%  Capturing frame 5190/5400 (4 workers)
+  █████████████████░░░░░░░░  69%  Capturing frame 5220/5400 (4 workers)
+  █████████████████░░░░░░░░  69%  Capturing frame 5250/5400 (4 workers)
+  █████████████████░░░░░░░░  69%  Capturing frame 5280/5400 (4 workers)
+  █████████████████░░░░░░░░  69%  Capturing frame 5310/5400 (4 workers)
+  █████████████████░░░░░░░░  70%  Capturing frame 5340/5400 (4 workers)
+  █████████████████░░░░░░░░  70%  Capturing frame 5370/5400 (4 workers)
+  █████████████████░░░░░░░░  70%  Capturing frame 5400/5400 (4 workers)
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"capture_disk","status":"end","elapsedMs":230096,"durationMs":225016,"stagePhase":"capturing","needsAlpha":false,"workerCount":4,"forceScreenshot":false,"totalFrames":5400,"framesCompleted":5400,"captureMode":"beginframe","captureOperation":"encode"}
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"encode","status":"start","elapsedMs":230097,"stagePhase":"capturing","hasAudio":false,"isPngSequence":false,"isGif":false,"chunkedEncode":false,"workerCount":4,"forceScreenshot":false,"totalFrames":5400,"framesCompleted":5400,"captureMode":"beginframe","captureOperation":"encode"}
+  ██████████████████░░░░░░░  75%  Encoding video
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"encode","status":"checkpoint","elapsedMs":260104,"message":"stage still running","stagePhase":"capturing","hasAudio":false,"isPngSequence":false,"isGif":false,"chunkedEncode":false,"workerCount":4,"forceScreenshot":false,"totalFrames":5400,"framesCompleted":5400,"captureMode":"beginframe","captureOperation":"encode","heartbeatIndex":1,"stageElapsedMs":30007}
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"encode","status":"end","elapsedMs":281928,"durationMs":51831,"stagePhase":"capturing","hasAudio":false,"isPngSequence":false,"isGif":false,"chunkedEncode":false,"workerCount":4,"forceScreenshot":false,"totalFrames":5400,"framesCompleted":5400,"captureMode":"beginframe","captureOperation":"encode"}
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"assemble","status":"start","elapsedMs":281929,"stagePhase":"capturing","hasAudio":false,"workerCount":4,"forceScreenshot":false,"totalFrames":5400,"framesCompleted":5400,"captureMode":"beginframe","captureOperation":"encode"}
+  ██████████████████████░░░  90%  Assembling final video
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"assemble","status":"end","elapsedMs":282064,"durationMs":135,"stagePhase":"capturing","hasAudio":false,"workerCount":4,"forceScreenshot":false,"totalFrames":5400,"framesCompleted":5400,"captureMode":"beginframe","captureOperation":"encode"}
+[INFO] [Render:trace] {"renderJobId":"7152f105-c4d4-4cb3-b070-802ba9e3ee5c","phase":"pipeline","status":"checkpoint","elapsedMs":282204,"message":"artifact validated","totalElapsedMs":282150}
+  █████████████████████████  100%  Render complete
+
+◇  D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-09\renders\sesi-09-v6.mp4
+   36.3 MB · 3m 0.0s video · rendered in 4m 43.5s
+   screenshot capture · hardware gpu · compile 1.5s · extract 0.0s · audio 0.0s · probe 0.1s · setup 3.6s · capture 3m 45.0s · encode 51.8s · assemble 0.1s

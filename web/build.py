@@ -63,7 +63,15 @@ UI = {
         "session": "Sesi",
         "sessions": "sesi",
         "min": "menit baca",
-        "home": "Daftar sesi",
+        "home": "Beranda",
+        "nav_services": "Layanan",
+        "nav_contact": "Kontak",
+        "soon": "Segera",
+        "new_tab": "buka di tab baru",
+        "video_title": "Versi video sesi ini",
+        "video_note": "Ringkasan visual 2\u20133 menit dengan narasi Bahasa Indonesia.",
+        "sup_eyebrow": "Segmen berbagi pengetahuan",
+        "follow": "Ikuti seri videonya",
         "prev": "Sebelumnya",
         "next": "Berikutnya",
         "toc": "Di halaman ini",
@@ -98,7 +106,15 @@ UI = {
         "session": "Session",
         "sessions": "sessions",
         "min": "min read",
-        "home": "All sessions",
+        "home": "Home",
+        "nav_services": "Services",
+        "nav_contact": "Contact",
+        "soon": "Soon",
+        "new_tab": "opens in a new tab",
+        "video_title": "Watch this session",
+        "video_note": "A 2\u20133 minute visual summary narrated in English.",
+        "sup_eyebrow": "Knowledge-sharing segment",
+        "follow": "Follow the video series",
         "prev": "Previous",
         "next": "Next",
         "toc": "On this page",
@@ -121,6 +137,128 @@ UI = {
         "done_all": "Every session done. You can now read a design doc like an insider.",
     },
 }
+
+
+COPY = {
+    "id": {
+        "title_tag": "Performance Testing & Analisa Infrastruktur",
+        "eyebrow": "Performance Testing \u00b7 Analisa Infrastruktur \u00b7 AI-assisted",
+        "h1a": "Kami uji sistem kamu", "h1b": "sebelum user yang mengujinya.",
+        "intro": "Startup IT yang fokus pada performance test dan analisa infrastruktur. "
+                 "Kami mensimulasikan beban nyata, membaca metrik dari aplikasi sampai kernel, "
+                 "dan memakai tools berbantuan AI untuk mempercepat analisis. Setiap kesimpulan tetap diverifikasi engineer.",
+        "chips": ["Load & stress test", "Bottleneck diagnosis", "Capacity planning", "AI-assisted analysis"],
+        "cta": "Konsultasi sistem", "cta2": "Lihat System Under Pressure",
+        "svc_tag": "Layanan", "svc_h": "Apa yang kami kerjakan",
+        "svc_lead": "Empat pekerjaan inti, dari mengukur batas sistem sampai menyusun rencana kapasitasnya.",
+        "services": [
+            ("Performance & Load Testing", "Load, stress, spike, dan soak test dengan skenario yang meniru pola user asli. Hasilnya batas kapasitas yang terukur, bukan tebakan."),
+            ("Analisa Infrastruktur & Bottleneck", "Dari latensi API sampai thread pool, connection pool, database, dan jaringan. Kami cari komponen yang habis duluan saat beban naik."),
+            ("Capacity Planning", "Berapa server, pod, dan koneksi database yang dibutuhkan untuk target trafik tertentu, lengkap dengan margin aman."),
+            ("Analisis Berbantuan AI", "Tools AI membantu menyisir jutaan baris log dan metrik, mengelompokkan anomali, dan menyusun draf laporan. Engineer kami yang memvalidasi hasilnya."),
+        ],
+        "proc_tag": "Cara kerja", "proc_h": "Empat tahap, satu laporan yang bisa dieksekusi",
+        "steps": [
+            ("Scope", "Tentukan target trafik, SLO, dan skenario bisnis yang paling kritis."),
+            ("Simulate", "Naikkan beban bertahap sambil merekam metrik, log, dan trace."),
+            ("Analyze", "Korelasikan semua sinyal untuk menemukan akar masalah, dibantu AI."),
+            ("Report", "Daftar perbaikan berurut dampak, lalu retest untuk membuktikannya."),
+        ],
+        "stack_tag": "Tools", "stack_h": "Yang kami pakai",
+        "stack": ["k6", "JMeter", "Gatling", "Locust", "Prometheus", "Grafana", "OpenShift / Kubernetes",
+                  "ELK / Loki", "Linux perf tools", "AI log & metric analysis"],
+        "sup_tag": "Berbagi pengetahuan",
+        "sup_text": "Seri pembelajaran sistem berskala besar, dari satu user di satu server sampai pod di OpenShift. "
+                    "Tersedia sebagai artikel dan video pendek, dalam Bahasa Indonesia dan English. Gratis.",
+        "sup_btn": "Buka seri",
+        "stat_sessions": "sesi", "stat_levels": "level", "stat_video": "video ID & EN",
+        "contact_tag": "Kontak", "contact_h": "Ceritakan sistem kamu",
+        "contact_lead": "Kirim gambaran arsitektur dan target trafik. Kami balas dengan usulan skenario pengujian.",
+        "footer": "Performance testing & analisa infrastruktur.",
+    },
+    "en": {
+        "title_tag": "Performance Testing & Infrastructure Analysis",
+        "eyebrow": "Performance Testing \u00b7 Infrastructure Analysis \u00b7 AI-assisted",
+        "h1a": "We stress your system", "h1b": "before your users do.",
+        "intro": "An IT startup focused on performance testing and infrastructure analysis. "
+                 "We simulate real load, read metrics from the application down to the kernel, "
+                 "and use AI-assisted tools to speed up the analysis. Every conclusion is still verified by an engineer.",
+        "chips": ["Load & stress test", "Bottleneck diagnosis", "Capacity planning", "AI-assisted analysis"],
+        "cta": "Talk about your system", "cta2": "Explore System Under Pressure",
+        "svc_tag": "Services", "svc_h": "What we do",
+        "svc_lead": "Four core engagements, from measuring a system\u2019s limits to planning its capacity.",
+        "services": [
+            ("Performance & Load Testing", "Load, stress, spike, and soak tests with scenarios that mirror real user behavior. You get a measured capacity limit, not a guess."),
+            ("Infrastructure & Bottleneck Analysis", "From API latency to thread pools, connection pools, databases, and the network. We find the component that runs out first under load."),
+            ("Capacity Planning", "How many servers, pods, and database connections a traffic target needs, with a safe margin built in."),
+            ("AI-Assisted Analysis", "AI tools help comb through millions of log lines and metrics, cluster anomalies, and draft the report. Our engineers validate the findings."),
+        ],
+        "proc_tag": "Process", "proc_h": "Four stages, one actionable report",
+        "steps": [
+            ("Scope", "Set the traffic target, SLOs, and the most critical business scenarios."),
+            ("Simulate", "Ramp load in steps while recording metrics, logs, and traces."),
+            ("Analyze", "Correlate every signal to find the root cause, with AI assistance."),
+            ("Report", "Fixes ranked by impact, then a retest to prove them."),
+        ],
+        "stack_tag": "Tools", "stack_h": "What we use",
+        "stack": ["k6", "JMeter", "Gatling", "Locust", "Prometheus", "Grafana", "OpenShift / Kubernetes",
+                  "ELK / Loki", "Linux perf tools", "AI log & metric analysis"],
+        "sup_tag": "Knowledge sharing",
+        "sup_text": "A learning series on large-scale systems, from one user on one server to pods on OpenShift. "
+                    "Available as articles and short videos, in Bahasa Indonesia and English. Free.",
+        "sup_btn": "Open the series",
+        "stat_sessions": "sessions", "stat_levels": "levels", "stat_video": "videos ID & EN",
+        "contact_tag": "Contact", "contact_h": "Tell us about your system",
+        "contact_lead": "Send an outline of your architecture and traffic target. We reply with a proposed test scenario.",
+        "footer": "Performance testing & infrastructure analysis.",
+    },
+}
+
+import hashlib
+def _asset_v(name):
+    return hashlib.sha1(open(os.path.join(ASSETS, name), "rb").read()).hexdigest()[:10]
+ASSET_V = {"css": _asset_v("style.css"), "js": _asset_v("app.js")}
+
+CFG = json.load(open(os.path.join(ROOT, "site.json"), encoding="utf-8"))
+COMPANY = CFG.get("company", {}).get("name", "Iqbal Sugandhi")
+MARK = CFG.get("company", {}).get("mark", "IQS //")
+
+ICONS = {
+    "tiktok": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.4 1.4V6.7a4.6 4.6 0 0 1-4.4-4.7z"/></svg>',
+    "youtube": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg>',
+    "instagram": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/></svg>',
+    "facebook": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.5V12h2.8v9.8H14V12h2.8l.4-3.5H14z"/></svg>',
+}
+SOC_ORDER = [("tiktok", "TikTok"), ("youtube", "YouTube"), ("facebook", "Facebook")]
+
+
+def safe_url(u):
+    u = (u or "").strip()
+    return u if u.startswith(("https://", "http://")) else ""
+
+
+def social_links(urls, lang):
+    """One pill per platform. Empty URL -> non-clickable 'Soon' placeholder."""
+    u = UI[lang]
+    out = []
+    for key, name in SOC_ORDER:
+        url = safe_url((urls or {}).get(key))
+        if url:
+            out.append(f'<a class="soc" href="{esc(url)}" target="_blank" rel="noopener">{ICONS[key]}'
+                       f'<span class="soc-name">{name}</span><span class="sr-only"> ({esc(u["new_tab"])})</span></a>')
+        else:
+            out.append(f'<span class="soc is-soon">{ICONS[key]}<span class="soc-name">{name}</span>'
+                       f'<span class="soc-soon">{esc(u["soon"])}</span></span>')
+    return '<div class="soc-row">' + "".join(out) + "</div>"
+
+
+def contact_rows(lang):
+    email = (CFG.get("contact", {}).get("email") or "").strip()
+    if "@" in email:
+        val = f'<a href="mailto:{esc(email)}">{esc(email)}</a>'
+    else:
+        val = f'<span class="soc-soon">{esc(UI[lang]["soon"])}</span>'
+    return f'<li><span class="ct-label">Email</span>{val}</li>'
 
 
 NUM_PREFIX = re.compile(r"^\d+\.\s*")
@@ -279,16 +417,18 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{rel}assets/style.css">
+<link rel="stylesheet" href="{rel}assets/style.css?v={css_v}">
 <script>document.documentElement.classList.add('js')</script>
 {math_head}</head>
-<body data-lang="{lang}"{body_attrs}>
+<body data-lang="{lang}" data-total="{total}"{body_attrs}>
 <a class="skip" href="#main">{skip}</a>
 <div class="progress-bar" aria-hidden="true"><span></span></div>
 <header class="topbar">
-  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">SYS //</span> UNDER PRESSURE</a>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">{mark}</span> {company}</a>
   <nav class="topnav" aria-label="{nav_label}">
-    <a href="index.html" class="navlink">{home}</a>
+    <a href="index.html#services" class="navlink">{nav_services}</a>
+    <a href="system-under-pressure.html" class="navlink navlink-keep"{sup_cur}><span class="nl-long">System Under Pressure</span><span class="nl-short">{nav_series}</span></a>
+    <a href="index.html#contact" class="navlink">{nav_contact}</a>
     <a class="lang-switch" href="{switch_href}" hreflang="{other}" lang="{other}"
        aria-label="{switch_label}" data-lang-target="{other}">
       <span class="lang-cur" aria-hidden="true">{LANG_UP}</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-oth" aria-hidden="true">{OTHER_UP}</span>
@@ -299,10 +439,12 @@ HEAD = """<!doctype html>
 """
 
 FOOT = """<footer class="footer">
-  <p>{footer}</p>
+  <p class="footer-follow">{follow} <span class="handle">@{handle}</span></p>
+  <div class="footer-soc">{social}</div>
+  <p>&copy; {year} {company} &middot; {footer}</p>
   <p class="footer-meta">System Under Pressure &middot; {total} {sessions} &middot; {n_levels} {levels}</p>
 </footer>
-<script src="{rel}assets/app.js" defer></script>
+<script src="{rel}assets/app.js?v={js_v}" defer></script>
 </body>
 </html>
 """
@@ -320,17 +462,23 @@ def page_head(lang, title, desc, path, og_type="website", body_attrs="", math=Fa
         canonical=f"{SITE_URL}/{lang}/{path}",
         alt_id=f"{SITE_URL}/id/{path}", alt_en=f"{SITE_URL}/en/{path}",
         og_type=og_type, rel="../", body_attrs=body_attrs, skip=esc(u["skip"]),
-        nav_label="Main" if lang == "en" else "Utama", home=esc(u["home"]),
+        nav_label="Main" if lang == "en" else "Utama",
+        mark=esc(MARK), company=esc(COMPANY), total=TOTAL,
+        nav_services=esc(u["nav_services"]), nav_series="Seri" if lang == "id" else "Series", nav_contact=esc(u["nav_contact"]),
+        sup_cur=' aria-current="page"' if (path.startswith("sesi-") or path.startswith("system-")) else "",
         switch_href=f"../{other}/{path}", other=other,
         switch_label=esc(u["switch_label"]), switch=esc(u["switch"]),
         LANG_UP=lang.upper(), OTHER_UP=other.upper(),
-        math_head=KATEX if math else "",
+        math_head=KATEX if math else "", css_v=ASSET_V["css"],
     )
 
 
 def page_foot(lang):
     u = UI[lang]
-    return FOOT.format(footer=esc(u["footer"]), sessions=u["sessions"],
+    return FOOT.format(footer=esc(COPY[lang]["footer"]), sessions=u["sessions"],
+                       follow=esc(u["follow"]), handle=esc(CFG["handles"][lang]),
+                       social=social_links(CFG["social"][lang], lang),
+                       year=date.today().year, company=esc(COMPANY), js_v=ASSET_V["js"],
                        levels="level", rel="../", total=TOTAL, n_levels=len(LEVELS))
 
 
@@ -367,13 +515,18 @@ def build_session(lang, n, meta):
     out += f"""<main id="main" class="session-layout">
   <article class="session"{' lang="id"' if m["fallback"] else ''}>
     <header class="session-head">
-      <p class="eyebrow"><a href="index.html#level-{lv['n']}">{u['level']} {lv['n']} &middot; {esc(lv_name)}</a></p>
+      <p class="eyebrow"><a href="system-under-pressure.html#level-{lv['n']}">{u['level']} {lv['n']} &middot; {esc(lv_name)}</a></p>
       <p class="session-num" aria-hidden="true">{n:02d}</p>
       <h1><span class="sr-only">{u['session']} {n}: </span>{esc(title)}</h1>
       {hook}
       <p class="meta"><span>{u['session']} {n} / {TOTAL}</span><span>{m['minutes']} {u['min']}</span></p>
       {fallback}
     </header>
+    <section class="session-video" aria-labelledby="vid-h">
+      <h2 id="vid-h" class="sv-title">{esc(u['video_title'])}</h2>
+      <p class="sv-note">{esc(u['video_note'])}</p>
+      {social_links(CFG["videos"].get(str(n), {}).get(lang, {}), lang)}
+    </section>
     <div class="prose">
 {body_html}
     </div>
@@ -396,7 +549,7 @@ def build_session(lang, n, meta):
     return out
 
 
-def build_index(lang, meta):
+def build_sup(lang, meta):
     u = UI[lang]
     levels_html = ""
     for lv in LEVELS:
@@ -430,10 +583,10 @@ def build_index(lang, meta):
     </section>"""
 
     how = "".join(f"<li>{esc(x)}</li>" for x in u["how"])
-    out = page_head(lang, f'{u["site"]} \u2014 {u["tagline"]}', u["intro"], "index.html")
+    out = page_head(lang, f'{u["site"]} \u2014 {u["tagline"]}', u["intro"], "system-under-pressure.html")
     out += f"""<main id="main" class="index">
   <section class="hero">
-    <p class="eyebrow">{TOTAL} {u['sessions']} &middot; {len(LEVELS)} level</p>
+    <p class="eyebrow"><a href="index.html">{esc(COMPANY)}</a> &middot; {esc(u['sup_eyebrow'])} &middot; {TOTAL} {u['sessions']}</p>
     <h1>System Under <span class="accent">Pressure</span></h1>
     <p class="tagline">{esc(u['tagline'])}</p>
     <p class="intro">{esc(u['intro'])}</p>
@@ -446,6 +599,10 @@ def build_index(lang, meta):
       </div>
     </div>
     <p class="done-all" hidden>{esc(u['done_all'])}</p>
+    <div class="sup-follow">
+      <p class="sv-note">{esc(u['follow'])} <span class="handle">@{esc(CFG['handles'][lang])}</span></p>
+      {social_links(CFG['social'][lang], lang)}
+    </div>
   </section>
 
   <div class="filter">
@@ -465,12 +622,88 @@ def build_index(lang, meta):
     return out
 
 
+def build_home(lang, meta):
+    u, c = UI[lang], COPY[lang]
+    chips = "".join(f"<li>{esc(x)}</li>" for x in c["chips"])
+    svc = "".join(
+        f'<li class="svc{" svc-ai" if i == 3 else ""}"><span class="svc-num">{i + 1:02d}</span>'
+        f'<h3>{esc(t)}</h3><p>{esc(d)}</p></li>' for i, (t, d) in enumerate(c["services"]))
+    steps = "".join(f'<li class="step"><span class="step-k">{esc(k)}</span><p>{esc(d)}</p></li>' for k, d in c["steps"])
+    stack = "".join(f"<li>{esc(x)}</li>" for x in c["stack"])
+    lvls = "".join(
+        f'<li><a href="system-under-pressure.html#level-{lv["n"]}"><span class="lv">L{lv["n"]}</span>'
+        f'<span>{esc(lv[lang][0])}</span></a></li>' for lv in LEVELS)
+    out = page_head(lang, f'{COMPANY} \u2014 {c["title_tag"]}', c["intro"], "index.html", body_attrs=' data-page="home"')
+    out += f"""<main id="main" class="home">
+  <section class="home-hero">
+    <p class="eyebrow">{esc(c['eyebrow'])}</p>
+    <h1>{esc(c['h1a'])} <span class="accent">{esc(c['h1b'])}</span></h1>
+    <p class="intro">{esc(c['intro'])}</p>
+    <div class="btn-row hero-btns">
+      <a class="btn btn-primary" href="#contact">{esc(c['cta'])}</a>
+      <a class="btn" href="system-under-pressure.html">{esc(c['cta2'])}</a>
+    </div>
+    <ul class="hero-chips">{chips}</ul>
+  </section>
+
+  <section class="home-sec" id="services" aria-labelledby="svc-h">
+    <p class="sec-tag">{esc(c['svc_tag'])}</p>
+    <h2 id="svc-h">{esc(c['svc_h'])}</h2>
+    <p class="sec-lead">{esc(c['svc_lead'])}</p>
+    <ul class="svc-grid">{svc}</ul>
+  </section>
+
+  <section class="home-sec" aria-labelledby="proc-h">
+    <p class="sec-tag">{esc(c['proc_tag'])}</p>
+    <h2 id="proc-h">{esc(c['proc_h'])}</h2>
+    <ol class="steps">{steps}</ol>
+  </section>
+
+  <section class="home-sec" aria-labelledby="stack-h">
+    <p class="sec-tag">{esc(c['stack_tag'])}</p>
+    <h2 id="stack-h">{esc(c['stack_h'])}</h2>
+    <ul class="stack">{stack}</ul>
+  </section>
+
+  <section class="home-sec" id="knowledge" aria-labelledby="sup-h">
+    <div class="sup-feature">
+      <div>
+        <p class="sec-tag">{esc(c['sup_tag'])}</p>
+        <h2 id="sup-h">System Under <span class="accent">Pressure</span></h2>
+        <p class="sec-lead">{esc(c['sup_text'])}</p>
+        <ul class="sup-stats">
+          <li><strong>{TOTAL}</strong><span>{esc(c['stat_sessions'])}</span></li>
+          <li><strong>{len(LEVELS)}</strong><span>{esc(c['stat_levels'])}</span></li>
+          <li><strong>2</strong><span>{esc(c['stat_video'])}</span></li>
+        </ul>
+        <div class="btn-row"><a class="btn btn-primary" href="system-under-pressure.html">{esc(c['sup_btn'])}</a></div>
+        <p class="sv-note sup-follow-note">{esc(u['follow'])} <span class="handle">@{esc(CFG['handles'][lang])}</span></p>
+        {social_links(CFG['social'][lang], lang)}
+      </div>
+      <ol class="sup-levels" aria-label="Level">{lvls}</ol>
+    </div>
+  </section>
+
+  <section class="home-sec" id="contact" aria-labelledby="ct-h">
+    <div class="contact">
+      <p class="sec-tag">{esc(c['contact_tag'])}</p>
+      <h2 id="ct-h">{esc(c['contact_h'])}</h2>
+      <p class="sec-lead">{esc(c['contact_lead'])}</p>
+      <ul class="contact-list">{contact_rows(lang)}</ul>
+    </div>
+  </section>
+</main>
+"""
+    out += page_foot(lang)
+    return out
+
+
 ROOT_INDEX = """<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>System Under Pressure</title>
+<title>{company}</title>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#090D12">
 <link rel="alternate" hreflang="id" href="{site}/id/">
@@ -492,7 +725,7 @@ ROOT_INDEX = """<!doctype html>
 </style>
 </head>
 <body>
-<p>System Under Pressure &mdash; <a href="id/index.html" hreflang="id" lang="id">Bahasa Indonesia</a>
+<p>{company} &mdash; <a href="id/index.html" hreflang="id" lang="id">Bahasa Indonesia</a>
    <a href="en/index.html" hreflang="en">English</a></p>
 </body>
 </html>
@@ -501,13 +734,14 @@ ROOT_INDEX = """<!doctype html>
 NOT_FOUND = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>404 — System Under Pressure</title><meta name="color-scheme" content="dark">
-<link rel="stylesheet" href="/assets/style.css"></head>
+<link rel="stylesheet" href="/assets/style.css?v=2"></head>
 <body><main id="main" class="notfound">
 <p class="session-num">404</p>
 <h1>Timeout.</h1>
 <p>This request never reached a server. / Request ini tidak pernah sampai ke server.</p>
-<p><a class="btn btn-primary" href="/en/index.html">All sessions</a>
-   <a class="btn" href="/id/index.html" lang="id">Daftar sesi</a></p>
+<p><a class="btn btn-primary" href="/en/index.html">Home</a>
+   <a class="btn" href="/id/index.html" lang="id">Beranda</a>
+   <a class="btn" href="/en/system-under-pressure.html">System Under Pressure</a></p>
 </main></body></html>
 """
 
@@ -607,11 +841,12 @@ def build():
     for lang in LANGS:
         d = os.path.join(DIST, lang)
         os.makedirs(d)
-        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(build_index(lang, meta))
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(build_home(lang, meta))
+        open(os.path.join(d, "system-under-pressure.html"), "w", encoding="utf-8").write(build_sup(lang, meta))
         for n in range(1, TOTAL + 1):
             open(os.path.join(d, f"sesi-{n:02d}.html"), "w", encoding="utf-8").write(build_session(lang, n, meta))
 
-    open(os.path.join(DIST, "index.html"), "w", encoding="utf-8").write(ROOT_INDEX.format(site=SITE_URL))
+    open(os.path.join(DIST, "index.html"), "w", encoding="utf-8").write(ROOT_INDEX.format(site=SITE_URL, company=esc(COMPANY)))
     open(os.path.join(DIST, "404.html"), "w", encoding="utf-8").write(NOT_FOUND)
     open(os.path.join(DIST, "robots.txt"), "w", encoding="utf-8").write(
         f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
@@ -619,7 +854,7 @@ def build():
     today = date.today().isoformat()
     urls = []
     for lang in LANGS:
-        for path in ["index.html"] + [f"sesi-{n:02d}.html" for n in range(1, TOTAL + 1)]:
+        for path in ["index.html", "system-under-pressure.html"] + [f"sesi-{n:02d}.html" for n in range(1, TOTAL + 1)]:
             urls.append(
                 f"  <url><loc>{SITE_URL}/{lang}/{path}</loc><lastmod>{today}</lastmod>"
                 f'<xhtml:link rel="alternate" hreflang="id" href="{SITE_URL}/id/{path}"/>'

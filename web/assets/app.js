@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var TOTAL = 34;
+  var TOTAL = parseInt(document.body.getAttribute('data-total') || '38', 10) || 38;
   var KEY_DONE = 'sup-done';
   var KEY_LANG = 'sup-lang';
   var KEY_LAST = 'sup-last';

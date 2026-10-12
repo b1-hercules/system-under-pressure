@@ -11,3 +11,9 @@ mimo-api-key.txt
 **/vo-takes/
 _tools/sesi08_shots/
 web/dist/
+
+# GitNexus / agent artifacts
+.gitnexus/
+.claude/
+AGENTS.md
+CLAUDE.md

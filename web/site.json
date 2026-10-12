@@ -1,0 +1,484 @@
+{
+  "_cara_isi": "Isi URL lengkap (https://...). Kosong = tampil 'Segera'. Platform: tiktok, youtube, facebook. Setelah edit: python build.py, lalu upload dist/.",
+  "company": {
+    "name": "Iqbal Sugandhi",
+    "mark": "IQS //"
+  },
+  "contact": {
+    "email": "contact@iqbalsugandhi.my.id"
+  },
+  "handles": {
+    "id": "kodok_data_center",
+    "en": "data_center_frog"
+  },
+  "social": {
+    "id": {
+      "tiktok": "https://www.tiktok.com/@kodok_data_center",
+      "youtube": "https://youtube.com/@kodok_data_center",
+      "facebook": "https://www.facebook.com/kodok.data.center"
+    },
+    "en": {
+      "tiktok": "https://www.tiktok.com/@data_center_frog",
+      "youtube": "https://www.youtube.com/@data_center_frog",
+      "facebook": "https://www.facebook.com/data.center.frog"
+    }
+  },
+  "videos": {
+    "1": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "2": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "3": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "4": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "5": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "6": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "7": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "8": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "9": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "10": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "11": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "12": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "13": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "14": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "15": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "16": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "17": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "18": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "19": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "20": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "21": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "22": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "23": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "24": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "25": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "26": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "27": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "28": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "29": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "30": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "31": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "32": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "33": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "34": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "35": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "36": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "37": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    },
+    "38": {
+      "id": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      },
+      "en": {
+        "tiktok": "",
+        "youtube": "",
+        "facebook": ""
+      }
+    }
+  }
+}

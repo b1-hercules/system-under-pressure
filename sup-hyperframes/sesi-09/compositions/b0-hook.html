@@ -75,9 +75,9 @@
 
     <!-- HOOK punchline -->
     <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;width:960px;" id="hook-text">
-      <div style="font-size:96px;font-weight:800;color:var(--txt);line-height:1.05;letter-spacing:-1px;opacity:0;" id="hook-line1">Dua server.</div>
+      <div style="font-size:96px;font-weight:800;color:var(--txt);line-height:1.05;letter-spacing:-1px;opacity:0;" id="hook-line1">Two servers.</div>
       <div style="font-size:96px;font-weight:800;line-height:1.05;letter-spacing:-1px;opacity:0;margin-top:8px;" id="hook-line2">
-        <span style="color:var(--txt);">Siapa yang </span><span style="background:var(--amber);color:#090D12;border-radius:10px;padding:0 18px;">milih?</span>
+        <span style="color:var(--txt);">Who /span><span style="background:var(--amber);color:#090D12;border-radius:10px;padding:0 18px;">decides?</span>
       </div>
       <div style="font-size:26px;color:var(--dim);margin-top:36px;letter-spacing:1px;opacity:0;" id="hook-sub">Load Balancer & HAProxy</div>
     </div>
@@ -143,29 +143,25 @@
   window.__timelines=window.__timelines||{};
   window.__timelines['sup-sesi-09-b0']=tl;
 
-  // beat label
-  tl.to('#beat-label-b0',{opacity:1,duration:0.4},0.1);
+  // === VO-CUED to whisper sentence starts: [0.0, 6.46, 11.66, 18.08] ===
+  // label + dots at start
+  tl.fromTo('#beat-label-b0',{opacity:0},{opacity:1,duration:0.4},0.1);
+  tl.fromTo('#dots-b0',{opacity:0},{opacity:1,duration:0.4},0.1);
 
-  // dots
-  tl.from('#dots-b0',{opacity:0,duration:0.4},0.1);
+  // SENT 0 (0.0): "two servers ready to handle traffic" -> servers enter
+  tl.fromTo('#srv-a',{opacity:0,y:-40},{opacity:1,y:0,duration:0.8,ease:'power4.out'},0.3);
+  tl.fromTo('#srv-b',{opacity:0,y:-40},{opacity:1,y:0,duration:0.8,ease:'power4.out'},1.1);
 
-  // servers enter from top — stagger
-  tl.to('#srv-a',{opacity:1,y:0,duration:0.7,ease:'power4.out'},0.3);
-  tl.from('#srv-a',{y:-40},0.3);
-  tl.to('#qmark',{opacity:1,duration:0.5,ease:'back.out(2)'},0.55);
-  tl.to('#srv-b',{opacity:1,y:0,duration:0.7,ease:'power4.out'},0.45);
-  tl.from('#srv-b',{y:-40},0.45);
+  // SENT 1 (6.46): "who decides which one answers?" -> qmark + hook line 1/2
+  tl.fromTo('#qmark',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.6,ease:'back.out(2)'},6.46);
+  tl.fromTo('#hook-line1',{opacity:0,y:30},{opacity:1,y:0,duration:0.7,ease:'power4.out'},7.0);
+  tl.fromTo('#hook-line2',{opacity:0,y:30},{opacity:1,y:0,duration:0.7,ease:'power4.out'},7.5);
 
-  // punchline lines
-  tl.to('#hook-line1',{opacity:1,y:0,duration:0.7,ease:'power4.out'},0.9);
-  tl.from('#hook-line1',{y:30},0.9);
-  tl.to('#hook-line2',{opacity:1,y:0,duration:0.7,ease:'power4.out'},1.15);
-  tl.from('#hook-line2',{y:30},1.15);
-  tl.to('#hook-sub',{opacity:1,duration:0.5},1.6);
+  // SENT 2 (11.66): "load balancer and HAProxy" -> subtitle
+  tl.fromTo('#hook-sub',{opacity:0},{opacity:1,duration:0.6},11.66);
 
-  // request rain — stagger
-  tl.to('.req-arrow',{opacity:1,y:0,stagger:0.15,duration:0.5,ease:'power3.out'},2.0);
-  tl.from('.req-arrow',{y:-20,stagger:0.15},2.0);
+  // SENT 3 (18.08): "let's see how it works" -> request rain enters
+  tl.fromTo('.req-arrow',{opacity:0,y:-20},{opacity:1,y:0,stagger:0.18,duration:0.5,ease:'power3.out'},18.0);
 
   // camera breath (continuous via ticker)
   var startT=null;

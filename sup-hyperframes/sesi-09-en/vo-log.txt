@@ -1,0 +1,50 @@
+take b0_hook.t1 11.52s
+take b0_hook.t2 11.68s
+take b0_hook.t0 12.00s
+take b2_rr.t0 18.40s
+take b1_door.t2 18.56s
+take b1_door.t0 18.08s
+take b1_door.t1 17.60s
+take b2_rr.t1 17.60s
+take b3_least.t0 13.44s
+take b3_least.t2 12.96s
+take b3_least.t1 12.48s
+take b2_rr.t2 18.24s
+take b4_weight.t0 23.20s
+take b4_weight.t1 21.28s
+take b6_cliff.t0 14.24s
+take b4_weight.t2 20.96s
+take b5_health.t0 22.72s
+take b5_health.t1 23.68s
+take b6_cliff.t1 14.40s
+take b5_health.t2 21.60s
+take b6_cliff.t2 13.92s
+b0_hook [(1.0, 11.52), (1.0, 11.68), (1.0, 12.0)] -> b0_hook.t1.wav
+    1.0 b0_hook.t1.wav | You already have one server. Then the business grows and you buy another one. Now there are two servers behind the same domain. So here's the question. Where does each user request go? Who decides?
+    1.0 b0_hook.t2.wav | you already have one server. Then the business grows and you buy another one. Now there are two servers behind the same domain. So here's the question. Where does each user request go? Who decides?
+    1.0 b0_hook.t0.wav | You already have one server. Then the business grows and you buy another one. Now there are two servers behind the same domain. So here's the question. Where does each user request go? Who decides?
+b1_door [(0.942, 18.08), (0.923, 18.56), (0.914, 17.6)] -> b1_door.t0.wav
+    0.942 b1_door.t0.wav | Users on the Internet only know one address, api.tokamu.com. The domain name system points that address to one public address called a virtual IP. Behind that virtual IP sits a load balancer, for example, HAProxy. It's the doorkeeper. This request goes to server A, that request goes to server B.
+    0.923 b1_door.t2.wav | Users on the Internet only know one address, api.tokamu.com. The domain name system points that address to one public address called a virtual IP. Behind that virtual IP sits a load balancer, for example, HA-praxy. It's the doorkeeper. This request goes to server A, that request goes to server B.
+    0.914 b1_door.t1.wav | Users on the Internet only know one address, api.tognu.com. The domain name system points that address to one public address called a virtual IP. Behind that virtual IP sits a load balancer, for example, H8A proxy. It's the doorkeeper. This request goes to server A, that request goes to server B.
+b2_rr [(1.0, 17.6), (1.0, 18.24), (1.0, 18.4)] -> b2_rr.t1.wav
+    1.0 b2_rr.t1.wav | The simplest strategy is called round robin. The first request goes to A, the second goes to B, and the third goes back to A. Looks perfectly fair. But if that third request is heavy, server A starts gasping for air, while server B just sits there, relaxed. Fair on paper, dangerous in the real world.
+    1.0 b2_rr.t2.wav | The simplest strategy is called round robin. The first request goes to A, the second goes to B, and the third goes back to A. Looks perfectly fair. But if that third request is heavy, server A starts gasping for air, while server B just sits there, relaxed. Fair on paper, dangerous in the real world.
+    1.0 b2_rr.t0.wav | The simplest strategy is called round robin. The first request goes to A, the second goes to B, and the third goes back to A. Looks perfectly fair. But if that third request is heavy, server A starts gasping for air, while server B just sits there, relaxed. Fair on paper, dangerous in the real world.
+b3_least [(0.935, 12.48), (0.935, 13.44), (0.868, 12.96)] -> b3_least.t1.wav
+    0.935 b3_least.t1.wav | A smarter way is to check who's the busiest right now. Server A is holding 47 connections. Server B only 12, so the new request gets sent straight to B, the calmest one. This is called least connections.
+    0.935 b3_least.t0.wav | A smarter way is to check who's the busiest right now. Server A is holding 47 connections. Server B only 12th, so the new request gets sent straight to B, the calmest one. This is called Least Connections.
+    0.868 b3_least.t2.wav | A smart-o-a is to check who's the busiest right now. Server A is holding 47 connections. Server B only 12. So the new request gets sent straight to B, the commas one. This is called least connections.
+b4_weight [(1.0, 20.96), (1.0, 23.2), (0.993, 21.28)] -> b4_weight.t2.wav
+    1.0 b4_weight.t2.wav | What if the servers aren't identical? One has eight cores, the other has four. Use weighted round robin. The server that's twice as strong gets twice as many requests. There's also hashing by address. Users with the same address always land on the same server. But be careful. If thousands of employees in one office go out through one shared address, they all pile up on a single server.
+    1.0 b4_weight.t0.wav | What if the servers aren't identical? One has eight cores, the other has four. Use weighted round robin, the server that's twice as strong gets twice as many requests. There's also hashing by address. Users with the same address always land on the same server. But be careful, if thousands of employees in one office go out through one shared address, they all pile up on a single server.
+    0.993 b4_weight.t1.wav | But what if the servers aren't identical? One has eight cores, the other has four. Use weighted round robin. The server that's twice as strong gets twice as many requests. There's also hashing by address. Users with the same address always land on the same server. But be careful. If thousands of employees in one office go out through one shared address, they all pile up on a single server.
+b5_health [(0.978, 22.72), (0.964, 21.6), (0.964, 23.68)] -> b5_health.t0.wav
+    0.978 b5_health.t0.wav | A load balancer is blind without a health check. Just pinging the web server? Dangerous. The web server is alive, but the database is already dead. You need a deep health check. One that also checks the database, Redis and the disk. And when you deploy, use a graceful drain. Stop new traffic, let the old connections finish from 23 down to zero. Only then restart the server.
+    0.964 b5_health.t2.wav | A load balancer is blind without a health check. Just pinging the web server? Dangerous! The web server is alive, but the database is already dead. You need a deep health check, one that also checks the database, redis, and the disk. And when you deploy, use a graceful drain. Stop new traffic, let the old connections finish from 23 down to 0. Only then restart the server.
+    0.964 b5_health.t1.wav | A load balancer is blind without a health check. Just pinging the web server? Dangerous. The web server is alive, but the database is already dead. You need a deep health check, one that also checks the database, Redis and the disk. And when you deploy, use a graceful drain. Stop new traffic, let the old connections finish, from 23 down to 0. Only then restart the server.
+b6_cliff [(0.93, 14.4), (0.907, 13.92), (0.907, 14.24)] -> b6_cliff.t1.wav
+    0.93 b6_cliff.t1.wav | So one virtual IP, one load balancer, one pool of servers. The algorithm picks the health check guards and the drain lets you update with zero downtime. But what about encrypted traffic? Layer 4 or layer 7? We'll answer that in session 10.
+    0.907 b6_cliff.t2.wav | So one virtual IP, one load balancer, one pool of servers. The algorithm picks, the health check guards, and the train lets you update with zero downtime. But what about encrypted traffic? Layer 4 or layer 7? We'll answer that in session 10.
+    0.907 b6_cliff.t0.wav | So, one virtual IP, one load balancer, one pull of servers, the algorithm picks, the health check guards, and the drain lets you update with zero downtime. But what about encrypted traffic? Layer 4 or Layer 7? We'll answer that in session 10.
+TOTAL with pads 124.8

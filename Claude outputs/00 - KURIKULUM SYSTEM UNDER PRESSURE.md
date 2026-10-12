@@ -36,15 +36,38 @@ Tema besar yang diulang sepanjang seri: sistem berskala besar jarang tumbang kar
 
 ---
 
-## Peta seri: 5 level, 31 sesi
+## Bahasa & bentuk output (ringkas — detail di pedoman visual)
+
+Satu visual master per sesi, dua track audio.
+
+- **Semua teks yang tampil di layar, gambar, dan peraga: Bahasa Inggris.** Tanpa pengecualian.
+- **Voiceover: Bahasa Indonesia ATAU Bahasa Inggris**, dipilih per render. Caption dan metadata upload mengikuti bahasa VO.
+- **Dokumen ini, dokumen sesi, dan beat sheet: Bahasa Indonesia**, istilah teknis tetap Inggris.
+
+Tiga file per sesi (di `Claude outputs/SESI NN/`):
+
+```
+SESI NN - <judul>.md                          ← dokumen lengkap 7 bagian
+SESI NN - BEAT SHEET (narasi + grafis).md     ← SCREEN TEXT (EN) + VO-ID + VO-EN per beat
+SESI NN - SHORT 9-16 (<judul>).html           ← grafis vertikal 1080×1920
+```
+
+Video hanya membawa 4 dari 7 bagian: skenario → mekanisme → solusi naif yang gagal → cliffhanger. Bagian "Nama resminya", "Di dunia kita", dan "Lensa performance tester" tinggal di dokumen lengkap.
+
+Aturan visual, palet, safe zone, durasi, dan animasi: **`00 - PEDOMAN VISUAL SCREEN.md`** — itu yang menang kalau ada bentrokan.
+
+---
+
+## Peta seri: 6 level, 38 sesi
 
 | Level | Judul | Sesi | Pertanyaan besar yang dijawab |
 |---|---|---|---|
 | **0** | Membaca Tekanan | 1–6 | Apa sebenarnya yang habis ketika sistem "lambat"? |
 | **1** | Menggandakan Mesin | 7–15 | Kalau satu server tidak cukup, apa harga dari "banyak server" — dan siapa/apa yang sebenarnya menggandakannya? |
 | **2** | Database adalah Leher Botol | 16–21 | Kenapa menambah pods justru membunuh sistem? |
-| **3** | Sistem yang Saling Bergantung | 22–28 | Bagaimana ratusan layanan bisa gagal bersamaan — dan bagaimana mencegahnya? |
-| **4** | Mata yang Tak Pernah Tidur | 29–31 | Kalau sistem sudah bisa bicara, siapa yang mengangkut, menyimpan, dan menampilkan isi pembicaraannya? |
+| **3** | Sistem yang Saling Bergantung | 22–31 | Bagaimana ratusan layanan bisa gagal bersamaan — dan bagaimana mencegahnya? |
+| **4** | Mata yang Tak Pernah Tidur | 32–34 | Kalau sistem sudah bisa bicara, siapa yang mengangkut, menyimpan, dan menampilkan isi pembicaraannya? |
+| **5** | Hidup-Mati Pod di OpenShift | 35–38 | Di mana pod ditempatkan, kapan dia dianggap hidup, berapa koneksi yang dia bawa, dan bagaimana dia mati tanpa error? |
 
 ---
 
@@ -242,47 +265,47 @@ Sekarang setelah tahu layanan-layanan ini terpecah (Sesi 22), pertanyaan berikut
 
 **Istilah yang akan dikenali:** Envoy, sidecar, service mesh, data plane vs control plane, circuit breaker, outlier detection, mTLS.
 
-### Sesi 25 — Efek Domino: Cascading Failure
-> *Bagaimana jika sistem sudah sekarat, dan setiap klien merespons dengan mencoba lagi tiga kali? Apakah kita sedang menolong, atau sedang menghabisi?*
+### Sesi 25 — Efek Domino: Cascading Failure, Timeout, & Circuit Breaker
+> *Bagaimana jika satu layanan kecil yang melambat sepuluh detik menyedot seluruh connection pool dan worker thread di dua puluh server di atasnya, lalu meruntuhkan seluruh platform dalam waktu kurang dari dua menit?*
 
-Pola kegagalan berantai: retry storm, thundering herd, dan cascading failure. Penawarnya: exponential backoff dengan jitter, bulkhead, backpressure, load shedding, dan degradasi anggun. Sesi ini mengubah cara tim mendesain skenario uji negatif.
+Bagaimana kegagalan menular ke atas, bukan ke bawah. Thread dan connection pool yang habis karena menunggu, bukan karena sibuk. Timeout yang tidak dipasang (atau dipasang terlalu panjang) sebagai penyebab paling sering. Penawarnya: circuit breaker yang berhenti mencoba, bulkhead yang mengurung kerusakan, load shedding, dan degradasi anggun. Sesi ini mengubah cara tim mendesain skenario uji negatif.
 
-**Istilah yang akan dikenali:** retry storm, exponential backoff, jitter, bulkhead, backpressure, load shedding, graceful degradation, cascading failure.
+**Istilah yang akan dikenali:** cascading failure, timeout, circuit breaker (closed/open/half-open), bulkhead, load shedding, graceful degradation, thread pool exhaustion, fail fast.
 
-### Sesi 26 — Antrean sebagai Peredam Kejut
+### Sesi 26 — Ketika Semua Mencoba Lagi: Retry Storm, Backoff, & Jitter
+> *Bagaimana jika niat baik aplikasi di sepuluh ribu ponsel untuk "mencoba kembali" secara serentak justru membunuh server yang baru selesai restart — mengubah pemadaman sepuluh detik menjadi bencana tiga jam?*
+
+Kelanjutan langsung Sesi 25: setelah sistem terlindungi dari kegagalan yang menular, masalah berikutnya justru datang dari klien yang berusaha menolong. Retry naif sebagai pengganda beban. Thundering herd saat layanan kembali hidup. Exponential backoff, jitter, dan retry budget sebagai penawar. Kenapa retry di setiap lapis (klien, gateway, service) berlipat jadi puluhan kali beban asli.
+
+**Istilah yang akan dikenali:** retry storm, thundering herd, exponential backoff, jitter, retry budget, retry amplification, backpressure, idempotent retry.
+
+### Sesi 27 — Antrean sebagai Peredam Kejut
 > *Bagaimana jika pengguna tidak perlu menunggu notifikasi terkirim untuk tahu bahwa pesanannya berhasil diproses?*
 
 Message queue dan arsitektur event-driven. Sinkron vs asinkron: apa yang boleh ditunda dan apa yang tidak. Queue sebagai buffer terhadap lonjakan beban — dan queue sebagai tempat masalah bersembunyi (lag, backlog, poison message). Konsekuensi bagi cara kita mengukur "selesai". Dua model dikontraskan berdampingan, bukan sebagai sesi terpisah: **Kafka** sebagai log — pesan tersusun di partition dengan offset, bisa dibaca ulang, banyak consumer independen membaca log yang sama; **RabbitMQ** sebagai broker klasik — pesan dikirim lewat exchange dan routing key, begitu di-ack pesan itu hilang dari antrean. Kapan "antrean" berarti log yang bisa diputar ulang, dan kapan dia berarti kotak surat yang begitu dibuka isinya kosong.
 
 **Istilah yang akan dikenali:** message queue, Kafka, RabbitMQ, broker vs log, exchange/routing key, producer/consumer, consumer lag, at-least-once, idempotent consumer, dead letter queue.
 
-### Sesi 27 — Satu Pintu yang Terlalu Populer: Rate Limiting
+### Sesi 28 — Satu Pintu yang Terlalu Populer: Rate Limiting
 > *Bagaimana jika satu pengguna yang request-nya datang 10.000 kali per menit bisa menghabiskan seluruh kapasitas yang sebenarnya milik ribuan pengguna lain?*
 
 **Token Bucket** dan **Leaky Bucket** sebagai mekanisme pembatasan laju yang berbeda perilakunya. Sliding window vs fixed window: mengapa fixed window bisa dijebol di batas menit. Bagaimana rate limiter yang salah ditempatkan tidak melindungi—di klien, di edge, atau di sisi database. Pengaruh terhadap desain uji: cara mengukur apakah limitnya cukup dan apakah responsnya benar saat dilanggar.
 
 **Istilah yang akan dikenali:** rate limiting, token bucket, leaky bucket, sliding window, throttle, 429 Too Many Requests, burst allowance.
 
-### Sesi 28 — Menembak Server Sendiri: Load & Chaos Testing
+### Sesi 29 — Menembak Server Sendiri: Load & Chaos Testing
 > *Bagaimana jika kita baru tahu batas kapasitas sistem saat pengguna nyata yang merasakannya, bukan saat kita yang mengujinya?*
 
 **k6** sebagai tool pengujian beban berbasis kode: virtual users, ramp-up, threshold, dan check. Perbedaan load test, stress test, soak test, dan spike test — dan kapan masing-masing dipakai. **Chaos engineering**: mematikan pod, memperlambat jaringan, menghabiskan disk — bukan untuk merusak, tapi untuk membuktikan sistem sudah punya cadangan yang dibutuhkan. Kenapa setiap perubahan arsitektur butuh satu siklus uji lengkap sebelum ke produksi.
 
 **Istilah yang akan dikenali:** k6, virtual user, ramp-up, threshold, load test, stress test, soak test, spike test, chaos monkey, fault injection, steady state hypothesis.
 
-### Sesi 29 — Rata-Rata Menipu: Observability Tiga Pilar
+### Sesi 30 — Rata-Rata Menipu: Observability Tiga Pilar
 > *Bagaimana jika rata-rata response time 200ms, tapi 1 dari 100 pengguna menunggu 9 detik? Apakah dashboard kita akan memberi tahu?*
 
 Observability: metric, log, dan trace. Kenapa rata-rata menipu dan persentil (p95, p99) adalah bahasa yang benar. Metode RED dan USE untuk membaca dashboard sistem yang belum pernah kita lihat. **OpenTelemetry** sebagai standar pengiriman sinyal lintas bahasa dan vendor. SLI, SLO, dan error budget sebagai jembatan antara tim performa dan bisnis. Skenario insiden nyata: CPU hijau, pengguna beku — bagaimana trace mengungkap apa yang metric sembunyikan.
 
 **Istilah yang akan dikenali:** observability, metric/log/trace, distributed tracing, p50/p95/p99, RED method, USE method, OpenTelemetry, SLI/SLO, error budget, MTTD/MTTR.
-
-### Sesi 30 — Kapan Database Pertama Kali Tidak Cukup Lagi
-> *Bagaimana jika menyimpan satu log lebih mahal daripada menjalankan satu transaksi bisnis — dan tim baru sadar setelah tagihan bulan ketiga datang?*
-
-**Elasticsearch**: inverted index (kenapa pencarian kata bisa instan, dan kenapa dia harus membayar mahal saat menulis), shard dan replica, dan bagian yang tak terhindarkan — **mapping explosion**, ketika developer menaruh sembarang field ke JSON log dan jumlah kolom index meledak tanpa terkendali. **ILM (Index Lifecycle Management)**: hot, warm, cold, delete — cara satu index berpindah kelas penyimpanan seiring usianya, dan kenapa disk watermark yang terlewat akan membuat index tiba-tiba **read-only**. **Kibana**: Discover, dashboard, dan saved search. Berapa lama log harus disimpan, dan apa yang sebenarnya dibeli dari retensi yang panjang.
-
-**Istilah yang akan dikenali:** Elasticsearch, inverted index, shard, replica, mapping explosion, index template, ILM, hot-warm-cold, disk watermark, read-only index, Kibana, Discover, ELK vs EFK.
 
 ### Sesi 31 — Membaca Design Doc Seperti Orang Dalam
 > *Bayangkan jika kamu diberi satu diagram arsitektur yang belum pernah kamu lihat, dan hanya punya 15 menit untuk menemukan di mana dia akan patah.*
@@ -321,9 +344,44 @@ Sesi penutup yang meletakkan dua jalur berdampingan. Jalur **beli**: **Dynatrace
 
 ---
 
+# LEVEL 5 — HIDUP-MATI POD DI OPENSHIFT
+*Sesi 35–38 · Dari YAML yang terlihat benar sampai pod yang benar-benar tahan beban*
+
+Sesi 15 memperkenalkan pod, probe, dan HPA sebagai konsep. Level ini membedah detail yang paling sering menjatuhkan sistem saat load test dan deploy: probe yang membunuh pod sehat, request yang terputus saat pod dimatikan, koneksi Redis yang berlipat ganda, dan pod yang menumpuk di satu node.
+
+### Sesi 35 — Probe yang Membunuh Pod Sehat
+> *Bagaimana jika aplikasimu sehat, tapi Kubernetes sendiri yang terus membunuhnya karena satu angka di YAML?*
+
+Arti tiap parameter probe (initialDelaySeconds, periodSeconds, timeoutSeconds, failureThreshold), hitungan waktu sampai restart, startupProbe, dan apa yang boleh dicek di /healthz vs /ready. Studi kasus: YAML liveness/readiness tim.
+
+**Istilah yang akan dikenali:** livenessProbe, readinessProbe, startupProbe, failureThreshold, CrashLoopBackOff, CPU throttling, endpoint.
+
+### Sesi 36 — Detik-Detik Terakhir Sebuah Pod
+> *Bagaimana jika setiap kali deploy, ada ratusan user mendapat 502 — padahal tidak ada satu pun pod yang crash?*
+
+Urutan terminasi pod: SIGTERM, terminationGracePeriodSeconds, SIGKILL. Race condition antara pod berhenti dan Service/router berhenti mengirim trafik. Kenapa preStop hook perlu dan berapa lama sleep-nya.
+
+**Istilah yang akan dikenali:** graceful shutdown, SIGTERM, SIGKILL, terminationGracePeriodSeconds, preStop hook, EndpointSlice, PID 1, keep-alive.
+
+### Sesi 37 — Satu Pod 10 Koneksi, 200 Pod 2.000 Koneksi
+> *Bagaimana jika Redis menolak koneksi baru padahal CPU-nya baru 15%?*
+
+Lanjutan Sesi 16 untuk Redis: aritmetika pool × pod × worker, maxclients, pool terlalu kecil vs terlalu besar, multiplexing (Lettuce) vs pool (Jedis), timeout, dan reconnect storm saat rolling update atau failover.
+
+**Istilah yang akan dikenali:** connection pool, maxTotal, maxIdle, minIdle, borrow timeout, maxclients, multiplexing, reconnect storm.
+
+### Sesi 38 — Semua Telur di Satu Keranjang
+> *Bagaimana jika 6 replika terlihat aman, tapi 5 di antaranya tinggal di node yang sama?*
+
+topologySpreadConstraints dan maxSkew, topologyKey node vs zone, DoNotSchedule vs ScheduleAnyway, pod anti-affinity, dan PodDisruptionBudget. Sesi penutup yang menyatukan seluruh siklus hidup pod.
+
+**Istilah yang akan dikenali:** topologySpreadConstraints, maxSkew, topologyKey, whenUnsatisfiable, podAntiAffinity, PodDisruptionBudget, Pending, N+1.
+
+---
+
 ## Anatomi setiap sesi
 
-Semua materi mengikuti tujuh bagian yang sama, supaya tim tahu apa yang mereka baca tanpa harus menyesuaikan diri tiap kali.
+Tujuh bagian di bawah ini adalah struktur **dokumen lengkap** (`SESI NN - <judul>.md`). Videonya hanya membawa bagian 1, 2, 3, dan 7 — bagian 4, 5, dan 6 tinggal di dokumen, dan video menyebut dokumen itu di akhir sebagai ajakan pendalaman.
 
 **1. Bayangkan jika —** skenario pembuka. Konkret, visual, tanpa istilah teknis satu pun.
 
@@ -345,12 +403,17 @@ Semua materi mengikuti tujuh bagian yang sama, supaya tim tahu apa yang mereka b
 
 **Ritme.** Satu sesi per minggu selama 34 minggu terasa masuk akal untuk tim yang punya pekerjaan utama. Anggota tim membaca mandiri di awal minggu, lalu 30 menit diskusi bersama di akhir minggu membahas bagian "lensa performance tester" — karena di situlah materi berubah jadi pekerjaan.
 
-**Urutan.** Level 0 tidak boleh dilompati, walaupun terasa paling mendasar. Seluruh Level 2 bertumpu pada Sesi 3 dan Sesi 6. Setelah Level 0 selesai, Level 1 sampai 4 bisa disesuaikan urutannya dengan kebutuhan proyek yang sedang berjalan. Level 4 berdiri di atas Sesi 24 (service mesh) dan Sesi 29 (tiga pilar observability) — jangan dibaca lebih dulu.
+**Urutan.** Level 0 tidak boleh dilompati, walaupun terasa paling mendasar. Seluruh Level 2 bertumpu pada Sesi 3 dan Sesi 6. Setelah Level 0 selesai, Level 1 sampai 4 bisa disesuaikan urutannya dengan kebutuhan proyek yang sedang berjalan. Level 4 berdiri di atas Sesi 24 (service mesh) dan Sesi 30 (tiga pilar observability) — jangan dibaca lebih dulu.
 
 **Untuk anggota tim yang sudah senior.** Mereka bisa mulai dari Sesi 16 dan memakai Level 0–1 sebagai rujukan. Tapi ajak mereka membaca Sesi 6 — Universal Scalability Law adalah bagian yang paling sering belum pernah ditemui bahkan oleh orang yang sudah lama di bidang ini.
 
-**Rencana visual.** Beberapa sesi memang menuntut gambar bergerak untuk benar-benar masuk: Sesi 3 (kurva antrean yang meledak), Sesi 16 (pods bertambah sementara koneksi database menumpuk), Sesi 19 (cache stampede), dan Sesi 25 (retry storm menjalar). Naskah keempat sesi itu akan ditulis dengan pembagian per-scene supaya siap diangkat jadi animasi.
+**Rencana visual.** Beberapa sesi memang menuntut gambar bergerak untuk benar-benar masuk: Sesi 3 (kurva antrean yang meledak), Sesi 16 (pods bertambah sementara koneksi database menumpuk), Sesi 19 (cache stampede), dan Sesi 26 (retry storm menjalar). Naskah keempat sesi itu akan ditulis dengan pembagian per-scene supaya siap diangkat jadi animasi.
 
 ---
 
-*Dokumen ini adalah peta. Sesi 1 sudah tersedia sebagai contoh bentuk materi yang akan dipakai untuk seluruh seri.*
+*Dokumen ini adalah peta penomoran resmi. Kalau ada catatan, folder, atau percakapan lama yang menyebut nomor sesi berbeda, nomor di dokumen ini yang berlaku.*
+
+**Riwayat penomoran (untuk membaca catatan lama):**
+- Level 1 tumbuh dari 6 → 9 sesi (sisipan Sesi 7, 14, 15) → semua nomor Level 2 ke atas bergeser +3. Sesi 13 lama ("Pods Naik, Database Tumbang") = **Sesi 16** sekarang.
+- Sisipan Sesi 23 (REST/gRPC/GraphQL) dan Sesi 24 (Envoy/service mesh) → Level 3 lama bergeser lagi.
+- Cascading failure dan retry storm adalah **dua sesi terpisah** (25 dan 26), bukan satu. Versi kurikulum yang menggabungkannya salah dan sudah dikoreksi 2026-09-23.

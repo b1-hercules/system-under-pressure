@@ -1,0 +1,65 @@
+[
+ {
+  "id": "b0",
+  "src": "b0-mystery.html",
+  "wav": "b0_mystery",
+  "start": 0.0,
+  "dur": 20.04,
+  "vo": 19.04,
+  "last_cue": 17.67
+ },
+ {
+  "id": "b1",
+  "src": "b1-forms.html",
+  "wav": "b1_forms",
+  "start": 20.04,
+  "dur": 21.96,
+  "vo": 20.96,
+  "last_cue": 20.13
+ },
+ {
+  "id": "b2",
+  "src": "b2-overcommit.html",
+  "wav": "b2_overcommit",
+  "start": 42.0,
+  "dur": 17.64,
+  "vo": 16.64,
+  "last_cue": 15.73
+ },
+ {
+  "id": "b3",
+  "src": "b3-neighbor.html",
+  "wav": "b3_neighbor",
+  "start": 59.64,
+  "dur": 19.56,
+  "vo": 18.56,
+  "last_cue": 16.89
+ },
+ {
+  "id": "b4",
+  "src": "b4-steal.html",
+  "wav": "b4_steal",
+  "start": 79.2,
+  "dur": 16.04,
+  "vo": 15.04,
+  "last_cue": 13.93
+ },
+ {
+  "id": "b5",
+  "src": "b5-tester.html",
+  "wav": "b5_tester",
+  "start": 95.24,
+  "dur": 14.44,
+  "vo": 13.44,
+  "last_cue": 12.55
+ },
+ {
+  "id": "b6",
+  "src": "b6-cliff.html",
+  "wav": "b6_cliff",
+  "start": 109.68,
+  "dur": 13.8,
+  "vo": 12.8,
+  "last_cue": 10.43
+ }
+]

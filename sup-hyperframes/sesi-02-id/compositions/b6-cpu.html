@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#090D12;--panel:#0F1720;--panel2:#141E28;--border:#1C2936;--border2:#2B3D4F;
+        --txt:#E8E8E8;--dim:#8A9BB0;--ink3:#5A6E7C;
+        --mint:#6EB8A6;--amber:#D4B78A;--slate:#7993A8;--lav:#B8A1D9;--rose:#C97373;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html,body{width:1080px;height:1660px;overflow:hidden;background:var(--bg);
+            font-family:'JetBrains Mono',monospace;color:var(--txt);}
+  .world{position:absolute;inset:0;width:1080px;height:1660px;transform-origin:center center;}
+  canvas.bgl{position:absolute;inset:0;width:1080px;height:1660px;}
+  .glow{position:absolute;bottom:0;left:0;width:100%;height:420px;pointer-events:none;
+        background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(110,184,166,0.11) 0%,transparent 70%);}
+  .punch{font-size:76px;font-weight:800;line-height:1.08;letter-spacing:-1px;text-align:center;}
+  .sub{font-size:26px;color:var(--dim);letter-spacing:2px;text-align:center;}
+  .metric{font-size:132px;font-weight:800;line-height:1;letter-spacing:-2px;}
+  .munit{font-size:23px;font-weight:700;color:var(--slate);letter-spacing:3px;text-align:center;}
+  .node{background:var(--panel);border:2px solid var(--border);border-radius:18px;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;}
+  .nlabel{font-size:23px;font-weight:700;letter-spacing:1px;}
+  .nval{font-size:30px;font-weight:800;}
+  .iconwrap{background:rgba(255,255,255,0.04);border-radius:10px;padding:10px;display:flex;}
+  .pill{display:inline-block;padding:13px 30px;border-radius:40px;font-size:23px;font-weight:700;
+        border:2px solid;letter-spacing:1px;}
+
+  .lbl{font-size:24px;font-weight:700;letter-spacing:2px;color:var(--dim);}
+  .row{position:absolute;left:90px;width:900px;height:160px;display:flex;flex-direction:row;
+       align-items:center;justify-content:flex-start;gap:30px;padding:0 36px;opacity:0;}
+  .chip{width:14px;height:96px;border-radius:7px;}
+  .rt{font-size:38px;font-weight:800;}
+  .rs{font-size:24px;color:var(--dim);margin-top:6px;letter-spacing:1px;}
+  .person{width:40px;height:40px;border-radius:50%;background:var(--rose);opacity:0;}
+  .gd{position:absolute;width:40px;height:40px;border-radius:50%;background:var(--border2);opacity:0;}
+</style>
+</head>
+<body>
+<template data-composition-id="sup-sesi-02-b6" data-width="1080" data-height="1660">
+<div data-composition-id="sup-sesi-02-b6" data-width="1080" data-height="1660"
+     style="position:relative;overflow:hidden;width:1080px;height:1660px;background:var(--bg);">
+  <div class="world" id="world">
+    <canvas class="bgl" id="grid" width="1080" height="1660"></canvas>
+    <canvas class="bgl" id="dust" width="1080" height="1660"></canvas>
+    <div class="glow"></div>
+    <div id="beatlbl" style="position:absolute;top:34px;right:80px;font-size:19px;color:var(--dim);letter-spacing:2px;">BEAT 7 / 7</div>
+
+    <div id="pl" style="position:absolute;top:70px;left:0;width:1080px;">
+      <div class="punch" id="pl1" style="opacity:0;">SOMETHING'S ODD</div></div>
+    <div id="cpu" style="position:absolute;top:220px;left:90px;width:900px;opacity:0;">
+      <div style="display:flex;justify-content:space-between;"><div class="lbl">CPU</div>
+        <div style="font-size:34px;font-weight:800;color:var(--mint);"><span id="cv">0</span>%</div></div>
+      <div style="position:relative;width:900px;height:46px;border-radius:10px;background:var(--panel);border:2px solid var(--border);margin-top:12px;overflow:hidden;">
+        <div id="cf" style="width:0px;height:46px;background:var(--mint);"></div>
+        <div id="free" style="position:absolute;left:630px;top:0;width:270px;height:46px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:var(--dim);opacity:0;">30% FREE</div></div></div>
+    <div id="chart" style="position:absolute;top:430px;left:90px;width:900px;height:560px;opacity:0;">
+      <svg width="900" height="560" viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" style="overflow:visible;">
+        <line x1="0" y1="520" x2="900" y2="520" stroke="#2B3D4F" stroke-width="2"/>
+        <line x1="0" y1="0" x2="0" y2="520" stroke="#2B3D4F" stroke-width="2"/>
+        <line id="m70" x1="630" y1="0" x2="630" y2="520" stroke="#6EB8A6" stroke-width="2" stroke-dasharray="6 8" opacity="0.6"/>
+        <line id="lin" x1="0" y1="520" x2="900" y2="330" stroke="#7993A8" stroke-width="4" stroke-dasharray="14 12" opacity="0"/>
+        <path id="crv" d="M0.0,520.0 L9.0,519.7 L18.0,519.4 L27.0,519.2 L36.0,518.9 L45.0,518.6 L54.0,518.3 L63.0,518.0 L72.0,517.7 L81.0,517.3 L90.0,517.0 L99.0,516.7 L108.0,516.3 L117.0,516.0 L126.0,515.6 L135.0,515.2 L144.0,514.9 L153.0,514.5 L162.0,514.1 L171.0,513.7 L180.0,513.2 L189.0,512.8 L198.0,512.4 L207.0,511.9 L216.0,511.5 L225.0,511.0 L234.0,510.5 L243.0,510.0 L252.0,509.5 L261.0,509.0 L270.0,508.4 L279.0,507.9 L288.0,507.3 L297.0,506.7 L306.0,506.1 L315.0,505.5 L324.0,504.8 L333.0,504.1 L342.0,503.5 L351.0,502.7 L360.0,502.0 L369.0,501.2 L378.0,500.4 L387.0,499.6 L396.0,498.8 L405.0,497.9 L414.0,497.0 L423.0,496.1 L432.0,495.1 L441.0,494.1 L450.0,493.0 L459.0,491.9 L468.0,490.8 L477.0,489.6 L486.0,488.3 L495.0,487.0 L504.0,485.6 L513.0,484.2 L522.0,482.7 L531.0,481.1 L540.0,479.5 L549.0,477.8 L558.0,475.9 L567.0,474.0 L576.0,472.0 L585.0,469.9 L594.0,467.6 L603.0,465.2 L612.0,462.6 L621.0,459.9 L630.0,457.0 L639.0,453.9 L648.0,450.6 L657.0,447.0 L666.0,443.2 L675.0,439.0 L684.0,434.5 L693.0,429.6 L702.0,424.3 L711.0,418.4 L720.0,412.0 L729.0,404.9 L738.0,397.0 L747.0,388.2 L756.0,378.2 L765.0,367.0 L774.0,354.1 L783.0,339.3 L792.0,322.0 L801.0,301.5 L810.0,277.0 L819.0,247.0 L828.0,209.5 L837.0,161.3 L846.0,97.0 L855.0,60.0" fill="none" stroke="#C97373" stroke-width="6" stroke-linecap="round"/>
+        <circle id="dot70" cx="630" cy="457.0" r="12" fill="#C97373" opacity="0"/>
+      </svg>
+      <div style="position:absolute;top:536px;left:0;width:900px;display:flex;justify-content:space-between;font-size:22px;font-weight:700;color:var(--dim);">
+        <span>0%</span><span>CPU &rarr;</span></div>
+      <div style="position:absolute;top:536px;left:630px;transform:translateX(-50%);font-size:22px;font-weight:700;color:var(--mint);">70%</div>
+      <div style="position:absolute;top:-58px;left:0;font-size:24px;font-weight:700;color:var(--rose);">QUEUE &uarr;</div>
+      <div id="linl" style="position:absolute;top:-58px;right:0;display:flex;gap:26px;font-size:22px;font-weight:700;opacity:0;"><span style="color:var(--slate);">- - EXPECTED</span><span style="color:var(--rose);">&mdash; ACTUAL</span></div></div>
+    <div id="q" class="punch" style="position:absolute;top:1070px;left:0;width:1080px;font-size:58px;opacity:0;">WHY NOT A<br>STRAIGHT LINE?</div>
+    <div id="cta" style="position:absolute;top:1250px;left:0;width:1080px;text-align:center;opacity:0;">
+      <span class="pill" style="color:var(--amber);border-color:var(--amber);">NEXT &middot; THE MATH OF QUEUES</span></div>
+
+  </div>
+</div>
+<script>
+(function(){
+
+  var gc=document.getElementById('grid'),gx=gc.getContext('2d');
+  function drawGrid(ph){
+    gx.clearRect(0,0,1080,1660);
+    var a=0.034+0.014*Math.sin(ph);
+    gx.strokeStyle='rgba(121,147,168,'+a+')';gx.lineWidth=1;
+    for(var x=0;x<=1080;x+=72){gx.beginPath();gx.moveTo(x,0);gx.lineTo(x,1660);gx.stroke();}
+    for(var y=0;y<=1660;y+=72){gx.beginPath();gx.moveTo(0,y);gx.lineTo(1080,y);gx.stroke();}
+  }
+  var dc=document.getElementById('dust'),dx=dc.getContext('2d');
+  var sd=815;function rng(){sd=(sd*1664525+1013904223)&0xffffffff;return(sd>>>0)/4294967296;}
+  var pts=[];for(var i=0;i<16;i++){pts.push({x:rng()*1080,y:rng()*1660,r:1+rng()*2,
+    spd:0.16+rng()*0.26,a:0.13+rng()*0.22});}
+  function drawDust(){
+    dx.clearRect(0,0,1080,1660);
+    for(var i=0;i<pts.length;i++){var p=pts[i];p.y-=p.spd;if(p.y<-10)p.y=1670;
+      dx.beginPath();dx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      dx.fillStyle='rgba(121,147,168,'+p.a+')';dx.fill();}
+  }
+  
+  var world=document.getElementById('world');
+
+  var crv=document.getElementById('crv');var CL=crv.getTotalLength();
+  crv.style.strokeDasharray=CL;crv.style.strokeDashoffset=CL;
+
+  var tl=gsap.timeline({paused:true});
+  window.__timelines=window.__timelines||{};
+  window.__timelines['sup-sesi-02-b6']=tl;
+  function fmt(v){return Math.round(v).toLocaleString('en-US');}
+  function count(sel,a,b,t,d,suf){var o={v:a},el=document.querySelector(sel);
+    tl.fromTo(o,{v:a},{v:b,duration:d||1,ease:'power2.out',onUpdate:function(){el.textContent=fmt(o.v)+(suf||'');}},t);}
+  function pop(sel,t,y){tl.fromTo(sel,{opacity:0,y:(y===undefined?24:y)},{opacity:1,y:0,duration:0.6,ease:'power4.out'},t);}
+  function pulse(sel,t){tl.to(sel,{scale:1.06,duration:0.35,yoyo:true,repeat:1,ease:'sine.inOut'},t);}
+
+  pop('#pl1',0.1);
+  pop('#cpu',2.53,12);
+  tl.fromTo('#cf',{width:0},{width:630,duration:0.8,ease:'power2.out'},3.71);
+  count('#cv',0,70,3.71,0.8);
+  tl.fromTo('#chart',{opacity:0},{opacity:1,duration:0.4},4.85);
+  tl.fromTo('#crv',{strokeDashoffset:CL},{strokeDashoffset:0,duration:1.1,ease:'power2.in'},4.95);
+  tl.fromTo('#dot70',{opacity:0,scale:0.4},{opacity:1,scale:1,duration:0.4,transformOrigin:'center center'},5.81);
+  tl.fromTo('#free',{opacity:0},{opacity:1,duration:0.45},7.49);
+  tl.fromTo('#lin',{opacity:0},{opacity:0.9,duration:0.6},10.61);
+  tl.fromTo('#linl',{opacity:0},{opacity:1,duration:0.4},10.81);
+  pulse('#crv',12.47);
+  pop('#q',13.15);
+  pop('#cta',17.27,16);
+
+  var t0=null;
+  gsap.ticker.add(function(time){
+    if(t0===null)t0=time;
+    var t=time-t0;
+    drawGrid(t*0.35);drawDust();
+    world.style.transform='translate('+(3*Math.sin(t*0.19))+'px,'+(2*Math.cos(t*0.23))+'px) scale('+(1+0.011*Math.sin(t*0.27))+')';
+  });
+  
+  tl.play();
+})();
+</script>
+</template>
+</body>
+</html>

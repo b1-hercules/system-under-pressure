@@ -4,12 +4,44 @@
   "description": "Kurikulum sistem terdistribusi 34 sesi. Dark mode 9:16. Native HTML + GSAP seekable animations.",
   "compositions": [
     {
+      "id": "sesi-01",
+      "src": "sesi-01/index.html",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration": 119.0
+    },
+    {
       "id": "sesi-09",
       "src": "sesi-09/index.html",
       "width": 1080,
       "height": 1920,
       "fps": 60,
       "duration": 160
+    },
+    {
+      "id": "sesi-01-id",
+      "src": "sesi-01-id/index.html",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration": 143.18
+    },
+    {
+      "id": "sesi-01-en",
+      "src": "sesi-01-en/index.html",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration": 104.92
+    },
+    {
+      "id": "sesi-02-en",
+      "src": "sesi-02-en/index.html",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration": 125.88
     }
   ]
 }

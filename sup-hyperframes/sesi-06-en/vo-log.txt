@@ -1,0 +1,50 @@
+take b2_coherency.t0 20.00s
+take b1_amdahl.t1 17.12s
+take b0_paradox.t0 17.60s
+take b1_amdahl.t2 17.12s
+take b0_paradox.t1 18.08s
+take b1_amdahl.t0 17.28s
+take b0_paradox.t2 17.92s
+take b3_usl.t2 18.56s
+take b4_peak.t0 13.92s
+take b4_peak.t1 13.76s
+take b3_usl.t0 18.40s
+take b3_usl.t1 17.44s
+take b2_coherency.t2 21.76s
+take b2_coherency.t1 19.68s
+take b5_tester.t0 16.32s
+take b4_peak.t2 14.72s
+take b5_tester.t2 15.84s
+take b6_level.t0 17.76s
+take b5_tester.t1 19.04s
+take b6_level.t1 15.04s
+take b6_level.t2 15.84s
+b0_paradox [(0.86, 18.08), (0.837, 17.6), (0.816, 17.92)] -> b0_paradox.t1.wav
+    0.86 b0_paradox.t1.wav | Imagine your company adds servers going from 1 to 10. Capacity jumps 8 times. Nice. Then they double it again to 20. Capacity only goes up 40 percent. And when they push it to 40 servers, the system actually gets 30 percent slower. How can adding machines make it slower?
+    0.837 b0_paradox.t0.wav | Imagine your company adds servers, going from 1 to 10, capacity jumps 8 times. Nice. Then they double it again to 20, capacity only goes up 40%. And when they push it to 40 servers, the system actually gets 30% slower. How can adding machines make it slower?
+    0.816 b0_paradox.t2.wav | Imagine your company adds servers, going from 1 to 10. Capacity jumps 8 times. Nice. Then they double it again to 20. Capacity only goes up 40%. And when they push it to 40 servers, the system actually gets 30% slower. How could adding machines make it slower?
+b1_amdahl [(0.918, 17.12), (0.885, 17.12), (0.869, 17.28)] -> b1_amdahl.t2.wav
+    0.918 b1_amdahl.t2.wav | The first enemy is called Amdahl's Law. Every app has a part that has to run in order. One step at a time, say 5% of your code has to wait in line on a single database row. Even if you rent a thousand servers, the system can never get more than 20 times faster. One divided by 0.05.
+    0.885 b1_amdahl.t1.wav | The first enemy is called Andal's Law. Every app has a part that has to run in order, one step at a time. Say 5% of your code has to wait in line on a single database row. Even if you read a thousand servers, the system can never get more than 20 times faster. One divided by 0.05.
+    0.869 b1_amdahl.t0.wav | The first enemy is called Amdol's Law. Every app has a part that has to run in order, one step at a time. Say 5% of your code has to wake in line on a single database row. Even if you rent a thousand servers, the system can never get more than 20 times faster. 1 divided by 0.05
+b2_coherency [(0.938, 20.0), (0.929, 19.68), (0.929, 21.76)] -> b2_coherency.t0.wav
+    0.938 b2_coherency.t0.wav | But there's a second enemy that's even worse. It's called the coherency penalty, the cost of keeping every server in agreement. The more servers you add, the more time gets wasted telling each other what changed, syncing caches, and waiting for locks to open. Four servers, six links. 40 servers, 700 needy links. The communication explodes.
+    0.929 b2_coherency.t1.wav | But there's a second enemy that's even worse. It's called the coherency penalty, the cost of keeping every server in agreement. The more servers you add, the more time gets wasted telling each other what changed, sinking caches, and waiting for locks to open. Four servers, six links, 40 servers, 780 links. The communication explodes.
+    0.929 b2_coherency.t2.wav | But there's a second enemy that's even worse. It's called the coherency penalty, the cost of keeping every server in agreement. The more servers you add, the more time gets wasted telling each other what changed, sinking caches, and waiting for locks to open. Four servers, six links. 40 servers, 780 links. The communication explodes.
+b3_usl [(0.96, 18.4), (0.96, 18.56), (0.9, 17.44)] -> b3_usl.t0.wav
+    0.96 b3_usl.t0.wav | Dr. Neil Gunther combined these two enemies into one formula. It's called the universal scalability law. There's contention, the cue at a shared resource, and there's coherency, the delay from keeping everything in sync. With contention alone, the curve flattens out. Once coherency kicks in, the curve actually dives down.
+    0.96 b3_usl.t2.wav | Dr. Neil Gunther combined these two enemies into one formula. It's called the universal scalability law. There's contention, the cue at a shared resource, and there's coherency, the delay from keeping everything in sync. With contention alone, the curve flattens out. Once coherency kicks in, the curve actually dives down.
+    0.9 b3_usl.t1.wav | Dr. Neil Guentto combined these two enemies into one formula. It's called the Universal Scalability Law. There's contention, a hue at a shared resource, and there's coherency, the delay from keeping everything in sync. With contention alone, the curve flattens out. Once coherency kicks in, the curve actually dies down.
+b4_peak [(1.0, 13.76), (1.0, 13.92), (1.0, 14.72)] -> b4_peak.t1.wav
+    1.0 b4_peak.t1.wav | This is called retrograde scalability, scaling backwards. Every architecture has a maximum number of servers. It's peak. Adding servers past that point isn't just wasting money. It actually makes response time worse and jams the whole system.
+    1.0 b4_peak.t0.wav | This is called retrograde scalability, scaling backwards. Every architecture has a maximum number of servers. It's peak. Adding servers past that point isn't just wasting money. It actually makes response time worse and jams the whole system.
+    1.0 b4_peak.t2.wav | This is called retrograde scalability, scaling backwards. Every architecture has a maximum number of servers. It's peak. Adding servers past that point isn't just wasting money. It actually makes response time worse and jams the whole system.
+b5_tester [(0.949, 15.84), (0.949, 16.32), (0.949, 19.04)] -> b5_tester.t2.wav
+    0.949 b5_tester.t2.wav | That's why a performance tester's job is to measure this curve. Before the company rents dozens of servers, run the load test in steps, two, four, eight servers. From there, find the contention and coherency values. Removing 1% of serial work is way cheaper than renting 20 new servers.
+    0.949 b5_tester.t0.wav | That's why a performance tester's job is to measure this curve before the company rents dozens of servers. Run the load test in steps, two, four, eight servers. From there, find the contention and coherency values. Removing 1% of serial work is way cheaper than renting 20 new servers.
+    0.949 b5_tester.t1.wav | That's why a performance tester's job is to measure this curve, before the company rents dozens of servers. Run the load test in steps. Two, four, eight servers. From there, find the contention and coherency values. Removing 1% of serial work is way cheaper than renting 20 new servers.
+b6_level [(0.9, 15.04), (0.9, 15.84), (0.9, 17.76)] -> b6_level.t1.wav
+    0.9 b6_level.t1.wav | Congrats! You finished level 0, reading pressure. Now we're ready for level 1, doubling machines. But before we double it, what actually is one server? The answer is in session 7, the server you ordered, not the one you got.
+    0.9 b6_level.t2.wav | Congrats! You finished level 0! Reading pressure! Now we're ready for level 1, doubling machines. But before we double it, what actually is one server? The answer is in session 7. The server you ordered, not the one you got.
+    0.9 b6_level.t0.wav | Congrats! You finished level 0, reading pressure. Now we're ready for level 1, doubling machines. But before we double it, what actually is one server? The answer is in session 7, the server you ordered, not the one you got.
+TOTAL with pads 125.2

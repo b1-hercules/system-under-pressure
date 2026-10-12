@@ -1,0 +1,5 @@
+b4_iowait: 22.48s, 44 words, credits left 40101
+b5_watch: 19.46s, 38 words, credits left 39601
+b4_iowait 22.48s | Jebakan berikutnya iOweight sama GCPose. Pas disk kewalahan nulis log, CPU kelihatan 100%. Padahal dia nggak mikir apa-apa, cuma nungguin disk. Terus di japa ada garbage collection. Pas memori penuh, aplikasinya dibekukan total. Bisa sampai beberapa detik namanya Stop the World.
+b5_watch 19.46s | Jadi pas load test, jangan cuma liatin grafik CPU sama memori. Pantau ke 6 laccinya barengan, file descriptor, thread, koneksi database, network disk, sama gc-pause. Tahu laci mana yang habis duluan, itu udah setengah jalan buat beresin incident.
+TOTAL with pads 144.2

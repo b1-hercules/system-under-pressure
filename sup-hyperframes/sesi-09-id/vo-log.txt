@@ -1,0 +1,15 @@
+b0_hook: 14.63s, 33 words, credits left 27129
+b1_door: 23.68s, 50 words, credits left 26552
+b2_rr: 21.36s, 45 words, credits left 26007
+b3_least: 16.02s, 37 words, credits left 25561
+b4_weight: 26.70s, 62 words, credits left 24813
+b5_health: 24.38s, 56 words, credits left 24109
+b6_cliff: 19.04s, 39 words, credits left 23607
+b0_hook 14.63s | Kamu udah punya satu server, terus bisnisnya tumbuh, kamu beli satu lagi. Sekarang ada dua server di belakang satu domain yang sama. Pertanyaannya, request dari user itu masuk kemana? Siapa yang milih?
+b1_door 23.68s | User di internet cuma kenal satu alamat api.tokomu.com Di NS, ngarahin alamat itu ke satu IP public namanya Virtual IP Nah, di balik Virtual IP itu ada Load Balancer misalnya HAProxy Dia yang jadi petugas pintu Request ini ke server A, Request itu ke server B
+b2_rr 21.36s | Cara paling sederhana namanya Round Robin Request pertama ke A, Request kedua ke B, Request ketiga balik lagi ke A Kelihatannya adil banget, tapi kalo Request ketiga itu berat Server A langsung megap-megap, padahal Server B lagi santai Adil di kertas, Bahaya di dunia nyata
+b3_least 16.02s | Cara yang lebih pinter lihat dulu siapa yang paling sibuk sekarang. Server A lagi pegang 47 koneksi, Server B cuma 12. Request baru langsung dikirim ke B, yang paling santai. Ini namanya list connections.
+b4_weight 26.7s | Gimana kalau servernya nggak kembar? 1 delapan core, 1 lagi 4 core. Pake weighted round robin. Server yang 2x lebih kuat, dapat jatah 2x lebih banyak. Ada juga IPHase. User dengan alamat IP yang sama, selalu dikirim ke server yang sama. Tapi hati-hati. Kalau ribuan karyawan, satu kantor keluar lewat 1 IP yang sama, semuanya numpuk di satu server.
+b5_health 24.38s | Load balancer itu buta kalau nggak ada health check, cuma ngecek endpoint ping, bahaya. Web servernya hidup tapi databasenya udah mati. Kamu butuh deep health check yang ikut ngecek database, redis, sama disk. Terus pas deploy, pake graceful drain. Stop traffic baru, biarin koneksi lama klart dulu dari 23 sampai 0, baru servernya diri start.
+b6_cliff 19.04s | jadi 1 virtual IP, 1 load balancer, 1 kumpulan server, algoritma yang milih, health check yang jaga, drain yang bikin update tanpa downtime tapi gimana kalau trafiknya TTPS, layer 4 atau layer 7? jawabannya kita bahas di sesi 10
+TOTAL with pads 152.8

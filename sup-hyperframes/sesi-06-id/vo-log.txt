@@ -1,0 +1,15 @@
+b0_paradox: 21.41s, 47 words, credits left 38981
+b1_amdahl: 21.41s, 51 words, credits left 38379
+b2_coherency: 23.68s, 47 words, credits left 37746
+b3_usl: 22.66s, 41 words, credits left 37173
+b4_peak: 19.37s, 35 words, credits left 36682
+b5_tester: 21.92s, 42 words, credits left 36103
+b6_level: 16.35s, 38 words, credits left 35614
+b0_paradox 21.41s | bayangin perusahaan kamu nambah server dari 1 jadi 10 kapasitasnya naik 8 kali lipat, mantap terus digandain lagi jadi 20 kapasitasnya cuma naik 40% pas ditambah jadi 40 server sistemnya malah 30% lebih lambat, kok bisa nambah mesin malah bikin lemot
+b1_amdahl 21.41s | Musuh pertama namanya hukum amdal, tiap aplikasi pasti punya bagian yang harus jalan berurutan 1x1 Misalnya 5% kode kamu harus antre di 1 baris tabel databate Mau sewa 1000 server pun, sistemnya gak bakal bisa lebih cepat dari 20x lipat 1 dibagi 0.05
+b2_coherency 23.68s | tapi ada musuh kedua yang lebih parah namanya coherensi penalti biaya buat bikin semua server tetap sepakat makin banyak server makin banyak waktu kebuang buat saling ngabarin nyamain cache sama nungguin log kebuka 4 server 6 jalur 40 server 780 jalur komunikasinya meledak
+b3_usl 22.66s | Dokter Neil Gunter nyatuin dua musuh ini jadi satu rumus. Namanya Universal Scalability Law. Ada contention, anterian di resource bersama. Dan ada coherensi, telat gara-gara synchronisasi. Kalau cuma ada contention, kurpanya mendatar. Begitu coherensi ikut masuk kurpanya malah nukik ke bawah.
+b4_peak 19.37s | Ini namanya retrograde scalability. Scalabilitas mundur, tiap arsitektur punya jumlah server maksimal, titik puncaknya. Nambah server lewat dari titik itu, bukan cuman buang duit. Tapi beneran bikin response time makin jelek dan sistemnya makin maceik.
+b5_tester 21.92s | Makanya tugas performance tester itu ngukur kurva ini sebelum perusahaan nyewa puluhan server. Jalanin load test bertahap 2.4.8 server. Dari situ cari nilai contention sama coherensinya. Nilangin 1% kerja serial jauh lebih murah daripada nyewa 20 server baru.
+b6_level 16.35s | Selamat kamu udah beresin level 0. Membaca tekanan sekarang kita siap masuk level 1, menggandakan mesin, tapi sebelum digandain, Sebenernya satu server itu apa sih? Jawabannya ada di sesi 7. Server yang kamu pesan, bukan yang kamu dapat.
+TOTAL with pads 153.8

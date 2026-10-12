@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#090D12;--panel:#0F1720;--panel2:#141E28;--border:#1C2936;--border2:#2B3D4F;
+        --txt:#E8E8E8;--dim:#8A9BB0;--ink3:#5A6E7C;
+        --mint:#6EB8A6;--amber:#D4B78A;--slate:#7993A8;--lav:#B8A1D9;--rose:#C97373;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html,body{width:1080px;height:1660px;overflow:hidden;background:var(--bg);
+            font-family:'JetBrains Mono',monospace;color:var(--txt);}
+  .world{position:absolute;inset:0;width:1080px;height:1660px;transform-origin:center center;}
+  canvas.bgl{position:absolute;inset:0;width:1080px;height:1660px;}
+  .glow{position:absolute;bottom:0;left:0;width:100%;height:420px;pointer-events:none;
+        background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(110,184,166,0.11) 0%,transparent 70%);}
+  .punch{font-size:76px;font-weight:800;line-height:1.08;letter-spacing:-1px;text-align:center;}
+  .sub{font-size:26px;color:var(--dim);letter-spacing:2px;text-align:center;}
+  .metric{font-size:132px;font-weight:800;line-height:1;letter-spacing:-2px;}
+  .munit{font-size:23px;font-weight:700;color:var(--slate);letter-spacing:3px;text-align:center;}
+  .node{background:var(--panel);border:2px solid var(--border);border-radius:18px;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;}
+  .nlabel{font-size:23px;font-weight:700;letter-spacing:1px;}
+  .nval{font-size:30px;font-weight:800;}
+  .iconwrap{background:rgba(255,255,255,0.04);border-radius:10px;padding:10px;display:flex;}
+  .pill{display:inline-block;padding:13px 30px;border-radius:40px;font-size:23px;font-weight:700;
+        border:2px solid;letter-spacing:1px;}
+
+  .lbl{font-size:24px;font-weight:700;letter-spacing:2px;color:var(--dim);}
+  .row{position:absolute;left:90px;width:900px;height:160px;display:flex;flex-direction:row;
+       align-items:center;justify-content:flex-start;gap:30px;padding:0 36px;opacity:0;}
+  .chip{width:14px;height:96px;border-radius:7px;}
+  .rt{font-size:38px;font-weight:800;}
+  .rs{font-size:24px;color:var(--dim);margin-top:6px;letter-spacing:1px;}
+  .person{width:40px;height:40px;border-radius:50%;background:var(--rose);opacity:0;}
+  .gd{position:absolute;width:40px;height:40px;border-radius:50%;background:var(--border2);opacity:0;}
+</style>
+</head>
+<body>
+<template data-composition-id="sup-sesi-05-b3" data-width="1080" data-height="1660">
+<div data-composition-id="sup-sesi-05-b3" data-width="1080" data-height="1660"
+     style="position:relative;overflow:hidden;width:1080px;height:1660px;background:var(--bg);">
+  <div class="world" id="world">
+    <canvas class="bgl" id="grid" width="1080" height="1660"></canvas>
+    <canvas class="bgl" id="dust" width="1080" height="1660"></canvas>
+    <div class="glow"></div>
+    <div id="beatlbl" style="position:absolute;top:34px;right:80px;font-size:19px;color:var(--dim);letter-spacing:2px;">BEAT 4 / 7</div>
+    <div style="position:absolute;top:70px;left:0;width:1080px;">
+      <div class="punch" id="pl1" style="opacity:0;">POOL</div>
+      <div class="punch" id="pl2" style="opacity:0;margin-top:4px;color:var(--amber);">EXHAUSTION</div></div>
+    <div id="pool" class="node" style="position:absolute;top:290px;left:90px;width:900px;height:360px;opacity:0;">
+      <div class="lbl">DB CONNECTION POOL &middot; <span id="pn">0</span> / 50 IN USE</div>
+      <div style="display:grid;grid-template-columns:repeat(10,64px);gap:14px;margin-top:22px;"><div id="pc0" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc1" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc2" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc3" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc4" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc5" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc6" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc7" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc8" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc9" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc10" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc11" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc12" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc13" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc14" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc15" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc16" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc17" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc18" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc19" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc20" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc21" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc22" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc23" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc24" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc25" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc26" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc27" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc28" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc29" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc30" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc31" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc32" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc33" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc34" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc35" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc36" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc37" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc38" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc39" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc40" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc41" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc42" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc43" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc44" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc45" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc46" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc47" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc48" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div><div id="pc49" style="width:64px;height:38px;border-radius:6px;background:#1C2834;"></div></div></div>
+    <div class="lbl" id="tl" style="position:absolute;top:690px;left:90px;opacity:0;">APP THREADS</div>
+    <div style="position:absolute;top:730px;left:90px;width:900px;display:flex;gap:18px;"><div id="th0" class="node" style="flex:1;height:96px;opacity:0;"><div style="font-size:26px;font-weight:800;color:#7993A8;">T1</div><div style="position:relative;height:34px;width:100%;margin-top:10px;"><div class="rs" id="th0s" style="position:absolute;left:0;right:0;margin:0;text-align:center;">RUN</div><div class="rs" id="th0e" style="position:absolute;left:0;right:0;margin:0;text-align:center;opacity:0;color:#C97373;">WAIT</div></div></div><div id="th1" class="node" style="flex:1;height:96px;opacity:0;"><div style="font-size:26px;font-weight:800;color:#7993A8;">T2</div><div style="position:relative;height:34px;width:100%;margin-top:10px;"><div class="rs" id="th1s" style="position:absolute;left:0;right:0;margin:0;text-align:center;">RUN</div><div class="rs" id="th1e" style="position:absolute;left:0;right:0;margin:0;text-align:center;opacity:0;color:#C97373;">WAIT</div></div></div><div id="th2" class="node" style="flex:1;height:96px;opacity:0;"><div style="font-size:26px;font-weight:800;color:#7993A8;">T3</div><div style="position:relative;height:34px;width:100%;margin-top:10px;"><div class="rs" id="th2s" style="position:absolute;left:0;right:0;margin:0;text-align:center;">RUN</div><div class="rs" id="th2e" style="position:absolute;left:0;right:0;margin:0;text-align:center;opacity:0;color:#C97373;">WAIT</div></div></div><div id="th3" class="node" style="flex:1;height:96px;opacity:0;"><div style="font-size:26px;font-weight:800;color:#7993A8;">T4</div><div style="position:relative;height:34px;width:100%;margin-top:10px;"><div class="rs" id="th3s" style="position:absolute;left:0;right:0;margin:0;text-align:center;">RUN</div><div class="rs" id="th3e" style="position:absolute;left:0;right:0;margin:0;text-align:center;opacity:0;color:#C97373;">WAIT</div></div></div><div id="th4" class="node" style="flex:1;height:96px;opacity:0;"><div style="font-size:26px;font-weight:800;color:#7993A8;">T5</div><div style="position:relative;height:34px;width:100%;margin-top:10px;"><div class="rs" id="th4s" style="position:absolute;left:0;right:0;margin:0;text-align:center;">RUN</div><div class="rs" id="th4e" style="position:absolute;left:0;right:0;margin:0;text-align:center;opacity:0;color:#C97373;">WAIT</div></div></div></div>
+    <div class="lbl" id="ql" style="position:absolute;top:860px;left:90px;opacity:0;color:var(--rose);">NEW REQUESTS &rarr; QUEUE</div>
+    <div style="position:absolute;top:900px;left:90px;width:900px;display:flex;justify-content:center;gap:14px;"><div id="q0" class="person"></div><div id="q1" class="person"></div><div id="q2" class="person"></div><div id="q3" class="person"></div><div id="q4" class="person"></div><div id="q5" class="person"></div><div id="q6" class="person"></div><div id="q7" class="person"></div><div id="q8" class="person"></div><div id="q9" class="person"></div></div>
+    <div id="met" style="position:absolute;top:990px;left:0;width:1080px;text-align:center;opacity:0;">
+      <div class="punch" style="color:var(--rose);">OUT OF WORKERS</div>
+      <div id="mm" class="munit" style="margin-top:14px;opacity:0;">NOT OUT OF MEMORY</div></div>
+
+  </div>
+</div>
+<script>
+(function(){
+
+  var gc=document.getElementById('grid'),gx=gc.getContext('2d');
+  function drawGrid(ph){
+    gx.clearRect(0,0,1080,1660);
+    var a=0.034+0.014*Math.sin(ph);
+    gx.strokeStyle='rgba(121,147,168,'+a+')';gx.lineWidth=1;
+    for(var x=0;x<=1080;x+=72){gx.beginPath();gx.moveTo(x,0);gx.lineTo(x,1660);gx.stroke();}
+    for(var y=0;y<=1660;y+=72){gx.beginPath();gx.moveTo(0,y);gx.lineTo(1080,y);gx.stroke();}
+  }
+  var dc=document.getElementById('dust'),dx=dc.getContext('2d');
+  var sd=524;function rng(){sd=(sd*1664525+1013904223)&0xffffffff;return(sd>>>0)/4294967296;}
+  var pts=[];for(var i=0;i<16;i++){pts.push({x:rng()*1080,y:rng()*1660,r:1+rng()*2,
+    spd:0.16+rng()*0.26,a:0.13+rng()*0.22});}
+  function drawDust(){
+    dx.clearRect(0,0,1080,1660);
+    for(var i=0;i<pts.length;i++){var p=pts[i];p.y-=p.spd;if(p.y<-10)p.y=1670;
+      dx.beginPath();dx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      dx.fillStyle='rgba(121,147,168,'+p.a+')';dx.fill();}
+  }
+  
+  var world=document.getElementById('world');
+
+  var tl=gsap.timeline({paused:true});
+  window.__timelines=window.__timelines||{};
+  window.__timelines['sup-sesi-05-b3']=tl;
+  function fmt(v){return Math.round(v).toLocaleString('en-US');}
+  function count(sel,a,b,t,d,suf){var o={v:a},el=document.querySelector(sel);
+    tl.fromTo(o,{v:a},{v:b,duration:d||1,ease:'power2.out',onUpdate:function(){el.textContent=fmt(o.v)+(suf||'');}},t);}
+  function pop(sel,t,y){tl.fromTo(sel,{opacity:0,y:(y===undefined?24:y)},{opacity:1,y:0,duration:0.6,ease:'power4.out'},t);}
+  function pulse(sel,t){tl.to(sel,{scale:1.06,duration:0.35,yoyo:true,repeat:1,ease:'sine.inOut'},t);}
+  pop('#pl1',0.1,24);
+  pop('#pl2',1.77,24);
+  tl.fromTo('#tl',{opacity:0},{opacity:1,duration:0.4},2.75);
+  tl.fromTo('#th0,#th1,#th2,#th3,#th4',{opacity:0,y:16},{opacity:1,y:0,duration:0.4,stagger:0.08},2.75);
+  pop('#pool',3.89,20);
+  pulse('#pool',4.87);
+  tl.to(['#pc0', '#pc1', '#pc2', '#pc3', '#pc4', '#pc5', '#pc6', '#pc7', '#pc8', '#pc9', '#pc10', '#pc11', '#pc12', '#pc13', '#pc14', '#pc15', '#pc16', '#pc17', '#pc18', '#pc19', '#pc20', '#pc21', '#pc22', '#pc23', '#pc24', '#pc25', '#pc26', '#pc27', '#pc28', '#pc29', '#pc30', '#pc31', '#pc32', '#pc33', '#pc34', '#pc35', '#pc36', '#pc37', '#pc38', '#pc39', '#pc40', '#pc41', '#pc42', '#pc43', '#pc44', '#pc45', '#pc46', '#pc47', '#pc48', '#pc49'],{background:'#D4B78A',duration:0.15,stagger:0.02},6.07);
+  count('#pn',0,50,6.07,1.1,'');
+  tl.to('#th0,#th1,#th2,#th3,#th4',{borderColor:'#C97373',duration:0.3,stagger:0.06},7.87);
+  tl.to('#th0s',{opacity:0,duration:0.2},7.87);
+  tl.fromTo('#th0e',{opacity:0},{opacity:1,duration:0.3},7.87);
+  tl.to('#th1s',{opacity:0,duration:0.2},7.93);
+  tl.fromTo('#th1e',{opacity:0},{opacity:1,duration:0.3},7.93);
+  tl.to('#th2s',{opacity:0,duration:0.2},7.99);
+  tl.fromTo('#th2e',{opacity:0},{opacity:1,duration:0.3},7.99);
+  tl.to('#th3s',{opacity:0,duration:0.2},8.05);
+  tl.fromTo('#th3e',{opacity:0},{opacity:1,duration:0.3},8.05);
+  tl.to('#th4s',{opacity:0,duration:0.2},8.11);
+  tl.fromTo('#th4e',{opacity:0},{opacity:1,duration:0.3},8.11);
+  tl.fromTo(['#q0', '#q1', '#q2', '#q3', '#q4', '#q5', '#q6', '#q7', '#q8', '#q9'],{opacity:0,x:-24},{opacity:1,x:0,duration:0.3,stagger:0.1},9.81);
+  tl.fromTo('#ql',{opacity:0},{opacity:1,duration:0.4},10.01);
+  tl.fromTo('#met',{opacity:0},{opacity:1,duration:0.4},12.23);
+  tl.fromTo('#mm',{opacity:0},{opacity:1,duration:0.4},12.39);
+  pulse('#met',13.63);
+
+  var t0=null;
+  gsap.ticker.add(function(time){
+    if(t0===null)t0=time;
+    var t=time-t0;
+    drawGrid(t*0.35);drawDust();
+    world.style.transform='translate('+(3*Math.sin(t*0.19))+'px,'+(2*Math.cos(t*0.23))+'px) scale('+(1+0.011*Math.sin(t*0.27))+')';
+  });
+  
+  tl.play();
+})();
+</script>
+</template>
+</body>
+</html>

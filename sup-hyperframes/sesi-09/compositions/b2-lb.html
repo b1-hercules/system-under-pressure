@@ -40,9 +40,9 @@
 
     <!-- punchline -->
     <div style="position:absolute;top:265px;left:50%;transform:translateX(-50%);text-align:center;width:940px;">
-      <div style="font-size:40px;color:var(--dim);letter-spacing:2px;opacity:0;" id="algo-eyebrow">ALGORITMA 1</div>
+      <div style="font-size:40px;color:var(--dim);letter-spacing:2px;opacity:0;" id="algo-eyebrow">ALGORITHM 1</div>
       <div style="font-size:104px;font-weight:800;color:var(--txt);line-height:1;letter-spacing:-2px;opacity:0;margin-top:10px;" id="rr-title">ROUND <span style="color:var(--amber);">ROBIN</span></div>
-      <div style="font-size:28px;color:var(--dim);margin-top:18px;opacity:0;" id="rr-sub">Gantian. Satu-satu.</div>
+      <div style="font-size:28px;color:var(--dim);margin-top:18px;opacity:0;" id="rr-sub">Round Robin. One by one.</div>
     </div>
 
     <!-- flow diagram: 3 requests → LB → A/B/A -->
@@ -91,7 +91,7 @@
     <!-- warning note (fair on paper) -->
     <div style="position:absolute;top:1400px;left:50%;transform:translateX(-50%);width:880px;background:rgba(201,115,115,0.08);border:2px solid var(--rose);border-radius:16px;padding:22px 36px;text-align:center;opacity:0;" id="warn-b2">
       <div style="font-size:20px;font-weight:700;color:var(--rose);">Adil di atas kertas.</div>
-      <div style="font-size:18px;color:var(--dim);margin-top:6px;">Request berat bisa tumpuk di satu server.</div>
+      <div style="font-size:18px;color:var(--dim);margin-top:6px;">Heavy requests can pile onto one server.</div>
     </div>
 
   </div>
@@ -118,17 +118,22 @@
   var tl=gsap.timeline({paused:true});
   window.__timelines=window.__timelines||{};window.__timelines['sup-sesi-09-b2']=tl;
 
-  tl.to('#bl-b2',{opacity:1,duration:0.3},0.1);
-  tl.to('#srv-b2',{opacity:1,y:0,duration:0.5,ease:'power3.out'},0.2);tl.from('#srv-b2',{y:-20},0.2);
-  tl.to('#algo-eyebrow',{opacity:1,duration:0.4},0.6);
-  tl.to('#rr-title',{opacity:1,y:0,duration:0.7,ease:'power4.out'},0.85);tl.from('#rr-title',{y:32},0.85);
-  tl.to('#rr-sub',{opacity:1,duration:0.5},1.4);
-  tl.to('.req-box',{opacity:1,y:0,stagger:0.12,duration:0.45,ease:'back.out(1.9)'},2.0);tl.from('.req-box',{y:-18,stagger:0.12},2.0);
-  tl.to('#arrows-down',{opacity:1,duration:0.35},2.55);
-  tl.to('#lb-box',{opacity:1,y:0,duration:0.55,ease:'power3.out'},2.85);tl.from('#lb-box',{y:20},2.85);
-  tl.to('#split-arrows',{opacity:1,duration:0.4},3.35);
-  tl.to('#dest-labels',{opacity:1,duration:0.4},3.65);
-  tl.to('#warn-b2',{opacity:1,y:0,duration:0.55,ease:'power3.out'},4.4);tl.from('#warn-b2',{y:20},4.4);
+  // VO-CUED segs [0.0,6.46,9.36,14.84]
+  tl.fromTo('#bl-b2',{opacity:0},{opacity:1,duration:0.3},0.1);
+  // S0 (0.0) "add a load balancer, spreading requests" -> servers + LB + requests
+  tl.fromTo('#srv-b2',{opacity:0,y:-20},{opacity:1,y:0,duration:0.6,ease:'power3.out'},0.3);
+  tl.fromTo('.req-box',{opacity:0,y:-18},{opacity:1,y:0,stagger:0.12,duration:0.45,ease:'back.out(1.9)'},1.0);
+  tl.fromTo('#arrows-down',{opacity:0},{opacity:1,duration:0.35},1.8);
+  tl.fromTo('#lb-box',{opacity:0,y:20},{opacity:1,y:0,duration:0.55,ease:'power3.out'},2.3);
+  tl.fromTo('#split-arrows',{opacity:0},{opacity:1,duration:0.4},3.0);
+  tl.fromTo('#dest-labels',{opacity:0},{opacity:1,duration:0.4},3.4);
+  // S1 (6.46) "first algorithm is Round Robin" -> eyebrow + title
+  tl.fromTo('#algo-eyebrow',{opacity:0},{opacity:1,duration:0.4},6.46);
+  tl.fromTo('#rr-title',{opacity:0,y:32},{opacity:1,y:0,duration:0.7,ease:'power4.out'},6.8);
+  // S2 (9.36) "takes turns, one request each" -> subtitle
+  tl.fromTo('#rr-sub',{opacity:0},{opacity:1,duration:0.5},9.36);
+  // S3 (14.84) "heavy requests pile up" -> warning
+  tl.fromTo('#warn-b2',{opacity:0,y:20},{opacity:1,y:0,duration:0.55,ease:'power3.out'},14.84);
 
   tl.play();
 })();

@@ -1,0 +1,30 @@
+b0_scaleup: 25.59s, 51 words, credits left 30731
+b1_wall: 23.50s, 50 words, credits left 30125
+b2_cost: 22.57s, 48 words, credits left 29498
+Traceback (most recent call last):
+  File "D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-08-id\_gen_vo.py", line 128, in <module>
+    main()
+  File "D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-08-id\_gen_vo.py", line 107, in main
+    left = synth(key, voice, text, mp3)        # one request at a time (API rejects concurrency)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-08-id\_gen_vo.py", line 86, in synth
+    d = json.loads(urllib.request.urlopen(req, timeout=180).read())
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\home\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\urllib\request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\home\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\urllib\request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\home\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\urllib\request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\home\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\urllib\request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\home\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\urllib\request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "C:\Users\home\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\urllib\request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 525: <none>

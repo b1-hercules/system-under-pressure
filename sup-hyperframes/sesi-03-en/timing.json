@@ -1,0 +1,65 @@
+[
+ {
+  "id": "b0",
+  "src": "b0-clinic.html",
+  "wav": "b0_clinic",
+  "start": 0.0,
+  "dur": 19.72,
+  "vo": 18.72,
+  "last_cue": 17.57
+ },
+ {
+  "id": "b1",
+  "src": "b1-formula.html",
+  "wav": "b1_formula",
+  "start": 19.72,
+  "dur": 19.56,
+  "vo": 18.56,
+  "last_cue": 17.23
+ },
+ {
+  "id": "b2",
+  "src": "b2-curve.html",
+  "wav": "b2_curve",
+  "start": 39.28,
+  "dur": 17.8,
+  "vo": 16.8,
+  "last_cue": 15.11
+ },
+ {
+  "id": "b3",
+  "src": "b3-terms.html",
+  "wav": "b3_terms",
+  "start": 57.08,
+  "dur": 21.48,
+  "vo": 20.48,
+  "last_cue": 19.67
+ },
+ {
+  "id": "b4",
+  "src": "b4-mapping.html",
+  "wav": "b4_mapping",
+  "start": 78.56,
+  "dur": 24.68,
+  "vo": 23.68,
+  "last_cue": 22.57
+ },
+ {
+  "id": "b5",
+  "src": "b5-tester.html",
+  "wav": "b5_tester",
+  "start": 103.24,
+  "dur": 19.88,
+  "vo": 18.88,
+  "last_cue": 17.93
+ },
+ {
+  "id": "b6",
+  "src": "b6-cliff.html",
+  "wav": "b6_cliff",
+  "start": 123.12,
+  "dur": 13.16,
+  "vo": 12.16,
+  "last_cue": 11.11
+ }
+]

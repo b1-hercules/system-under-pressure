@@ -1,0 +1,313 @@
+BEATS = {}
+
+MINT, ROSE, SLATE, LAV, AMBER = "#6EB8A6", "#C97373", "#7993A8", "#B8A1D9", "#D4B78A"
+AX = "#2A3644"
+
+
+# ── JS timeline helpers (Python side, keeps GSAP braces out of f-strings) ──
+def POP(sel, t, y=24):
+    return f"  pop('{sel}',{t},{y});\n"
+
+
+def PULSE(sel, t):
+    return f"  pulse('{sel}',{t});\n"
+
+
+def FADE(sel, t, d=0.5):
+    return f"  tl.fromTo('{sel}',{{opacity:0}},{{opacity:1,duration:{d}}},{t});\n"
+
+
+def DRAW(sel, t, d=0.8):
+    return (f"  tl.fromTo('{sel}',{{strokeDashoffset:1}},"
+            f"{{strokeDashoffset:0,duration:{d},ease:'power1.inOut'}},{t});\n")
+
+
+def TO(sel, props, t):
+    return f"  tl.to('{sel}',{{{props}}},{t});\n"
+
+
+def COUNT(sel, a, b_, t, d=0.9, suf=""):
+    return f"  count('{sel}',{a},{b_},{t},{d},'{suf}');\n"
+
+
+def SHAKE(sel, t):
+    return f"  tl.to('{sel}',{{x:10,duration:0.07,yoyo:true,repeat:5,ease:'sine.inOut'}},{t});\n"
+
+
+# ── HTML helpers ──
+def title(l1, l2, c2="var(--mint)"):
+    return (f'    <div style="position:absolute;top:70px;left:0;width:1080px;">\n'
+            f'      <div class="punch" id="pl1" style="opacity:0;">{l1}</div>\n'
+            f'      <div class="punch" id="pl2" style="opacity:0;margin-top:4px;color:{c2};">{l2}</div></div>\n')
+
+
+def pills(top, items):
+    spans = "".join(f'<span id="{i}" class="pill" style="opacity:0;color:{c};border-color:{c};">{t}</span>'
+                    for i, t, c in items)
+    return (f'    <div style="position:absolute;top:{top}px;left:0;width:1080px;display:flex;'
+            f'justify-content:center;gap:24px;">{spans}</div>\n')
+
+
+def path(id_, d, color, w=6, op=1.0):
+    return (f'<path id="{id_}" d="{d}" pathLength="1" fill="none" stroke="{color}" stroke-width="{w}" '
+            f'stroke-linecap="butt" stroke-linejoin="round" opacity="{op}" '
+            f'style="stroke-dasharray:1 1;stroke-dashoffset:1;"/>')
+
+
+def card(id_, top, left, w, h, label, value, sub, color, vid=None):
+    vid_attr = f' id="{vid}"' if vid else ""
+    return (f'    <div id="{id_}" class="node" style="position:absolute;top:{top}px;left:{left}px;'
+            f'width:{w}px;height:{h}px;opacity:0;">\n'
+            f'      <div class="lbl">{label}</div>\n'
+            f'      <div{vid_attr} style="font-size:60px;font-weight:800;color:{color};">{value}</div>\n'
+            f'      <div class="rs">{sub}</div></div>\n')
+
+
+def legend(items, bottom=22):
+    keys = "".join(f'<span style="display:inline-flex;align-items:center;gap:10px;">'
+                   f'<span style="display:inline-block;width:34px;height:6px;background:{c};"></span>{t}</span>'
+                   for t, c in items)
+    return (f'      <div class="rs" style="position:absolute;bottom:{bottom}px;left:0;width:100%;display:flex;'
+            f'justify-content:center;gap:34px;margin:0;">{keys}</div>\n')
+
+
+AXES = (f'<line x1="60" y1="380" x2="820" y2="380" stroke="{AX}" stroke-width="2"/>'
+        f'<line x1="60" y1="20" x2="60" y2="380" stroke="{AX}" stroke-width="2"/>')
+
+
+def chart(id_, top, h, svg, extra=""):
+    return (f'    <div id="{id_}" class="node" style="position:absolute;top:{top}px;left:90px;width:900px;'
+            f'height:{h}px;opacity:0;">\n'
+            f'      <svg width="840" height="400" viewBox="0 0 840 400" style="position:absolute;top:30px;left:30px;">'
+            f'{AXES}{svg}</svg>\n{extra}    </div>\n')
+
+
+# ── B0 · more users, same TPS ─────────────────────────────────────────
+b = "b0_mystery"
+BEATS[b] = dict(file="b0-mystery.html", body=title("MORE USERS", "SAME TPS?", "var(--rose)")
+    + card("c1", 300, 90, 435, 200, "VIRTUAL USERS", "500", "in the load test", SLATE, vid="vu")
+    + card("c2", 300, 555, 435, 200, "TPS", "250", "transactions done / s", MINT)
+    + chart("ch", 540, 470,
+            path("exp", "M60,300 L820,60", AMBER, 5, 0.7) + path("vul", "M60,300 L820,60", SLATE, 6)
+            + path("tpl", "M60,300 L820,300", MINT, 7),
+            '      <div class="rs" style="position:absolute;top:24px;right:30px;margin:0;">500 &rarr; 1,000 VU</div>\n'
+            + legend([("VIRTUAL USERS", SLATE), ("EXPECTED TPS", AMBER), ("ACTUAL TPS", MINT)]))
+    + pills(1050, [("e1", "EXPECTED 2&times; TPS", AMBER), ("e2", "ACTUAL: FLAT", ROSE)])
+    + '    <div id="sub" class="sub" style="position:absolute;top:1170px;left:0;width:1080px;opacity:0;">'
+      'More users &ne; more finished transactions</div>\n',
+    tl=POP("#pl1", 0.1)
+    + POP("#c1", at(b, "virtual"), 20)
+    + FADE("#ch", at(b, "naikin"))
+    + COUNT("#vu", 500, 1000, at(b, "1000"), 0.9)
+    + DRAW("#vul", at(b, "1000"), 1.0)
+    + POP("#c2", at(b, "transaksi"), 20)
+    + DRAW("#exp", at(b, "2x"), 0.9)
+    + POP("#e1", at(b, "2x"), 14)
+    + DRAW("#tpl", at(b, "tps"), 1.0)
+    + PULSE("#c2", at(b, "gerak"))
+    + POP("#e2", at(b, "gerak"), 14)
+    + POP("#pl2", at(b, "gerak", 1, 0.3))
+    + POP("#sub", at(b, "nambah"), 10)
+    + PULSE("#c2", at(b, "nambah", 2)))
+
+# ── B1 · the triangle ─────────────────────────────────────────────────
+b = "b1_triangle"
+TRI = (f'    <svg width="1080" height="1000" viewBox="0 0 1080 1000" style="position:absolute;top:0;left:0;">'
+       + path("t1", "M540,420 L250,720", SLATE, 4) + path("t2", "M540,420 L830,720", SLATE, 4)
+       + path("t3", "M410,785 L670,785", SLATE, 4) + '</svg>\n')
+
+
+def tnode(id_, top, left, w, name, sym, sub, color):
+    return (f'    <div id="{id_}" class="node" style="position:absolute;top:{top}px;left:{left}px;width:{w}px;'
+            f'height:130px;opacity:0;border-color:{color};">\n'
+            f'      <div style="font-size:34px;font-weight:800;color:{color};">{name} &middot; {sym}</div>\n'
+            f'      <div class="rs">{sub}</div></div>\n')
+
+
+BEATS[b] = dict(file="b1-triangle.html", body=title("THREE NUMBERS", "ONE TRIANGLE")
+    + TRI
+    + tnode("n1", 290, 330, 420, "CONCURRENCY", "N", "users inside the system", LAV)
+    + tnode("n2", 720, 90, 320, "THROUGHPUT", "X", "done / second", MINT)
+    + tnode("n3", 720, 670, 320, "RESP. TIME", "R", "time per transaction", AMBER)
+    + '    <div id="fm" style="position:absolute;top:930px;left:0;width:1080px;text-align:center;opacity:0;">\n'
+      '      <div class="metric" style="font-size:84px;letter-spacing:0;">N = X &times; (R + '
+      f'<span id="fz" style="color:{AMBER};">Z</span>)</div>\n'
+      '      <div id="fzl" class="munit" style="margin-top:14px;opacity:0;">Z = THINK TIME</div></div>\n'
+    + pills(1170, [("g1", "CHANGE ONE &rarr; THE OTHER TWO MOVE", ROSE)]),
+    tl=POP("#pl1", 0.1)
+    + POP("#pl2", at(b, "3"))
+    + POP("#n2", at(b, "throughput"), 20)
+    + POP("#n1", at(b, "konkerensi"), 20)
+    + DRAW("#t1", at(b, "konkerensi", 1, 0.4), 0.6)
+    + POP("#n3", at(b, "response"), 20)
+    + DRAW("#t2", at(b, "response", 1, 0.4), 0.6)
+    + DRAW("#t3", at(b, "selesai", 2), 0.6)
+    + FADE("#fm", at(b, "rumusnya"))
+    + PULSE("#n2", at(b, "throughput", 2))
+    + PULSE("#n3", at(b, "response", 2))
+    + FADE("#fzl", at(b, "ting"), 0.4)
+    + PULSE("#fz", at(b, "ting"))
+    + POP("#g1", at(b, "berubah"), 14)
+    + SHAKE("#n1,#n2,#n3", at(b, "geser")))
+
+# ── B2 · three phases ─────────────────────────────────────────────────
+b = "b2_phases"
+ZL = ('      <div id="z1" class="lbl" style="position:absolute;top:70px;left:110px;opacity:0;color:var(--mint);">1 &middot; LINEAR</div>\n'
+      '      <div id="z2" class="lbl" style="position:absolute;top:70px;left:370px;opacity:0;color:var(--amber);">2 &middot; KNEE</div>\n'
+      '      <div id="z3" class="lbl" style="position:absolute;top:70px;left:640px;opacity:0;color:var(--rose);">3 &middot; BUCKLE</div>\n'
+      '      <div class="rs" style="position:absolute;top:24px;left:96px;margin:0;">TPS &uarr;</div>\n'
+      '      <div class="rs" style="position:absolute;top:430px;right:40px;margin:0;">VIRTUAL USERS &rarr;</div>\n')
+BEATS[b] = dict(file="b2-phases.html", body=title("THREE PHASES", "OF EVERY LOAD TEST")
+    + chart("ch", 300, 540,
+            path("p1", "M60,340 L330,140", MINT, 7) + path("p2", "M330,140 L570,140", AMBER, 7)
+            + path("p3", "M570,140 Q660,150 800,340", ROSE, 7)
+            + path("rt", "M60,370 C420,365 620,300 800,60", LAV, 4, 0.85),
+            ZL + legend([("TPS", MINT), ("RESPONSE TIME", LAV)]))
+    + pills(900, [("q1", "EXTRA USERS &rarr; LONGER QUEUE", SLATE)])
+    + pills(1000, [("q2", "TPS &darr; &middot; RESPONSE TIME &uarr;&uarr;", ROSE)]),
+    tl=POP("#pl1", 0.1)
+    + POP("#pl2", at(b, "fase"))
+    + FADE("#ch", at(b, "pertama"))
+    + POP("#z1", at(b, "linear"), 10)
+    + DRAW("#p1", at(b, "nambah"), 1.2)
+    + POP("#z2", at(b, "nii"), 10)
+    + DRAW("#p2", at(b, "mentok"), 1.0)
+    + PULSE("#z2", at(b, "datar"))
+    + POP("#q1", at(b, "tambahan"), 14)
+    + POP("#z3", at(b, "buckle"), 10)
+    + DRAW("#p3", at(b, "kewalahan"), 1.0)
+    + DRAW("#rt", at(b, "response"), 1.0)
+    + POP("#q2", at(b, "meroket"), 14))
+
+# ── B3 · myth 1 VU = 1 TPS ────────────────────────────────────────────
+b = "b3_myth"
+XS = (f'    <svg width="520" height="130" viewBox="0 0 520 130" style="position:absolute;top:150px;left:280px;">'
+      + path("x1", "M20,10 L500,120", ROSE, 8) + path("x2", "M500,10 L20,120", ROSE, 8) + '</svg>\n')
+BEATS[b] = dict(file="b3-myth.html", body=title("MYTH", "1 VU = 1 TPS", "var(--rose)")
+    + XS
+    + card("c1", 320, 90, 435, 200, "RESPONSE TIME", "2 s", "per transaction", AMBER)
+    + card("c2", 320, 555, 435, 200, "VIRTUAL USERS", "500", "zero think time", SLATE)
+    + '    <div id="met" style="position:absolute;top:580px;left:0;width:1080px;text-align:center;opacity:0;">\n'
+      '      <div class="metric" style="color:var(--mint);"><span id="mv">0</span>'
+      '<span style="font-size:52px;letter-spacing:0;"> TPS</span></div>\n'
+      '      <div class="munit" style="margin-top:14px;">NOT 500</div></div>\n'
+    + '    <div id="fm" class="node" style="position:absolute;top:880px;left:90px;width:900px;height:200px;opacity:0;">\n'
+      '      <div style="font-size:44px;font-weight:800;">X = N / (R + Z)</div>\n'
+      f'      <div id="f2" style="font-size:40px;font-weight:700;color:{MINT};margin-top:10px;opacity:0;">'
+      '= 500 / (2 + 0) = 250</div></div>\n'
+    + pills(1140, [("lie", "NO R, NO Z &rarr; THE TEST LIES", ROSE)]),
+    tl=POP("#pl1", 0.1)
+    + POP("#pl2", at(b, "nganggap"))
+    + DRAW("#x1", at(b, "tps"), 0.3)
+    + DRAW("#x2", at(b, "tps", 1, 0.25), 0.3)
+    + POP("#c1", at(b, "response"), 20)
+    + PULSE("#c1", at(b, "2"))
+    + POP("#c2", at(b, "500"), 20)
+    + PULSE("#c2", at(b, "jeda"))
+    + FADE("#met", at(b, "ngasilin"), 0.4)
+    + COUNT("#mv", 0, 250, at(b, "250"), 0.9)
+    + FADE("#fm", at(b, "500", 2))
+    + POP("#f2", at(b, "dibagi"), 10)
+    + PULSE("#fm", at(b, "ting"))
+    + POP("#lie", at(b, "bohong"), 14))
+
+# ── B4 · the 10,000-user claim (payoff) ───────────────────────────────
+b = "b4_claim"
+
+
+def ccard(id_, left, label, l2, vid, val, color):
+    return (f'    <div id="{id_}" class="node" style="position:absolute;top:400px;left:{left}px;width:435px;'
+            f'height:400px;opacity:0;border-color:{color};">\n'
+            f'      <div class="lbl" style="color:{color};">{label}</div>\n'
+            f'      <div class="rs" style="margin-top:14px;">10,000 users</div>\n'
+            f'      <div class="rs" id="{id_}z">{l2}</div>\n'
+            f'      <div style="font-size:76px;font-weight:800;color:{color};margin-top:26px;">'
+            f'<span id="{vid}">0</span></div>\n'
+            f'      <div class="munit" style="margin-top:6px;">TPS</div></div>\n')
+
+
+BEATS[b] = dict(file="b4-claim.html", body=title("&ldquo;10,000 USERS&rdquo;", "MEANS WHAT?", "var(--amber)")
+    + pills(290, [("amb", "AMBIGUOUS", ROSE)])
+    + ccard("r1", 90, "READING", "think time 30 s", "r1v", 0, MINT)
+    + ccard("r2", 555, "CHECKOUT", "same second", "r2v", 0, ROSE)
+    + '    <div id="met" style="position:absolute;top:860px;left:0;width:1080px;text-align:center;opacity:0;">\n'
+      '      <div class="metric" style="color:var(--amber);">30&times;</div>\n'
+      '      <div class="munit" style="margin-top:14px;">SAME CLAIM &middot; 30&times; THE LOAD</div></div>\n'
+    + pills(1130, [("ask", "ALWAYS ASK: N &middot; X &middot; R", MINT)]),
+    tl=POP("#pl1", 0.1)
+    + POP("#pl2", at(b, "kalimat"))
+    + POP("#amb", at(b, "ambigu"), 14)
+    + POP("#r1", at(b, "santai"), 20)
+    + PULSE("#r1z", at(b, "30"))
+    + COUNT("#r1v", 0, 333, at(b, "330"), 0.9)
+    + POP("#r2", at(b, "klik"), 20)
+    + COUNT("#r2v", 0, 10000, at(b, "butuhnya"), 1.0)
+    + FADE("#met", at(b, "30", 2), 0.45)
+    + POP("#ask", at(b, "minta"), 14)
+    + PULSE("#ask", at(b, "angkanya")))
+
+# ── B5 · find the buckle point ────────────────────────────────────────
+b = "b5_buckle"
+RET = (f'<g id="kn" opacity="0"><circle cx="420" cy="112" r="10" fill="{AMBER}"/></g>'
+       f'<g id="ret" opacity="0"><circle cx="575" cy="128" r="34" fill="none" stroke="{ROSE}" stroke-width="4"/>'
+       f'<line x1="575" y1="80" x2="575" y2="176" stroke="{ROSE}" stroke-width="3"/>'
+       f'<line x1="527" y1="128" x2="623" y2="128" stroke="{ROSE}" stroke-width="3"/></g>')
+BL = ('      <div id="knl" class="lbl" style="position:absolute;top:175px;left:380px;opacity:0;color:var(--amber);">KNEE</div>\n'
+      '      <div id="bkl" class="lbl" style="position:absolute;top:70px;left:640px;opacity:0;color:var(--rose);">BUCKLE POINT</div>\n'
+      '      <div class="rs" style="position:absolute;top:24px;left:96px;margin:0;">TPS &uarr;</div>\n'
+      '      <div class="rs" style="position:absolute;top:430px;right:40px;margin:0;">STRESS TEST LOAD &rarr;</div>\n')
+BEATS[b] = dict(file="b5-buckle.html", body=title("FIND THE", "BUCKLE POINT", "var(--rose)")
+    + chart("ch", 300, 500,
+            path("up", "M60,350 C250,140 360,112 500,112", MINT, 7)
+            + path("dn", "M500,112 C600,112 680,190 800,350", ROSE, 7) + RET, BL)
+    + f'    <div id="rl" class="node" style="position:absolute;top:860px;left:90px;width:900px;height:160px;opacity:0;">\n'
+      '      <div class="lbl">RATE LIMITER</div>\n'
+      '      <div style="position:relative;height:64px;width:300px;margin-top:8px;">\n'
+      f'        <div id="off" style="position:absolute;inset:0;font-size:52px;font-weight:800;color:{SLATE};">OFF</div>\n'
+      f'        <div id="on" style="position:absolute;inset:0;font-size:52px;font-weight:800;color:{MINT};opacity:0;">ON</div>'
+      '</div></div>\n'
+    + pills(1090, [("m1", "REJECT NEW USERS FAST", MINT), ("m2", "&gt; ALL FALL TOGETHER", ROSE)]),
+    tl=POP("#pl1", 0.1)
+    + POP("#pl2", at(b, "stress"))
+    + FADE("#ch", at(b, "stress"))
+    + DRAW("#up", at(b, "dorong"), 1.2)
+    + FADE("#kn", at(b, "nii"), 0.3)
+    + FADE("#knl", at(b, "nii"), 0.3)
+    + DRAW("#dn", at(b, "ketemu"), 0.9)
+    + FADE("#ret", at(b, "patahnya"), 0.35)
+    + POP("#bkl", at(b, "buckle"), 10)
+    + POP("#rl", at(b, "ops"), 20)
+    + TO("#off", "opacity:0,duration:0.25", at(b, "nyala"))
+    + FADE("#on", at(b, "nyala"), 0.25)
+    + POP("#m1", at(b, "nolak"), 14)
+    + POP("#m2", at(b, "tumbang"), 14))
+
+# ── B6 · cliffhanger: what runs out? ──────────────────────────────────
+b = "b6_cliff"
+DR = [("d1", "CPU"), ("d2", "MEMORY"), ("d3", "?"), ("d4", "?"), ("d5", "OS &middot; ?"), ("d6", "?")]
+drawers = "".join(
+    f'    <div id="{i}" class="node" style="position:absolute;top:{320 + (k // 3) * 220}px;'
+    f'left:{90 + (k % 3) * 310}px;width:280px;height:190px;opacity:0;">\n'
+    f'      <div style="font-size:40px;font-weight:800;" id="{i}t">{t}</div>\n'
+    f'      <div class="rs" id="{i}s">LOCKED</div></div>\n'
+    for k, (i, t) in enumerate(DR))
+BEATS[b] = dict(file="b6-cliff.html", body=title("WHAT ACTUALLY", "RUNS OUT?", "var(--amber)")
+    + drawers
+    + '    <div id="cta" style="position:absolute;top:880px;left:0;width:1080px;text-align:center;opacity:0;">\n'
+      '      <div class="punch" style="color:var(--mint);">NEXT &middot; SESSION 05</div>\n'
+      '      <div class="munit" style="margin-top:14px;">WHAT ACTUALLY RUNS OUT</div></div>\n',
+    tl=POP("#pl1", 0.1)
+    + POP("#pl2", at(b, "habis"))
+    + f"  tl.fromTo('#d1,#d2,#d3,#d4,#d5,#d6',{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.4,stagger:0.08}},{at(b, 'server')});\n"
+    + TO("#d1", f"borderColor:'{SLATE}',duration:0.3", at(b, "cpu"))
+    + PULSE("#d1", at(b, "cpu"))
+    + TO("#d2", f"borderColor:'{SLATE}',duration:0.3", at(b, "memori"))
+    + PULSE("#d2", at(b, "memori"))
+    + f"  tl.to('#d3,#d4,#d6',{{scale:1.05,duration:0.3,yoyo:true,repeat:1,stagger:0.1}},{at(b, 'laci')});\n"
+    + TO("#d5", f"borderColor:'{AMBER}',duration:0.3", at(b, "os"))
+    + PULSE("#d5", at(b, "os"))
+    + TO("#d5", f"borderColor:'{ROSE}',duration:0.3", at(b, "kosong"))
+    + TO("#d5s", f"color:'{ROSE}',duration:0.3", at(b, "kosong"))
+    + f"  tl.call(function(){{document.getElementById('d5s').textContent='EMPTY';}},null,{at(b, 'kosong')});\n"
+    + FADE("#cta", at(b, "sesi"), 0.5)
+    + PULSE("#cta", at(b, "habis", 2)))

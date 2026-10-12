@@ -46,11 +46,11 @@
 
     <!-- punchline -->
     <div style="position:absolute;top:300px;left:50%;transform:translateX(-50%);text-align:center;width:940px;">
-      <div style="font-size:88px;font-weight:800;color:var(--txt);line-height:1.05;opacity:0;" id="p1-b1">Satu server</div>
+      <div style="font-size:88px;font-weight:800;color:var(--txt);line-height:1.05;opacity:0;" id="p1-b1">One server</div>
       <div style="font-size:88px;font-weight:800;line-height:1.05;opacity:0;margin-top:6px;" id="p2-b1">
         <span style="background:var(--rose);color:#090D12;border-radius:10px;padding:0 16px;">down?</span>
       </div>
-      <div style="font-size:30px;color:var(--dim);margin-top:28px;opacity:0;" id="p3-b1">Semua request gagal.</div>
+      <div style="font-size:30px;color:var(--dim);margin-top:28px;opacity:0;" id="p3-b1">Every request fails.</div>
     </div>
 
     <!-- visual: two server cards with status glow -->
@@ -73,8 +73,8 @@
 
     <!-- consequence label -->
     <div style="position:absolute;top:1260px;left:50%;transform:translateX(-50%);text-align:center;opacity:0;" id="consequence">
-      <div style="font-size:22px;color:var(--dim);">Butuh sesuatu yang</div>
-      <div style="font-size:34px;font-weight:700;color:var(--amber);margin-top:6px;"><span style="background:rgba(212,183,138,0.12);padding:4px 20px;border-radius:8px;">sadar kondisi</span> tiap server</div>
+      <div style="font-size:22px;color:var(--dim);">We need something</div>
+      <div style="font-size:34px;font-weight:700;color:var(--amber);margin-top:6px;"><span style="background:rgba(212,183,138,0.12);padding:4px 20px;border-radius:8px;">aware of the state</span> of each server</div>
     </div>
 
   </div>
@@ -105,20 +105,19 @@
   var tl=gsap.timeline({paused:true});
   window.__timelines=window.__timelines||{};window.__timelines['sup-sesi-09-b1']=tl;
 
-  tl.to('#bl-b1',{opacity:1,duration:0.3},0.1);
-  tl.to('#srv-b1',{opacity:1,y:0,duration:0.6,ease:'power3.out'},0.2);
-  tl.from('#srv-b1',{y:-24},0.2);
-  tl.to('#p1-b1',{opacity:1,y:0,duration:0.65,ease:'power4.out'},0.7);
-  tl.from('#p1-b1',{y:28},0.7);
-  tl.to('#p2-b1',{opacity:1,y:0,duration:0.65,ease:'power4.out'},1.0);
-  tl.from('#p2-b1',{y:28},1.0);
-  tl.to('#p3-b1',{opacity:1,duration:0.5},1.5);
-  tl.to('#card-a',{opacity:1,x:0,duration:0.55,ease:'power3.out'},2.0);
-  tl.from('#card-a',{x:-40},2.0);
-  tl.to('#card-b',{opacity:1,x:0,duration:0.55,ease:'power3.out'},2.3);
-  tl.from('#card-b',{x:-40},2.3);
-  tl.to('#consequence',{opacity:1,y:0,duration:0.6,ease:'power3.out'},3.0);
-  tl.from('#consequence',{y:20},3.0);
+  // VO-CUED segs [0.0,3.78,7.3,11.24,15.54,18.04]
+  tl.fromTo('#bl-b1',{opacity:0},{opacity:1,duration:0.3},0.1);
+  // S0 (0.0) "why do we even need this?" -> title lines
+  tl.fromTo('#p1-b1',{opacity:0,y:28},{opacity:1,y:0,duration:0.7,ease:'power4.out'},0.3);
+  tl.fromTo('#p2-b1',{opacity:0,y:28},{opacity:1,y:0,duration:0.7,ease:'power4.out'},0.7);
+  // S1 (3.78) "single server" -> server appears
+  tl.fromTo('#srv-b1',{opacity:0,y:-24},{opacity:1,y:0,duration:0.7,ease:'power3.out'},3.78);
+  tl.fromTo('#p3-b1',{opacity:0},{opacity:1,duration:0.5},3.9);
+  // S2 (7.3) "single point of failure" -> cards
+  tl.fromTo('#card-a',{opacity:0,x:-40},{opacity:1,x:0,duration:0.6,ease:'power3.out'},7.3);
+  tl.fromTo('#card-b',{opacity:0,x:-40},{opacity:1,x:0,duration:0.6,ease:'power3.out'},7.7);
+  // S3 (11.24) "goes down, every request fails" -> consequence
+  tl.fromTo('#consequence',{opacity:0,y:20},{opacity:1,y:0,duration:0.6,ease:'power3.out'},11.24);
 
   tl.play();
 })();

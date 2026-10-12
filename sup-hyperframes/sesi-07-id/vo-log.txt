@@ -1,0 +1,15 @@
+b0_mystery: 23.78s, 48 words, credits left 34992
+b1_forms: 28.24s, 50 words, credits left 34290
+b2_overcommit: 20.90s, 49 words, credits left 33661
+b3_neighbor: 24.94s, 49 words, credits left 33006
+b4_steal: 24.24s, 45 words, credits left 32392
+b5_tester: 18.48s, 40 words, credits left 31858
+b6_cliff: 17.79s, 34 words, credits left 31397
+b0_mystery 23.78s | Hari senin, kamu ngetes Server Cloud 8 Core. Hasilnya kenceng, response timenya 180 milih detik. Hari kamis, kamu tes ulang pakai script yang sama persis. Response timenya hancur, jadi 3 detik. Padahal CPU kamu adem, cuma 35%. Kok server yang sama bisa beda hasilnya?
+b1_forms 28.24s | Server yang kamu sewa di dashboard cloud itu bukan komputer fisik punya kamu sendiri. Ada 3 wujud server, pertama bar metal. Mesin fisik utuh nggak dibagi sama siapa-siapa. Kedua, virtual machine. 1 mesin fisik dipotong-potong sama hypervisor, masing-masing punya OAS sendiri. Ketiga, container. Proses ringan yang numpang satu kernel bareng-bareng.
+b2_overcommit 20.9s | Kenapa sewa server cloud bisa murah banget karena provider pake trick namanya over commit? Satu server fisik dengan 64 core asli bisa mereka jual, jadi 256 virtual CPU ke puluhan pelanggan. Mereka taruhan, gak semua pelanggan bakal pake prosesornya barengan di detik yang sama.
+b3_neighbor 24.94s | masalahnya meledak pas penyewa lain di mesin fisik yang sama tiba-tiba jalanin kerjaan berat namanya noisy neighbor tetangga berisik trade aplikasi kamu ketahan, entregiliran prosesor fisik jalur network sama disk ikut kesumbat kode kamu nggak salah, aplikasinya sehat tapi prosesor fisik di bawah kamu lagi direbut orang lain
+b4_steal 24.24s | Gimana cara buktinya? Buka terminal server kamu, terus cek metric CPU Steel. Percent Steel itu nunjukin berapa lama prosesor kamu nganggur, cuma buat nungguin jatah giliran dari hypervisor. Kalau Steelnya udah lewat 5%, aplikasi apapun pasti kena lonjakan latency, dan antrean transaksinya numpuk.
+b5_tester 18.48s | Ini lensa performance tester. Jangan pernah percaya hasil load test di cloud kalau kamu nggak mantau persen steel. Jalanin benchmark disk sama network dulu sebelum load test dimulai. Dan pastiin environment testnya pakai server dedicated yang aman dari gangguan tetangga.
+b6_cliff 17.79s | Sekarang kita udah tau satu surfer itu sebenarnya apa. Pertanyaan berikutnya pas satu mesin mulai sesak mending beli satu surfer raksasa atau sewa 10 surfer kecil. Jawabannya ada di sesi delapan. Membesarkan atau memperbanyak.
+TOTAL with pads 165.4

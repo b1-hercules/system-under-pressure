@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>SESI 09 — Load Balancer & HAProxy</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#090D12; --panel:#0F1720;
+  --mint:#6EB8A6; --amber:#D4B78A; --slate:#7993A8; --rose:#C97373;
+  --txt:#E6EDF3; --dim:#8B949E;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:'JetBrains Mono',monospace;color:var(--txt);}
+
+/* Stage = kamera */
+#stage{position:absolute;top:0;left:0;width:1080px;height:1920px;overflow:hidden;}
+
+/* Canvas bg */
+#bg-canvas{position:absolute;top:0;left:0;width:1080px;height:1920px;pointer-events:none;}
+
+/* Beat panels — satu per beat, full 1080×1920 */
+.beat{position:absolute;top:0;left:0;width:1080px;height:1920px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 64px;gap:0;visibility:hidden;}
+.beat.active{visibility:visible;}
+
+/* Beat label top-right */
+.beat-label{position:absolute;top:60px;right:60px;font-size:15px;color:var(--dim);letter-spacing:2px;}
+
+/* Dot indicators bottom */
+.dots{position:absolute;bottom:48px;left:50%;transform:translateX(-50%);display:flex;gap:12px;}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);transition:background 0.3s;}
+.dot.active{background:var(--amber);}
+
+/* Through-line servers (top badge, every beat) */
+.srv-badge{position:absolute;top:110px;left:50%;transform:translateX(-50%);display:flex;gap:32px;align-items:center;}
+.srv-item{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;}
+.srv-dot{width:8px;height:8px;border-radius:50%;}
+
+/* Typography */
+.eyebrow{font-size:22px;color:var(--dim);letter-spacing:3px;margin-bottom:16px;text-align:center;}
+.headline{font-size:100px;font-weight:800;line-height:1;letter-spacing:-2px;text-align:center;margin-bottom:12px;}
+.headline.lg{font-size:112px;}
+.subline{font-size:28px;color:var(--dim);text-align:center;margin-bottom:48px;}
+.hl-amber{background:var(--amber);color:#090D12;border-radius:12px;padding:2px 20px;}
+.hl-mint{background:rgba(110,184,166,0.18);color:var(--mint);border-radius:12px;padding:2px 20px;}
+.hl-rose{background:rgba(201,115,115,0.15);color:var(--rose);border-radius:12px;padding:2px 20px;}
+
+/* Cards */
+.card{background:var(--panel);border-radius:20px;padding:28px 36px;width:100%;}
+.card.mint{border:2px solid var(--mint);}
+.card.amber{border:2px solid var(--amber);}
+.card.rose{border:2px solid var(--rose);}
+.card.slate{border:2px solid var(--slate);}
+.card.dim{border:2px solid rgba(121,147,168,0.2);}
+.card-row{display:flex;align-items:center;gap:20px;}
+.card-title{font-size:22px;font-weight:700;}
+.card-sub{font-size:15px;color:var(--dim);margin-top:5px;}
+.status-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;}
+
+/* Flow */
+.flow-stack{display:flex;flex-direction:column;align-items:center;gap:0;width:100%;}
+.arrow-down{width:3px;height:36px;background:var(--amber);border-radius:2px;position:relative;margin:0 auto;}
+.arrow-down::after{content:'';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);border-left:8px solid transparent;border-right:8px solid transparent;border-top:12px solid var(--amber);}
+
+/* Comparison cols */
+.compare{display:flex;gap:20px;width:100%;}
+.compare-col{flex:1;background:var(--panel);border-radius:18px;padding:24px;}
+
+/* Stat big */
+.stat-num{font-size:160px;font-weight:800;line-height:1;text-align:center;}
+.stat-label{font-size:26px;text-align:center;margin-top:8px;color:var(--dim);}
+
+/* Glow horizon */
+.glow{position:absolute;bottom:0;left:0;width:100%;height:500px;pointer-events:none;}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- Background canvas (breathing grid + dust) -->
+  <canvas id="bg-canvas" width="1080" height="1920"></canvas>
+
+  <!-- ═══════════════════════════════════════
+       BEAT 0 — HOOK
+       "Dua server. Siapa yang milih?"
+  ═══════════════════════════════════════ -->
+  <div class="beat" id="b0">
+    <div class="glow" style="background:radial-gradient(ellipse 70% 50% at 50% 100%,rgba(110,184,166,0.12) 0%,transparent 70%);"></div>
+    <div class="beat-label">BEAT 0 / 6</div>
+
+    <!-- through-line servers -->
+    <div class="srv-badge" id="b0-srv">
+      <div class="srv-item"><div class="srv-dot" style="background:var(--mint);box-shadow:0 0 6px var(--mint);"></div><span style="color:var(--mint);">SERVER A</span></div>
+      <span style="color:var(--dim);font-size:18px;">+</span>
+      <div class="srv-item"><div class="srv-dot" style="background:var(--slate);"></div><span style="color:var(--slate);">SERVER B</span></div>
+    </div>
+
+    <!-- dots -->
+    <div class="dots">
+      <div class="dot active" id="dot-0"></div><div class="dot" id="dot-1"></div><div class="dot" id="dot-2"></div>
+      <div class="dot" id="dot-3"></div><div class="dot" id="dot-4"></div><div class="dot" id="dot-5"></div><div class="dot" id="dot-6"></div>
+    </div>
+
+    <!-- content -->
+    <div style="display:flex;flex-direction:column;align-items:center;margin-top:80px;">
+      <!-- two server SVGs big -->
+      <div style="display:flex;gap:80px;align-items:center;margin-bottom:56px;" id="b0-servers">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:16px;opacity:0;" id="b0-srvA">
+          <svg width="120" height="120" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="8" width="56" height="22" rx="5" fill="#1C2936" stroke="#6EB8A6" stroke-width="2.5"/>
+            <circle cx="50" cy="19" r="5" fill="#6EB8A6"/><rect x="10" y="14" width="24" height="5" rx="2" fill="#2a3f52"/>
+            <rect x="4" y="34" width="56" height="22" rx="5" fill="#1C2936" stroke="#6EB8A6" stroke-width="2.5"/>
+            <circle cx="50" cy="45" r="5" fill="#6EB8A6"/><rect x="10" y="40" width="24" height="5" rx="2" fill="#2a3f52"/>
+          </svg>
+          <span style="font-size:20px;font-weight:700;color:var(--mint);">SERVER A</span>
+        </div>
+        <div style="font-size:96px;font-weight:800;color:var(--amber);opacity:0;line-height:1;" id="b0-q">?</div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:16px;opacity:0;" id="b0-srvB">
+          <svg width="120" height="120" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="8" width="56" height="22" rx="5" fill="#1C2936" stroke="#7993A8" stroke-width="2.5"/>
+            <circle cx="50" cy="19" r="5" fill="#7993A8"/><rect x="10" y="14" width="24" height="5" rx="2" fill="#2a3f52"/>
+            <rect x="4" y="34" width="56" height="22" rx="5" fill="#1C2936" stroke="#7993A8" stroke-width="2.5"/>
+            <circle cx="50" cy="45" r="5" fill="#7993A8"/><rect x="10" y="40" width="24" height="5" rx="2" fill="#2a3f52"/>
+          </svg>
+          <span style="font-size:20px;font-weight:700;color:var(--slate);">SERVER B</span>
+        </div>
+      </div>
+
+      <div class="headline lg" style="opacity:0;" id="b0-h1">Dua server.</div>
+      <div class="headline lg" style="opacity:0;margin-top:8px;" id="b0-h2">Siapa yang <span class="hl-amber">milih?</span></div>
+      <div class="subline" style="opacity:0;margin-top:24px;" id="b0-sub">Load Balancer &amp; HAProxy</div>
+
+      <!-- request arrows -->
+      <div style="display:flex;gap:48px;margin-top:56px;" id="b0-reqs">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;" class="b0-req">
+          <div style="width:3px;height:40px;background:var(--slate);border-radius:2px;"></div>
+          <div style="width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:12px solid var(--slate);"></div>
+          <span style="font-size:13px;color:var(--dim);">REQ</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;" class="b0-req">
+          <div style="width:3px;height:40px;background:var(--slate);border-radius:2px;"></div>
+          <div style="width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:12px solid var(--slate);"></div>
+          <span style="font-size:13px;color:var(--dim);">REQ</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;" class="b0-req">
+          <div style="width:3px;height:40px;background:var(--slate);border-radius:2px;"></div>
+          <div style="width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:12px solid var(--slate);"></div>
+          <span style="font-size:13px;color:var(--dim);">REQ</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       BEAT 1 — MASALAH
+       "Satu server down? Semua gagal."
+  ═══════════════════════════════════════ -->
+  <div class="beat" id="b1">
+    <div class="glow" style="background:radial-gradient(ellipse 70% 50% at 50% 100%,rgba(201,115,115,0.10) 0%,transparent 70%);"></div>
+    <div class="beat-label">BEAT 1 / 6</div>
+    <div class="srv-badge"><div class="srv-item"><div class="srv-dot" style="background:var(--mint);"></div><span style="color:var(--mint);">SRV A</span></div><span style="color:var(--dim);">+</span><div class="srv-item"><div class="srv-dot" style="background:var(--slate);"></div><span style="color:var(--slate);">SRV B</span></div></div>
+    <div class="dots"><div class="dot" id="d0-1"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:32px;margin-top:60px;width:100%;">
+      <div class="eyebrow" style="opacity:0;" id="b1-ey">SINGLE POINT OF FAILURE</div>
+      <div class="headline" style="opacity:0;" id="b1-h1">Satu server</div>
+      <div class="headline" style="opacity:0;" id="b1-h2"><span class="hl-rose">down?</span></div>
+      <div class="subline" style="opacity:0;" id="b1-sub">Semua request gagal.</div>
+
+      <div style="display:flex;flex-direction:column;gap:20px;width:100%;margin-top:16px;">
+        <div class="card mint" style="opacity:0;" id="b1-ca">
+          <div class="card-row">
+            <div class="status-dot" style="background:var(--mint);box-shadow:0 0 10px var(--mint);"></div>
+            <div><div class="card-title" style="color:var(--mint);">SERVER A</div><div class="card-sub">ONLINE — melayani request</div></div>
+            <div style="margin-left:auto;font-size:18px;color:var(--mint);font-weight:700;">✓</div>
+          </div>
+        </div>
+        <div class="card rose" style="opacity:0;" id="b1-cb">
+          <div class="card-row">
+            <div class="status-dot" style="background:var(--rose);box-shadow:0 0 10px var(--rose);"></div>
+            <div><div class="card-title" style="color:var(--rose);">SERVER B</div><div class="card-sub">DOWN — tidak merespons</div></div>
+            <div style="margin-left:auto;font-size:18px;color:var(--rose);font-weight:700;">✕</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="opacity:0;text-align:center;margin-top:8px;" id="b1-fix">
+        <div style="font-size:22px;color:var(--dim);">Butuh sesuatu yang</div>
+        <div style="font-size:40px;font-weight:700;color:var(--amber);margin-top:8px;"><span class="hl-amber" style="color:#090D12;">sadar kondisi</span> tiap server</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       BEAT 2 — ROUND ROBIN
+       "Gantian. Satu-satu."
+  ═══════════════════════════════════════ -->
+  <div class="beat" id="b2">
+    <div class="glow" style="background:radial-gradient(ellipse 70% 50% at 50% 100%,rgba(110,184,166,0.11) 0%,transparent 70%);"></div>
+    <div class="beat-label">BEAT 2 / 6</div>
+    <div class="srv-badge"><div class="srv-item"><div class="srv-dot" style="background:var(--mint);"></div><span style="color:var(--mint);">SRV A</span></div><span style="color:var(--dim);">+</span><div class="srv-item"><div class="srv-dot" style="background:var(--slate);"></div><span style="color:var(--slate);">SRV B</span></div></div>
+    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:28px;margin-top:60px;width:100%;">
+      <div class="eyebrow" style="opacity:0;" id="b2-ey">ALGORITMA 1</div>
+      <div class="headline" style="opacity:0;" id="b2-h1">ROUND <span style="color:var(--amber);">ROBIN</span></div>
+      <div class="subline" style="opacity:0;" id="b2-sub">Gantian. Satu-satu.</div>
+
+      <!-- flow: 3 req → LB → split A/B/A -->
+      <div class="flow-stack" style="gap:12px;margin-top:8px;">
+        <div style="display:flex;gap:16px;justify-content:center;opacity:0;" id="b2-reqs">
+          <div class="card slate" style="padding:14px 24px;width:auto;text-align:center;"><div style="font-size:20px;font-weight:700;color:var(--slate);">REQ 1</div></div>
+          <div class="card slate" style="padding:14px 24px;width:auto;text-align:center;"><div style="font-size:20px;font-weight:700;color:var(--slate);">REQ 2</div></div>
+          <div class="card slate" style="padding:14px 24px;width:auto;text-align:center;"><div style="font-size:20px;font-weight:700;color:var(--slate);">REQ 3</div></div>
+        </div>
+        <div class="arrow-down" style="opacity:0;" id="b2-arr1"></div>
+        <div class="card amber" style="text-align:center;opacity:0;" id="b2-lb">
+          <div style="font-size:20px;font-weight:700;color:var(--amber);">⚖ LOAD BALANCER</div>
+          <div style="font-size:14px;color:var(--dim);margin-top:4px;">Round Robin</div>
+        </div>
+        <div style="display:flex;justify-content:space-around;width:100%;opacity:0;" id="b2-split">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+            <div style="width:2px;height:32px;background:var(--mint);"></div>
+            <div style="width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid var(--mint);"></div>
+            <span style="font-size:16px;font-weight:700;color:var(--mint);">SRV A</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+            <div style="width:2px;height:32px;background:var(--slate);"></div>
+            <div style="width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid var(--slate);"></div>
+            <span style="font-size:16px;font-weight:700;color:var(--slate);">SRV B</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+            <div style="width:2px;height:32px;background:var(--mint);"></div>
+            <div style="width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid var(--mint);"></div>
+            <span style="font-size:16px;font-weight:700;color:var(--mint);">SRV A</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card rose" style="text-align:center;opacity:0;margin-top:8px;" id="b2-warn">
+        <div style="font-size:18px;font-weight:700;color:var(--rose);">Adil di atas kertas.</div>
+        <div style="font-size:15px;color:var(--dim);margin-top:6px;">Request berat bisa tumpuk di satu server.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       BEAT 3 — LEAST CONN
+       "Yang paling santai dapat giliran."
+  ═══════════════════════════════════════ -->
+  <div class="beat" id="b3">
+    <div class="glow" style="background:radial-gradient(ellipse 70% 50% at 50% 100%,rgba(110,184,166,0.12) 0%,transparent 70%);"></div>
+    <div class="beat-label">BEAT 3 / 6</div>
+    <div class="srv-badge"><div class="srv-item"><div class="srv-dot" style="background:var(--mint);"></div><span style="color:var(--mint);">SRV A</span></div><span style="color:var(--dim);">+</span><div class="srv-item"><div class="srv-dot" style="background:var(--slate);"></div><span style="color:var(--slate);">SRV B</span></div></div>
+    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:28px;margin-top:60px;width:100%;">
+      <div class="eyebrow" style="opacity:0;" id="b3-ey">ALGORITMA 2</div>
+      <div class="headline" style="opacity:0;" id="b3-h1">LEAST <span style="color:var(--mint);">CONN</span></div>
+      <div class="subline" style="opacity:0;" id="b3-sub">Yang paling santai dapat giliran.</div>
+
+      <div class="compare" style="opacity:0;" id="b3-cmp">
+        <div class="compare-col" style="border:2px solid var(--rose);">
+          <div style="font-size:16px;font-weight:700;color:var(--rose);margin-bottom:14px;">Round Robin ✗</div>
+          <div style="background:rgba(110,184,166,0.08);border-radius:10px;padding:12px 16px;margin-bottom:10px;">
+            <div style="font-size:13px;color:var(--dim);">SRV A</div>
+            <div style="font-size:28px;font-weight:800;color:var(--rose);">12 conn</div>
+          </div>
+          <div style="background:rgba(121,147,168,0.08);border-radius:10px;padding:12px 16px;">
+            <div style="font-size:13px;color:var(--dim);">SRV B</div>
+            <div style="font-size:28px;font-weight:800;color:var(--rose);">12 conn</div>
+          </div>
+          <div style="font-size:13px;color:var(--dim);margin-top:10px;">Bisa tumpuk</div>
+        </div>
+        <div class="compare-col" style="border:2px solid var(--mint);">
+          <div style="font-size:16px;font-weight:700;color:var(--mint);margin-bottom:14px;">Least Conn ✓</div>
+          <div style="background:rgba(110,184,166,0.08);border-radius:10px;padding:12px 16px;margin-bottom:10px;">
+            <div style="font-size:13px;color:var(--dim);">SRV A</div>
+            <div style="font-size:28px;font-weight:800;color:var(--mint);">3 conn</div>
+          </div>
+          <div style="background:rgba(121,147,168,0.08);border-radius:10px;padding:12px 16px;">
+            <div style="font-size:13px;color:var(--dim);">SRV B</div>
+            <div style="font-size:28px;font-weight:800;color:var(--slate);">9 conn</div>
+          </div>
+          <div style="font-size:13px;color:var(--mint);margin-top:10px;">→ REQ baru ke SRV A</div>
+        </div>
+      </div>
+
+      <div style="text-align:center;opacity:0;" id="b3-punch">
+        <div style="font-size:26px;color:var(--dim);">Server ringan selalu</div>
+        <div style="font-size:72px;font-weight:800;color:var(--amber);margin-top:8px;"><span class="hl-amber" style="color:#090D12;">diprioritaskan</span></div>
+      </div>
+
+      <div class="card dim" style="opacity:0;text-align:center;" id="b3-cfg">
+        <span style="color:var(--dim);">haproxy.cfg</span>
+        <span style="color:var(--mint);margin-left:16px;font-weight:700;">balance leastconn</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       BEAT 4 — PILIHAN ALGORITMA
+       "Pilih yang pas."
+  ═══════════════════════════════════════ -->
+  <div class="beat" id="b4">
+    <div class="glow" style="background:radial-gradient(ellipse 70% 50% at 50% 100%,rgba(212,183,138,0.11) 0%,transparent 70%);"></div>
+    <div class="beat-label">BEAT 4 / 6</div>
+    <div class="srv-badge"><div class="srv-item"><div class="srv-dot" style="background:var(--mint);"></div><span style="color:var(--mint);">SRV A</span></div><span style="color:var(--dim);">+</span><div class="srv-item"><div class="srv-dot" style="background:var(--slate);"></div><span style="color:var(--slate);">SRV B</span></div></div>
+    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div></div>
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:28px;margin-top:60px;width:100%;">
+      <div class="eyebrow" style="opacity:0;" id="b4-ey">LEBIH BANYAK PILIHAN</div>
+      <div class="headline" style="opacity:0;" id="b4-h">Pilih yang <span class="hl-amber" style="color:#090D12;">pas.</span></div>
+
+      <div style="display:flex;flex-direction:column;gap:18px;width:100%;">
+        <div class="card mint" style="opacity:0;" id="b4-c1">
+          <div class="card-row">
+            <div style="font-size:32px;font-weight:800;color:var(--mint);width:44px;">W</div>
+            <div style="flex:1;"><div class="card-title">Weighted RR</div><div class="card-sub">Server kuat → bobot tinggi → lebih banyak giliran</div></div>
+            <div style="font-size:14px;color:var(--mint);font-weight:700;">weight 3:1</div>
+          </div>
+        </div>
+        <div class="card amber" style="opacity:0;" id="b4-c2">
+          <div class="card-row">
+            <div style="font-size:32px;font-weight:800;color:var(--amber);width:44px;">#</div>
+            <div style="flex:1;"><div class="card-title">IP Hash</div><div class="card-sub">1 IP → selalu 1 server (sticky session)</div></div>
+            <div style="font-size:14px;color:var(--amber);font-weight:700;">1 IP : 1 SRV</div>
+          </div>
+        </div>
+        <div class="card slate" style="opacity:0;" id="b4-c3">
+          <div class="card-row">
+            <div style="font-size:32px;font-weight:800;color:var(--slate);width:44px;">∑</div>
+            <div style="flex:1;"><div class="card-title">Random / URI</div><div class="card-sub">Distribusi acak atau berdasar URL</div></div>
+            <div style="font-size:14px;color:var(--slate);font-weight:700;">edge case</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;opacity:0;" id="b4-stat">
+        <div style="font-size:26px;color:var(--dim);">HAProxy mendukung</div>
+        <div class="stat-num" style="color:var(--amber);">6+</div>
+        <div style="font-size:24px;color:var(--txt);">mode balance</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       BEAT 5 — HEALTH CHECK
+       "Server mati? Dibuang otomatis."
+       ★ SPECIAL MOMENT: angka "0"
+  ═══════════════════════════════════════ -->
+  <div class="beat" id="b5">
+    <div class="glow" id="b5-glow" style="background:radial-gradient(ellipse 70% 50% at 50% 100%,rgba(110,184,166,0.10) 0%,transparent 70%);"></div>
+    <div class="beat-label">BEAT 5 / 6</div>
+    <!-- servers HEALTHY -->
+    <div class="srv-badge">
+      <div class="srv-item"><div class="srv-dot" style="background:var(--mint);box-shadow:0 0 6px var(--mint);"></div><span style="color:var(--mint);">SRV A ✓</span></div>
+      <span style="color:var(--dim);">+</span>
+      <div class="srv-item"><div class="srv-dot" style="background:var(--mint);box-shadow:0 0 6px var(--mint);"></div><span style="color:var(--mint);">SRV B ✓</span></div>
+    </div>
+    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot active"></div><div class="dot"></div></div>
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:28px;margin-top:60px;width:100%;">
+      <div class="eyebrow" style="opacity:0;" id="b5-ey">HEALTH CHECK</div>
+      <div class="headline" style="opacity:0;" id="b5-h1">Server <span class="hl-rose">mati?</span></div>
+      <div class="headline" style="color:var(--mint);opacity:0;" id="b5-h2">Dibuang <span class="hl-mint">otomatis.</span></div>
+
+      <div class="card amber" style="text-align:center;opacity:0;" id="b5-lb">
+        <div style="font-size:18px;font-weight:700;color:var(--amber);">⚖ LOAD BALANCER</div>
+        <div style="font-size:14px;color:var(--dim);margin-top:4px;">Ping tiap 2 detik ke semua server</div>
+      </div>
+
+      <div style="display:flex;gap:16px;width:100%;opacity:0;" id="b5-cards">
+        <div class="card mint" style="flex:1;text-align:center;">
+          <div style="font-size:14px;color:var(--dim);">SRV A</div>
+          <div style="font-size:26px;font-weight:700;color:var(--mint);margin-top:6px;">200 OK ✓</div>
+          <div style="font-size:13px;color:var(--dim);margin-top:4px;">Tetap di pool</div>
+        </div>
+        <div class="card rose" style="flex:1;text-align:center;">
+          <div style="font-size:14px;color:var(--dim);">SRV B</div>
+          <div style="font-size:26px;font-weight:700;color:var(--rose);margin-top:6px;">TIMEOUT ✕</div>
+          <div style="font-size:13px;color:var(--rose);margin-top:4px;">Keluar dari pool</div>
+        </div>
+      </div>
+
+      <!-- ★ SPECIAL MOMENT -->
+      <div style="text-align:center;opacity:0;" id="b5-zero">
+        <div style="font-size:24px;color:var(--dim);">Downtime dirasakan user?</div>
+        <div style="font-size:200px;font-weight:800;line-height:0.9;color:var(--mint);text-shadow:0 0 40px rgba(110,184,166,0.5),0 0 80px rgba(110,184,166,0.25);" id="b5-zeronum">0</div>
+        <div style="font-size:24px;color:var(--mint);letter-spacing:3px;margin-top:8px;">ZERO DOWNTIME</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       BEAT 6 — CTA
+       "Coba di lab kamu. Sesi 10 →"
+  ═══════════════════════════════════════ -->
+  <div class="beat" id="b6">
+    <div class="glow" style="background:radial-gradient(ellipse 70% 55% at 50% 100%,rgba(212,183,138,0.14) 0%,transparent 70%);"></div>
+    <div class="beat-label">BEAT 6 / 6</div>
+    <!-- both HEALTHY -->
+    <div class="srv-badge">
+      <div class="srv-item"><div class="srv-dot" style="background:var(--mint);box-shadow:0 0 6px var(--mint);"></div><span style="color:var(--mint);">SRV A ✓</span></div>
+      <span style="color:var(--dim);">+</span>
+      <div class="srv-item"><div class="srv-dot" style="background:var(--mint);box-shadow:0 0 6px var(--mint);"></div><span style="color:var(--mint);">SRV B ✓</span></div>
+    </div>
+    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot active"></div></div>
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:60px;width:100%;">
+      <div style="display:flex;flex-direction:column;gap:14px;width:100%;">
+        <div class="card mint" style="opacity:0;" id="b6-c1"><div class="card-row"><span style="font-size:26px;">⚖</span><div><div class="card-title">Load Balancer</div><div class="card-sub">Distribusi traffic ke banyak server</div></div></div></div>
+        <div class="card amber" style="opacity:0;" id="b6-c2"><div class="card-row"><span style="font-size:26px;">↻</span><div><div class="card-title">Round Robin / Least Conn</div><div class="card-sub">Algoritma distribusi sesuai kebutuhan</div></div></div></div>
+        <div class="card slate" style="opacity:0;" id="b6-c3"><div class="card-row"><span style="font-size:26px;">♡</span><div><div class="card-title">Health Check</div><div class="card-sub">Server mati dibuang otomatis</div></div></div></div>
+        <div class="card dim" style="opacity:0;" id="b6-c4"><div class="card-row"><span style="font-size:26px;">🔧</span><div><div class="card-title">HAProxy</div><div class="card-sub">Free. Prod-proven. 6+ mode balance.</div></div></div></div>
+      </div>
+
+      <div style="text-align:center;opacity:0;margin-top:8px;" id="b6-cta">
+        <div style="font-size:28px;color:var(--dim);">Coba di lab kamu.</div>
+        <div style="font-size:80px;font-weight:800;color:var(--amber);line-height:1;margin-top:10px;">Sesi 10 →</div>
+        <div style="font-size:20px;color:var(--dim);margin-top:10px;">Konfigurasi HAProxy dari nol</div>
+      </div>
+
+      <div style="opacity:0;" id="b6-sub">
+        <div style="display:inline-block;border:2px solid var(--amber);border-radius:40px;padding:14px 48px;background:rgba(212,183,138,0.08);">
+          <div style="font-size:20px;font-weight:700;color:var(--amber);">Subscribe &amp; aktifkan 🔔</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- #stage -->
+
+<script>
+(function(){
+  // ── Background: breathing grid + rising dust ──
+  var canvas = document.getElementById('bg-canvas');
+  var ctx = canvas.getContext('2d');
+  var seed = 42;
+  function rng(){ seed=(seed*1664525+1013904223)&0xffffffff; return (seed>>>0)/4294967296; }
+  var N=16, pts=[];
+  for(var i=0;i<N;i++) pts.push({x:rng()*1080, y:rng()*1920, r:1+rng()*2.5, spd:0.2+rng()*0.3, a:0.1+rng()*0.18});
+
+  // grid tint per beat
+  var beatTints = [
+    [110,184,166], [201,115,115], [110,184,166],
+    [110,184,166], [212,183,138], [110,184,166], [212,183,138]
+  ];
+  var curBeat = 0;
+
+  var startT = null;
+  gsap.ticker.add(function(time){
+    if(!startT) startT = time;
+    var t = time - startT;
+    var ph = t * 0.3;
+    var c = beatTints[curBeat];
+    var ga = 0.032 + 0.014*Math.sin(ph);
+
+    ctx.clearRect(0,0,1080,1920);
+    ctx.strokeStyle = 'rgba('+c[0]+','+c[1]+','+c[2]+','+ga+')';
+    ctx.lineWidth = 1;
+    for(var x=0;x<=1080;x+=72){ ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,1920);ctx.stroke(); }
+    for(var y=0;y<=1920;y+=72){ ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(1080,y);ctx.stroke(); }
+
+    ctx.restore && ctx.restore();
+    pts.forEach(function(p){
+      p.y -= p.spd; if(p.y < -10) p.y = 1930;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba('+c[0]+','+c[1]+','+c[2]+','+p.a+')';
+      ctx.fill();
+    });
+
+    // camera breathe on stage
+    var sc = 1 + 0.010*Math.sin(t*0.25);
+    var tx = 2.5*Math.sin(t*0.18);
+    var ty = 2*Math.cos(t*0.22);
+    document.getElementById('stage').style.transform =
+      'translate('+tx+'px,'+ty+'px) scale('+sc+')';
+  });
+
+  // ── Beat management ──
+  var beats = ['b0','b1','b2','b3','b4','b5','b6'];
+  var beatStarts = [0, 30, 56, 76, 92, 126, 154]; // seconds
+
+  function showBeat(i){
+    beats.forEach(function(id,j){
+      document.getElementById(id).style.visibility = j===i ? 'visible' : 'hidden';
+    });
+    curBeat = i;
+  }
+
+  // ── Master GSAP timeline ──
+  var master = gsap.timeline({paused:true});
+
+  // helper: ease-in entry
+  function enter(el, delay, from){ return gsap.fromTo(el, {opacity:0, y: from||24}, {opacity:1, y:0, duration:0.7, ease:'power4.out', delay:delay}); }
+
+  // ── Beat 0 timeline (t=0–30s) ──
+  var tl0 = gsap.timeline();
+  tl0.call(function(){ showBeat(0); });
+  tl0.add(gsap.to('#b0-srvA',{opacity:1,y:0,duration:0.7,ease:'power4.out'}), 0.3);
+  tl0.add(gsap.from('#b0-srvA',{y:-32}), 0.3);
+  tl0.add(gsap.to('#b0-q',{opacity:1,duration:0.5,ease:'back.out(2)'}), 0.55);
+  tl0.add(gsap.to('#b0-srvB',{opacity:1,y:0,duration:0.7,ease:'power4.out'}), 0.45);
+  tl0.add(gsap.from('#b0-srvB',{y:-32}), 0.45);
+  tl0.add(gsap.to('#b0-h1',{opacity:1,y:0,duration:0.7,ease:'power4.out'}), 1.0);
+  tl0.add(gsap.from('#b0-h1',{y:28}), 1.0);
+  tl0.add(gsap.to('#b0-h2',{opacity:1,y:0,duration:0.7,ease:'power4.out'}), 1.3);
+  tl0.add(gsap.from('#b0-h2',{y:28}), 1.3);
+  tl0.add(gsap.to('#b0-sub',{opacity:1,duration:0.5}), 1.8);
+  tl0.add(gsap.to('.b0-req',{opacity:1,y:0,stagger:0.15,duration:0.5,ease:'power3.out'}), 2.3);
+  tl0.add(gsap.from('.b0-req',{y:-16,stagger:0.15}), 2.3);
+
+  // ── Beat 1 (t=30s) ──
+  var tl1 = gsap.timeline();
+  tl1.call(function(){ showBeat(1); });
+  tl1.add(gsap.to('#b1-ey',{opacity:1,duration:0.4}), 0.3);
+  tl1.add(gsap.to('#b1-h1',{opacity:1,y:0,duration:0.7,ease:'power4.out'}), 0.65); tl1.add(gsap.from('#b1-h1',{y:28}), 0.65);
+  tl1.add(gsap.to('#b1-h2',{opacity:1,y:0,duration:0.7,ease:'power4.out'}), 0.95); tl1.add(gsap.from('#b1-h2',{y:28}), 0.95);
+  tl1.add(gsap.to('#b1-sub',{opacity:1,duration:0.5}), 1.4);
+  tl1.add(gsap.to('#b1-ca',{opacity:1,x:0,duration:0.55,ease:'power3.out'}), 1.9); tl1.add(gsap.from('#b1-ca',{x:-32}), 1.9);
+  tl1.add(gsap.to('#b1-cb',{opacity:1,x:0,duration:0.55,ease:'power3.out'}), 2.2); tl1.add(gsap.from('#b1-cb',{x:-32}), 2.2);
+  tl1.add(gsap.to('#b1-fix',{opacity:1,y:0,duration:0.6,ease:'power3.out'}), 3.0); tl1.add(gsap.from('#b1-fix',{y:20}), 3.0);
+
+  // ── Beat 2 (t=56s) ──
+  var tl2 = gsap.timeline();
+  tl2.call(function(){ showBeat(2); });
+  tl2.add(gsap.to('#b2-ey',{opacity:1,duration:0.4}), 0.3);
+  tl2.add(gsap.to('#b2-h1',{opacity:1,y:0,duration:0.7,ease:'power4.out'}), 0.65); tl2.add(gsap.from('#b2-h1',{y:28}), 0.65);
+  tl2.add(gsap.to('#b2-sub',{opacity:1,duration:0.5}), 1.2);
+  tl2.add(gsap.to('#b2-reqs',{opacity:1,y:0,duration:0.5,ease:'back.out(1.7)'}), 1.7); tl2.add(gsap.from('#b2-reqs',{y:-16}), 1.7);
+  tl2.add(gsap.to('#b2-arr1',{opacity:1,duration:0.3}), 2.2);
+  tl2.add(gsap.to('#b2-lb',{opacity:1,y:0,duration:0.55,ease:'power3.out'}), 2.5); tl2.add(gsap.from('#b2-lb',{y:16}), 2.5);
+  tl2.add(gsap.to('#b2-split',{opacity:1,duration:0.4}), 3.0);
+  tl2.add(gsap.to('#b2-warn',{opacity:1,y:0,duration:0.5,ease:'power3.out'}), 3.6); tl2.add(gsap.from('#b2-warn',{y:16}), 3.6);
+
+  // ── Beat 3 (t=76s) ──
+  var tl3 = gsap.timeline();
+  tl3.call(function(){ showBeat(3); });
+  tl3.add(gsap.to('#b3-ey',{opacity:1,duration:0.4}), 0.3);
+  tl3.add(gsap.to('#b3-h1',{opacity:1,y:0,duration:0.7,ease:'power4.out'}), 0.65); tl3.add(gsap.from('#b3-h1',{y:28}), 0.65);
+  tl3.add(gsap.to('#b3-sub',{opacity:1,duration:0.5}), 1.2);
+  tl3.add(gsap.to('#b3-cmp',{opacity:1,x:0,duration:0.6,ease:'power3.out'}), 1.7); tl3.add(gsap.from('#b3-cmp',{x:-24}), 1.7);
+  tl3.add(gsap.to('#b3-punch',{opacity:1,y:0,duration:0.6,ease:'power3.out'}), 2.8); tl3.add(gsap.from('#b3-punch',{y:20}), 2.8);
+  tl3.add(gsap.to('#b3-cfg',{opacity:1,duration:0.4}), 3.5);
+
+  // ── Beat 4 (t=92s) ──
+  var tl4 = gsap.timeline();
+  tl4.call(function(){ showBeat(4); });
+  tl4.add(gsap.to('#b4-ey',{opacity:1,duration:0.4}), 0.3);
+  tl4.add(gsap.to('#b4-h',{opacity:1,y:0,duration:0.7,ease:'power4.out'}), 0.65); tl4.add(gsap.from('#b4-h',{y:28}), 0.65);
+  tl4.add(gsap.to('#b4-c1',{opacity:1,x:0,duration:0.5,ease:'back.out(1.7)'}), 1.4); tl4.add(gsap.from('#b4-c1',{x:-28}), 1.4);
+  tl4.add(gsap.to('#b4-c2',{opacity:1,x:0,duration:0.5,ease:'back.out(1.7)'}), 1.75); tl4.add(gsap.from('#b4-c2',{x:-28}), 1.75);
+  tl4.add(gsap.to('#b4-c3',{opacity:1,x:0,duration:0.5,ease:'back.out(1.7)'}), 2.1); tl4.add(gsap.from('#b4-c3',{x:-28}), 2.1);
+  tl4.add(gsap.to('#b4-stat',{opacity:1,y:0,duration:0.65,ease:'power3.out'}), 3.0); tl4.add(gsap.from('#b4-stat',{y:24}), 3.0);
+
+  // ── Beat 5 (t=126s) ──
+  var tl5 = gsap.timeline();
+  tl5.call(function(){ showBeat(5); });
+  tl5.add(gsap.to('#b5-ey',{opacity:1,duration:0.4}), 0.3);
+  tl5.add(gsap.to('#b5-h1',{opacity:1,y:0,duration:0.7,ease:'power4.out'}), 0.65); tl5.add(gsap.from('#b5-h1',{y:28}), 0.65);
+  tl5.add(gsap.to('#b5-h2',{opacity:1,y:0,duration:0.7,ease:'power4.out'}), 1.0); tl5.add(gsap.from('#b5-h2',{y:28}), 1.0);
+  tl5.add(gsap.to('#b5-lb',{opacity:1,y:0,duration:0.55,ease:'power3.out'}), 1.7); tl5.add(gsap.from('#b5-lb',{y:16}), 1.7);
+  tl5.add(gsap.to('#b5-cards',{opacity:1,duration:0.5}), 2.3);
+  tl5.add(gsap.to('#b5-zero',{opacity:1,duration:0.4}), 3.2);
+  tl5.add(gsap.from('#b5-zeronum',{scale:0.5,ease:'back.out(2.2)',duration:0.8}), 3.2);
+  // pulse glow after zero appears
+  tl5.add(gsap.to('#b5-glow',{
+    background:'radial-gradient(ellipse 80% 65% at 50% 100%,rgba(110,184,166,0.22) 0%,transparent 70%)',
+    repeat:-1, yoyo:true, duration:1.2
+  }), 4.0);
+
+  // ── Beat 6 (t=154s) ──
+  var tl6 = gsap.timeline();
+  tl6.call(function(){ showBeat(6); });
+  tl6.add(gsap.to('#b6-c1',{opacity:1,y:0,stagger:0,duration:0.5,ease:'back.out(1.7)'}), 0.4); tl6.add(gsap.from('#b6-c1',{y:20}), 0.4);
+  tl6.add(gsap.to('#b6-c2',{opacity:1,y:0,duration:0.5,ease:'back.out(1.7)'}), 0.7); tl6.add(gsap.from('#b6-c2',{y:20}), 0.7);
+  tl6.add(gsap.to('#b6-c3',{opacity:1,y:0,duration:0.5,ease:'back.out(1.7)'}), 1.0); tl6.add(gsap.from('#b6-c3',{y:20}), 1.0);
+  tl6.add(gsap.to('#b6-c4',{opacity:1,y:0,duration:0.5,ease:'back.out(1.7)'}), 1.3); tl6.add(gsap.from('#b6-c4',{y:20}), 1.3);
+  tl6.add(gsap.to('#b6-cta',{opacity:1,y:0,duration:0.65,ease:'power4.out'}), 2.3); tl6.add(gsap.from('#b6-cta',{y:28}), 2.3);
+  tl6.add(gsap.to('#b6-sub',{opacity:1,y:0,duration:0.55,ease:'power3.out'}), 3.2); tl6.add(gsap.from('#b6-sub',{y:16}), 3.2);
+
+  // ── Wire beats into master timeline ──
+  master.add(tl0, 0);
+  master.add(tl1, 30);
+  master.add(tl2, 56);
+  master.add(tl3, 76);
+  master.add(tl4, 92);
+  master.add(tl5, 126);
+  master.add(tl6, 154);
+
+  // ── HyperFrames export interface ──
+  window.__timelines = window.__timelines || {};
+  window.__timelines['sup-sesi-09'] = master;
+  window.__hyperframes = {
+    seek: function(frame){ master.seek(frame/30, false); },
+    duration: function(){ return 180; },
+    fps: 30
+  };
+
+  // ── Keyboard preview ──
+  document.addEventListener('keydown', function(e){
+    var cur = master.time();
+    if(e.code==='Space'){ master.paused() ? master.play() : master.pause(); e.preventDefault(); }
+    else if(e.code==='ArrowRight'){
+      var next = beatStarts.find(function(s){ return s > cur+0.1; });
+      if(next!=null) master.seek(next+0.05);
+    } else if(e.code==='ArrowLeft'){
+      var prev = beatStarts.slice().reverse().find(function(s){ return s < cur-0.1; });
+      if(prev!=null) master.seek(prev+0.05);
+    }
+  });
+
+  showBeat(0);
+  master.play();
+})();
+</script>
+</body>
+</html>

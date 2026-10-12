@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SESSION 05 — WHAT ACTUALLY RUNS OUT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+  :root {
+    --bg:#090D12; --panel:#0F1720; --panel2:#141E28;
+    --border:#1C2936; --border2:#2B3D4F;
+    --txt:#E8E8E8; --dim:#8A9BB0; --ink3:#5A6E7C;
+    --mint:#6EB8A6; --amber:#D4B78A; --slate:#7993A8; --lav:#B8A1D9; --rose:#C97373;
+  }
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  html, body {
+    width:1080px; height:1920px; overflow:hidden;
+    background:var(--bg); color:var(--txt);
+    font-family:'JetBrains Mono', monospace;
+  }
+  .punch  { font-size:76px; font-weight:800; line-height:1.08; letter-spacing:-1px; text-align:center; }
+  .sub    { font-size:26px; color:var(--dim); letter-spacing:2px; text-align:center; }
+  .metric { font-size:132px; font-weight:800; line-height:1; letter-spacing:-2px; }
+  .munit  { font-size:23px; font-weight:700; color:var(--slate); letter-spacing:3px; text-align:center; }
+  .node   { background:var(--panel); border:2px solid var(--border); border-radius:18px;
+             display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; }
+  .nlabel { font-size:23px; font-weight:700; letter-spacing:1px; }
+  .nval   { font-size:30px; font-weight:800; }
+  .iconwrap { background:rgba(255,255,255,0.04); border-radius:10px; padding:10px; display:flex; }
+  .pill   { display:inline-block; padding:13px 30px; border-radius:40px; font-size:23px;
+             font-weight:700; border:2px solid; letter-spacing:1px; }
+
+  .lbl{font-size:24px;font-weight:700;letter-spacing:2px;color:var(--dim);}
+  .row{position:absolute;left:90px;width:900px;height:160px;display:flex;flex-direction:row;
+       align-items:center;justify-content:flex-start;gap:30px;padding:0 36px;opacity:0;}
+  .chip{width:14px;height:96px;border-radius:7px;}
+  .rt{font-size:38px;font-weight:800;}
+  .rs{font-size:24px;color:var(--dim);margin-top:6px;letter-spacing:1px;}
+  .person{width:40px;height:40px;border-radius:50%;background:var(--rose);opacity:0;}
+  .gd{position:absolute;width:40px;height:40px;border-radius:50%;background:var(--border2);opacity:0;}
+</style>
+</head>
+<body>
+
+<!-- SYSTEM UNDER PRESSURE · SESSION 05 · VO-EN · cues from Whisper word timestamps -->
+<div id="root"
+  data-composition-id="sup-sesi-05-en"
+  data-start="0" data-duration="115.96"
+  data-width="1080" data-height="1920">
+
+  <div id="layer-grid" class="clip" data-start="0" data-duration="115.96" data-track-index="0"
+       style="position:absolute;top:0;left:0;width:1080px;height:1920px;
+              background-image:linear-gradient(rgba(121,147,168,0.035) 1px,transparent 1px),
+                               linear-gradient(90deg,rgba(121,147,168,0.035) 1px,transparent 1px);
+              background-size:80px 80px;">
+  </div>
+
+  <div id="layer-header" class="clip" data-start="0" data-duration="115.96" data-track-index="1"
+       style="position:absolute;top:80px;left:80px;right:80px;display:flex;justify-content:space-between;align-items:center;">
+    <span style="font-size:24px;font-weight:700;color:#1E2D3D;letter-spacing:0.05em">SYS // UNDER PRESSURE</span>
+    <span style="font-size:24px;font-weight:700;color:var(--amber)">SESSION 05</span>
+  </div>
+  <div id="layer-rule" class="clip" data-start="0" data-duration="115.96" data-track-index="1"
+       style="position:absolute;top:138px;left:80px;width:920px;height:2px;background:rgba(121,147,168,0.18);">
+  </div>
+
+  <div id="layer-dots" class="clip" data-start="0" data-duration="115.96" data-track-index="1"
+       style="position:absolute;bottom:60px;left:0;width:1080px;display:flex;justify-content:center;gap:20px;">
+    <div class="dot" id="d0" style="width:18px;height:18px;border-radius:50%;background:var(--amber)"></div>
+    <div class="dot" id="d1" style="width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,0.12)"></div>
+    <div class="dot" id="d2" style="width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,0.12)"></div>
+    <div class="dot" id="d3" style="width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,0.12)"></div>
+    <div class="dot" id="d4" style="width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,0.12)"></div>
+    <div class="dot" id="d5" style="width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,0.12)"></div>
+    <div class="dot" id="d6" style="width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,0.12)"></div>
+  </div>
+
+
+  <div id="scene-b0" class="clip"
+       data-composition-id="sup-sesi-05-b0"
+       data-start="0.0" data-duration="15.88" data-track-index="2"
+       data-composition-src="compositions/b0-mystery.html"
+       style="position:absolute;top:180px;left:0;width:1080px;height:1660px;">
+  </div>
+
+  <div id="scene-b1" class="clip"
+       data-composition-id="sup-sesi-05-b1"
+       data-start="15.88" data-duration="14.6" data-track-index="2"
+       data-composition-src="compositions/b1-drawers.html"
+       style="position:absolute;top:180px;left:0;width:1080px;height:1660px;">
+  </div>
+
+  <div id="scene-b2" class="clip"
+       data-composition-id="sup-sesi-05-b2"
+       data-start="30.48" data-duration="18.12" data-track-index="2"
+       data-composition-src="compositions/b2-fd.html"
+       style="position:absolute;top:180px;left:0;width:1080px;height:1660px;">
+  </div>
+
+  <div id="scene-b3" class="clip"
+       data-composition-id="sup-sesi-05-b3"
+       data-start="48.6" data-duration="15.72" data-track-index="2"
+       data-composition-src="compositions/b3-pool.html"
+       style="position:absolute;top:180px;left:0;width:1080px;height:1660px;">
+  </div>
+
+  <div id="scene-b4" class="clip"
+       data-composition-id="sup-sesi-05-b4"
+       data-start="64.32" data-duration="20.68" data-track-index="2"
+       data-composition-src="compositions/b4-iowait.html"
+       style="position:absolute;top:180px;left:0;width:1080px;height:1660px;">
+  </div>
+
+  <div id="scene-b5" class="clip"
+       data-composition-id="sup-sesi-05-b5"
+       data-start="85.0" data-duration="15.24" data-track-index="2"
+       data-composition-src="compositions/b5-watch.html"
+       style="position:absolute;top:180px;left:0;width:1080px;height:1660px;">
+  </div>
+
+  <div id="scene-b6" class="clip"
+       data-composition-id="sup-sesi-05-b6"
+       data-start="100.24" data-duration="15.72" data-track-index="2"
+       data-composition-src="compositions/b6-cliff.html"
+       style="position:absolute;top:180px;left:0;width:1080px;height:1660px;">
+  </div>
+
+  </div><!-- #root -->
+
+<script>
+const tl = gsap.timeline({ paused:true });
+window.__timelines = window.__timelines || {};
+window.__timelines['sup-sesi-05-en'] = tl;
+
+const DOTS = [
+  { el: document.getElementById('d0'), start:0.0 },
+  { el: document.getElementById('d1'), start:15.88 },
+  { el: document.getElementById('d2'), start:30.48 },
+  { el: document.getElementById('d3'), start:48.6 },
+  { el: document.getElementById('d4'), start:64.32 },
+  { el: document.getElementById('d5'), start:85.0 },
+  { el: document.getElementById('d6'), start:100.24 }
+];
+
+DOTS.forEach((d, i) => {
+  tl.call(() => {
+    DOTS.forEach((x, j) => {
+      x.el.style.background = (j === i) ? '#D4B78A' : 'rgba(255,255,255,0.12)';
+    });
+  }, [], d.start + 0.01);
+});
+
+tl.to({}, { duration: 115.96 }, 0);
+
+window.__hyperframes = {
+  seek:     (frame) => tl.seek(frame / 30, false),
+  duration: ()      => 115.96,
+  fps:      30,
+};
+
+document.addEventListener('keydown', (e) => {
+  const cur = tl.time();
+  const starts = DOTS.map(d => d.start);
+  if (e.code === 'Space') { tl.paused() ? tl.play() : tl.pause(); }
+  else if (e.code === 'ArrowRight') { const n = starts.find(s => s > cur + 0.1); if (n != null) tl.seek(n + 0.05); }
+  else if (e.code === 'ArrowLeft')  { const p = [...starts].reverse().find(s => s < cur - 0.1); if (p != null) tl.seek(p + 0.05); }
+});
+
+tl.play();
+</script>
+</body>
+</html>

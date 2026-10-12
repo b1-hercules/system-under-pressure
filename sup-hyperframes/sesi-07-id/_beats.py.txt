@@ -1,0 +1,193 @@
+# ── B0 · same server, different result ────────────────────────────────
+b = "b0_mystery"
+BEATS[b] = dict(file="b0-mystery.html", body=title("SAME SERVER", "DIFFERENT RESULT?", "var(--rose)")
+    + pills(270, [("p0", "SAME 8-CORE CLOUD VM &middot; SAME SCRIPT", SLATE)])
+    + card("c1", 360, 90, 435, 230, "MONDAY &middot; RESPONSE TIME", "0 ms", "fast", MINT, vid="mon")
+    + card("c2", 360, 555, 435, 230, "THURSDAY &middot; RESPONSE TIME", "0 ms", "wrecked", ROSE, vid="thu")
+    + f'    <div id="c3" class="node" style="position:absolute;top:630px;left:90px;width:900px;height:200px;opacity:0;">\n'
+      '      <div class="lbl">CPU INSIDE YOUR VM</div>\n'
+      f'      <div style="font-size:60px;font-weight:800;color:{MINT};"><span id="cpu">0</span>%</div>\n'
+      f'      {bar("cpuf", MINT, 16, "86%")}</div>\n'
+    + pills(870, [("p1", "CPU LOOKS CALM", MINT), ("p2", "17&times; SLOWER", ROSE)])
+    + '    <div id="met" style="position:absolute;top:990px;left:0;width:1080px;text-align:center;opacity:0;">\n'
+      '      <div class="metric" style="color:var(--amber);font-size:120px;">WHY?</div>\n'
+      '      <div class="munit" style="margin-top:14px;">SAME SERVER &middot; DIFFERENT DAY</div></div>\n',
+    tl=POP("#pl1", 0.1)
+    + POP("#p0", at(b, "8"), 14)
+    + POP("#c1", at(b, "senin"), 20)
+    + COUNT("#mon", 0, 180, at(b, "180"), 0.8, " ms")
+    + POP("#c2", at(b, "kamis"), 20)
+    + PULSE("#p0", at(b, "script"))
+    + COUNT("#thu", 0, 3000, at(b, "hancur"), 1.0, " ms")
+    + SHAKE("#c2", at(b, "3"))
+    + POP("#p2", at(b, "3", 1, 0.3), 14)
+    + POP("#c3", at(b, "cpu"), 20)
+    + COUNT("#cpu", 0, 35, at(b, "35%"), 0.7)
+    + FILL("#cpuf", 35, at(b, "35%"), 0.7)
+    + POP("#p1", at(b, "35%", 1, 0.4), 14)
+    + POP("#pl2", at(b, "kok"))
+    + FADE("#met", at(b, "beda"), 0.45))
+
+# ── B1 · three forms of a server ──────────────────────────────────────
+b = "b1_forms"
+STACK = [("st0", "HARDWARE", SLATE, 1150), ("st1", "HYPERVISOR", AMBER, 1082),
+         ("st2", "GUEST OS", LAV, 1014), ("st3", "CONTAINERS &middot; SHARED KERNEL", MINT, 946)]
+stack = "".join(
+    f'    <div id="{i}" style="position:absolute;top:{top}px;left:90px;width:900px;height:56px;border:2px solid {c};'
+    f'border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;'
+    f'color:{c};letter-spacing:2px;opacity:0;">{t}</div>\n'
+    for i, t, c, top in STACK)
+BEATS[b] = dict(file="b1-forms.html", body=title("THREE FORMS", "OF A SERVER")
+    + pills(270, [("p0", "YOUR CLOUD SERVER &ne; YOUR OWN MACHINE", AMBER)])
+    + row2("r1", 380, 150, SLATE, "1 &middot; BARE METAL", "one whole physical machine &middot; shared with no one")
+    + row2("r2", 560, 150, AMBER, "2 &middot; VIRTUAL MACHINE", "hypervisor slices one machine &middot; own OS each")
+    + row2("r3", 740, 150, MINT, "3 &middot; CONTAINER", "light process &middot; shares one OS kernel")
+    + stack,
+    tl=POP("#pl1", 0.1)
+    + POP("#p0", at(b, "dashboard"), 14)
+    + POP("#pl2", at(b, "3"))
+    + POP("#r1", at(b, "bar"), 16)
+    + FADE("#st0", at(b, "bar"), 0.4)
+    + POP("#r2", at(b, "virtual"), 16)
+    + FADE("#st1", at(b, "hypervisor"), 0.4)
+    + FADE("#st2", at(b, "oas"), 0.4)
+    + POP("#r3", at(b, "container"), 16)
+    + FADE("#st3", at(b, "kernel"), 0.4)
+    + PULSE("#r3", at(b, "bareng", 2)))
+
+# ── B2 · overcommit ───────────────────────────────────────────────────
+b = "b2_overcommit"
+crowd = "".join(f'<div id="cu{k}" class="person"></div>' for k in range(24))
+BEATS[b] = dict(file="b2-overcommit.html", body=title("OVERCOMMIT", "THE CLOUD&rsquo;S SECRET", "var(--amber)")
+    + pills(270, [("p0", "WHY IS CLOUD SO CHEAP?", SLATE)])
+    + card("c1", 370, 90, 435, 230, "REAL PHYSICAL CORES", "0", "one host machine", MINT, vid="pc")
+    + card("c2", 370, 555, 435, 230, "vCPU SOLD", "0", "to dozens of customers", ROSE, vid="vc")
+    + '    <div id="met" style="position:absolute;top:640px;left:0;width:1080px;text-align:center;opacity:0;">\n'
+      '      <div class="metric" style="color:var(--amber);">4&times;</div>\n'
+      '      <div class="munit" style="margin-top:14px;">OVERSOLD</div></div>\n'
+    + f'    <div style="position:absolute;top:880px;left:140px;width:800px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px;">{crowd}</div>\n'
+    + pills(1060, [("bet", "THE BET: NOT EVERYONE PEAKS AT ONCE", AMBER)]),
+    tl=POP("#pl1", 0.1)
+    + POP("#p0", at(b, "murah"), 14)
+    + POP("#pl2", at(b, "commit"))
+    + POP("#c1", at(b, "64"), 20)
+    + COUNT("#pc", 0, 64, at(b, "64"), 0.7)
+    + POP("#c2", at(b, "256"), 20)
+    + COUNT("#vc", 0, 256, at(b, "256"), 0.9)
+    + FADE("#met", at(b, "virtual"), 0.45)
+    + f"  tl.fromTo({str([f'#cu{k}' for k in range(24)])},{{opacity:0,y:12}},{{opacity:1,y:0,duration:0.25,stagger:0.04}},{at(b, 'pelanggan')});\n"
+    + POP("#bet", at(b, "taruhan"), 14)
+    + PULSE("#bet", at(b, "barengan")))
+
+# ── B3 · noisy neighbor ───────────────────────────────────────────────
+b = "b3_neighbor"
+TEN = [("t0", "YOU", MINT), ("t1", "TENANT B", SLATE), ("t2", "TENANT C", SLATE), ("t3", "TENANT D", SLATE)]
+tiles = "".join(
+    f'<div id="{i}" style="flex:1;height:150px;border:2px solid {c};border-radius:12px;display:flex;flex-direction:column;'
+    f'align-items:center;justify-content:center;gap:8px;">'
+    f'<div style="font-size:28px;font-weight:800;color:{c};">{t}</div>'
+    + (f'<div id="hv" style="font-size:22px;font-weight:800;color:{ROSE};opacity:0;">HEAVY JOB</div>' if i == "t3" else
+       '<div style="font-size:22px;color:var(--dim);">vm</div>')
+    + '</div>'
+    for i, t, c in TEN)
+BEATS[b] = dict(file="b3-neighbor.html", body=title("NOISY", "NEIGHBOR", "var(--rose)")
+    + f'    <div id="host" class="node" style="position:absolute;top:290px;left:90px;width:900px;height:270px;opacity:0;">\n'
+      '      <div class="lbl">ONE PHYSICAL MACHINE &middot; SHARED</div>\n'
+      f'      <div style="display:flex;gap:18px;margin-top:20px;">{tiles}</div></div>\n'
+    + row2("r1", 600, 120, AMBER, "YOUR THREADS", "queue for a physical core", "WAITING", "r1v", ROSE)
+    + row2("r2", 740, 120, AMBER, "NETWORK &amp; DISK", "shared lanes", "CLOGGED", "r2v", ROSE)
+    + pills(900, [("p1", "YOUR CODE IS FINE", MINT), ("p2", "APP IS HEALTHY", MINT)])
+    + '    <div id="met" style="position:absolute;top:1010px;left:0;width:1080px;text-align:center;opacity:0;">\n'
+      '      <div class="punch" style="color:var(--rose);">CPU TAKEN</div>\n'
+      '      <div class="munit" style="margin-top:14px;">BY SOMEONE ELSE ON YOUR HOST</div></div>\n',
+    tl=POP("#pl1", 0.1)
+    + POP("#host", at(b, "penyewa"), 20)
+    + TO("#t3", f"borderColor:'{ROSE}',duration:0.3", at(b, "berat"))
+    + FADE("#hv", at(b, "berat"), 0.3)
+    + SHAKE("#t3", at(b, "berat", 1, 0.2))
+    + POP("#pl2", at(b, "noisy"))
+    + POP("#r1", at(b, "trade"), 16)
+    + FADE("#r1v", at(b, "ketahan"), 0.3)
+    + POP("#r2", at(b, "network"), 16)
+    + FADE("#r2v", at(b, "kesumbat"), 0.3)
+    + POP("#p1", at(b, "salah"), 14)
+    + POP("#p2", at(b, "sehat"), 14)
+    + FADE("#met", at(b, "direbut"), 0.45)
+    + SHAKE("#t3", at(b, "direbut")))
+
+# ── B4 · %steal ───────────────────────────────────────────────────────
+b = "b4_steal"
+STL = ('      <div id="thl" class="rs" style="position:absolute;top:322px;left:120px;margin:0;opacity:0;color:var(--amber);">5% DANGER LINE</div>\n'
+       f'      <div id="stv" style="position:absolute;top:60px;right:60px;font-size:52px;font-weight:800;color:{ROSE};opacity:0;">'
+       '<span id="sv">0</span>% ST</div>\n'
+       '      <div class="rs" style="position:absolute;top:24px;left:112px;margin:0;">%STEAL &uarr;</div>\n'
+       '      <div class="rs" style="position:absolute;top:420px;right:40px;margin:0;">TIME &rarr;</div>\n')
+BEATS[b] = dict(file="b4-steal.html", body=title("CPU STEAL", "THE DETECTIVE METRIC")
+    + f'    <div id="term" class="node" style="position:absolute;top:290px;left:90px;width:900px;height:170px;opacity:0;">\n'
+      f'      <div style="font-size:30px;color:{SLATE};">$ top</div>\n'
+      '      <div id="tl2" style="font-size:30px;margin-top:14px;opacity:0;">%Cpu(s): 35.0 us, 0.0 wa, '
+      f'<span style="color:{ROSE};font-weight:800;">41.0 st</span></div></div>\n'
+    + pills(500, [("p1", "IDLE &middot; WAITING FOR THE HYPERVISOR", AMBER)])
+    + chart("ch", 600, 520,
+            path("th", "M60,344 L820,344", AMBER, 3, 0.8)
+            + path("sl", "M60,372 C200,368 300,356 400,336 C500,300 560,200 620,140 C680,96 760,86 820,76", ROSE, 7), STL)
+    + pills(1170, [("q1", "LATENCY SPIKES", ROSE), ("q2", "QUEUE PILES UP", ROSE)]),
+    tl=POP("#pl1", 0.1)
+    + POP("#term", at(b, "terminal"), 20)
+    + POP("#pl2", at(b, "steel"))
+    + FADE("#tl2", at(b, "steel"), 0.4)
+    + POP("#p1", at(b, "nganggur"), 14)
+    + PULSE("#p1", at(b, "hypervisor"))
+    + FADE("#ch", at(b, "kalau"))
+    + DRAW("#th", at(b, "kalau"), 0.6)
+    + FADE("#thl", at(b, "5%"), 0.3)
+    + DRAW("#sl", at(b, "steelnya"), 1.4)
+    + FADE("#stv", at(b, "steelnya"), 0.3)
+    + COUNT("#sv", 0, 41, at(b, "steelnya"), 1.4)
+    + POP("#q1", at(b, "latency"), 14)
+    + POP("#q2", at(b, "numpuk"), 14))
+
+# ── B5 · tester's lens ────────────────────────────────────────────────
+b = "b5_tester"
+BEATS[b] = dict(file="b5-tester.html", body=title("TESTER&rsquo;S LENS", "MEASURE BEFORE YOU TRUST")
+    + pills(270, [("p0", "NEVER TRUST A CLOUD LOAD TEST BLINDLY", ROSE)])
+    + row2("r1", 380, 150, MINT, "WATCH %STEAL", "during every test run", "&#10003;", "c1")
+    + row2("r2", 560, 150, MINT, "BENCHMARK DISK &amp; NETWORK", "fio &middot; iperf3 &middot; before the load test", "&#10003;", "c2")
+    + row2("r3", 740, 150, MINT, "DEDICATED TEST SERVERS", "isolated from noisy neighbors", "&#10003;", "c3")
+    + pills(940, [("p1", "NO NEIGHBORS = HONEST NUMBERS", MINT)]),
+    tl=POP("#pl1", 0.1)
+    + POP("#pl2", at(b, "lensa"))
+    + POP("#p0", at(b, "jangan"), 14)
+    + POP("#r1", at(b, "steel"), 16) + FADE("#c1", at(b, "steel", 1, 0.3), 0.3)
+    + POP("#r2", at(b, "benchmark"), 16) + FADE("#c2", at(b, "dimulai"), 0.3)
+    + POP("#r3", at(b, "dedicated"), 16) + FADE("#c3", at(b, "dedicated", 1, 0.3), 0.3)
+    + POP("#p1", at(b, "tetangga"), 14))
+
+# ── B6 · cliffhanger: scale up or scale out ───────────────────────────
+b = "b6_cliff"
+smalls = "".join(f'<div id="sm{k}" style="width:56px;height:56px;border:2px solid {MINT};border-radius:8px;opacity:0;"></div>'
+                 for k in range(10))
+BEATS[b] = dict(file="b6-cliff.html", body=title("ONE MACHINE", "GETTING CROWDED", "var(--amber)")
+    + pills(270, [("p0", "NOW YOU KNOW WHAT ONE SERVER IS", MINT)])
+    + f'    <div id="c1" class="node" style="position:absolute;top:380px;left:90px;width:400px;height:380px;opacity:0;">\n'
+      '      <div class="lbl" style="text-align:center;">1 GIANT SERVER</div>\n'
+      f'      <div style="width:190px;height:190px;border:3px solid {AMBER};border-radius:14px;margin:34px auto 0;"></div>\n'
+      '      <div class="rs" style="text-align:center;">scale up</div></div>\n'
+    + '    <div id="vs" style="position:absolute;top:530px;left:490px;width:100px;text-align:center;font-size:44px;'
+      'font-weight:800;color:var(--dim);opacity:0;">VS</div>\n'
+    + f'    <div id="c2" class="node" style="position:absolute;top:380px;left:590px;width:400px;height:380px;opacity:0;">\n'
+      '      <div class="lbl" style="text-align:center;">10 SMALL SERVERS</div>\n'
+      f'      <div style="width:330px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:40px auto 0;">{smalls}</div>\n'
+      '      <div class="rs" style="text-align:center;margin-top:34px;">scale out</div></div>\n'
+    + '    <div id="cta" style="position:absolute;top:860px;left:0;width:1080px;text-align:center;opacity:0;">\n'
+      '      <div class="punch" style="color:var(--mint);">NEXT &middot; SESSION 08</div>\n'
+      '      <div class="munit" style="margin-top:14px;">SCALE UP OR SCALE OUT?</div></div>\n',
+    tl=POP("#pl1", 0.1)
+    + POP("#p0", at(b, "surfer"), 14)
+    + POP("#pl2", at(b, "sesak"))
+    + POP("#c1", at(b, "raksasa"), 20)
+    + FADE("#vs", at(b, "atau"), 0.3)
+    + POP("#c2", at(b, "10"), 20)
+    + f"  tl.fromTo({str([f'#sm{k}' for k in range(10)])},{{opacity:0,scale:0.6}},{{opacity:1,scale:1,duration:0.25,stagger:0.05}},{at(b, 'kecil')});\n"
+    + FADE("#cta", at(b, "sesi"), 0.5)
+    + PULSE("#cta", at(b, "sesi", 1, 1.2)))

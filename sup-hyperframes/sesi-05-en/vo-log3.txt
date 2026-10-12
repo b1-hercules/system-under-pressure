@@ -1,0 +1,26 @@
+take b0_mystery.t1 15.68s
+take b0_mystery.t0 15.52s
+take b1_drawers.t1 14.08s
+take b0_mystery.t2 14.88s
+take b2_fd.t0 17.12s
+take b1_drawers.t0 13.60s
+take b1_drawers.t2 13.92s
+take b2_fd.t1 19.52s
+take b3_pool.t0 15.84s
+take b3_pool.t2 15.68s
+take b3_pool.t1 14.72s
+take b2_fd.t2 21.92s
+take b5_watch.t0 15.36s
+take b6_cliff.t0 14.72s
+take b5_watch.t2 14.24s
+take b5_watch.t1 14.08s
+take b6_cliff.t1 15.52s
+take b6_cliff.t2 15.84s
+take b4_iowait.t2 20.00s
+take b4_iowait.t0 20.00s
+take b4_iowait.t1 19.68s
+b4_iowait [(0.95, 19.68), (0.95, 20.0), (0.933, 20.0)] -> b4_iowait.t1.wav
+    0.95 b4_iowait.t1.wav | The next two traps, disk weight and garbage collection pauses. When the disk is overwhelmed writing logs, the CPU looks 100% busy. But it isn't thinking at all. It's just waiting on the disk. Then in Java, there's garbage collection. When memory fills up, the app gets frozen completely for up to several seconds. It's called Stop the World.
+    0.95 b4_iowait.t2.wav | The next two traps, disk weight and garbage collection pauses. When the disk is overwhelmed writing logs, the CPU looks 100% busy. But it isn't thinking at all, it's just waiting on the disk. Then in Java, there's garbage collection. When memory fills up, the app gets frozen completely for up to several seconds. It's called Stop the World.
+    0.933 b4_iowait.t0.wav | The next two traps, Disk Weight and Garbage Collection Pauses. When the disk is over-weld writing logs, the CPU looks 100% busy, but it isn't thinking at all. It's just waiting on the disk. Then in Java, there's Garbage Collection. When memory fills up, the app gets frozen completely for up to several seconds. It's called Stop the World.
+TOTAL with pads 116.0

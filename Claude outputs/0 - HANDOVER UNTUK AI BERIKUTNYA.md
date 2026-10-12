@@ -1,7 +1,8 @@
 # Handover — SYSTEM UNDER PRESSURE
 
 **Untuk:** AI berikutnya yang melanjutkan proyek ini
-**Dari:** sesi sebelumnya (percakapan berjalan 2026-09-04 s/d 2026-09-07)
+**Dari:** sesi sebelumnya (percakapan 2026-09-04 s/d 2026-09-07)
+**Terakhir direkonsiliasi:** 2026-09-23 — kontradiksi lintas dokumen dibersihkan, aturan bahasa dinaikkan ke matriks bahasa (teks layar EN wajib, VO ID atau EN).
 **Baca dokumen ini duluan, sebelum membuka file lain di folder ini.** Kalau ada yang bertentangan antara dokumen ini dan asumsi Anda sendiri, dokumen ini yang menang — ini rangkuman dari semua keputusan yang sudah diambil user, termasuk yang membatalkan keputusan sebelumnya.
 
 ---
@@ -12,7 +13,7 @@ User (iqbal) memimpin tim **performance tester** di sebuah perusahaan. Masalahny
 
 **Yang eksplisit TIDAK diminta:** implementasi, koding, tutorial hands-on. Ini murni pembelajaran konsep dan cara berpikir.
 
-**Prinsip inti kurikulum (jangan dilanggar):** setiap komponen (Redis, HAProxy, dst) diperkenalkan sebagai **jawaban dari rasa sakit yang sudah dirasakan pembaca**, bukan sebagai istilah yang didefinisikan duluan. Contoh: Redis baru disebut namanya di Sesi 11, setelah pembaca sudah merasakan sendiri masalah session hilang waktu server di-scale. Tema besar berulang: sistem tumbang bukan karena komponen terlemah, tapi karena komponen kuat diperkuat lalu memindahkan tekanan ke komponen lain yang tidak ikut diperkuat ("bottleneck shifting") — lihat Sesi 13.
+**Prinsip inti kurikulum (jangan dilanggar):** setiap komponen (Redis, HAProxy, dst) diperkenalkan sebagai **jawaban dari rasa sakit yang sudah dirasakan pembaca**, bukan sebagai istilah yang didefinisikan duluan. Contoh: Redis baru disebut namanya di Sesi 12, setelah pembaca sudah merasakan sendiri masalah session hilang waktu server di-scale. Tema besar berulang: sistem tumbang bukan karena komponen terlemah, tapi karena komponen kuat diperkuat lalu memindahkan tekanan ke komponen lain yang tidak ikut diperkuat ("bottleneck shifting") — lihat Sesi 16.
 
 ---
 
@@ -24,16 +25,23 @@ Bentuk output ini **berubah dua kali** sepanjang percakapan. AI berikutnya harus
 
 **2.2 — Revisi pertama:** ditambah 2 output per sesi — *beat sheet* (naskah voice over + isyarat grafis) dan *grafis interaktif* (layout desktop, landscape-ish, dibawakan dengan tombol maju/mundur manual). Target durasi 5–6 menit, ~800 kata. **INI SUDAH TIDAK BERLAKU LAGI.**
 
-2.3 — KEPUTUSAN FINAL (yang berlaku sekarang):** user ingin seluruh seri jadi **video penjelasan di bawah 3 menit**, untuk diunggah ke **YouTube Shorts dan TikTok**. Konsekuensinya:
-- Ikuti **`00 - PEDOMAN VISUAL SCREEN.md`** secara ketat:
+**2.3 — KEPUTUSAN FINAL (yang berlaku sekarang):** user ingin seluruh seri jadi **video penjelasan di bawah 3 menit** (target 140–170 detik), untuk diunggah ke **YouTube Shorts dan TikTok**. Konsekuensinya:
+- Ikuti **`00 - PEDOMAN VISUAL SCREEN.md`** secara ketat — dokumen itu yang menang kalau bentrok dengan catatan di sini:
   - Layar murni visual, meteran, indikator gerak, dan angka besar.
   - **DILARANG** menaruh paragraf penjelas, kotak definisi, atau slide teks di layar canvas. Detail logika 100% dibawakan oleh Voiceover.
-  - Teks di layar maksimal 3–4 kata (headline/punchline besar) + angka metrik raksasa.
+  - Punchline di layar maksimal **5 kata** + satu angka metrik raksasa per beat.
 - Semua grafis **wajib rasio 9:16 vertikal (1080x1920)**.
 - Naskah berdurasi 2–3 menit (330–400 kata) dipertahankan utuh untuk narasi voiceover.
 - Karena naskah sependek itu, **template 7-bagian tidak muat di video.** Videonya cuma bawa: skenario → mekanisme → solusi naif yang gagal → cliffhanger. Bagian "Nama resminya" (istilah design doc), "Di dunia kita" (konteks sistem produksi sungguhan), dan "Lensa performance tester" **pindah seluruhnya ke dokumen lengkap**, dan video menyebut dokumen itu di akhir sebagai ajakan pendalaman.
 - Dokumen bacaan lengkap (dari 2.1) **tetap dipertahankan**, statusnya jadi "untuk tim yang mau mendalami", bukan lagi sumber utama yang dibaca semua orang.
 - Judul unggahan pakai angka yang melawan intuisi (misal *"Aplikasimu cuma 2% dari waktu tunggu pengguna"*), bukan judul materi ("Sesi 01: ..."). Nomor seri masuk ke deskripsi, bukan judul. Tiga detik pertama harus langsung isi, tanpa intro/perkenalan.
+
+**2.4 — KEPUTUSAN BAHASA (2026-09-23, paling baru — ini yang berlaku):**
+- **Semua teks yang tampil di layar, gambar, dan peraga WAJIB Bahasa Inggris.** Tanpa pengecualian: punchline, label node, angka & satuan, state (`SATURATED`/`HEALTHY`), tombol nav, legenda diagram, teks di thumbnail.
+- **Voiceover boleh Bahasa Indonesia ATAU Bahasa Inggris**, dipilih per render. Satu visual master melayani dua track audio — jangan bikin dua versi grafis.
+- **Caption/subtitle dan metadata upload mengikuti bahasa VO track** yang dipakai.
+- **Dokumen lengkap, beat sheet, dan catatan internal tetap Bahasa Indonesia** (istilah teknis tetap Inggris) — itu bahan baca tim, bukan yang tampil di layar.
+- **Beat sheet wajib punya tiga kolom narasi:** `SCREEN TEXT (EN)`, `VO-ID`, `VO-EN`. Beat sheet Sesi 01–34 yang sudah ada masih memuat label layar berbahasa Indonesia — itu tidak valid lagi, terjemahkan ke English saat sesi itu dikonversi ke HyperFrames.
 
 **Belum diputuskan user:** apakah live-classroom (dibawakan langsung dengan tombol manual) masih dibutuhkan sebagai output terpisah, atau grafis 9:16 yang sama dipakai untuk live juga. Sejauh ini grafis 9:16 punya dua mode navigasi (auto-play untuk rekaman, panah kiri/kanan untuk manual) — jadi satu file melayani dua kebutuhan itu. Jangan bikin versi desktop terpisah lagi kecuali user minta eksplisit.
 
@@ -74,7 +82,7 @@ Isi lengkap (skenario, mekanisme, istilah) untuk 4 sesi baru (7, 14, 15, 23) **s
 
 ```
 SESI NN - <judul>.md                          ← dokumen lengkap (7 bagian, sumber pendalaman)
-SESI NN - BEAT SHEET (narasi + grafis).md     ← naskah voice over 330-400 kata, dipecah per beat
+SESI NN - BEAT SHEET (narasi + grafis).md     ← per beat: SCREEN TEXT (EN) + VO-ID + VO-EN + durasi
 SESI NN - SHORT 9-16 (<judul grafis>).html    ← grafis vertikal, standalone, INI yang dipublikasikan sbg Artifact juga
 ```
 
@@ -82,48 +90,43 @@ SESI NN - SHORT 9-16 (<judul grafis>).html    ← grafis vertikal, standalone, I
 
 **Beat sheet** — aturan penulisan naskah lisan itu beda dari dokumen:
 - Kalimat pendek, tanpa tanda kurung/tabel/catatan kaki — itu alat baca, bukan alat dengar.
-- Angka ditulis cara diucapkan: "lima ratus tiga puluh milidetik", bukan "530 ms".
+- Angka di narasi ditulis cara diucapkan: "lima ratus tiga puluh milidetik" (VO-ID) / "five hundred thirty milliseconds" (VO-EN). Di layar tetap `530 ms`.
 - Pengulangan itu KELEBIHAN di lisan (pendengar tidak bisa mundur baca ulang) — poin penting disebut dua kali dengan kalimat berbeda.
-- Setiap beat catat: teks yang tampil di layar (≤5 kata), narasi persis, dan durasi dalam detik.
-- 6–8 beat per sesi biasanya pas untuk 330–400 kata.
+- **Setiap beat catat empat hal:** `SCREEN TEXT (EN)` ≤5 kata, `VO-ID`, `VO-EN`, dan durasi detik.
+- 6–8 beat per sesi (7 = standar) pas untuk 330–400 kata per bahasa, total 140–170 detik.
+
+Format beat yang benar:
+
+```markdown
+## BEAT 2 — ROUND ROBIN (0:44–1:06 · 22s)
+**SCREEN TEXT (EN):** `ROUND ROBIN` · sub: `Fair On Paper` · metric: `REQ 1 → A`
+**VO-ID:** "Strategi paling sederhana: round robin. Request satu ke A, request dua ke B..."
+**VO-EN:** "The simplest strategy: round robin. Request one goes to A, request two goes to B..."
+**VISUAL:** icon `haproxy` 48px di tengah, panah bergantian ke node A dan B, gauge A naik tajam.
+```
 
 **Grafis 9:16** — lihat bagian 5 untuk detail visual & teknis lengkap.
 
 ---
 
-## 5. Identitas visual (SUDAH DIROMBAK TOTAL 2026-09-04 — pakai versi ini, bukan yang lama)
+## 5. Identitas visual (dirombak 2026-09-04, direkonsiliasi 2026-09-23)
 
 Rombakan pertama (teal, kotak rounded datar, ala dashboard SaaS) **ditolak user** karena "masih sama" dan generik. Versi finalnya:
 
 ### Konsep
 **Layar monitor tanda-vital / oscilloscope** — gelap total, disengaja, satu dunia visual tanpa mode terang (sah menurut skill artifact-design: desain yang komit ke satu suasana boleh single-theme). Groundingnya dari subjek: performance tester = orang yang membaca instrumen; latency = sinyal yang berjalan, diukur dalam milidetik.
 
-### Palet warna (dark-only, sudah final)
-```
---void:#070B10        latar dasar
---panel:#0C131B       --panel-2:#111A23     permukaan panel/node
---ink:#EAF4F3         --ink-2:#8FA5AA       --ink-3:#53707A      teks
---line:#1B2731        --line-strong:#2A3B47  garis
---pulse:#7FF4D2       mint-cyan — REQUEST YANG BERJALAN (warna hero animasi)
---ours:#FFB454        amber — KODE & DATA KITA (warna hero argumen, "2% ini")
---net:#5B84A3         biru redup — segmen jaringan/operator
---dev:#B392FF         ungu — segmen perangkat/device
---crit:#FF5D5D        koral — bahaya/kerumunan/ditolak
-```
+### Palet warna — JANGAN salin dari sini, ambil dari pedoman visual
 
-### Identitas Visual (Default Dark Mode & Soft Pastel Palette)
-- **Default Dark Mode:** Selalu gunakan latar belakang netral gelap `#090D12` / `#0F1720` (tidak ada pergantian mode terang yang silau atau perubahan background mendadak dari beat ke beat).
-- **Palet Warna Pastel Lembut (Eye-Friendly):**
-  - `--void: #090D12` (dasar netral gelap)
-  - `--panel: #0F1720` / `--panel-2: #141E28` (panel gelap konsisten)
-  - `--ink: #E4ECF0` / `--ink-2: #91A3B0` / `--ink-3: #5A6E7C` (teks berkontras lembut)
-  - `--pulse: #88D4C0` (soft pastel mint)
-  - `--ours: #E6C594` (soft pastel sand/amber)
-  - `--net: #8DA9C4` (soft pastel slate blue)
-  - `--dev: #B8A1D9` (soft pastel lavender)
-  - `--crit: #E58B8B` / `--crit-dark: #261618` (soft pastel rose / dark crimson)
+Palet kanonik hidup di **`00 - PEDOMAN VISUAL SCREEN.md` §6**. Itu satu-satunya sumber.
 
-### Tipografi (sudah final, JANGAN kembali ke Archivo/teal)
+Ringkas: void `#090D12`, panel `#0F1720` / `#141E28`, border `#1C2936` / `#2B3D4F`, teks `#E8E8E8` / `#8A9BB0` / `#5A6E7C`, aksen mint `#6EB8A6`, amber `#D4B78A`, slate `#7993A8`, lavender `#B8A1D9`, rose `#C97373`.
+
+**Dark mode wajib, tidak ada mode terang, tidak ada background yang berubah drastis antar beat.** Warna aksen hanya untuk tipografi bold, stroke, glow icon, dan highlight angka metrik — bukan untuk mengisi bidang besar. Icon SVG berwarna dikecualikan.
+
+**Palet neon versi pertama sudah MATI** (`--void:#070B10`, `--pulse:#7FF4D2`, `--ours:#FFB454`, `--crit:#FF5D5D`, `--net:#5B84A3`, `--dev:#B392FF`). Terlalu terang, bikin mata capek. Kalau menemukan nilai itu di file HTML lama, ganti ke padanannya di pedoman visual — jangan dihidupkan kembali.
+
+### Tipografi (final — JANGAN kembali ke Archivo/teal)
 - **Big Shoulders Display** 700/800/900 — kalimat kunci besar di layar (gothic kondensasi industrial)
 - **IBM Plex Mono** 500/600 — angka, label node, data
 - **IBM Plex Sans** 400/500/600 — kontrol UI di luar frame (tombol, caption)
@@ -154,7 +157,7 @@ Bug yang pernah terjadi karena menyatukan kedua jam ini: seluruh animasi beku sa
 
 ### Kanvas dan area aman
 - Kanvas virtual **1080×1920**, semua elemen (termasuk teks) digambar di `<canvas>`, discale via `ctx.setTransform`. Bingkai halaman `aspect-ratio:9/16` = persis yang direkam layar.
-- **Area aman TikTok/Shorts** (jangan taruh isi penting di sini): atas 130px, bawah 330px (caption+tombol platform), kanan 165px (tombol like/share). Ada tombol toggle "Area aman" di grafisnya untuk mengecek visual sebelum merekam.
+- **Area aman TikTok/Shorts:** zona visual aman X `60–960`, Y `200–1480`. Artinya hindari atas 200px, bawah 440px (caption + tombol platform), kanan 160px (like/share). Angka lama (atas 130 / bawah 330 / kanan 165) sudah tidak dipakai — pakai angka di `00 - PEDOMAN VISUAL SCREEN.md` §5. Setiap grafis wajib punya toggle "Area aman" untuk cek sebelum merekam.
 - Auto-play (untuk rekam) DAN navigasi manual panah kiri/kanan (untuk live) — dua-duanya wajib ada di setiap grafis baru.
 
 ### Cara bikin file standalone yang bisa diklik langsung
@@ -182,7 +185,7 @@ Bug nyata yang pernah lolos sampai hampir terkirim: variabel yang dipakai di lua
 
 | Sesi | File Terbuat | Status |
 |---|---|---|
-| **Kurikulum** | `00 - KURIKULUM SYSTEM UNDER PRESSURE.md` | **Final, 31 sesi / 5 level — Level 4 (Sesi 29–31) ditambahkan 2026-09-10.** |
+| **Kurikulum** | `00 - KURIKULUM SYSTEM UNDER PRESSURE.md` | **Final, 34 sesi / 5 level.** Level 3 = Sesi 22–31, Level 4 = Sesi 32–34. Penomoran disinkronkan dengan folder di disk 2026-09-23. |
 | **Sesi 01** | `SESI 01 - Satu User, Satu Server.md`<br>`SESI 01 - BEAT SHEET (narasi + grafis).md`<br>`SESI 01 - SHORT 9-16 (Ke Mana 1,4 Detik Pergi).html`<br>`renders/SESI_01_FULL_1080x1920.mp4` | **100% Selesai & Video Ter-render** (Icon Native) |
 | **Sesi 02** | `SESI 02 - Ke Mana Waktu Pergi.md`<br>`SESI 02 - BEAT SHEET (narasi + grafis).md`<br>`SESI 02 - SHORT 9-16 (Ke Mana Waktu Pergi).html`<br>`renders/SESI_02_FULL_1080x1920.mp4` | **100% Selesai & Video Ter-render** (Icon Native) |
 | **Sesi 03** | `SESI 03 - Antrean Tidak Pernah Bohong.md`<br>`SESI 03 - BEAT SHEET (narasi + grafis).md`<br>`SESI 03 - SHORT 9-16 (Antrean Tidak Pernah Bohong).html`<br>`renders/SESI_03_FULL_1080x1920.mp4` | **100% Selesai & Video Ter-render** (Icon Native) |
@@ -220,7 +223,7 @@ Bug nyata yang pernah lolos sampai hampir terkirim: variabel yang dipakai di lua
 
 ---
 
-## 5. Ringkasan Akhir Kurikulum
+## 6b. Ringkasan Akhir Kurikulum
 Seluruh 34 Sesi kurikulum **SYSTEM UNDER PRESSURE** telah berhasil diselesaikan secara utuh 100%:
 - **Level 0 (Sesi 01–06):** Anatomi Mesin Tunggal & Batas Fisik Hardware.
 - **Level 1 (Sesi 07–15):** Menggandakan Mesin (Horizontal Scaling, L4/L7 LB, Stateless, HA, Multi-DC, Kubernetes).

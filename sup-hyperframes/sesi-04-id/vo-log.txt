@@ -1,0 +1,15 @@
+b0_mystery: 21.36s, 44 words, credits left 47966
+b1_triangle: 25.50s, 51 words, credits left 47288
+b2_phases: 24.15s, 44 words, credits left 46704
+b3_myth: 22.01s, 48 words, credits left 46098
+b4_claim: 27.03s, 62 words, credits left 45316
+b5_buckle: 17.79s, 40 words, credits left 44812
+b6_cliff: 16.16s, 36 words, credits left 44362
+b0_mystery 21.36s | Bayangin kamu lagi load test, virtual user nya kamu naikin dari 500 jadi 1000. Harapannya transaksi yang selesai per detik ikut naik 2x lipat. Tapi angka TPS di layar nggak gerak sama sekali. Kok bisa? User nya nambah tapi transaksi yang selesai nggak nambah.
+b1_triangle 25.5s | Ini karena ada 3 angka yang saling ngikut throughput jumlah transaksi yang selesai per detik Konkerensi berapa user yang lagi ada di dalam sistem dan response time berapa lama satu transaksi selesai Rumusnya, Konkerensi sama dengan throughput dikali response time ditambah ting time 1 angka berubah, 2 angka lainnya ikut geser
+b2_phases 24.15s | Makanya tiap load test pasti lewat 3 fase. Pertama, fase linear. User nambah TPS ikut naik. Kedua, fase NIi. TPS udah mentok dan grafiknya datar. User tambahan cuman bikin anterian makin panjang. Ketiga, fase buckle. Sistemnya kewalahan. TPS, malahan jelok dan response time meroket.
+b3_myth 22.01s | Jebakan yang paling sering, nganggap 1 Virtual User sama dengan 1 TPS. Misalnya, Response Time aplikasimu 2 detik. 500 Virtual User tanpa jeda, cuman ngasilin 250 TPS. 500 dibagi 2, kalau Response Time sama Ting Time gak diitung angka load test kamu bohong.
+b4_claim 27.03s | Terus jangan langsung percaya kalimat aplikasi kita kuat nahan 10 ribu user. Kalimat ini ambigu banget. 10 ribu user yang lagi santai baca artikel dengan jeda 30 detik cuma butuh sekitar 330 tpas. Tapi kalau 10 ribu user itu klik cek out di detik yang sama, butuhnya 10 ribu tpas 30 kali lipat. Jadi selalu minta ketiga angkanya.
+b5_buckle 17.79s | Makanya stress test itu sengaja dorong sistem lewat nii point sampai ketemu titik patahnya. Itu namanya buckle point. Dari angka itu, team ops tau kapan rate limiter harus nyala, mending nolak user baru dengan cepat daripada semua sistem tumbang barengan.
+b6_cliff 16.16s | Tapi pas sistemnya patah di buckle point, sebenarnya apa yang habis di dalam server, CPU nya, memori nya, atau ada laci rahasia di dalam OS yang kosong tanpa kamu sadari? Jawabannya ada di sesi 5, yang sebenarnya habis.
+TOTAL with pads 161.0

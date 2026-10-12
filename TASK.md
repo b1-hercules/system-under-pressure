@@ -1,17 +1,39 @@
 # SYSTEM UNDER PRESSURE — Pipeline Content Creation
 
 > Dokumen living. Update setiap ada progres, temuan, atau keputusan baru.
-> Last updated: 2026-09-12 (rev 4)
+> Last updated: 2026-09-23 (rev 5) — rekonsiliasi kontradiksi lintas dokumen + matriks bahasa (teks layar EN wajib, VO ID atau EN).
+
+---
+
+## STATUS VIDEO (update 2026-10-05)
+
+Video final ada di `sup-hyperframes/renders/APPROVED/`. Detail di `sup-hyperframes/renders/STATUS.md`.
+
+| Sesi | ID | EN |
+|---|---|---|
+| 01 | **APPROVED 2026-10-05** (`APPROVED/sesi-01-id.mp4`, 143.2s) | **APPROVED 2026-10-06** (`APPROVED/sesi-01-en.mp4`, 104.9s) |
+| 09 | **APPROVED 2026-10-11** (`APPROVED/sesi-09-id.mp4`, 152.8s) | **APPROVED 2026-10-11** (`APPROVED/sesi-09-en.mp4`, 124.8s) |
+| 02 | **APPROVED 2026-10-06** (`APPROVED/sesi-02-id.mp4`, 163.1s) | **APPROVED 2026-10-06** (`APPROVED/sesi-02-en.mp4`, 125.9s) |
+| 03 | **APPROVED 2026-10-06** (`APPROVED/sesi-03-id.mp4`, 174.5s) | **APPROVED 2026-10-06** (`APPROVED/sesi-03-en.mp4`, 136.3s) |
+| 04 | **APPROVED 2026-10-06** (`APPROVED/sesi-04-id.mp4`, 161.0s) | **APPROVED 2026-10-06** (`APPROVED/sesi-04-en.mp4`, 133.2s) |
+| 05 | **APPROVED 2026-10-07** (`APPROVED/sesi-05-id.mp4`, 144.2s) | **APPROVED 2026-10-07** (`APPROVED/sesi-05-en.mp4`, 116.0s) |
+| 06 | **APPROVED 2026-10-07** (`APPROVED/sesi-06-id.mp4`, 153.8s) | **APPROVED 2026-10-07** (`APPROVED/sesi-06-en.mp4`, 124.9s) |
+| 07 | **APPROVED 2026-10-11** (`APPROVED/sesi-07-id.mp4`, 165.4s) | **APPROVED 2026-10-11** (`APPROVED/sesi-07-en.mp4`, 123.5s) |
+| 08 | **APPROVED 2026-10-11** (`APPROVED/sesi-08-id.mp4`, 147.7s) | **APPROVED 2026-10-11** (`APPROVED/sesi-08-en.mp4`, 111.2s) |
+| 10-38 | belum | belum |
+
+Keputusan 2026-10-05: VO-ID pakai Sonna Labs (ElevenLabs Multilingual v2, Putra), naskah bahasa gaul, singkatan dibaca ala English (ti-si-pi). VO-EN tetap Mimo. Visual ID dan EN boleh beda timing (sinkron per kata ke VO masing-masing). Nama karakter dan mata uang ala Amerika (Mike, $).
 
 ---
 
 ## 🎯 TUJUAN PIPELINE
 
 Menghasilkan konten edukasi sistem terdistribusi (34 sesi) yang **profesional dan scalable**:
-- Video 9:16 (TikTok / YouTube Shorts)
-- Voiceover natural + BGM + Caption
+- Video 9:16 (TikTok / YouTube Shorts), 1080×1920, 30fps, 140–170 detik
+- Satu visual master (teks layar English) → dua track VO: Indonesia & English
+- Voiceover natural + BGM + Caption (caption ikut bahasa VO)
 - Render otomatis via HyperFrames
-- Output siap upload per sesi
+- Output per sesi: `sesi-XX-id.mp4` dan `sesi-XX-en.mp4`
 
 ---
 
@@ -20,7 +42,7 @@ Menghasilkan konten edukasi sistem terdistribusi (34 sesi) yang **profesional da
 ### Kurikulum & Konten
 - [x] Master curriculum `00 - KURIKULUM SYSTEM UNDER PRESSURE.md` — 34 sesi / 5 level
 - [x] Visual guidelines `00 - PEDOMAN VISUAL SCREEN.md` — strict screen text budget
-- [x] Icon catalog `00 - ICON CATALOG.html` — 11 native Path2D icons
+- [x] ~~Icon catalog `00 - ICON CATALOG.html` — 11 native Path2D icons~~ **LEGACY** — digantikan `ICON-CATALOG-V2.html` (57 SVG berwarna). Hanya untuk membaca grafis Canvas 2D lama.
 - [x] Handover doc `0 - HANDOVER UNTUK AI BERIKUTNYA.md` — status tracker lengkap
 - [x] Deep-dive markdown + beat sheet + HTML short untuk **Sesi 01–31** (native Canvas 2D)
 - [x] Sesi 32–34 (Level 4) — selesai
@@ -59,9 +81,10 @@ Menghasilkan konten edukasi sistem terdistribusi (34 sesi) yang **profesional da
 - [x] `ICON-CATALOG-V2.html` — 57 SVG berwarna, 7 kategori, Apache 2.0 (homarr-labs)
 - [x] Icon tersimpan di `_icons/homarr/*.svg` — 57 file siap pakai
 - [x] CDN endpoint: `cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/<name>.svg`
-- [x] `00 - PEDOMAN VISUAL SCREEN.md` diupdate ke v2:
-  - Teks di layar → Bahasa Inggris (wajib)
-  - VO / narasi → Bahasa Indonesia + pertahankan istilah teknis EN
+- [x] `00 - PEDOMAN VISUAL SCREEN.md` diupdate ke v3 (2026-09-23):
+  - Teks di layar / gambar / peraga → Bahasa Inggris (wajib, tanpa pengecualian)
+  - VO → Bahasa Indonesia ATAU English, dipilih per render; caption & metadata ikut bahasa VO
+  - Beat sheet wajib 3 baris narasi: SCREEN TEXT (EN) + VO-ID + VO-EN
   - Icon Path2D digantikan inline SVG berwarna dari catalog
   - Mapping 29 komponen SUP → icon slug
   - Layout: `space-evenly`, punchline 72–80px, metrik 120–140px
@@ -128,10 +151,11 @@ Menghasilkan konten edukasi sistem terdistribusi (34 sesi) yang **profesional da
 - [x] ~~Update pedoman visual~~ **SELESAI — lihat DONE section**
 
 ### Pipeline: Visual Guidelines (REVISI)
-- [x] ~~Teks di visual: Bahasa Inggris~~ **SELESAI — tercantum di pedoman v2**
-- [x] ~~Narasi VO: Bahasa Indonesia + istilah teknis EN~~ **SELESAI**
-- [x] ~~Update `00 - PEDOMAN VISUAL SCREEN.md`~~ **SELESAI**
-- [ ] Rebuild Sesi 09 sebagai proof of concept (→ IN PROGRESS di atas)
+- [x] ~~Teks di visual: Bahasa Inggris~~ **SELESAI — pedoman v3**
+- [x] ~~Update `00 - PEDOMAN VISUAL SCREEN.md`~~ **SELESAI — v3, 2026-09-23**
+- [x] ~~Rebuild Sesi 09 sebagai proof of concept~~ **SELESAI (v5)**
+- [ ] **Audit teks layar Sesi 01–34:** beat sheet lama masih memuat label layar berbahasa Indonesia (`2 SERVER · Satu Domain → Dua Mesin`, `Adil di Kertas, Berbahaya di Nyata`). Terjemahkan ke English saat tiap sesi dikonversi ke HyperFrames — jangan render label Indonesia.
+- [ ] **Tambah track VO-EN:** generate narasi English per beat, simpan `vo-en/*.wav` di samping `vo/*.wav` (ID). Satu render visual, dua mux audio.
 ### Pipeline: Konversi Sesi Lain ke HyperFrames
 - [ ] Convert Sesi 01–08 (sudah ada MP4 versi Canvas lama — pertimbangkan re-render atau skip)
 - [ ] Convert Sesi 10–34 ke format HyperFrames secara batch
@@ -216,6 +240,12 @@ npx hyperframes render --output "../renders/sesi-XX.mp4" --fps 30 --experimental
 | 2026-09-12 | Prioritas pipeline: Voiceover → BGM → Caption → Transisi → Upload automation. |
 | 2026-09-12 | Quality gate: Sesi 09 harus selesai end-to-end (VO+BGM+caption) sebelum batch convert 34 sesi. |
 | 2026-09-12 | Icon catalog: ganti Path2D dengan SVG berwarna open source (homarr-labs, Apache 2.0). |
-| 2026-09-12 | Bahasa: teks di layar → English, narasi VO → Bahasa Indonesia + istilah teknis tetap EN. |
+| 2026-09-12 | ~~Bahasa: teks di layar → English, narasi VO → Bahasa Indonesia saja.~~ **DIGANTI 2026-09-23 (lihat baris di bawah).** |
+| **2026-09-23** | **Matriks bahasa final: SEMUA teks di layar/gambar/peraga → English wajib. VO → Indonesia ATAU English (dipilih per render, satu visual master untuk dua track audio). Caption & metadata upload ikut bahasa VO. Dokumen + beat sheet tetap Indonesia.** |
+| 2026-09-23 | Icon catalog lama (Path2D, 11 icon) berstatus legacy. Semua build baru pakai ICON-CATALOG-V2 (57 SVG). |
+| 2026-09-23 | Safe zone kanonik: X 60–960, Y 200–1480 (atas 200 / bawah 440 / kanan 160). Angka lama 130/330/165 dibuang. |
+| 2026-09-23 | Palet neon versi pertama (#070B10, #7FF4D2, #FFB454, #FF5D5D) dimatikan. Palet tunggal = pedoman visual §6. |
+| 2026-09-23 | Durasi target 140–170 detik, 30 fps, 6–8 beat (7 standar). Hard cap di bawah 3:00. |
+| 2026-09-23 | Penomoran kurikulum disinkronkan dengan folder di disk: Sesi 25 = cascading failure, Sesi 26 = retry storm (dua sesi terpisah), Sesi 30 = observability, Sesi 33 = Elasticsearch. Duplikat sesi Elasticsearch di kurikulum dihapus. |
 | 2026-09-12 | Voiceover engine: Mimo v2.5-TTS (gratis, OpenAI-compatible). API key tersimpan di `mimo-api-key.txt`. |
 | 2026-09-12 | **Quality gate HALF met:** Sesi 09 selesai render MP4 + VO (via Mimo). Belum BGM + caption. Lanjut BGM → caption → thumbnail sebelum batch convert. |

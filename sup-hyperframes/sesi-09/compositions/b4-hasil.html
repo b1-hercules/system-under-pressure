@@ -40,8 +40,8 @@
 
     <!-- punchline area: 3 algo cards -->
     <div style="position:absolute;top:240px;left:50%;transform:translateX(-50%);text-align:center;width:940px;">
-      <div style="font-size:36px;color:var(--dim);letter-spacing:2px;opacity:0;" id="eyebrow-b4">LEBIH BANYAK PILIHAN</div>
-      <div style="font-size:92px;font-weight:800;color:var(--txt);line-height:1;letter-spacing:-2px;opacity:0;margin-top:10px;" id="title-b4">Pilih yang <span style="color:var(--amber);">pas.</span></div>
+      <div style="font-size:36px;color:var(--dim);letter-spacing:2px;opacity:0;" id="eyebrow-b4">MORE OPTIONS</div>
+      <div style="font-size:92px;font-weight:800;color:var(--txt);line-height:1;letter-spacing:-2px;opacity:0;margin-top:10px;" id="title-b4">Choose the span style="color:var(--amber);">pas.</span></div>
     </div>
 
     <!-- 3 algo cards: Weighted / IP Hash / Generic -->
@@ -51,7 +51,7 @@
         <div style="font-size:28px;font-weight:800;color:var(--mint);width:52px;text-align:center;">W</div>
         <div style="flex:1;">
           <div style="font-size:22px;font-weight:700;color:var(--txt);">Weighted RR</div>
-          <div style="font-size:15px;color:var(--dim);margin-top:4px;">Server kuat → bobot lebih tinggi → lebih banyak giliran</div>
+          <div style="font-size:15px;color:var(--dim);margin-top:4px;">Stronger server → higher weight → more requests</div>
         </div>
         <div style="font-size:15px;color:var(--mint);font-weight:700;">weight 3 vs 1</div>
       </div>
@@ -60,7 +60,7 @@
         <div style="font-size:28px;font-weight:800;color:var(--amber);width:52px;text-align:center;">#</div>
         <div style="flex:1;">
           <div style="font-size:22px;font-weight:700;color:var(--txt);">IP Hash</div>
-          <div style="font-size:15px;color:var(--dim);margin-top:4px;">1 IP → selalu 1 server yang sama (sticky session)</div>
+          <div style="font-size:15px;color:var(--dim);margin-top:4px;">1 IP → always the same server (sticky session)</div>
         </div>
         <div style="font-size:15px;color:var(--amber);font-weight:700;">1 IP : 1 SRV</div>
       </div>
@@ -69,7 +69,7 @@
         <div style="font-size:28px;font-weight:800;color:var(--slate);width:52px;text-align:center;">∑</div>
         <div style="flex:1;">
           <div style="font-size:22px;font-weight:700;color:var(--txt);">Random / URI</div>
-          <div style="font-size:15px;color:var(--dim);margin-top:4px;">Distribusi berdasar URL atau acak — khusus kasus edge</div>
+          <div style="font-size:15px;color:var(--dim);margin-top:4px;">Distribution by URL or random — for edge cases</div>
         </div>
         <div style="font-size:15px;color:var(--slate);font-weight:700;">edge case</div>
       </div>
@@ -77,9 +77,9 @@
 
     <!-- stat raksasa -->
     <div style="position:absolute;top:1180px;left:50%;transform:translateX(-50%);text-align:center;opacity:0;" id="stat-b4">
-      <div style="font-size:36px;color:var(--dim);">HAProxy mendukung</div>
+      <div style="font-size:36px;color:var(--dim);">HAProxy supports</div>
       <div style="font-size:120px;font-weight:800;color:var(--amber);line-height:1;"><span style="background:rgba(212,183,138,0.10);padding:0 20px;border-radius:16px;">6+</span></div>
-      <div style="font-size:30px;color:var(--txt);margin-top:8px;">mode balance</div>
+      <div style="font-size:30px;color:var(--txt);margin-top:8px;">balance modes</div>
     </div>
 
     <!-- config snippet -->
@@ -111,15 +111,21 @@
   var tl=gsap.timeline({paused:true});
   window.__timelines=window.__timelines||{};window.__timelines['sup-sesi-09-b4']=tl;
 
-  tl.to('#bl-b4',{opacity:1,duration:0.3},0.1);
-  tl.to('#srv-b4',{opacity:1,y:0,duration:0.5,ease:'power3.out'},0.2);tl.from('#srv-b4',{y:-20},0.2);
-  tl.to('#eyebrow-b4',{opacity:1,duration:0.4},0.6);
-  tl.to('#title-b4',{opacity:1,y:0,duration:0.7,ease:'power4.out'},0.85);tl.from('#title-b4',{y:30},0.85);
-  tl.to('#card-w',{opacity:1,x:0,duration:0.5,ease:'back.out(1.7)'},1.8);tl.from('#card-w',{x:-36},1.8);
-  tl.to('#card-ip',{opacity:1,x:0,duration:0.5,ease:'back.out(1.7)'},2.15);tl.from('#card-ip',{x:-36},2.15);
-  tl.to('#card-gen',{opacity:1,x:0,duration:0.5,ease:'back.out(1.7)'},2.5);tl.from('#card-gen',{x:-36},2.5);
-  tl.to('#stat-b4',{opacity:1,y:0,duration:0.65,ease:'power3.out'},3.3);tl.from('#stat-b4',{y:28},3.3);
-  tl.to('#cfg-b4',{opacity:1,duration:0.4},4.1);
+  // VO-CUED segs [0.0,3.4,6.84,8.88,12.72,14.56]
+  tl.fromTo('#bl-b4',{opacity:0},{opacity:1,duration:0.3},0.1);
+  // S0 (0.0) "more options to choose from" -> eyebrow + title + server
+  tl.fromTo('#srv-b4',{opacity:0,y:-20},{opacity:1,y:0,duration:0.5,ease:'power3.out'},0.3);
+  tl.fromTo('#eyebrow-b4',{opacity:0},{opacity:1,duration:0.4},0.6);
+  tl.fromTo('#title-b4',{opacity:0,y:30},{opacity:1,y:0,duration:0.7,ease:'power4.out'},0.9);
+  // S1 (3.4) "weighted balancing" -> card-w
+  tl.fromTo('#card-w',{opacity:0,x:-36},{opacity:1,x:0,duration:0.5,ease:'back.out(1.7)'},3.4);
+  // S2 (6.84 / 8.88) "IP hash keeps one client" -> card-ip
+  tl.fromTo('#card-ip',{opacity:0,x:-36},{opacity:1,x:0,duration:0.5,ease:'back.out(1.7)'},8.88);
+  // S3 (12.72) "sticky sessions" -> card-gen
+  tl.fromTo('#card-gen',{opacity:0,x:-36},{opacity:1,x:0,duration:0.5,ease:'back.out(1.7)'},12.72);
+  // S4 (14.56) "you pick what fits" -> stat + config
+  tl.fromTo('#stat-b4',{opacity:0,y:28},{opacity:1,y:0,duration:0.65,ease:'power3.out'},14.56);
+  tl.fromTo('#cfg-b4',{opacity:0},{opacity:1,duration:0.4},15.2);
 
   tl.play();
 })();

@@ -1,0 +1,65 @@
+[
+ {
+  "id": "b0",
+  "src": "b0-paradox.html",
+  "wav": "b0_paradox",
+  "start": 0.0,
+  "dur": 19.08,
+  "vo": 18.08,
+  "last_cue": 16.79
+ },
+ {
+  "id": "b1",
+  "src": "b1-amdahl.html",
+  "wav": "b1_amdahl",
+  "start": 19.08,
+  "dur": 18.12,
+  "vo": 17.12,
+  "last_cue": 15.57
+ },
+ {
+  "id": "b2",
+  "src": "b2-coherency.html",
+  "wav": "b2_coherency",
+  "start": 37.2,
+  "dur": 20.68,
+  "vo": 19.68,
+  "last_cue": 17.79
+ },
+ {
+  "id": "b3",
+  "src": "b3-usl.html",
+  "wav": "b3_usl",
+  "start": 57.88,
+  "dur": 19.4,
+  "vo": 18.4,
+  "last_cue": 17.29
+ },
+ {
+  "id": "b4",
+  "src": "b4-peak.html",
+  "wav": "b4_peak",
+  "start": 77.28,
+  "dur": 14.76,
+  "vo": 13.76,
+  "last_cue": 11.83
+ },
+ {
+  "id": "b5",
+  "src": "b5-tester.html",
+  "wav": "b5_tester",
+  "start": 92.04,
+  "dur": 16.84,
+  "vo": 15.84,
+  "last_cue": 14.23
+ },
+ {
+  "id": "b6",
+  "src": "b6-level.html",
+  "wav": "b6_level",
+  "start": 108.88,
+  "dur": 16.04,
+  "vo": 15.04,
+  "last_cue": 14.15
+ }
+]

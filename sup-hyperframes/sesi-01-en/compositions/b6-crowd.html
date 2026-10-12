@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#090D12;--panel:#0F1720;--panel2:#141E28;--border:#1C2936;--border2:#2B3D4F;
+        --txt:#E8E8E8;--dim:#8A9BB0;--ink3:#5A6E7C;
+        --mint:#6EB8A6;--amber:#D4B78A;--slate:#7993A8;--lav:#B8A1D9;--rose:#C97373;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html,body{width:1080px;height:1660px;overflow:hidden;background:var(--bg);
+            font-family:'JetBrains Mono',monospace;color:var(--txt);}
+  .world{position:absolute;inset:0;width:1080px;height:1660px;transform-origin:center center;}
+  canvas.bgl{position:absolute;inset:0;width:1080px;height:1660px;}
+  .glow{position:absolute;bottom:0;left:0;width:100%;height:420px;pointer-events:none;
+        background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(110,184,166,0.11) 0%,transparent 70%);}
+  .punch{font-size:76px;font-weight:800;line-height:1.08;letter-spacing:-1px;text-align:center;}
+  .sub{font-size:26px;color:var(--dim);letter-spacing:2px;text-align:center;}
+  .metric{font-size:132px;font-weight:800;line-height:1;letter-spacing:-2px;}
+  .munit{font-size:23px;font-weight:700;color:var(--slate);letter-spacing:3px;text-align:center;}
+  .node{background:var(--panel);border:2px solid var(--border);border-radius:18px;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;}
+  .nlabel{font-size:23px;font-weight:700;letter-spacing:1px;}
+  .nval{font-size:30px;font-weight:800;}
+  .iconwrap{background:rgba(255,255,255,0.04);border-radius:10px;padding:10px;display:flex;}
+  .pill{display:inline-block;padding:13px 30px;border-radius:40px;font-size:23px;font-weight:700;
+        border:2px solid;letter-spacing:1px;}
+</style>
+</head>
+<body>
+<template data-composition-id="sup-sesi-01-b6" data-width="1080" data-height="1660">
+<div data-composition-id="sup-sesi-01-b6" data-width="1080" data-height="1660"
+     style="position:relative;overflow:hidden;width:1080px;height:1660px;background:var(--bg);">
+  <div class="world" id="world">
+    <canvas class="bgl" id="grid" width="1080" height="1660"></canvas>
+    <canvas class="bgl" id="dust" width="1080" height="1660"></canvas>
+    <div class="glow"></div>
+    <div style="position:absolute;top:34px;right:56px;font-size:15px;color:var(--ink3);letter-spacing:2px;">BEAT 6 / 6</div>
+
+    <canvas class="bgl" id="crowd" width="1080" height="1660" style="z-index:2;"></canvas>
+    <div id="pl" style="position:absolute;top:60px;left:0;width:1080px;z-index:3;">
+      <div class="punch" id="pl1" style="opacity:0;font-size:66px;">NOW ADD</div>
+      <div class="punch" id="pl2" style="opacity:0;font-size:66px;margin-top:4px;color:var(--rose);">500 USERS</div>
+      <div class="sub" id="pl3" style="opacity:0;margin-top:28px;">Nothing got slower</div>
+    </div>
+
+    <div style="position:absolute;top:400px;left:90px;width:900px;z-index:3;">
+      <div class="node same" style="width:900px;height:96px;flex-direction:row;justify-content:space-between;padding:0 40px;opacity:0;">
+        <div class="nlabel" style="color:var(--dim);">Network</div>
+        <div class="nval" style="color:var(--slate);">530 ms &middot; same</div>
+      </div>
+      <div class="node same" style="width:900px;height:96px;flex-direction:row;justify-content:space-between;padding:0 40px;margin-top:18px;opacity:0;">
+        <div class="nlabel" style="color:var(--dim);">Query</div>
+        <div class="nval" style="color:var(--slate);">15 ms &middot; same</div>
+      </div>
+      <div class="node same" id="waitrow" style="width:900px;height:96px;flex-direction:row;justify-content:space-between;padding:0 40px;margin-top:18px;opacity:0;">
+        <div class="nlabel" style="color:var(--rose);">Waiting</div>
+        <div class="nval" style="color:var(--rose);">? ? ?</div>
+      </div>
+    </div>
+
+    <div style="position:absolute;top:762px;left:90px;width:900px;z-index:3;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;">
+        <div class="nlabel" id="barlbl" style="color:var(--dim);">Total wait</div>
+        <div class="nval" id="barval" style="color:var(--slate);">1,400 &rarr; 4,000 ms</div>
+      </div>
+      <div style="position:relative;width:900px;height:74px;border-radius:12px;overflow:hidden;
+                  background:var(--panel);border:2px solid var(--border);">
+        <div id="growbar" style="position:absolute;top:0;left:0;width:315px;height:74px;background:var(--slate);
+             transform-origin:left center;"></div>
+      </div>
+    </div>
+    <div id="met" style="position:absolute;top:900px;left:0;width:1080px;text-align:center;opacity:0;z-index:3;">
+      <div class="metric" style="color:var(--rose);"><span id="mv">1,400</span><span style="font-size:52px;letter-spacing:0;"> ms</span></div>
+      <div class="munit" style="margin-top:16px;color:var(--rose);">MIKE NOW WAITS</div>
+    </div>
+    <div id="q" style="position:absolute;top:1130px;left:0;width:1080px;text-align:center;opacity:0;z-index:3;">
+      <div style="font-size:52px;font-weight:800;color:var(--txt);letter-spacing:-1px;line-height:1.3;">WHERE DID</div>
+      <div style="font-size:52px;font-weight:800;color:var(--amber);letter-spacing:-1px;line-height:1.3;">2,600 MS COME FROM?</div>
+    </div>
+    <div id="cta" style="position:absolute;top:1268px;left:50%;transform:translateX(-50%);opacity:0;z-index:3;">
+      <div class="pill" style="color:var(--mint);border-color:var(--mint);background:rgba(110,184,166,0.07);">NEXT &middot; WHERE TIME WAITS</div>
+    </div>
+
+  </div>
+</div>
+<script>
+(function(){
+  var gc=document.getElementById('grid'),gx=gc.getContext('2d');
+  function drawGrid(ph){
+    gx.clearRect(0,0,1080,1660);
+    var a=0.034+0.014*Math.sin(ph);
+    gx.strokeStyle='rgba(121,147,168,'+a+')';gx.lineWidth=1;
+    for(var x=0;x<=1080;x+=72){gx.beginPath();gx.moveTo(x,0);gx.lineTo(x,1660);gx.stroke();}
+    for(var y=0;y<=1660;y+=72){gx.beginPath();gx.moveTo(0,y);gx.lineTo(1080,y);gx.stroke();}
+  }
+  var dc=document.getElementById('dust'),dx=dc.getContext('2d');
+  var sd=419;function rng(){sd=(sd*1664525+1013904223)&0xffffffff;return(sd>>>0)/4294967296;}
+  var pts=[];for(var i=0;i<16;i++){pts.push({x:rng()*1080,y:rng()*1660,r:1+rng()*2,
+    spd:0.16+rng()*0.26,a:0.13+rng()*0.22});}
+  function drawDust(){
+    dx.clearRect(0,0,1080,1660);
+    for(var i=0;i<pts.length;i++){var p=pts[i];p.y-=p.spd;if(p.y<-10)p.y=1670;
+      dx.beginPath();dx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      dx.fillStyle='rgba(121,147,168,'+p.a+')';dx.fill();}
+  }
+  var world=document.getElementById('world');
+  var tl=gsap.timeline({paused:true});
+  window.__timelines=window.__timelines||{};
+  window.__timelines['sup-sesi-01-b6']=tl;
+  // VO-cued. onsets: 0.00 | 4.54 | 12.26 | 14.95 | 17.60   (vo 20.96s)
+  var cc=document.getElementById('crowd'),cx=cc.getContext('2d');
+  var cseed=991;function crng(){cseed=(cseed*1664525+1013904223)&0xffffffff;return(cseed>>>0)/4294967296;}
+  var crowd=[];for(var i=0;i<130;i++){crowd.push({bx:120+crng()*840,by:1520+crng()*90,p:crng()*6.28,r:1.2+crng()*2.2});}
+  var stream=[];for(var i=0;i<26;i++){stream.push({t:crng(),x:200+crng()*680,spd:0.0026+crng()*0.004});}
+  var crowdOn={v:0};
+  function drawCrowd(t){
+    cx.clearRect(0,0,1080,1660);
+    if(crowdOn.v<=0.01)return;
+    for(var i=0;i<crowd.length;i++){var p=crowd[i];
+      var jx=p.bx+Math.sin(t*3.1+p.p)*4.5, jy=p.by+Math.cos(t*2.7+p.p)*3.5;
+      cx.beginPath();cx.arc(jx,jy,p.r,0,Math.PI*2);
+      cx.fillStyle='rgba(201,115,115,'+(0.32*crowdOn.v)+')';cx.fill();}
+    for(var i=0;i<stream.length;i++){var s=stream[i];
+      s.t+=s.spd;if(s.t>1)s.t-=1;
+      var y=1560-s.t*720;
+      cx.beginPath();cx.arc(s.x,y,2.4,0,Math.PI*2);
+      cx.fillStyle='rgba(201,115,115,'+(0.5*crowdOn.v*(1-s.t*0.55))+')';cx.fill();}
+  }
+  gsap.ticker.add(function(time){ drawCrowd(time); });
+
+  // S0 "But everything changes once Mike is not alone."
+  tl.fromTo('#pl1',{opacity:0,y:24},{opacity:1,y:0,duration:0.65,ease:'power4.out'},0.1);
+  tl.fromTo('#pl2',{opacity:0,y:24},{opacity:1,y:0,duration:0.65,ease:'power4.out'},0.55);
+  tl.to(crowdOn,{v:1,duration:1.5,ease:'power2.out'},1.05);
+  // S1 4.54 "Five hundred people press the same button in the same second."
+  tl.fromTo('#pl3',{opacity:0},{opacity:1,duration:0.5},3.89);
+  // "The network is just as fast. The query is still fifteen milliseconds."
+  tl.fromTo('.same',{opacity:0,x:-18},{opacity:1,x:0,stagger:1.35,duration:0.55,ease:'power3.out'},6.29);
+  // S2 12.26 "But Mike now waits four seconds" -> the bar grows and reddens
+  tl.fromTo('#met',{opacity:0},{opacity:1,duration:0.45},10.81);
+  tl.fromTo('#growbar',{scaleX:1},{scaleX:2.857,duration:2.0,ease:'power2.inOut'},11.41);
+  tl.to('#growbar',{backgroundColor:'#C97373',duration:2.0,ease:'power2.inOut'},11.41);
+  tl.to('#barval',{color:'#C97373',duration:1.1},11.41);
+  tl.to('#barlbl',{color:'#C97373',duration:1.1},11.41);
+  tl.to({v:1400},{v:4000,duration:2.0,ease:'power2.inOut',
+    onUpdate:function(){document.getElementById('mv').textContent=Math.round(this.targets()[0].v).toLocaleString('en-US');}},11.41);
+  // S3 14.95 "and not a single stage got slower"
+  tl.to('#waitrow',{borderColor:'#C97373',duration:0.5},11.93);
+  // S4 17.60 "So where do the extra two point six seconds come from?"
+  tl.fromTo('#q',{opacity:0,y:22},{opacity:1,y:0,duration:0.7,ease:'power3.out'},13.19);
+  tl.fromTo('#cta',{opacity:0,y:16},{opacity:1,y:0,duration:0.55,ease:'back.out(1.6)'},16.07);
+
+  var t0=null;
+  gsap.ticker.add(function(time){
+    if(t0===null)t0=time;
+    var t=time-t0;
+    drawGrid(t*0.35);drawDust();
+    world.style.transform='translate('+(3*Math.sin(t*0.19))+'px,'+(2*Math.cos(t*0.23))+'px) scale('+(1+0.011*Math.sin(t*0.27))+')';
+  });
+  tl.play();
+})();
+</script>
+</template>
+</body>
+</html>

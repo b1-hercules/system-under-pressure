@@ -1,0 +1,50 @@
+take b0_mystery.t0 16.32s
+take b2_overcommit.t0 16.48s
+take b1_forms.t2 21.44s
+take b1_forms.t1 21.60s
+take b1_forms.t0 20.96s
+take b0_mystery.t1 21.12s
+take b0_mystery.t2 19.04s
+take b2_overcommit.t1 18.40s
+take b2_overcommit.t2 16.64s
+take b4_steal.t0 16.00s
+take b3_neighbor.t0 20.00s
+take b4_steal.t1 13.92s
+take b3_neighbor.t1 21.60s
+take b3_neighbor.t2 18.56s
+take b4_steal.t2 15.04s
+take b5_tester.t0 13.92s
+take b5_tester.t2 13.28s
+take b6_cliff.t1 10.24s
+take b5_tester.t1 13.44s
+take b6_cliff.t2 12.80s
+take b6_cliff.t0 13.12s
+b0_mystery [(0.893, 19.04), (0.893, 21.12), (0.854, 16.32)] -> b0_mystery.t2.wav
+    0.893 b0_mystery.t2.wav | On Monday, you test an 8-core cloud server. It's fast. Response time is 180 milliseconds. On Thursday, you run the exact same script again. Response time is wrecked. Three seconds! But the CPU inside your server is calm. Just 35%. How can the same server give a different result?
+    0.893 b0_mystery.t1.wav | On Monday, you test an 8-core cloud server. It's fast. Response time is 180 milliseconds. On Thursday, you run the exact same script again. Response time is wrecked. Three seconds. But the CPU inside your server is calm. Just 35%. How can the same server give a different result?
+    0.854 b0_mystery.t0.wav | On Monday, you test an 8-core cloud server. It's fast. Response time is 180 milliseconds. On Thursday, you run the exact same script again. Response time is wrecked 3 seconds. But the CPU inside your server is calm. Just 35%. How can the same server get a different result?
+b1_forms [(0.984, 20.96), (0.984, 21.6), (0.946, 21.44)] -> b1_forms.t0.wav
+    0.984 b1_forms.t0.wav | The server you rent on a cloud dashboard isn't a physical computer of your own. There are three forms of server. First, bare metal. A whole physical machine shared with no one. Second, a virtual machine. One physical machine sliced up by a hypervisor. Each sliced with its own operating system. Third, a container. A light process that shares one kernel with everyone else.
+    0.984 b1_forms.t1.wav | The server you rent on a cloud dashboard isn't a physical computer of your own. There are three forms of server. First, bare metal, a whole physical machine shared with no one. Second, a virtual machine. One physical machine sliced up by a hypervisor, each sliced with its own operating system. Third, a container, a light process that shares one kernel with everyone else.
+    0.946 b1_forms.t2.wav | But the survey you rent on a cloud dashboard isn't a physical computer of your own. There are three forms of server. First, bare metal. A whole physical machine shared with no one. Second, a virtual machine. One physical machine sliced up by a hypervisor, each sliced with its own operating system. Third, a container. A late process that shares one kernel with everyone else.
+b2_overcommit [(0.918, 16.64), (0.918, 18.4), (0.889, 16.48)] -> b2_overcommit.t2.wav
+    0.918 b2_overcommit.t2.wav | Why is renting a cloud server so cheap? Because providers use a trick called Overcommit. One physical server with 64 real cores can be sold as 256 virtual CPUs to dozens of customers. They're betting that not every customer will use the processor at the same second.
+    0.918 b2_overcommit.t1.wav | Why is renting a cloud server so cheap? Because providers use a trick called Overcommit. One physical server with 64 real cores can be sold as 256 virtual CPUs to dozens of customers. They're betting that not every customer will use the processor at the same second.
+    0.889 b2_overcommit.t0.wav | Why is renting a cloud server so cheap? Because providers use a trick called over commit. One physical server with 64 real cores can be sold as 256 virtual CPUs to dozens of customers. They're betting that not every customer will use the processor at the same second.
+b3_neighbor [(1.0, 18.56), (0.984, 21.6), (0.976, 20.0)] -> b3_neighbor.t2.wav
+    1.0 b3_neighbor.t2.wav | The problem explodes when another tenant on the same physical machine suddenly runs a heavy job. It's called a noisy neighbor. Your app's threads get held back, waiting in line for a physical core. The network and disk lanes get clogged too. Your code isn't wrong and your app is healthy, but the physical processor under you is being taken by someone else.
+    0.984 b3_neighbor.t1.wav | The problem explodes when another tenant on the same physical machine suddenly runs a heavy job. It's called a noisy neighbor. Your app's threads get held back, waiting in line for a physical core. The network and disk lanes get clogged too. Your coast isn't wrong and your app is healthy, but the physical processor under you is being taken by someone else.
+    0.976 b3_neighbor.t0.wav | The problem explodes when another tenant on the same physical machine suddenly runs a heavy job. It's called a noisy neighbor. Your app's threads get held back, waiting in line for a physical core. The network and disclaims get clogged too. Your code isn't wrong and your app is healthy, but the physical processor under you is being taken by someone else.
+b4_steal [(0.897, 15.04), (0.879, 13.92), (0.879, 16.0)] -> b4_steal.t2.wav
+    0.897 b4_steal.t2.wav | How do you prove it? Open a terminal on your server and check the CPU's steel time. Steel time shows how long your processor sits idle, just waiting for its turn from the hypervisor. Once steel time goes above 5%, any app will hit latency spikes, and its transaction queue will pile up.
+    0.879 b4_steal.t1.wav | How do you prove it? Open a terminal on your server and check this CPU's steel time. Steel time shows how long your processor sits idle just waiting for its turn from the hypervisor. Once steel time goes above 5%, any app will hit latency spikes and its transaction queue will pile up.
+    0.879 b4_steal.t0.wav | How do you prove it? Open a terminal on your server and check the CPU's steel time. Steel time shows how long your processor sits idle, just waiting for its term from the hypervisor. Once steel time goes above 5%, any app will hit latency spikes and its transaction queue will pile up.
+b5_tester [(1.0, 13.44), (1.0, 13.92), (0.965, 13.28)] -> b5_tester.t1.wav
+    1.0 b5_tester.t1.wav | Here's the performance tester's lens. Never trust a cloud load test result if you're not watching steal time. Benchmark the disk and network first before the load test starts. And make sure the test environment runs on dedicated servers, safe from the neighbors.
+    1.0 b5_tester.t0.wav | Here's the performance tester's lens. Never trust a cloud load test result if you're not watching steal time. Benchmark the disk and network first before the load test starts and make sure the test environment runs on dedicated servers safe from the neighbors.
+    0.965 b5_tester.t2.wav | Here's the performance tester's lens. Never trust a cloud load test result if you're not watching steal time. Benchmark the Dyssen network first before the load test starts, and make sure the test environment runs on dedicated servers, safe from the neighbors.
+b6_cliff [(0.947, 12.8), (0.921, 13.12), (0.873, 10.24)] -> b6_cliff.t2.wav
+    0.947 b6_cliff.t2.wav | Now we know what one server really is. Next question. When one machine starts getting crowded, should you buy one giant server or rent 10 small ones? The answer is in session 8. Scale up or scale out?
+    0.921 b6_cliff.t0.wav | Now we know what one server really is. Next question. When one machine starts getting crowded, should you buy one giant server or rent 10 small ones? The answer is in session 8. Scale out or scale out?
+    0.873 b6_cliff.t1.wav | Now we know what one server really is. Next question, when one machine starts getting crowded, should you buy one giant server or rent 10 small ones? The answer is in session 8.
+TOTAL with pads 123.5

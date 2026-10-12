@@ -50,8 +50,8 @@
     <!-- Health check label -->
     <div style="position:absolute;top:240px;left:50%;transform:translateX(-50%);text-align:center;width:940px;">
       <div style="font-size:38px;color:var(--dim);letter-spacing:2px;opacity:0;" id="eyebrow-b5">HEALTH CHECK</div>
-      <div style="font-size:92px;font-weight:800;color:var(--txt);line-height:1;opacity:0;margin-top:8px;" id="title-b5">Server <span style="color:var(--rose);">mati?</span></div>
-      <div style="font-size:92px;font-weight:800;color:var(--mint);line-height:1;opacity:0;" id="title2-b5">Dibuang <span style="background:rgba(110,184,166,0.15);border-radius:10px;padding:0 14px;">otomatis.</span></div>
+      <div style="font-size:92px;font-weight:800;color:var(--txt);line-height:1;opacity:0;margin-top:8px;" id="title-b5">Server <span style="color:var(--rose);">dead?</span></div>
+      <div style="font-size:92px;font-weight:800;color:var(--mint);line-height:1;opacity:0;" id="title2-b5">Removed <span style="background:rgba(110,184,166,0.15);border-radius:10px;padding:0 14px;">automatically.</span></div>
     </div>
 
     <!-- Health check flow: LB → ping → server A & B -->
@@ -59,7 +59,7 @@
       <!-- LB sends pulse -->
       <div style="background:rgba(212,183,138,0.10);border:2.5px solid var(--amber);border-radius:18px;padding:22px 40px;text-align:center;opacity:0;" id="lb-hc">
         <div style="font-size:20px;font-weight:700;color:var(--amber);">⚖ LOAD BALANCER</div>
-        <div style="font-size:14px;color:var(--dim);margin-top:4px;">Setiap 2 detik → ping ke semua server</div>
+        <div style="font-size:14px;color:var(--dim);margin-top:4px;">Every 2 seconds → ping all servers</div>
       </div>
       <!-- arrows -->
       <div style="display:flex;justify-content:space-around;margin-top:10px;opacity:0;" id="hc-arrows">
@@ -82,10 +82,10 @@
     </div>
 
     <!-- ★ SPECIAL MOMENT: angka raksasa "0" zero downtime -->
-    <div style="position:absolute;top:1180px;left:50%;transform:translateX(-50%);text-align:center;opacity:0;" id="zero-moment">
-      <div style="font-size:30px;color:var(--dim);">Downtime dirasakan user?</div>
-      <div style="font-size:200px;font-weight:800;line-height:0.9;color:var(--mint);text-shadow:0 0 40px rgba(110,184,166,0.45),0 0 80px rgba(110,184,166,0.2);" id="zero-num">0</div>
-      <div style="font-size:28px;color:var(--mint);margin-top:8px;letter-spacing:2px;">ZERO DOWNTIME</div>
+    <div style="position:absolute;top:1120px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;opacity:0;" id="zero-moment">
+      <div style="font-size:30px;color:var(--dim);line-height:1.2;">Downtime for users?</div>
+      <div style="font-size:190px;font-weight:800;line-height:1;height:210px;display:flex;align-items:center;justify-content:center;color:var(--mint);text-shadow:0 0 40px rgba(110,184,166,0.45),0 0 80px rgba(110,184,166,0.2);" id="zero-num">0</div>
+      <div style="font-size:28px;color:var(--mint);line-height:1.2;letter-spacing:2px;">ZERO DOWNTIME</div>
     </div>
 
   </div>
@@ -114,18 +114,21 @@
   var tl=gsap.timeline({paused:true});
   window.__timelines=window.__timelines||{};window.__timelines['sup-sesi-09-b5']=tl;
 
-  tl.to('#bl-b5',{opacity:1,duration:0.3},0.1);
-  tl.to('#srv-b5',{opacity:1,y:0,duration:0.5,ease:'power3.out'},0.2);tl.from('#srv-b5',{y:-20},0.2);
-  tl.to('#eyebrow-b5',{opacity:1,duration:0.4},0.6);
-  tl.to('#title-b5',{opacity:1,y:0,duration:0.65,ease:'power4.out'},0.85);tl.from('#title-b5',{y:28},0.85);
-  tl.to('#title2-b5',{opacity:1,y:0,duration:0.65,ease:'power4.out'},1.25);tl.from('#title2-b5',{y:28},1.25);
-  tl.to('#lb-hc',{opacity:1,y:0,duration:0.55,ease:'power3.out'},2.2);tl.from('#lb-hc',{y:20},2.2);
-  tl.to('#hc-arrows',{opacity:1,duration:0.35},2.75);
-  tl.to('#hc-a',{opacity:1,x:0,duration:0.5,ease:'back.out(1.7)'},3.1);tl.from('#hc-a',{x:-24},3.1);
-  tl.to('#hc-b',{opacity:1,x:0,duration:0.5,ease:'back.out(1.7)'},3.35);tl.from('#hc-b',{x:24},3.35);
-  // special moment: zero
-  tl.to('#zero-moment',{opacity:1,duration:0.3},4.3);
-  tl.from('#zero-num',{scale:0.6,ease:'back.out(2)',duration:0.7},4.3);
+  // VO-CUED segs [0.0,6.78,13.38]
+  tl.fromTo('#bl-b5',{opacity:0},{opacity:1,duration:0.3},0.1);
+  // S0 (0.0) "what if a server dies? health checks" -> title + server
+  tl.fromTo('#srv-b5',{opacity:0,y:-20},{opacity:1,y:0,duration:0.5,ease:'power3.out'},0.3);
+  tl.fromTo('#eyebrow-b5',{opacity:0},{opacity:1,duration:0.4},0.6);
+  tl.fromTo('#title-b5',{opacity:0,y:28},{opacity:1,y:0,duration:0.65,ease:'power4.out'},0.9);
+  tl.fromTo('#title2-b5',{opacity:0,y:28},{opacity:1,y:0,duration:0.65,ease:'power4.out'},1.3);
+  // S1 (6.78) "HAProxy pings / removed from pool" -> LB + arrows + hc cards
+  tl.fromTo('#lb-hc',{opacity:0,y:20},{opacity:1,y:0,duration:0.55,ease:'power3.out'},6.78);
+  tl.fromTo('#hc-arrows',{opacity:0},{opacity:1,duration:0.35},7.3);
+  tl.fromTo('#hc-a',{opacity:0,x:-24},{opacity:1,x:0,duration:0.5,ease:'back.out(1.7)'},7.7);
+  tl.fromTo('#hc-b',{opacity:0,x:24},{opacity:1,x:0,duration:0.5,ease:'back.out(1.7)'},8.0);
+  // S2 (13.38) "that's zero downtime" -> zero moment
+  tl.fromTo('#zero-moment',{opacity:0},{opacity:1,duration:0.3},13.38);
+  tl.fromTo('#zero-num',{scale:0.6},{scale:1,ease:'back.out(2)',duration:0.7},13.38);
 
   tl.play();
 })();

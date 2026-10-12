@@ -1,0 +1,9 @@
+{
+ "b0_hook": "Imagine only one person uses this app. His name is Mike. Mike opens the app and taps check status. The server is totally idle. The status shows up one point four seconds later. So where did all that time go?",
+ "b1_handshake": "Before a single byte gets sent, Mike's phone has to find the server's address first. That's DNS. Then the phone and the server shake hands with a TCP handshake. Then they swap encryption keys. Look at the number. Five hundred thirty milliseconds are already gone, and our code hasn't even run yet.",
+ "b2_ourwork": "Only now does the request reach the data center. The web server receives it. The app checks the data. Then the database gets read. Those three boxes are all of our work. Just thirty milliseconds, faster than a blink.",
+ "b3_done": "The answer travels back through the same network. Then Mike's phone still has to draw the screen. Done. One thousand four hundred milliseconds in total. Now let's break down who owns which part.",
+ "b4_twopercent": "Okay, this is the part I really want you to remember. Out of those fourteen hundred milliseconds, we only control thirty. Just two percent. [pause] The rest belongs to the network, the carrier, and Mike's own phone. And this is with the system completely empty.",
+ "b5_optimize": "Now let's try the most obvious fix. We cut the database query from fifteen milliseconds down to three. We double the CPU too. Look at these two bars. They're almost the same. We only saved seventeen milliseconds, and Mike won't feel a thing.",
+ "b6_crowd": "But the story changes completely when Mike isn't alone anymore. Imagine five hundred people pressing the same button in the same second. The network is just as fast. The query is still fifteen milliseconds. But now Mike waits four seconds. So where do those extra two point six seconds come from? That's the next session."
+}

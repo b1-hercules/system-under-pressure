@@ -1,0 +1,65 @@
+[
+ {
+  "id": "b0",
+  "src": "b0-hook.html",
+  "wav": "b0_hook",
+  "start": 0.0,
+  "dur": 21.99,
+  "vo": 20.99,
+  "last_cue": 19.97
+ },
+ {
+  "id": "b1",
+  "src": "b1-three.html",
+  "wav": "b1_three",
+  "start": 21.99,
+  "dur": 22.73,
+  "vo": 21.73,
+  "last_cue": 19.13
+ },
+ {
+  "id": "b2",
+  "src": "b2-apm.html",
+  "wav": "b2_apm",
+  "start": 44.72,
+  "dur": 23.34,
+  "vo": 22.34,
+  "last_cue": 20.47
+ },
+ {
+  "id": "b3",
+  "src": "b3-optimize.html",
+  "wav": "b3_optimize",
+  "start": 68.06,
+  "dur": 23.71,
+  "vo": 22.71,
+  "last_cue": 20.81
+ },
+ {
+  "id": "b4",
+  "src": "b4-queue.html",
+  "wav": "b4_queue",
+  "start": 91.77,
+  "dur": 27.19,
+  "vo": 26.19,
+  "last_cue": 25.13
+ },
+ {
+  "id": "b5",
+  "src": "b5-average.html",
+  "wav": "b5_average",
+  "start": 118.96,
+  "dur": 24.22,
+  "vo": 23.22,
+  "last_cue": 21.61
+ },
+ {
+  "id": "b6",
+  "src": "b6-cpu.html",
+  "wav": "b6_cpu",
+  "start": 143.18,
+  "dur": 19.95,
+  "vo": 18.95,
+  "last_cue": 17.27
+ }
+]

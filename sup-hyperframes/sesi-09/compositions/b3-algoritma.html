@@ -40,9 +40,9 @@
 
     <!-- punchline -->
     <div style="position:absolute;top:250px;left:50%;transform:translateX(-50%);text-align:center;width:940px;">
-      <div style="font-size:38px;color:var(--dim);letter-spacing:2px;opacity:0;" id="eyebrow-b3">ALGORITMA 2</div>
+      <div style="font-size:38px;color:var(--dim);letter-spacing:2px;opacity:0;" id="eyebrow-b3">ALGORITHM 2</div>
       <div style="font-size:96px;font-weight:800;color:var(--txt);line-height:1;letter-spacing:-2px;opacity:0;margin-top:8px;" id="lc-title">LEAST <span style="color:var(--mint);">CONN</span></div>
-      <div style="font-size:30px;color:var(--dim);margin-top:16px;opacity:0;" id="lc-sub">Yang paling santai dapat giliran.</div>
+      <div style="font-size:30px;color:var(--dim);margin-top:16px;opacity:0;" id="lc-sub">The least busy gets the request.</div>
     </div>
 
     <!-- comparison: Round Robin vs Least Conn -->
@@ -59,7 +59,7 @@
             <div style="font-size:14px;color:var(--dim);">SRV B</div>
             <div style="font-size:22px;font-weight:700;color:var(--rose);">12 conn</div>
           </div>
-          <div style="font-size:13px;color:var(--dim);margin-top:6px;">→ REQ berat masih bisa tumpuk</div>
+          <div style="font-size:13px;color:var(--dim);margin-top:6px;">→ heavy requests can still pile up</div>
         </div>
       </div>
       <!-- LC -->
@@ -81,7 +81,7 @@
 
     <!-- punchline number -->
     <div style="position:absolute;top:1180px;left:50%;transform:translateX(-50%);text-align:center;opacity:0;" id="punch-b3">
-      <div style="font-size:34px;color:var(--dim);">Server ringan selalu</div>
+      <div style="font-size:34px;color:var(--dim);">The lightest server always</div>
       <div style="font-size:80px;font-weight:800;color:var(--amber);margin-top:6px;"><span style="background:rgba(212,183,138,0.12);padding:4px 24px;border-radius:12px;">diprioritaskan</span></div>
     </div>
 
@@ -114,15 +114,20 @@
   var tl=gsap.timeline({paused:true});
   window.__timelines=window.__timelines||{};window.__timelines['sup-sesi-09-b3']=tl;
 
-  tl.to('#bl-b3',{opacity:1,duration:0.3},0.1);
-  tl.to('#srv-b3',{opacity:1,y:0,duration:0.5,ease:'power3.out'},0.2);tl.from('#srv-b3',{y:-20},0.2);
-  tl.to('#eyebrow-b3',{opacity:1,duration:0.4},0.6);
-  tl.to('#lc-title',{opacity:1,y:0,duration:0.7,ease:'power4.out'},0.85);tl.from('#lc-title',{y:30},0.85);
-  tl.to('#lc-sub',{opacity:1,duration:0.5},1.4);
-  tl.to('#rr-col',{opacity:1,x:0,duration:0.55,ease:'power3.out'},2.0);tl.from('#rr-col',{x:-30},2.0);
-  tl.to('#lc-col',{opacity:1,x:0,duration:0.55,ease:'power3.out'},2.25);tl.from('#lc-col',{x:30},2.25);
-  tl.to('#punch-b3',{opacity:1,y:0,duration:0.6,ease:'power3.out'},3.2);tl.from('#punch-b3',{y:24},3.2);
-  tl.to('#cfg-b3',{opacity:1,duration:0.45},4.0);
+  // VO-CUED segs [0.0,4.16,12.28,16.04]
+  tl.fromTo('#bl-b3',{opacity:0},{opacity:1,duration:0.3},0.1);
+  // S0 (0.0) "second algorithm is least connections" -> eyebrow + title + server
+  tl.fromTo('#srv-b3',{opacity:0,y:-20},{opacity:1,y:0,duration:0.5,ease:'power3.out'},0.3);
+  tl.fromTo('#eyebrow-b3',{opacity:0},{opacity:1,duration:0.4},0.6);
+  tl.fromTo('#lc-title',{opacity:0,y:30},{opacity:1,y:0,duration:0.7,ease:'power4.out'},0.9);
+  // S1 (4.16) "checks which server is least busy" -> compare cols + sub
+  tl.fromTo('#lc-sub',{opacity:0},{opacity:1,duration:0.5},4.16);
+  tl.fromTo('#rr-col',{opacity:0,x:-30},{opacity:1,x:0,duration:0.55,ease:'power3.out'},4.6);
+  tl.fromTo('#lc-col',{opacity:0,x:30},{opacity:1,x:0,duration:0.55,ease:'power3.out'},4.9);
+  // S2 (12.28) "lightest server always gets next job" -> punchline
+  tl.fromTo('#punch-b3',{opacity:0,y:24},{opacity:1,y:0,duration:0.6,ease:'power3.out'},12.28);
+  // S3 (16.04) "keeps the load balanced" -> config tag
+  tl.fromTo('#cfg-b3',{opacity:0},{opacity:1,duration:0.45},16.04);
 
   tl.play();
 })();

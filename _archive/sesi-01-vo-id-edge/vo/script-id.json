@@ -1,0 +1,30 @@
+{
+ "b0_hook": [
+  15.2,
+  "Bayangkan cuma satu orang yang pakai aplikasi ini. Pak Andi. Dia tekan cek status, server menganggur. Statusnya muncul, satu koma empat detik. Ke mana perginya?"
+ ],
+ "b1_handshake": [
+  14.56,
+  "Sebelum satu byte terkirim, ponsel cari alamat server lewat DNS. Lalu jabat tangan TCP, lalu tukar kunci enkripsi. Lima ratus tiga puluh milidetik habis. Kode kita belum jalan."
+ ],
+ "b2_ourwork": [
+  13.44,
+  "Baru sekarang request masuk data center. Web server, aplikasi, database. Itu seluruh pekerjaan kita. Tiga puluh milidetik. Lebih cepat dari kedipan mata."
+ ],
+ "b3_done": [
+  12.16,
+  "Jawabannya pulang lewat jaringan, lalu ponsel menggambar layar. Selesai. Seribu empat ratus milidetik. Siapa punya bagian yang mana?"
+ ],
+ "b4_twopercent": [
+  16.48,
+  "Ini yang harus kalian ingat. Dari seribu empat ratus milidetik, yang kita kendalikan cuma tiga puluh. Dua persen. [pause] Sisanya milik jaringan dan ponsel Pak Andi. Saat sistem kosong."
+ ],
+ "b5_optimize": [
+  19.2,
+  "Sekarang coba solusi paling wajar. Query dipangkas dari lima belas jadi tiga milidetik. CPU digandakan. Lihat dua batang ini. Sama saja. Hemat tujuh belas milidetik. Pak Andi tidak merasakan apa pun."
+ ],
+ "b6_crowd": [
+  20.96,
+  "Tapi semuanya berubah saat Pak Andi tidak sendirian. Lima ratus orang menekan tombol yang sama, di detik yang sama. Jaringan sama, query sama. Tapi Pak Andi kini menunggu empat detik. Dari mana tambahannya? Itu sesi berikutnya."
+ ]
+}

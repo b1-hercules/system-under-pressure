@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#090D12;--panel:#0F1720;--panel2:#141E28;--border:#1C2936;--border2:#2B3D4F;
+        --txt:#E8E8E8;--dim:#8A9BB0;--ink3:#5A6E7C;
+        --mint:#6EB8A6;--amber:#D4B78A;--slate:#7993A8;--lav:#B8A1D9;--rose:#C97373;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html,body{width:1080px;height:1660px;overflow:hidden;background:var(--bg);
+            font-family:'JetBrains Mono',monospace;color:var(--txt);}
+  .world{position:absolute;inset:0;width:1080px;height:1660px;transform-origin:center center;}
+  canvas.bgl{position:absolute;inset:0;width:1080px;height:1660px;}
+  .glow{position:absolute;bottom:0;left:0;width:100%;height:420px;pointer-events:none;
+        background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(110,184,166,0.11) 0%,transparent 70%);}
+  .punch{font-size:76px;font-weight:800;line-height:1.08;letter-spacing:-1px;text-align:center;}
+  .sub{font-size:26px;color:var(--dim);letter-spacing:2px;text-align:center;}
+  .metric{font-size:132px;font-weight:800;line-height:1;letter-spacing:-2px;}
+  .munit{font-size:23px;font-weight:700;color:var(--slate);letter-spacing:3px;text-align:center;}
+  .node{background:var(--panel);border:2px solid var(--border);border-radius:18px;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;}
+  .nlabel{font-size:23px;font-weight:700;letter-spacing:1px;}
+  .nval{font-size:30px;font-weight:800;}
+  .iconwrap{background:rgba(255,255,255,0.04);border-radius:10px;padding:10px;display:flex;}
+  .pill{display:inline-block;padding:13px 30px;border-radius:40px;font-size:23px;font-weight:700;
+        border:2px solid;letter-spacing:1px;}
+
+  .lbl{font-size:24px;font-weight:700;letter-spacing:2px;color:var(--dim);}
+  .row{position:absolute;left:90px;width:900px;height:160px;display:flex;flex-direction:row;
+       align-items:center;justify-content:flex-start;gap:30px;padding:0 36px;opacity:0;}
+  .chip{width:14px;height:96px;border-radius:7px;}
+  .rt{font-size:38px;font-weight:800;}
+  .rs{font-size:24px;color:var(--dim);margin-top:6px;letter-spacing:1px;}
+  .person{width:40px;height:40px;border-radius:50%;background:var(--rose);opacity:0;}
+  .gd{position:absolute;width:40px;height:40px;border-radius:50%;background:var(--border2);opacity:0;}
+</style>
+</head>
+<body>
+<template data-composition-id="sup-sesi-06-b5" data-width="1080" data-height="1660">
+<div data-composition-id="sup-sesi-06-b5" data-width="1080" data-height="1660"
+     style="position:relative;overflow:hidden;width:1080px;height:1660px;background:var(--bg);">
+  <div class="world" id="world">
+    <canvas class="bgl" id="grid" width="1080" height="1660"></canvas>
+    <canvas class="bgl" id="dust" width="1080" height="1660"></canvas>
+    <div class="glow"></div>
+    <div id="beatlbl" style="position:absolute;top:34px;right:80px;font-size:19px;color:var(--dim);letter-spacing:2px;">BEAT 6 / 7</div>
+    <div style="position:absolute;top:70px;left:0;width:1080px;">
+      <div class="punch" id="pl1" style="opacity:0;">MEASURE</div>
+      <div class="punch" id="pl2" style="opacity:0;margin-top:4px;color:var(--mint);">THE CURVE FIRST</div></div>
+    <div style="position:absolute;top:290px;left:0;width:1080px;display:flex;justify-content:center;gap:24px;"><span id="p0" class="pill" style="opacity:0;color:#D4B78A;border-color:#D4B78A;">BEFORE RENTING DOZENS OF SERVERS</span></div>
+    <div id="s1" class="node" style="position:absolute;top:380px;left:90px;width:280px;height:240px;opacity:0;">
+      <div class="lbl">STEP 1</div>
+      <div style="font-size:64px;font-weight:800;color:#6EB8A6;">2</div>
+      <div class="rs" style="margin-top:0;">SERVERS</div>
+      <div style="width:80%;height:16px;background:#16212C;border-radius:8px;overflow:hidden;margin-top:14px;"><div id="s1f" style="width:0%;height:100%;background:#6EB8A6;border-radius:8px;"></div></div></div>
+    <div id="s2" class="node" style="position:absolute;top:380px;left:400px;width:280px;height:240px;opacity:0;">
+      <div class="lbl">STEP 2</div>
+      <div style="font-size:64px;font-weight:800;color:#6EB8A6;">4</div>
+      <div class="rs" style="margin-top:0;">SERVERS</div>
+      <div style="width:80%;height:16px;background:#16212C;border-radius:8px;overflow:hidden;margin-top:14px;"><div id="s2f" style="width:0%;height:100%;background:#6EB8A6;border-radius:8px;"></div></div></div>
+    <div id="s3" class="node" style="position:absolute;top:380px;left:710px;width:280px;height:240px;opacity:0;">
+      <div class="lbl">STEP 3</div>
+      <div style="font-size:64px;font-weight:800;color:#6EB8A6;">8</div>
+      <div class="rs" style="margin-top:0;">SERVERS</div>
+      <div style="width:80%;height:16px;background:#16212C;border-radius:8px;overflow:hidden;margin-top:14px;"><div id="s3f" style="width:0%;height:100%;background:#6EB8A6;border-radius:8px;"></div></div></div>
+    <div id="r1" class="node row" style="top:660px;height:90px;"><div class="chip" style="background:#D4B78A;height:50px;"></div><div><div class="rt" style="font-size:32px;">CONTENTION &sigma; = ?</div><div class="rs">fit it from the test</div></div></div>
+    <div id="r2" class="node row" style="top:770px;height:90px;"><div class="chip" style="background:#C97373;height:50px;"></div><div><div class="rt" style="font-size:32px;">COHERENCY &kappa; = ?</div><div class="rs">fit it from the test</div></div></div>
+    <div id="k1" class="node" style="position:absolute;top:900px;left:90px;width:435px;height:230px;opacity:0;">
+      <div class="lbl">CUT 1% SERIAL WORK</div>
+      <div style="font-size:60px;font-weight:800;color:#6EB8A6;">CHEAP</div>
+      <div class="rs">fix the code</div></div>
+    <div id="k2" class="node" style="position:absolute;top:900px;left:555px;width:435px;height:230px;opacity:0;">
+      <div class="lbl">RENT 20 NEW SERVERS</div>
+      <div style="font-size:60px;font-weight:800;color:#C97373;">COSTLY</div>
+      <div class="rs">and still slower</div></div>
+
+  </div>
+</div>
+<script>
+(function(){
+
+  var gc=document.getElementById('grid'),gx=gc.getContext('2d');
+  function drawGrid(ph){
+    gx.clearRect(0,0,1080,1660);
+    var a=0.034+0.014*Math.sin(ph);
+    gx.strokeStyle='rgba(121,147,168,'+a+')';gx.lineWidth=1;
+    for(var x=0;x<=1080;x+=72){gx.beginPath();gx.moveTo(x,0);gx.lineTo(x,1660);gx.stroke();}
+    for(var y=0;y<=1660;y+=72){gx.beginPath();gx.moveTo(0,y);gx.lineTo(1080,y);gx.stroke();}
+  }
+  var dc=document.getElementById('dust'),dx=dc.getContext('2d');
+  var sd=718;function rng(){sd=(sd*1664525+1013904223)&0xffffffff;return(sd>>>0)/4294967296;}
+  var pts=[];for(var i=0;i<16;i++){pts.push({x:rng()*1080,y:rng()*1660,r:1+rng()*2,
+    spd:0.16+rng()*0.26,a:0.13+rng()*0.22});}
+  function drawDust(){
+    dx.clearRect(0,0,1080,1660);
+    for(var i=0;i<pts.length;i++){var p=pts[i];p.y-=p.spd;if(p.y<-10)p.y=1670;
+      dx.beginPath();dx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      dx.fillStyle='rgba(121,147,168,'+p.a+')';dx.fill();}
+  }
+  
+  var world=document.getElementById('world');
+
+  var tl=gsap.timeline({paused:true});
+  window.__timelines=window.__timelines||{};
+  window.__timelines['sup-sesi-06-b5']=tl;
+  function fmt(v){return Math.round(v).toLocaleString('en-US');}
+  function count(sel,a,b,t,d,suf){var o={v:a},el=document.querySelector(sel);
+    tl.fromTo(o,{v:a},{v:b,duration:d||1,ease:'power2.out',onUpdate:function(){el.textContent=fmt(o.v)+(suf||'');}},t);}
+  function pop(sel,t,y){tl.fromTo(sel,{opacity:0,y:(y===undefined?24:y)},{opacity:1,y:0,duration:0.6,ease:'power4.out'},t);}
+  function pulse(sel,t){tl.to(sel,{scale:1.06,duration:0.35,yoyo:true,repeat:1,ease:'sine.inOut'},t);}
+  pop('#pl1',0.1,24);
+  pop('#pl2',1.13,24);
+  pop('#p0',3.45,14);
+  pop('#s1',8.45,20);
+  tl.to('#s1f',{width:'30%',duration:0.6,ease:'power2.out'},8.65);
+  pop('#s2',9.07,20);
+  tl.to('#s2f',{width:'52%',duration:0.6,ease:'power2.out'},9.27);
+  pop('#s3',9.85,20);
+  tl.to('#s3f',{width:'66%',duration:0.6,ease:'power2.out'},10.05);
+  pop('#r1',13.55,16);
+  pop('#r2',14.41,16);
+  pop('#k1',15.97,20);
+  pulse('#k1',18.93);
+  pop('#k2',20.09,20);
+
+  var t0=null;
+  gsap.ticker.add(function(time){
+    if(t0===null)t0=time;
+    var t=time-t0;
+    drawGrid(t*0.35);drawDust();
+    world.style.transform='translate('+(3*Math.sin(t*0.19))+'px,'+(2*Math.cos(t*0.23))+'px) scale('+(1+0.011*Math.sin(t*0.27))+')';
+  });
+  
+  tl.play();
+})();
+</script>
+</template>
+</body>
+</html>

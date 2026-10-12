@@ -1,0 +1,50 @@
+take b1_drawers.t2 13.92s
+take b1_drawers.t1 14.08s
+take b1_drawers.t0 13.60s
+take b0_mystery.t1 15.68s
+take b2_fd.t0 17.12s
+take b0_mystery.t0 15.52s
+take b0_mystery.t2 14.88s
+take b3_pool.t0 15.84s
+take b2_fd.t1 19.52s
+take b3_pool.t1 14.72s
+take b3_pool.t2 15.68s
+take b2_fd.t2 21.92s
+take b4_iowait.t0 21.44s
+take b4_iowait.t1 21.60s
+take b5_watch.t0 15.36s
+take b5_watch.t1 14.08s
+take b4_iowait.t2 20.32s
+take b5_watch.t2 14.24s
+take b6_cliff.t1 15.52s
+take b6_cliff.t0 14.72s
+take b6_cliff.t2 15.84s
+b0_mystery [(0.961, 14.88), (0.961, 15.52), (0.961, 15.68)] -> b0_mystery.t2.wav
+    0.961 b0_mystery.t2.wav | Imagine your dashboard shows the server CPU at just 15%. Green, calm, looks totally safe. But out there, thousands of user transactions suddenly fail. Mass timeouts. How can the server go down when the processor is barely working?
+    0.961 b0_mystery.t0.wav | Imagine your dashboard shows the server CPU at just 15%. Green, calm, looks totally safe. But out there, thousands of user transactions suddenly fail. Mass timeouts. How can the server go down when the processor is barely working?
+    0.961 b0_mystery.t1.wav | Imagine your dashboard shows the server CPU at just 15%. Green, calm, looks totally safe, but out there, thousands of user transactions suddenly fail. Mass timeouts. How can the server go down when the processor is barely working?
+b1_drawers [(1.0, 13.6), (1.0, 14.08), (0.977, 13.92)] -> b1_drawers.t0.wav
+    1.0 b1_drawers.t0.wav | A server is like a cabinet with six drawers. CPU, memory, disk, network, file descriptors, and the thread pool. The rule is simple but brutal. The moment one drawer is empty, the whole system stops, even if the other five are still full.
+    1.0 b1_drawers.t1.wav | A server is like a cabinet with six drawers. CPU, memory, disk, network, file descriptors, and the thread pool. The rule is simple, but brutal. The moment one drawer is empty, the whole system stops, even if the other five are still full.
+    0.977 b1_drawers.t2.wav | A server is like a cabinet with six drawers, CPU, memory, disk, network, file descriptors, and the thread pool. The rule is simple but brittle. The moment one drawer is empty, the whole system stops, even if the other five are still full.
+b2_fd [(0.927, 17.12), (0.927, 19.52), (0.927, 21.92)] -> b2_fd.t0.wav
+    0.927 b2_fd.t0.wav | The drawer that most often runs out quietly is file descriptors. Every incoming connection and every database socket takes one slot. If the limit is still the default, 1024, and traffic hits 3,000 requests, connections get rejected right at the front door. Too many open files. The CPU never even got to work.
+    0.927 b2_fd.t1.wav | The drawer that most often runs out quietly is file descriptors. Every incoming connection and every database socket takes one slot. If the limit is still the default 1024 and traffic hits 3,000 requests, connections get rejected right at the front door. Too many open files. The CPU never even got to work.
+    0.927 b2_fd.t2.wav | The drawer that most often runs out quietly is file descriptors. Every incoming connection and every database socket takes one slot. If the limit is still the default, 1024, and traffic hits 3,000 requests, connections get rejected right at the front door. Too many open files. The CPU never even got to work.
+b3_pool [(0.981, 14.72), (0.944, 15.84), (0.926, 15.68)] -> b3_pool.t1.wav
+    0.981 b3_pool.t1.wav | The second drawer that often leaks, the connection pool and the thread pool. Say your database pool has only 50 connections. When all of them are in use, app threads get stuck waiting for a connection. New requests pile up in the queue. The server isn't out of memory, it's just out of workers.
+    0.944 b3_pool.t0.wav | The second draw that often leaks, the connection pool and the thread pool. See, your database pool has only 50 connections. When all of them are in use, app threads get stuck waiting for a connection. New requests pile up in the queue. The server isn't out of memory, it's just out of workers.
+    0.926 b3_pool.t2.wav | the second drawer that often leaks, the connection pool, and the thread pool. See, your database pool is only 50 connections. When all of them are in use, app threads get stuck waiting for a connection. New requests piled up in the queue, the server isn't out of memory, it's just out of workers.
+b4_iowait [(0.941, 21.44), (0.914, 20.32), (0.881, 21.6)] -> b4_iowait.t0.wav
+    0.941 b4_iowait.t0.wav | The next trap. I am a wait and GC pause. When the disk is overwhelmed writing logs, the CPU looks 100% busy. But it isn't thinking at all. It's just waiting on the disk. Then, in Java, there's garbage collection. When memory fills up, the app gets frozen completely for up to several seconds. It's called Stop the World.
+    0.914 b4_iowait.t2.wav | The next trap. Y.O. Wait. NGC pause. When the disk is overwhelmed writing logs, the CPU looks 100% busy. But it isn't thinking at all. It's just waiting on the disk. Then in Java, there's garbage collection. When memory fills up, the app gets frozen completely for up to several seconds. It's called Stop the World.
+    0.881 b4_iowait.t1.wav | Then the next trap? Iron, white, and GC pause. When the disk is overwhelmed writing logs, the CPU looks 100% busy, but it isn't thinking at all. It's just waiting on the disk. Then in Java, there's garbage collection. When memory fills up, the act gets phoned completely for up to several seconds. It's called Stop the World.
+b5_watch [(1.0, 14.24), (1.0, 15.36), (0.976, 14.08)] -> b5_watch.t2.wav
+    1.0 b5_watch.t2.wav | So during a load test, don't just stare at the CPU and memory graphs. Watch all six drawers together. File descriptors, threads, database connections, network, disk, and GC pause. Knowing which drawer runs out first is already halfway to fixing the incident.
+    1.0 b5_watch.t0.wav | So during a load test, don't just stare at the CPU and memory graphs. Watch all six drawers together. File descriptors, threads, database connections, network, disk, and GC pause. Knowing which drawer runs out first is already halfway to fixing the incident.
+    0.976 b5_watch.t1.wav | So, during the load test, don't just stare at the CPU and memory graphs, watch all six drawers together. File descriptors, threads, database connections, network, disk, and GC pause. Knowing which drawer runs out first is already halfway to fixing the incident.
+b6_cliff [(0.932, 14.72), (0.932, 15.52), (0.932, 15.84)] -> b6_cliff.t0.wav
+    0.932 b6_cliff.t0.wav | Now, if one server has six drawers, what if we scale it to 20 servers? Why doesn't capacity go up 20 times and why does it actually drop when you add too many? The answer is in session 6. The law that limits everything.
+    0.932 b6_cliff.t1.wav | Now, if one server has six drawers, what if we scale it to 20 servers? Why doesn't capacity go up 20 times? And why does it actually drop when you add too many? The answer is in session 6, the law that limits everything.
+    0.932 b6_cliff.t2.wav | Now, if one server has six drawers, what if we scale it to 20 servers? Why doesn't capacity go up 20 times? And why does it actually drop when you add too many? The answer is in session 6, the law that limits everything.
+TOTAL with pads 117.7

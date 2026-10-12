@@ -1,0 +1,58 @@
+[
+ {
+  "id": "b0",
+  "src": "b0-hook.html",
+  "wav": "b0_hook",
+  "start": 0.0,
+  "dur": 16.2,
+  "vo": 15.2
+ },
+ {
+  "id": "b1",
+  "src": "b1-handshake.html",
+  "wav": "b1_handshake",
+  "start": 16.2,
+  "dur": 15.56,
+  "vo": 14.56
+ },
+ {
+  "id": "b2",
+  "src": "b2-ourwork.html",
+  "wav": "b2_ourwork",
+  "start": 31.76,
+  "dur": 14.44,
+  "vo": 13.44
+ },
+ {
+  "id": "b3",
+  "src": "b3-done.html",
+  "wav": "b3_done",
+  "start": 46.2,
+  "dur": 13.16,
+  "vo": 12.16
+ },
+ {
+  "id": "b4",
+  "src": "b4-twopercent.html",
+  "wav": "b4_twopercent",
+  "start": 59.36,
+  "dur": 17.48,
+  "vo": 16.48
+ },
+ {
+  "id": "b5",
+  "src": "b5-optimize.html",
+  "wav": "b5_optimize",
+  "start": 76.84,
+  "dur": 20.2,
+  "vo": 19.2
+ },
+ {
+  "id": "b6",
+  "src": "b6-crowd.html",
+  "wav": "b6_crowd",
+  "start": 97.04,
+  "dur": 21.96,
+  "vo": 20.96
+ }
+]

@@ -1,0 +1,15 @@
+b0_mystery: 17.41s, 34 words, credits left 43899
+b1_drawers: 17.46s, 34 words, credits left 43443
+b2_fd: 21.64s, 48 words, credits left 42810
+b3_pool: 20.11s, 40 words, credits left 42267
+b4_iowait: 21.55s, 44 words, credits left 41683
+b5_watch: 21.50s, 38 words, credits left 41188
+b6_cliff: 18.62s, 38 words, credits left 40693
+b0_mystery 17.41s | Bayangin dashboard kamu nunjukin CPU Server cuma 15% Ijo, Adam, kelihatan aman banget Tapi di luar sana, ribuan transaksi user tiba-tiba gagal Time out masal Kok bisa Server tumbang, padahal Prosesornya santai aja
+b1_drawers 17.46s | Server itu kayak lemari dengan 6 lachi. Ada CPU, memory, disk, network file, descriptor, sama thread pool, aturannya simple tapi kejam. Begitu 1 lachi kosong, sistemnya berhenti total, walaupun 5 lachi lainnya masih penuh.
+b2_fd 21.64s | Laci yang paling sering habis diam-diam itu file deskriptor. Tiap koneksi yang masuk sama tiap socket database. Makan 1 slot. Kalau limitnya masih default, 1024, terus trafiknya 3000 rekues. Koneksinya langsung ditolak di pintu depan. Too many open files. CPU-nya bahkan belum sempat kerja.
+b3_pool 20.11s | Laci kedua yang sering bocor, Connection Pool sama Trade Pool. Misalnya Pool database kamu cuma 50 koneksi. Pas semua kepake, Trade aplikasi ikut nyangkut, nungguin koneksi. Request baru numpuk di Antrean, servernya gak kehabisan memori. Dia cuma kehabisan petugas.
+b4_iowait 21.55s | Jebakan berikutnya E-O Wait sama GCPose. Pas disk kewalahan nulis log, CPU kelihatan 100%, padahal dia nggak mikir apa-apa, cuma nungguin disk. Terus di Java, ada garbage collection. Pas memori penuh, aplikasinya dibukukan total. Bisa sampai beberapa detik, namanya Stop the World.
+b5_watch 21.5s | Jadi pas load test, jangan cuma liatin grafik CPU sama memori. Pantau ke enam lacinya barengan. File descriptor, thread, koneksi database, network, disk, sama gisi pause. Tahu laci mana yang habis duluan, itu udah setengah jalan buat beresin incident.
+b6_cliff 18.62s | Nah, kalau satu server punya 6 lachi, gimana kalau servernya kita gandain jadi 20? Kenapa kapasitasnya nggak naik 2x lipat? Dan kenapa malah anjlog kalau ditambah kebanyakan? Jawabannya ada di sesi 6. Hukum yang membatasi segalanya.
+TOTAL with pads 145.3

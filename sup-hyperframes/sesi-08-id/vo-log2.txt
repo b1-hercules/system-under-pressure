@@ -1,0 +1,12 @@
+b3_spof: 17.14s, 36 words, credits left 29023
+b4_scaleout: 19.09s, 37 words, credits left 28505
+b5_survive: 16.44s, 34 words, credits left 28030
+b6_cliff: 16.39s, 39 words, credits left 27526
+b0_scaleup 25.59s | Pas aplikasi mulai lemot gara-gara kebanjiran user, Reflex pertama hampir semua orang sama. Beli server yang lebih gede. Gandain prosesornya, jadi 32 core. Tambah memorinya 2x lipat, jadi 64GB. Ini namanya Vertical Scaling atau Scale Up. Paling gampang karena aplikasinya gak perlu diubah sama sekali.
+b1_wall 23.5s | Tapi trik ini ada batas kerasnya. Kamu gak bisa terus-terusan ngegedein satu mesin fisik. Di batas atas, hukum panas dan fisika silikon ngadang. Kamu gak bisa beli satu prosesor yang kecepatannya 50 GHz. Ada titik dimana server paling gede di dunia pun, tetep gak kuat nampung trafik kamu.
+b2_cost 22.57s | Masalah kedua, harganya. Mesin dengan spek 2x lipat, harganya bukan 2x lipat. Di kelas monster, harganya bisa loncat 10-20x lipat gara-gara arsitektur motherboard, multisocket yang ribet banget. Di titik ini, ngegedein satu mesin, itu cara paling boros buat ngebakar duit infrastruktur.
+b3_spof 17.14s | yang lebih serem, risiko matinya kalau seluruh sistem kamu ditaruh di satu server raksasa terus waktu malam motherboard atau memorinya rusak seluruh bisnis kamu mati 100%, gak ada cadangan ini namanya single point of failure
+b4_scaleout 19.09s | solusi sebenarnya itu horizontal scaling atau scale out daripada nyari 1 Super Computer Monster kita pakai 4 atau 10 server biasa yang di produksi masal harganya jauh lebih murah dan kapasitasnya secara teori bisa ditambah terus tanpa batas atas
+b5_survive 16.44s | Untung paling gede nya, tahan bercana, kalau satu dari empat server tiba-tiba mati kebakar, tiga server lainnya tetap berdiri, tetap ngelayanin user, sistem kamu gak mati total. Cuma kapasitasnya turun sementara, sampai server baru dinyalain.
+b6_cliff 16.39s | Tapi horizontal scaling ngelahirin satu masalah baru yang belum pernah kita hadapin. Kalau sekarang ada 4 pintu server yang kembar, siapa yang berdiri di depan buat nentuin pengunjung mana masuk ke server mana? Jawabannya kita bahas di sesi 9.
+TOTAL with pads 147.7

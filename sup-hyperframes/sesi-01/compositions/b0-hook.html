@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#090D12;--panel:#0F1720;--panel2:#141E28;--border:#1C2936;--border2:#2B3D4F;
+        --txt:#E8E8E8;--dim:#8A9BB0;--ink3:#5A6E7C;
+        --mint:#6EB8A6;--amber:#D4B78A;--slate:#7993A8;--lav:#B8A1D9;--rose:#C97373;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html,body{width:1080px;height:1660px;overflow:hidden;background:var(--bg);
+            font-family:'JetBrains Mono',monospace;color:var(--txt);}
+  .world{position:absolute;inset:0;width:1080px;height:1660px;transform-origin:center center;}
+  canvas.bgl{position:absolute;inset:0;width:1080px;height:1660px;}
+  .glow{position:absolute;bottom:0;left:0;width:100%;height:420px;pointer-events:none;
+        background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(110,184,166,0.11) 0%,transparent 70%);}
+  .punch{font-size:76px;font-weight:800;line-height:1.08;letter-spacing:-1px;text-align:center;}
+  .sub{font-size:26px;color:var(--dim);letter-spacing:2px;text-align:center;}
+  .metric{font-size:132px;font-weight:800;line-height:1;letter-spacing:-2px;}
+  .munit{font-size:23px;font-weight:700;color:var(--slate);letter-spacing:3px;text-align:center;}
+  .node{background:var(--panel);border:2px solid var(--border);border-radius:18px;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;}
+  .nlabel{font-size:23px;font-weight:700;letter-spacing:1px;}
+  .nval{font-size:30px;font-weight:800;}
+  .iconwrap{background:rgba(255,255,255,0.04);border-radius:10px;padding:10px;display:flex;}
+  .pill{display:inline-block;padding:13px 30px;border-radius:40px;font-size:23px;font-weight:700;
+        border:2px solid;letter-spacing:1px;}
+</style>
+</head>
+<body>
+<template data-composition-id="sup-sesi-01-b0" data-width="1080" data-height="1660">
+<div data-composition-id="sup-sesi-01-b0" data-width="1080" data-height="1660"
+     style="position:relative;overflow:hidden;width:1080px;height:1660px;background:var(--bg);">
+  <div class="world" id="world">
+    <canvas class="bgl" id="grid" width="1080" height="1660"></canvas>
+    <canvas class="bgl" id="dust" width="1080" height="1660"></canvas>
+    <div class="glow"></div>
+    <div style="position:absolute;top:34px;right:56px;font-size:15px;color:var(--ink3);letter-spacing:2px;">BEAT 0 / 6</div>
+
+    <!-- phone (top) -->
+    <div id="ph" style="position:absolute;top:70px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;">
+      <div class="iconwrap"><svg width="96" height="96" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<rect x="17" y="4" width="30" height="56" rx="6" fill="#141E28" stroke="#7993A8" stroke-width="2.5"/>
+<rect x="22" y="12" width="20" height="34" rx="2" fill="#0B1118"/>
+<circle cx="32" cy="53" r="3" fill="#7993A8"/></svg></div>
+      <div class="nlabel" style="color:var(--slate);">Phone</div>
+    </div>
+
+    <!-- idle link -->
+    <div id="link" style="position:absolute;top:300px;left:50%;transform:translateX(-50%);width:3px;height:120px;
+         background:repeating-linear-gradient(to bottom,var(--border2) 0 10px,transparent 10px 22px);opacity:0;"></div>
+    <div id="idlelbl" style="position:absolute;top:340px;left:50%;margin-left:26px;font-size:21px;color:var(--ink3);letter-spacing:2px;opacity:0;">NO TRAFFIC</div>
+
+    <!-- punchline -->
+    <div id="pl" style="position:absolute;top:470px;left:0;width:1080px;">
+      <div class="punch" id="pl1">ONE USER.</div>
+      <div class="punch" id="pl2" style="opacity:0;margin-top:6px;color:var(--slate);">EMPTY SYSTEM.</div>
+      <div class="sub" id="pl3" style="opacity:0;margin-top:34px;">Andi &middot; zero contention</div>
+    </div>
+
+    <!-- metric -->
+    <div id="met" style="position:absolute;top:800px;left:0;width:1080px;text-align:center;opacity:0;">
+      <div class="metric" style="color:var(--mint);"><span id="mv">0</span><span style="font-size:52px;letter-spacing:0;"> ms</span></div>
+      <div class="munit" style="margin-top:16px;">ELAPSED</div>
+    </div>
+
+    <!-- server (bottom) -->
+    <div id="sv" style="position:absolute;top:1040px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;">
+      <div class="iconwrap"><svg width="104" height="104" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<rect x="4" y="8" width="56" height="22" rx="5" fill="#141E28" stroke="#6EB8A6" stroke-width="2.5"/>
+<circle cx="50" cy="19" r="5" fill="#6EB8A6"/><rect x="10" y="14" width="26" height="4" rx="2" fill="#2B3D4F"/>
+<rect x="4" y="34" width="56" height="22" rx="5" fill="#141E28" stroke="#6EB8A6" stroke-width="2.5"/>
+<circle cx="50" cy="45" r="5" fill="#6EB8A6"/><rect x="10" y="40" width="26" height="4" rx="2" fill="#2B3D4F"/></svg></div>
+      <div class="nlabel" style="color:var(--mint);">Server</div>
+      <div class="pill" style="color:var(--mint);border-color:var(--mint);background:rgba(110,184,166,0.07);">IDLE · 0% CPU</div>
+    </div>
+
+  </div>
+</div>
+<script>
+(function(){
+  var gc=document.getElementById('grid'),gx=gc.getContext('2d');
+  function drawGrid(ph){
+    gx.clearRect(0,0,1080,1660);
+    var a=0.034+0.014*Math.sin(ph);
+    gx.strokeStyle='rgba(121,147,168,'+a+')';gx.lineWidth=1;
+    for(var x=0;x<=1080;x+=72){gx.beginPath();gx.moveTo(x,0);gx.lineTo(x,1660);gx.stroke();}
+    for(var y=0;y<=1660;y+=72){gx.beginPath();gx.moveTo(0,y);gx.lineTo(1080,y);gx.stroke();}
+  }
+  var dc=document.getElementById('dust'),dx=dc.getContext('2d');
+  var sd=42;function rng(){sd=(sd*1664525+1013904223)&0xffffffff;return(sd>>>0)/4294967296;}
+  var pts=[];for(var i=0;i<16;i++){pts.push({x:rng()*1080,y:rng()*1660,r:1+rng()*2,
+    spd:0.16+rng()*0.26,a:0.13+rng()*0.22});}
+  function drawDust(){
+    dx.clearRect(0,0,1080,1660);
+    for(var i=0;i<pts.length;i++){var p=pts[i];p.y-=p.spd;if(p.y<-10)p.y=1670;
+      dx.beginPath();dx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      dx.fillStyle='rgba(121,147,168,'+p.a+')';dx.fill();}
+  }
+  var world=document.getElementById('world');
+  var tl=gsap.timeline({paused:true});
+  window.__timelines=window.__timelines||{};
+  window.__timelines['sup-sesi-01-b0']=tl;
+  // VO-cued. onsets: 0.00 | 5.96 | 10.85 | 13.95   (vo 15.20s)
+  // S0 "Imagine only one person... Call him Andi."  -> hero present at frame 0, settles
+  tl.fromTo('#ph',{y:-18},{y:0,duration:1.1,ease:'power3.out'},0.0);
+  tl.fromTo('#sv',{y:18},{y:0,duration:1.1,ease:'power3.out'},0.0);
+  tl.fromTo('#pl1',{y:14},{y:0,duration:0.9,ease:'power3.out'},0.0);
+  // S1 5.96 "He taps check status. No other users, the server is completely idle"
+  tl.fromTo('#link',{opacity:0,scaleY:0},{opacity:1,scaleY:1,duration:0.7,ease:'power2.out',transformOrigin:'top center'},5.96);
+  tl.fromTo('#idlelbl',{opacity:0},{opacity:1,duration:0.5},6.5);
+  tl.fromTo('#pl2',{opacity:0,y:26},{opacity:1,y:0,duration:0.7,ease:'power4.out'},7.1);
+  // S2 10.85 "The status appears. One point four seconds."
+  tl.fromTo('#pl3',{opacity:0},{opacity:1,duration:0.6},10.85);
+  tl.fromTo('#met',{opacity:0,scale:0.88},{opacity:1,scale:1,duration:0.7,ease:'back.out(1.7)'},11.5);
+  // S3 13.95 "Where did it go?"
+  tl.to('#met',{scale:1.06,duration:0.5,yoyo:true,repeat:1,ease:'sine.inOut'},13.95);
+
+  var t0=null;
+  gsap.ticker.add(function(time){
+    if(t0===null)t0=time;
+    var t=time-t0;
+    drawGrid(t*0.35);drawDust();
+    world.style.transform='translate('+(3*Math.sin(t*0.19))+'px,'+(2*Math.cos(t*0.23))+'px) scale('+(1+0.011*Math.sin(t*0.27))+')';
+  });
+  tl.play();
+})();
+</script>
+</template>
+</body>
+</html>

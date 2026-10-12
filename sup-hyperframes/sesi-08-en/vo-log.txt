@@ -1,0 +1,50 @@
+take b1_wall.t0 16.32s
+take b1_wall.t2 16.32s
+take b0_scaleup.t2 19.04s
+take b0_scaleup.t0 17.28s
+take b0_scaleup.t1 18.08s
+take b1_wall.t1 18.24s
+take b2_cost.t0 16.16s
+take b2_cost.t2 16.00s
+take b2_cost.t1 15.52s
+take b3_spof.t2 13.44s
+take b3_spof.t0 15.20s
+take b4_scaleout.t1 14.56s
+take b3_spof.t1 15.36s
+take b4_scaleout.t0 15.36s
+take b5_survive.t1 13.12s
+take b4_scaleout.t2 14.72s
+take b5_survive.t2 12.16s
+take b5_survive.t0 13.92s
+take b6_cliff.t0 13.60s
+take b6_cliff.t1 14.24s
+take b6_cliff.t2 13.12s
+b0_scaleup [(0.946, 17.28), (0.919, 18.08), (0.893, 19.04)] -> b0_scaleup.t0.wav
+    0.946 b0_scaleup.t0.wav | When your app starts slowing down because it's flooded with users, almost everyone has the same first reflex. Buy a bigger server, double the processor to 32 cores, double the memory to 64 gigabytes. This is called vertical scaling, or scale up. It's the easiest way because the app doesn't need to change at all.
+    0.919 b0_scaleup.t1.wav | When your app starts slowing down because it's flooded with users, almost everyone has the same first reflex. Buy a bigger server. Double the processor to 32 cores. Double the memory to 64 gigabytes. This is called vertical scaling or scale-up. It's the easiest way because the app doesn't need to change at all.
+    0.893 b0_scaleup.t2.wav | When the MIRAP starts slowing down because it's flooded with users, almost everyone has the same first reflex. Buy a bigger server. Double the processor to 32 cores. Double the memory to 64 gigabytes. This is called vertical scaling, or scale up. It's the easiest way because the app doesn't need to change it all.
+b1_wall [(0.966, 16.32), (0.966, 18.24), (0.948, 16.32)] -> b1_wall.t0.wav
+    0.966 b1_wall.t0.wav | But this trick has a hard limit. You can't keep growing one physical machine forever. At the top end, heat and the physics of silicon get in the way. You can't buy a single processor that runs at 50 GHz. At some point, even the biggest server in the world still isn't strong enough to handle your traffic.
+    0.966 b1_wall.t1.wav | But this trick has a hard limit. You can't keep growing one physical machine forever. At the top end, heat and the physics of silicon get in the way. You can't buy a single processor that runs at 50 GHz. At some point, even the biggest server in the world still isn't strong enough to handle your traffic.
+    0.948 b1_wall.t2.wav | But this trig has a hard limit. You can't keep growing one physical machine forever. At the top end, heat and the physics of silicon get in the way. You can't buy a single processor that runs at 50 GHz. At some point, even the biggest server in the world still isn't strong enough to handle your traffic.
+b2_cost [(0.929, 16.0), (0.909, 15.52), (0.909, 16.16)] -> b2_cost.t2.wav
+    0.929 b2_cost.t2.wav | The second problem is price. A machine with double the specs doesn't cost double. In the Monster class, the price can jump 10 to 20 times because of very complex multi-socket motherboards. At that point, growing a single machine is the most wasteful way to burn your infrastructure budget.
+    0.909 b2_cost.t1.wav | The second problem is price. A machine with double the specs doesn't cost double. In the master class, the price can jump 10 to 20 times because of very complex multi-socket motherboards. At that point, growing a single machine is the most wasteful way to burn your infrastructure budget.
+    0.909 b2_cost.t0.wav | The second problem is price. A machine with double the specs doesn't cost double. In the Monster class, the price can juxt 10 to 20 times because of very complex multi-socket motherboards. At that point, growing a single machine is the most wasteful way to burn your infrastructure budget.
+b3_spof [(0.952, 13.44), (0.952, 15.2), (0.952, 15.36)] -> b3_spof.t2.wav
+    0.952 b3_spof.t2.wav | Even scarier is the risk of it dying. If your whole system lives on one giant server and one night its motherboard or memory fails, your entire business goes down 100%. No backup. This is called a single point of failure.
+    0.952 b3_spof.t0.wav | Even scarier is the risk of it dying. If your whole system lives on one giant server, and one night its motherboard or memory fails, your entire business goes down 100% no backup. This is called a single point of failure.
+    0.952 b3_spof.t1.wav | Even scarier is the risk of it dying. If your whole system lives on one giant server and one night its motherboard or memory fails, your entire business goes down 100%. No backup. This is called a single point of failure.
+b4_scaleout [(1.0, 15.36), (0.961, 14.56), (0.961, 14.72)] -> b4_scaleout.t0.wav
+    1.0 b4_scaleout.t0.wav | The real answer is horizontal scaling or scale out. Instead of hunting for one monster supercomputer, we use four or ten ordinary mass produced servers. They're much cheaper and in theory, you can keep adding capacity with no ceiling.
+    0.961 b4_scaleout.t1.wav | The real answer is horizontal scaling, or scale out. Instead of hunting for one monster supercomputer, we use four or ten ordinary mass-produced servers. They're much cheaper, and in theory, you can keep adding capacity with no ceiling.
+    0.961 b4_scaleout.t2.wav | The real answer is horizontal scaling, or scale out. Instead of hunting for one monster supercomputer, we use four or ten ordinary mass-produced servers. They're much cheaper, and in theory you can keep adding capacity with no ceiling.
+b5_survive [(1.0, 12.16), (1.0, 13.92), (0.952, 13.12)] -> b5_survive.t2.wav
+    1.0 b5_survive.t2.wav | The biggest win is surviving disasters. If one of the four servers suddenly burns out, the other three keep standing and keep serving users. Your system doesn't go fully down, capacity just drops for a while until a new server boots up.
+    1.0 b5_survive.t0.wav | The biggest win is surviving disasters. If one of the four servers suddenly burns out, the other three keep standing and keep serving users. Your system doesn't go fully down, capacity just drops for a while until a new server boots up.
+    0.952 b5_survive.t1.wav | The biggest win is surviving disasters. If one of the four servers suddenly burns out, the other three keeps standing and keeps serving users. Your system doesn't go fully down. Capacity just drops for a while until a new server boots up.
+b6_cliff [(1.0, 13.6), (0.974, 13.12), (0.974, 14.24)] -> b6_cliff.t0.wav
+    1.0 b6_cliff.t0.wav | But horizontal scaling creates a new problem, one we've never faced before. If there are now four identical server doors, who stands at the front, deciding which visitor goes to which server? We'll answer that in session nine.
+    0.974 b6_cliff.t2.wav | but horizontal scaling creates a new problem, one we've never faced before. If there are now four identical server doors, who stands at the front, deciding which visitor goes to which server? We'll answer that in session 9.
+    0.974 b6_cliff.t1.wav | But horizontal scaling creates a new problem, one we've never faced before. If there are now four identical server doors, who stands at the front deciding which visitor goes to which server? We'll answer that in session 9.
+TOTAL with pads 111.2

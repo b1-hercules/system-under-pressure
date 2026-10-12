@@ -1,0 +1,65 @@
+[
+ {
+  "id": "b0",
+  "src": "b0-mystery.html",
+  "wav": "b0_mystery",
+  "start": 0.0,
+  "dur": 22.36,
+  "vo": 21.36,
+  "last_cue": 20.01
+ },
+ {
+  "id": "b1",
+  "src": "b1-triangle.html",
+  "wav": "b1_triangle",
+  "start": 22.36,
+  "dur": 26.5,
+  "vo": 25.5,
+  "last_cue": 24.43
+ },
+ {
+  "id": "b2",
+  "src": "b2-phases.html",
+  "wav": "b2_phases",
+  "start": 48.86,
+  "dur": 25.15,
+  "vo": 24.15,
+  "last_cue": 22.99
+ },
+ {
+  "id": "b3",
+  "src": "b3-myth.html",
+  "wav": "b3_myth",
+  "start": 74.01,
+  "dur": 23.01,
+  "vo": 22.01,
+  "last_cue": 20.95
+ },
+ {
+  "id": "b4",
+  "src": "b4-claim.html",
+  "wav": "b4_claim",
+  "start": 97.02,
+  "dur": 28.03,
+  "vo": 27.03,
+  "last_cue": 25.85
+ },
+ {
+  "id": "b5",
+  "src": "b5-buckle.html",
+  "wav": "b5_buckle",
+  "start": 125.05,
+  "dur": 18.79,
+  "vo": 17.79,
+  "last_cue": 16.19
+ },
+ {
+  "id": "b6",
+  "src": "b6-cliff.html",
+  "wav": "b6_cliff",
+  "start": 143.84,
+  "dur": 17.16,
+  "vo": 16.16,
+  "last_cue": 14.85
+ }
+]

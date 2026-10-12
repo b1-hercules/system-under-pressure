@@ -1,0 +1,13 @@
+SONNA-LABS.txt
+mimo-api-key.txt
+
+# Heavy media: renders, VO takes, frame dumps (kept on disk, not in git)
+*.mp4
+*.webm
+*.wav
+*.mp3
+*.zip
+**/snapshots/
+**/vo-takes/
+_tools/sesi08_shots/
+web/dist/

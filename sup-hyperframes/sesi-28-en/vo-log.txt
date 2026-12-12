@@ -1,0 +1,59 @@
+Synthesizing takes concurrently...
+take b2_token.t0 11.20s
+take b1_burst.t0 11.84s
+take b0_hook.t1 14.88s
+take b1_burst.t2 11.04s
+take b0_hook.t2 14.24s
+take b1_burst.t1 12.16s
+take b0_hook.t0 14.72s
+take b2_token.t1 9.76s
+take b3_leaky.t0 9.76s
+take b3_leaky.t1 9.44s
+take b2_token.t2 11.20s
+take b4_redis.t0 10.56s
+take b3_leaky.t2 10.88s
+take b4_redis.t1 11.04s
+take b4_redis.t2 11.04s
+take b5_header.t0 11.20s
+take b5_header.t2 12.48s
+take b6_teaser.t1 10.72s
+take b6_teaser.t0 11.04s
+take b6_teaser.t2 12.16s
+take b5_header.t1 12.00s
+Loading Whisper model...
+b0_hook [(0.967, 14.72), (0.945, 14.88), (0.923, 14.24)] -> b0_hook.t0.wav
+    0.967 b0_hook.t0.wav | A server with no gate. One user fires 10,000 requests per minute. The entire capacity meant for thousands of others is drained by one. The rate limiter is the bouncer at the front door. Its only job, refuse the few to keep the many alive.
+    0.945 b0_hook.t1.wav | a server with no gate. One user fires 10,000 requests per minute. The entire capacity meant for thousands of others is dreamed by one. The rate limiter is the bouncer at the front door. Its only job? Refuse the few to keep the many alive.
+    0.923 b0_hook.t2.wav | A server with no gate. One user fires 10,000 requests per minute. The entire capacity meant for thousands of others is dreamed by one. The read limiter is the bouncer at the front door. Its only job, refuse the few to keep the many alive.
+b1_burst [(0.767, 12.16), (0.74, 11.04), (0.73, 11.84)] -> b1_burst.t1.wav
+    0.767 b1_burst.t1.wav | Fixed window counter. Cap at 100 requests per minute. The flaw? 100 requests at second 59 plus 100 at second 01. 200 requests hit the server in two seconds. This is a boundary burst.
+    0.74 b1_burst.t2.wav | Fix window counter. Cap at 100 requests per minute. The flaw? 100 requests at second 59 plus 100 at second 91. 200 requests hit the server in two seconds. This is a boundary burst.
+    0.73 b1_burst.t0.wav | The Gaxi's window counter cap at 100 requests per minute. The flaw? 100 requests at second 59 plus 100 at second 01. 200 requests hit the server in two seconds. This is a boundary burst.
+b2_token [(0.951, 11.2), (0.935, 11.2), (0.903, 9.76)] -> b2_token.t0.wav
+    0.951 b2_token.t0.wav | token bucket. The bucket fills with tokens at a constant rate. Each request takes one token. While tokens remain, traffic bursts pass through. Tokens run out, the server responds. 429.
+    0.935 b2_token.t2.wav | token bucket, the bucket fills with tokens at a constant rate. Each request takes one token. While tokens remain, traffic bursts pass through. Tokens run out, the server responds for $29.
+    0.903 b2_token.t1.wav | token bucket. The bucket fills with tokens at a constant rate. Each request takes one token, while tokens remain, traffic bursts pass through. Tokens write out, the server responds for 29.
+b3_leaky [(0.885, 9.44), (0.868, 9.76), (0.815, 10.88)] -> b3_leaky.t1.wav
+    0.885 b3_leaky.t1.wav | Leaky bucket. Requints arrive in bursts, but exit at a fixed constant rate like a dropping faucet. The result? Perfectly smoothed outbound traffic with zero spikes.
+    0.868 b3_leaky.t0.wav | Leaky bucket. Request a ride and bursts, but exit at a fixed constant rate like a dripping faucet. The result? Perfectly smooth, outbound traffic with zero spikes.
+    0.815 b3_leaky.t2.wav | Leaky bucket. Requests a ride and bursts, but eggs it at a fixed constant rate like a tripping faucet. The result? Perfectly smooth outbound traffic with zero spikes.
+b4_redis [(0.938, 10.56), (0.906, 11.04), (0.906, 11.04)] -> b4_redis.t0.wav
+    0.938 b4_redis.t0.wav | In a multi-server system, store the rate limit state in a centralized Redis instance. A single Lua script runs the token bucket atomically in 0.5 milliseconds. No race condition across gateways.
+    0.906 b4_redis.t1.wav | In a multi-server system, store the rate limit state in a centralized Redis instance. A single Lewis script runs the token bucket atomically in 0.5 milliseconds, no race condition across gateways.
+    0.906 b4_redis.t2.wav | In a multi-server system, store the rate limit state in a centralized RITS instance. A single Lua script runs the token bucket atomically in 0.5 milliseconds. No race condition across gateways.
+b5_header [(0.737, 11.2), (0.702, 12.0), (0.632, 12.48)] -> b5_header.t0.wav
+    0.737 b5_header.t0.wav | reject politely, send 429 plus a retry after header of 30 seconds. A well-behaved client waits, then receives 200 OK. Include Remaining Quota in the X-Rate Limit Remaining Header.
+    0.702 b5_header.t1.wav | Reject politely. Send 429 plus a retry after header of 30 seconds. A well-behaved client waits, then receives 200 okay. Include remaining quota in the x-rate limit remaining header.
+    0.632 b5_header.t2.wav | reject politely. Send 429 plus a retry after header of 30 seconds. A well-behaved client waits, then receives 200 OK. Include Remating Cloto in an X-Rate Limit Remating Header.
+b6_teaser [(0.972, 12.16), (0.944, 11.04), (0.917, 10.72)] -> b6_teaser.t2.wav
+    0.972 b6_teaser.t2.wav | The rate limiter shields the outer gate from bot swarms and traffic spikes, but what if you want to test your system's breaking point before a real disaster hits? Session 29, Load Testing and Chaos Engineering.
+    0.944 b6_teaser.t0.wav | The ray limiter shields the outer gate from bot swarms and traffic spikes, but what if you want to test your system's breaking point before a real disaster hits? Session 29. Load testing and chaos engineering.
+    0.917 b6_teaser.t1.wav | The rate limiters shields the outer gate from bot swarms and traffic spikes, but what if you want to test your system's breaking point before a real disaster hits? Session 29, Low Testing and Chaos Engineering
+Generated timing.json (total: 84.94s)
+  b0: start=0.0s dur=15.22s vo=14.72s wav=b0_hook
+  b1: start=15.22s dur=12.66s vo=12.16s wav=b1_burst
+  b2: start=27.88s dur=11.7s vo=11.2s wav=b2_token
+  b3: start=39.58s dur=9.94s vo=9.44s wav=b3_leaky
+  b4: start=49.52s dur=11.06s vo=10.56s wav=b4_redis
+  b5: start=60.58s dur=11.7s vo=11.2s wav=b5_header
+  b6: start=72.28s dur=12.66s vo=12.16s wav=b6_teaser

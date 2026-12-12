@@ -17,3 +17,7 @@ web/dist/
 .claude/
 AGENTS.md
 CLAUDE.md
+
+# Build junk
+__pycache__/
+**/.hyperframes/

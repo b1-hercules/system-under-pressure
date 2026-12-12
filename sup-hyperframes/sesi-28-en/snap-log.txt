@@ -1,0 +1,42 @@
+npm notice run npx
+npm notice run hyperframes snapshot --at 4,8,13,21,26,32,38,46,52,60,66,73,78,83
+◆  Capturing 14 frames at [4s, 8s, 13s, 21s, 26s, 32s, 38s, 46s, 52s, 60s, 66s, 73s, 78s, 83s] from sesi-28-en
+
+   Fonts: 24 loaded
+   Note: added an end-of-timeline frame at 84.69s. Short beats between your --at times may still be skipped — pass them explicitly.
+[hyperframes] snapshot: frame 1/15 at 4s
+[hyperframes] snapshot: frame 2/15 at 8s
+[hyperframes] snapshot: frame 3/15 at 13s
+[hyperframes] snapshot: frame 4/15 at 21s
+[hyperframes] snapshot: frame 5/15 at 26s
+[hyperframes] snapshot: frame 6/15 at 32s
+[hyperframes] snapshot: frame 7/15 at 38s
+[hyperframes] snapshot: frame 8/15 at 46s
+[hyperframes] snapshot: frame 9/15 at 52s
+[hyperframes] snapshot: frame 10/15 at 60s
+[hyperframes] snapshot: frame 11/15 at 66s
+[hyperframes] snapshot: frame 12/15 at 73s
+[hyperframes] snapshot: frame 13/15 at 78s
+[hyperframes] snapshot: frame 14/15 at 83s
+[hyperframes] snapshot: frame 15/15 at 84.69s
+   Revision: none (inputs-changed)
+   State: D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\.hyperframes\video-state.json
+
+◇  15 snapshots saved to D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\.hyperframes\artifacts\snapshots\f37c2162-3934-4eb1-b796-04d2bd8ad571
+   D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\.hyperframes\artifacts\snapshots\f37c2162-3934-4eb1-b796-04d2bd8ad571\frame-00-at-4s.png
+   D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\.hyperframes\artifacts\snapshots\f37c2162-3934-4eb1-b796-04d2bd8ad571\frame-01-at-8s.png
+   D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\.hyperframes\artifacts\snapshots\f37c2162-3934-4eb1-b796-04d2bd8ad571\frame-02-at-13s.png
+   D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\.hyperframes\artifacts\snapshots\f37c2162-3934-4eb1-b796-04d2bd8ad571\frame-03-at-21s.png
+   D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\.hyperframes\artifacts\snapshots\f37c2162-3934-4eb1-b796-04d2bd8ad571\frame-04-at-26s.png
+   D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\.hyperframes\artifacts\snapshots\f37c2162-3934-4eb1-b796-04d2bd8ad571\frame-05-at-32s.png
+   D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\.hyperframes\artifacts\snapshots\f37c2162-3934-4eb1-b796-04d2bd8ad571\frame-06-at-38s.png
+   D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\.hyperframes\artifacts\snapshots\f37c2162-3934-4eb1-b796-04d2bd8ad571\frame-07-at-46s.png
+   D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\.hyperframes\artifacts\snapshots\f37c2162-3934-4eb1-b796-04d2bd8ad571\frame-08-at-52s.png
+   D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\.hyperframes\artifacts\snapshots\f37c2162-3934-4eb1-b796-04d2bd8ad571\frame-09-at-60s.png
+   D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\.hyperframes\artifacts\snapshots\f37c2162-3934-4eb1-b796-04d2bd8ad571\frame-10-at-66s.png
+   D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\.hyperframes\artifacts\snapshots\f37c2162-3934-4eb1-b796-04d2bd8ad571\frame-11-at-73s.png
+   D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\.hyperframes\artifacts\snapshots\f37c2162-3934-4eb1-b796-04d2bd8ad571\frame-12-at-78s.png
+   D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\.hyperframes\artifacts\snapshots\f37c2162-3934-4eb1-b796-04d2bd8ad571\frame-13-at-83s.png
+   D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\.hyperframes\artifacts\snapshots\f37c2162-3934-4eb1-b796-04d2bd8ad571\frame-14-at-84.69s.png
+   D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\.hyperframes\artifacts\snapshots\f37c2162-3934-4eb1-b796-04d2bd8ad571\contact-sheet-1.jpg (grid view for AI review)
+   D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\.hyperframes\artifacts\snapshots\f37c2162-3934-4eb1-b796-04d2bd8ad571\contact-sheet-2.jpg (grid view for AI review)

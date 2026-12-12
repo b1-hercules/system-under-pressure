@@ -1,0 +1,190 @@
+Video duration: 84.966667s
+  b0: 0.0+14.72=14.72 -> b1: 15.22 (gap 0.5s)
+  b1: 15.22+12.16=27.38 -> b2: 27.88 (gap 0.5s)
+  b2: 27.88+11.2=39.08 -> b3: 39.58 (gap 0.5s)
+  b3: 39.58+9.44=49.02 -> b4: 49.52 (gap 0.5s)
+  b4: 49.52+10.56=60.08 -> b5: 60.58 (gap 0.5s)
+  b5: 60.58+11.2=71.78 -> b6: 72.28 (gap 0.5s)
+
+Muxing to D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\renders\WIP\sesi-28-en.mp4...
+ffmpeg version 8.1.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.1.0 (Rev2, Built by MSYS2 project)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-cairo --enable-fontconfig --enable-iconv --enable-gnutls --enable-lcms2 --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-libsnappy --enable-zlib --enable-librist --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-libbluray --enable-libcaca --enable-libdvdnav --enable-libdvdread --enable-sdl2 --enable-libaribb24 --enable-libaribcaption --enable-libdav1d --enable-libdavs2 --enable-libopenjpeg --enable-libquirc --enable-libuavs3d --enable-libxevd --enable-libzvbi --enable-liboapv --enable-libqrencode --enable-librav1e --enable-libsvtav1 --enable-libvvenc --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxeve --enable-libxvid --enable-libaom --enable-libjxl --enable-libsvtjpegxs --enable-libvpx --enable-mediafoundation --enable-libass --enable-frei0r --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-liblensfun --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-libshaderc --enable-vulkan --enable-libplacebo --enable-opencl --enable-libcdio --enable-openal --enable-libgme --enable-libmodplug --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libshine --enable-libtheora --enable-libtwolame --enable-libvo-amrwbenc --enable-libcodec2 --enable-libilbc --enable-libgsm --enable-liblc3 --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-ladspa --enable-libbs2b --enable-libflite --enable-libmysofa --enable-librubberband --enable-libsoxr --enable-chromaprint --enable-whisper
+  libavutil      60. 26.102 / 60. 26.102
+  libavcodec     62. 28.102 / 62. 28.102
+  libavformat    62. 12.102 / 62. 12.102
+  libavdevice    62.  3.102 / 62.  3.102
+  libavfilter    11. 14.102 / 11. 14.102
+  libswscale      9.  5.102 /  9.  5.102
+  libswresample   6.  3.102 /  6.  3.102
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\renders\WIP\sesi-28-en.mp4':
+  Metadata:
+    minor_version   : 512
+    major_brand     : isom
+    compatible_brands: isomiso2avc1mp41
+    hyperframes_version: 0.10.36
+    hyperframes_renderer: hyperframes
+    encoder         : Lavf62.12.102
+  Duration: 00:01:24.97, start: 0.000000, bitrate: 818 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920 [SAR 1:1 DAR 9:16], 817 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc62.28.102 libx264
+[aist#1:0/pcm_s16le @ 000002441f6a9780] Guessed Channel Layout: mono
+Input #1, wav, from 'D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\vo\b0_hook.wav':
+  Duration: 00:00:14.72, bitrate: 384 kb/s
+  Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+[aist#2:0/pcm_s16le @ 000002441d6ba6c0] Guessed Channel Layout: mono
+Input #2, wav, from 'D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\vo\b1_burst.wav':
+  Duration: 00:00:12.16, bitrate: 384 kb/s
+  Stream #2:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+[aist#3:0/pcm_s16le @ 000002441f109480] Guessed Channel Layout: mono
+Input #3, wav, from 'D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\vo\b2_token.wav':
+  Duration: 00:00:11.20, bitrate: 384 kb/s
+  Stream #3:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+[aist#4:0/pcm_s16le @ 000002441f4b0d80] Guessed Channel Layout: mono
+Input #4, wav, from 'D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\vo\b3_leaky.wav':
+  Duration: 00:00:09.44, bitrate: 384 kb/s
+  Stream #4:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+[aist#5:0/pcm_s16le @ 000002441f8e0480] Guessed Channel Layout: mono
+Input #5, wav, from 'D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\vo\b4_redis.wav':
+  Duration: 00:00:10.56, bitrate: 384 kb/s
+  Stream #5:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+[aist#6:0/pcm_s16le @ 000002441f8e0780] Guessed Channel Layout: mono
+Input #6, wav, from 'D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\vo\b5_header.wav':
+  Duration: 00:00:11.20, bitrate: 384 kb/s
+  Stream #6:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+[aist#7:0/pcm_s16le @ 000002441f0a0240] Guessed Channel Layout: mono
+Input #7, wav, from 'D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-28-en\vo\b6_teaser.wav':
+  Duration: 00:00:12.16, bitrate: 384 kb/s
+  Stream #7:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+Stream mapping:
+  Stream #1:0 (pcm_s16le) -> adelay:default
+  Stream #2:0 (pcm_s16le) -> adelay:default
+  Stream #3:0 (pcm_s16le) -> adelay:default
+  Stream #4:0 (pcm_s16le) -> adelay:default
+  Stream #5:0 (pcm_s16le) -> adelay:default
+  Stream #6:0 (pcm_s16le) -> adelay:default
+  Stream #7:0 (pcm_s16le) -> adelay:default
+  Stream #0:0 -> #0:0 (copy)
+  apad:default -> Stream #0:1 (aac)
+Press [q] to stop, [?] for help
+Output #0, mp4, to 'D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\renders\WIP\_tmp-mux.mp4':
+  Metadata:
+    minor_version   : 512
+    major_brand     : isom
+    compatible_brands: isomiso2avc1mp41
+    hyperframes_version: 0.10.36
+    hyperframes_renderer: hyperframes
+    encoder         : Lavf62.12.102
+  Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 817 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc62.28.102 libx264
+  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 24000 Hz, stereo, fltp, 192 kb/s
+    Metadata:
+      encoder         : Lavc62.28.102 aac
+frame=  394 fps=0.0 q=-1.0 size=    2560KiB time=00:00:13.01 bitrate=1611.6kbits/s speed=25.1x elapsed=0:00:00.51    frame=  806 fps=785 q=-1.0 size=    4096KiB time=00:00:26.75 bitrate=1254.3kbits/s speed=26.1x elapsed=0:00:01.02    frame= 1198 fps=773 q=-1.0 size=    5120KiB time=00:00:39.80 bitrate=1053.6kbits/s speed=25.7x elapsed=0:00:01.54    frame= 1602 fps=775 q=-1.0 size=    6400KiB time=00:00:53.29 bitrate= 983.8kbits/s speed=25.8x elapsed=0:00:02.06    frame= 2008 fps=777 q=-1.0 size=    7424KiB time=00:01:06.81 bitrate= 910.2kbits/s speed=25.8x elapsed=0:00:02.58    frame= 2371 fps=767 q=-1.0 size=    8960KiB time=00:01:18.93 bitrate= 929.9kbits/s speed=25.5x elapsed=0:00:03.09    [mp4 @ 000002441f04c7c0] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 000002441f099940] video:8480KiB audio:1300KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.488913%
+frame= 2549 fps=735 q=-1.0 Lsize=    9827KiB time=00:01:24.96 bitrate= 947.5kbits/s speed=24.5x elapsed=0:00:03.46    
+[aac @ 000002441f627700] Qavg: 65346.387
+Extracting D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\renders\WIP\sesi-28-en-audio.mp3...
+ffmpeg version 8.1.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.1.0 (Rev2, Built by MSYS2 project)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-cairo --enable-fontconfig --enable-iconv --enable-gnutls --enable-lcms2 --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-libsnappy --enable-zlib --enable-librist --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-libbluray --enable-libcaca --enable-libdvdnav --enable-libdvdread --enable-sdl2 --enable-libaribb24 --enable-libaribcaption --enable-libdav1d --enable-libdavs2 --enable-libopenjpeg --enable-libquirc --enable-libuavs3d --enable-libxevd --enable-libzvbi --enable-liboapv --enable-libqrencode --enable-librav1e --enable-libsvtav1 --enable-libvvenc --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxeve --enable-libxvid --enable-libaom --enable-libjxl --enable-libsvtjpegxs --enable-libvpx --enable-mediafoundation --enable-libass --enable-frei0r --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-liblensfun --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-libshaderc --enable-vulkan --enable-libplacebo --enable-opencl --enable-libcdio --enable-openal --enable-libgme --enable-libmodplug --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libshine --enable-libtheora --enable-libtwolame --enable-libvo-amrwbenc --enable-libcodec2 --enable-libilbc --enable-libgsm --enable-liblc3 --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-ladspa --enable-libbs2b --enable-libflite --enable-libmysofa --enable-librubberband --enable-libsoxr --enable-chromaprint --enable-whisper
+  libavutil      60. 26.102 / 60. 26.102
+  libavcodec     62. 28.102 / 62. 28.102
+  libavformat    62. 12.102 / 62. 12.102
+  libavdevice    62.  3.102 / 62.  3.102
+  libavfilter    11. 14.102 / 11. 14.102
+  libswscale      9.  5.102 /  9.  5.102
+  libswresample   6.  3.102 /  6.  3.102
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\renders\WIP\sesi-28-en.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf62.12.102
+  Duration: 00:01:24.97, start: 0.000000, bitrate: 947 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920 [SAR 1:1 DAR 9:16], 817 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc62.28.102 libx264
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 24000 Hz, stereo, fltp, 125 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+Stream mapping:
+  Stream #0:1 -> #0:0 (aac (native) -> mp3 (libmp3lame))
+Press [q] to stop, [?] for help
+Output #0, mp3, to 'D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\renders\WIP\sesi-28-en-audio.mp3':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    TSSE            : Lavf62.12.102
+  Stream #0:0(und): Audio: mp3, 24000 Hz, stereo, fltp, 192 kb/s (default)
+    Metadata:
+      encoder         : Lavc62.28.102 libmp3lame
+      handler_name    : SoundHandler
+[out#0/mp3 @ 00000247feca8c00] video:0KiB audio:1661KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.036917%
+size=    1662KiB time=00:01:24.99 bitrate= 160.2kbits/s speed= 251x elapsed=0:00:00.33    
+
+=== VERIFY ===
+codec_name=h264
+codec_type=video
+width=1080
+height=1920
+r_frame_rate=30/1
+codec_name=aac
+codec_type=audio
+sample_rate=24000
+channels=2
+r_frame_rate=0/0
+duration=84.967000
+size=10062809
+
+=== VOLUME DETECT ===
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\renders\WIP\sesi-28-en.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf62.12.102
+  Duration: 00:01:24.97, start: 0.000000, bitrate: 947 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920 [SAR 1:1 DAR 9:16], 817 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc62.28.102 libx264
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 24000 Hz, stereo, fltp, 125 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+[Parsed_volumedetect_0 @ 00000174e57ff240] n_samples: 0
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> wrapped_avframe (native))
+  Stream #0:1 -> #0:1 (aac (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf62.12.102
+  Stream #0:0(und): Video: wrapped_avframe, yuv420p(tv, bt709, progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)
+    Metadata:
+      encoder         : Lavc62.28.102 wrapped_avframe
+      handler_name    : VideoHandler
+  Stream #0:1(und): Audio: pcm_s16le, 24000 Hz, stereo, s16, 768 kb/s (default)
+    Metadata:
+      encoder         : Lavc62.28.102 pcm_s16le
+      handler_name    : SoundHandler
+frame= 1550 fps=0.0 q=-0.0 size=N/A time=00:00:51.66 bitrate=N/A speed= 100x elapsed=0:00:00.51    [Parsed_volumedetect_0 @ 00000174e7686040] n_samples: 4079616
+[Parsed_volumedetect_0 @ 00000174e7686040] mean_volume: -19.1 dB
+[Parsed_volumedetect_0 @ 00000174e7686040] max_volume: -3.0 dB
+[Parsed_volumedetect_0 @ 00000174e7686040] histogram_2db: 1
+[Parsed_volumedetect_0 @ 00000174e7686040] histogram_3db: 1973
+[Parsed_volumedetect_0 @ 00000174e7686040] histogram_4db: 1714
+[Parsed_volumedetect_0 @ 00000174e7686040] histogram_5db: 4395
+[out#0/null @ 00000174e5775080] video:1055KiB audio:7968KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame= 2549 fps=0.0 q=-0.0 Lsize=N/A time=00:01:24.96 bitrate=N/A speed= 103x elapsed=0:00:00.82    
+
+Done!

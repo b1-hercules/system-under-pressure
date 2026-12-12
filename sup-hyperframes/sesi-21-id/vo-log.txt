@@ -1,0 +1,15 @@
+b0_hook: 20.20s, 42 words, credits left 35695
+b1_cqrs: 22.52s, 45 words, credits left 35064
+b2_proj: 24.43s, 49 words, credits left 34407
+b3_matview: 21.50s, 45 words, credits left 33793
+b4_lag: 25.40s, 53 words, credits left 33093
+b5_when: 27.91s, 58 words, credits left 32327
+b6_cliff: 20.25s, 43 words, credits left 31801
+b0_hook 20.2s | nyatat 1 transaksi baru cuma butuh 1 milih detik. Tapi waktu John buka halaman rakyat transaksinya, database harus ngejoin 8 tabel, dan halamannya baru muncul setelah 450 milih detik. Bentuk data yang paling cepat buat nulis, ternyata paling lambat buat dibaca.
+b1_cqrs 22.52s | Solusinya CQRS, Command Query Responsibility Segregation, Command itu perintah yang ngebah data, misalnya transfer uang. Query cuma baca, nggak ngebah apa-apa. Command disimpan di write model yang dinormalisasi supaya datanya nggak dobel. Query baca dari read model, dokumen data yang udah siap tampil tanpa join.
+b2_proj 24.43s | 2 model ini disambung lewat projection, tiap kali write model nyimpen transaksi, dia ngirim event ke message bus Projektor ngambil event itu, nyusun 1 dokumen JISON buat halaman rwaiat, lalu nyimpen kerit model misalnya elastik search Halamannya cukup baca 1 dokumen, 450 milih detik jadi 3 milih detik
+b3_matview 21.5s | Bentuk paling sederhana yang gak butuh database kedua. Postgres punya materialized view. Hasil query yang berat disimpan jadi tabel beneran, lalu di refresh berkala. Pake refresh concurrently yang lagi baca gak ikut ke block. Tapi kalau refreshnya tiap 5 menit, data yang tampil bisa telat sampai 5 menit.
+b4_lag 25.4s | Harga yang dibayar namanya Eventual Consistency Read model selalu sedikit ketinggalan dari write model ini projection lag Kalau lagnya 500 milih detik, John yang barusan bayar buka riwayat dan pembayarannya belum ada Dia bisa ngira gagal, terus bayar lagi Akalinya, sesaat setelah nulis, tampilin data dari write model ini read your own rights
+b5_when 27.91s | Makanya CQRS, jangan dipakai buat aplikasi simpan ubah hapus biasa. Timnya harus ngurus 2 database, plus projector yang harus tahan crash dan event dobel. Cara ngetesnya, matiin projector 5 menit pas, ada 3 ribu tulisan per detik. 900 ribu event numpuk, projector yang sanggup 4000 per detik sambil tulisan baru tetap masuk butuh 15 menit buat ngejar.
+b6_cliff 20.25s | Level 2 selesai. Database kita udah punya connection pool, rate replica, catch, sharding, dan jalur baca yang terpisah. Tapi gimana kalau satu tim gak bisa rilis karena harus nunggu 11 tim lain selesai? Kita bahas di sesi 22 ketika layanan dipecah.
+TOTAL with pads 169.2

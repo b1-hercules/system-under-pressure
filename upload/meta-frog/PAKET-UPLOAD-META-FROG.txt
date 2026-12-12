@@ -1,0 +1,358 @@
+===== SESSION 01 · Where Do 1,400 Milliseconds Go? · Tue 27/10/2026 07.00 WIB =====
+File: sesi-01-en.mp4 (1:45)
+CAPTION FB + IG:
+Why is your app slow when the server is idle? One user, still 1.4 seconds.
+
+We follow one request from phone to server and back: DNS, TCP handshake, TLS, database.
+
+Session 1 of 34 in the System Under Pressure series. Tomorrow: Where Does the Time Go?
+Written notes for every session: roastdc.my.id
+
+Which app feels slowest for you, even on good Wi-Fi? 👇
+
+#latency #networking #datacenterfrog
+
+TEKS THREADS:
+Why is your app slow when the server is idle? One user, still 1.4 seconds.
+
+We follow one request from phone to server and back: DNS, TCP handshake, TLS, database.
+
+Session 1/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  0:27  token  ->  code
+  0:28  won  ->  run
+
+===== SESSION 02 · Where Does the Time Go? · Wed 28/10/2026 07.00 WIB =====
+File: sesi-02-en.mp4 (2:06)
+CAPTION FB + IG:
+Latency vs response time: the query takes 30 ms, the user waits 3 seconds.
+
+Latency vs response time, queue time, and why averages lie (check your P99).
+
+Session 2 of 34 in the System Under Pressure series. Tomorrow: Queues Never Lie.
+Written notes for every session: roastdc.my.id
+
+Does your team watch averages or P99? 👇
+
+#latency #observability #datacenterfrog
+
+TEKS THREADS:
+Latency vs response time: the query takes 30 ms, the user waits 3 seconds.
+
+Latency vs response time, queue time, and why averages lie (check your P99).
+
+Session 2/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  0:18  weight  ->  wait (juga 1:19, 1:25)
+
+===== SESSION 03 · Queues Never Lie · Thu 29/10/2026 07.00 WIB =====
+File: sesi-03-en.mp4 (2:16)
+CAPTION FB + IG:
+Why does a server slow down at 80% CPU? Queueing and Little's Law.
+
+A one-doctor clinic explains utilization, queues, and Little's Law.
+
+Session 3 of 34 in the System Under Pressure series. Tomorrow: Three Numbers That Get Mixed Up.
+Written notes for every session: roastdc.my.id
+
+Ever seen an all-green dashboard while users complain? 👇
+
+#performancetesting #systemdesign #datacenterfrog
+
+TEKS THREADS:
+Why does a server slow down at 80% CPU? Queueing and Little's Law.
+
+A one-doctor clinic explains utilization, queues, and Little's Law.
+
+Session 3/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  0:21  Q  ->  queue (juga 0:51)
+
+===== SESSION 04 · Three Numbers That Get Mixed Up · Fri 30/10/2026 07.00 WIB =====
+File: sesi-04-en.mp4 (2:13)
+CAPTION FB + IG:
+Load testing: double the virtual users, TPS stays flat. Why?
+
+Throughput, concurrency, and think time: the three load-test numbers people mix up most.
+
+Session 4 of 34 in the System Under Pressure series. Tomorrow: What Actually Runs Out.
+Written notes for every session: roastdc.my.id
+
+What's your load test tool? JMeter, k6, Locust? 👇
+
+#loadtesting #jmeter #datacenterfrog
+
+TEKS THREADS:
+Load testing: double the virtual users, TPS stays flat. Why?
+
+Throughput, concurrency, and think time: the three load-test numbers people mix up most.
+
+Session 4/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+
+===== SESSION 05 · What Actually Runs Out · Sat 31/10/2026 07.00 WIB =====
+File: sesi-05-en.mp4 (1:56)
+CAPTION FB + IG:
+CPU at 15%, thousands of timeouts. The connection pool ran out.
+
+What ran out wasn't the CPU: thread pools, connection pools, file descriptors, GC pauses.
+
+Session 5 of 34 in the System Under Pressure series. Tomorrow: The Law That Limits Everything.
+Written notes for every session: roastdc.my.id
+
+Ever hit an exhausted connection pool in prod? 👇
+
+#backend #java #datacenterfrog
+
+TEKS THREADS:
+CPU at 15%, thousands of timeouts. The connection pool ran out.
+
+What ran out wasn't the CPU: thread pools, connection pools, file descriptors, GC pauses.
+
+Session 5/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  1:06  weight  ->  wait
+
+===== SESSION 06 · The Law That Limits Everything · Sun 01/11/2026 07.00 WIB =====
+File: sesi-06-en.mp4 (2:05)
+CAPTION FB + IG:
+Why adding servers can make capacity drop: Amdahl's Law.
+
+Amdahl's Law and the Universal Scalability Law: why adding servers has a limit.
+
+Session 6 of 34 in the System Under Pressure series. Tomorrow: The Server You Ordered, Not the One You Got.
+Written notes for every session: roastdc.my.id
+
+What's the hardest part to scale in your system? 👇
+
+#scalability #systemdesign #datacenterfrog
+
+TEKS THREADS:
+Why adding servers can make capacity drop: Amdahl's Law.
+
+Amdahl's Law and the Universal Scalability Law: why adding servers has a limit.
+
+Session 6/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  0:48  sinking  ->  syncing
+  1:05  cue  ->  queue
+
+===== SESSION 07 · The Server You Ordered, Not the One You Got · Mon 02/11/2026 07.00 WIB =====
+File: sesi-07-en.mp4 (2:03)
+CAPTION FB + IG:
+Is your cloud server slow at random times? Meet the noisy neighbor.
+
+VMs, containers, and noisy neighbors: your cloud server may share a physical CPU. Check CPU steal.
+
+Session 7 of 34 in the System Under Pressure series. Tomorrow: Scale Up or Scale Out.
+Written notes for every session: roastdc.my.id
+
+Which cloud are you on? AWS, GCP, Azure? 👇
+
+#cloudcomputing #aws #datacenterfrog
+
+TEKS THREADS:
+Is your cloud server slow at random times? Meet the noisy neighbor.
+
+VMs, containers, and noisy neighbors: your cloud server may share a physical CPU. Check CPU steal.
+
+Session 7/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  1:22  steel  ->  steal (juga 1:24, 1:29)
+
+===== SESSION 08 · Scale Up or Scale Out · Tue 03/11/2026 07.00 WIB =====
+File: sesi-08-en.mp4 (1:51)
+CAPTION FB + IG:
+Scale up vs scale out: how long does a bigger server save you?
+
+Vertical vs horizontal scaling, and why giant servers hit a physical limit.
+
+Session 8 of 34 in the System Under Pressure series. Tomorrow: Who Splits the Traffic?
+Written notes for every session: roastdc.my.id
+
+Does your team scale up or scale out more? 👇
+
+#systemdesign #cloudcomputing #datacenterfrog
+
+TEKS THREADS:
+Scale up vs scale out: how long does a bigger server save you?
+
+Vertical vs horizontal scaling, and why giant servers hit a physical limit.
+
+Session 8/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+
+===== SESSION 09 · Who Splits the Traffic? · Wed 04/11/2026 07.00 WIB =====
+File: sesi-09-en.mp4 (2:05)
+CAPTION FB + IG:
+How a load balancer works: which server gets your request?
+
+Load balancers: round robin, least connection, IP hash, health checks.
+
+Session 9 of 34 in the System Under Pressure series. Tomorrow: Layer 4 vs Layer 7.
+Written notes for every session: roastdc.my.id
+
+HAProxy, Nginx, or your cloud's load balancer? 👇
+
+#loadbalancer #devops #datacenterfrog
+
+TEKS THREADS:
+How a load balancer works: which server gets your request?
+
+Load balancers: round robin, least connection, IP hash, health checks.
+
+Session 9/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  0:16  .tokamu  ->  dot tokomu dot (nama domain)
+
+===== SESSION 10 · Layer 4 vs Layer 7 · Thu 05/11/2026 07.00 WIB =====
+File: sesi-10-en.mp4 (2:08)
+CAPTION FB + IG:
+Layer 4 vs layer 7 load balancing, explained with a security guard.
+
+Layer 4 vs layer 7 load balancing, TLS termination, and sticky sessions.
+
+Session 10 of 34 in the System Under Pressure series. Tomorrow: One Door for Everything.
+Written notes for every session: roastdc.my.id
+
+Ever been burned by sticky sessions? 👇
+
+#networking #loadbalancer #datacenterfrog
+
+TEKS THREADS:
+Layer 4 vs layer 7 load balancing, explained with a security guard.
+
+Layer 4 vs layer 7 load balancing, TLS termination, and sticky sessions.
+
+Session 10/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  0:46  getter posts  ->  GET or POST
+
+===== SESSION 11 · One Door for Everything · Fri 06/11/2026 07.00 WIB =====
+File: sesi-11-en.mp4 (2:14)
+CAPTION FB + IG:
+What is a reverse proxy? One slow client can hold up a server.
+
+Reverse proxies: buffering, caching, compression, rate limiting, and slowloris attacks.
+
+Session 11 of 34 in the System Under Pressure series. Tomorrow: Stateless Is a Must.
+Written notes for every session: roastdc.my.id
+
+Nginx, Caddy, or Traefik? Pick one 👇
+
+#nginx #reverseproxy #datacenterfrog
+
+TEKS THREADS:
+What is a reverse proxy? One slow client can hold up a server.
+
+Reverse proxies: buffering, caching, compression, rate limiting, and slowloris attacks.
+
+Session 11/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  0:14  locks  ->  logs
+
+===== SESSION 12 · Stateless Is a Must · Sat 07/11/2026 07.00 WIB =====
+File: sesi-12-en.mp4 (2:11)
+CAPTION FB + IG:
+Stateless vs stateful: why users suddenly get logged out at checkout.
+
+Stateless vs stateful apps, Redis session stores, and idempotency.
+
+Session 12 of 34 in the System Under Pressure series. Tomorrow: All Servers Up, System Still Down.
+Written notes for every session: roastdc.my.id
+
+Where do you keep sessions? Redis, DB, or JWT? 👇
+
+#backend #redis #datacenterfrog
+
+TEKS THREADS:
+Stateless vs stateful: why users suddenly get logged out at checkout.
+
+Stateless vs stateful apps, Redis session stores, and idempotency.
+
+Session 12/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+
+===== SESSION 13 · All Servers Up, System Still Down · Sun 08/11/2026 07.00 WIB =====
+File: sesi-13-en.mp4 (2:09)
+CAPTION FB + IG:
+Every server is green, the site is still down: the single point of failure.
+
+Single points of failure, active-active vs active-passive, split brain, RTO and RPO.
+
+Session 13 of 34 in the System Under Pressure series. Tomorrow: When One Building Isn't Enough.
+Written notes for every session: roastdc.my.id
+
+What's the worst outage you've lived through? 👇
+
+#highavailability #sre #datacenterfrog
+
+TEKS THREADS:
+Every server is green, the site is still down: the single point of failure.
+
+Single points of failure, active-active vs active-passive, split brain, RTO and RPO.
+
+Session 13/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  0:30  pads  ->  paths
+  1:47  loss  ->  lost
+
+===== SESSION 14 · When One Building Isn't Enough · Mon 09/11/2026 07.00 WIB =====
+File: sesi-14-en.mp4 (2:10)
+CAPTION FB + IG:
+Disaster recovery: what happens when the whole data center goes dark?
+
+GTM, DNS failover, the TTL trap, anycast, and replication lag between data centers.
+
+Session 14 of 34 in the System Under Pressure series. Tomorrow: The Robot That Keeps Pods Alive.
+Written notes for every session: roastdc.my.id
+
+Multi data center yet, or still one building? 👇
+
+#disasterrecovery #datacenter #datacenterfrog
+
+TEKS THREADS:
+Disaster recovery: what happens when the whole data center goes dark?
+
+GTM, DNS failover, the TTL trap, anycast, and replication lag between data centers.
+
+Session 14/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+
+===== SESSION 15 · The Robot That Keeps Pods Alive · Tue 10/11/2026 07.00 WIB =====
+File: sesi-15-en.mp4 (1:57)
+CAPTION FB + IG:
+Kubernetes for beginners: a pod dies at 3 AM, who replaces it?
+
+Kubernetes: control loops, liveness and readiness probes, HPA, requests and limits.
+
+Session 15 of 34 in the System Under Pressure series. Next: Pods Up, Database Down. Coming soon.
+Written notes for every session: roastdc.my.id
+
+Using Kubernetes at work yet, or still learning? 👇
+
+#kubernetes #devops #datacenterfrog
+
+TEKS THREADS:
+Kubernetes for beginners: a pod dies at 3 AM, who replaces it?
+
+Kubernetes: control loops, liveness and readiness probes, HPA, requests and limits.
+
+Session 15/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  1:25  AutoCailer  ->  autoscaler

@@ -1,0 +1,15 @@
+b0_hook: 20.34s, 41 words, credits left 66293
+b1_gtm: 19.13s, 40 words, credits left 65798
+b2_dns: 23.96s, 48 words, credits left 65186
+b3_ttl: 19.60s, 42 words, credits left 64639
+b4_anycast: 25.77s, 46 words, credits left 64023
+b5_repl: 19.09s, 45 words, credits left 63441
+b6_cliff: 27.31s, 62 words, credits left 62671
+b0_hook 20.34s | Di sesi lalu, kita udah punya server cadangan yang otomatis ngambil alih. Aman kan, tapi gimana kalau gardulistrik satu kota meledak? Server utama, server cadangan, load balancer, semuanya ada di gedung yang sama. Semuanya padam barangan, cadangan kamu ikut mati.
+b1_gtm 19.13s | Semua load balancer yang kita bahas sejauh ini namanya LTM, Local Traffic Manager. Dia cuma berkuasa di dalam satu gedung. Buat ngebagi traffic antarkota bahkan antar negara, kita butuh satu lapisan lagi di atasnya. Namanya GTM, Global Traffic Manager.
+b2_dns 23.96s | cara kerjanya beda, GTM gak ngoper request kamu, dia jawab pertanyaan DNS Waktu kamu buka aplikasi, HP kamu nanya alamatnya dimana? User di Jakarta dikasih alamat data center Jakarta, latensinya 5 milih detik User di Tokyo dikasih alamat Tokyo Kalau Jakarta mati, GTM tinggal jawab pakai alamat Singapura
+b3_ttl 19.6s | Tapi cara ini punya satu kelemahan besar, namanya cash. Jawaban DNS itu disimpen sementara sama provider internet. Walaupun kamu set TTL 60 detik, banyak provider yang nyimpen jawaban lama sampai berjam-jam. Akibatnya, trafik masih terus dikirim ke gedung yang udah mati.
+b4_anycast 25.77s | solusi modernnya namanya AnyCase, semua data center di seluruh dunia ngumumin satu alamat IP yang persis sama. Router di internet yang milih jalur terdekat otomatis lewat protokol BGP. Kalau satu gedung mati, pengumumannya ditarik. Dalam hitungan detik, trafik pindah ke gedung berikutnya tanpa nunggu catch DNS.
+b5_repl 19.09s | Mindahin trafik itu gampang, yang susah itu mindahin data. Jakarta ke Tokyo itu ribuan kilometer dan sinyal gak bisa lebih cepet dari cahaya. Jadi selalu ada jeda replikasi database antar gedung. Kalau failovernya mendadak, data beberapa detik terakhir bisa hilang. RPO kamu gak lagi nol.
+b6_cliff 27.31s | Jadi jangan ngerasa aman cuma karena punya 2 data center. Cek lagi, jangan-jangan dua-duanya pakai jalur internet yang sama atau replikasinya belum pernah di uji pas bencana. Sekarang, trafik global udah kebagi rapi. Tapi di dalam gedung siapa yang ngegantiin server yang mati jam 3 pagi sebelum ada yang sempet bangun? Kita bahas di sesi 15. Robot yang menjaga pot tetap hidup.
+TOTAL with pads 162.2

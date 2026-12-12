@@ -1,0 +1,65 @@
+[
+ {
+  "id": "b0",
+  "src": "b0-hook.html",
+  "wav": "b0_hook",
+  "start": 0.0,
+  "dur": 14.6,
+  "vo": 13.6,
+  "last_cue": 12.57
+ },
+ {
+  "id": "b1",
+  "src": "b1-l4.html",
+  "wav": "b1_l4",
+  "start": 14.6,
+  "dur": 19.88,
+  "vo": 18.88,
+  "last_cue": 17.39
+ },
+ {
+  "id": "b2",
+  "src": "b2-l7.html",
+  "wav": "b2_l7",
+  "start": 34.48,
+  "dur": 19.4,
+  "vo": 18.4,
+  "last_cue": 17.31
+ },
+ {
+  "id": "b3",
+  "src": "b3-path.html",
+  "wav": "b3_path",
+  "start": 53.88,
+  "dur": 15.08,
+  "vo": 14.08,
+  "last_cue": 13.18
+ },
+ {
+  "id": "b4",
+  "src": "b4-sticky.html",
+  "wav": "b4_sticky",
+  "start": 68.96,
+  "dur": 15.72,
+  "vo": 14.72,
+  "last_cue": 13.93
+ },
+ {
+  "id": "b5",
+  "src": "b5-trap.html",
+  "wav": "b5_trap",
+  "start": 84.68,
+  "dur": 21.96,
+  "vo": 20.96,
+  "last_cue": 19.83
+ },
+ {
+  "id": "b6",
+  "src": "b6-cliff.html",
+  "wav": "b6_cliff",
+  "start": 106.64,
+  "dur": 21.16,
+  "vo": 20.16,
+  "last_cue": 18.59
+ }
+]

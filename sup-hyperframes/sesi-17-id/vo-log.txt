@@ -1,0 +1,15 @@
+b0_hook: 20.48s, 40 words, credits left 54217
+b1_pooler: 22.71s, 47 words, credits left 53621
+b2_modes: 22.71s, 46 words, credits left 52972
+b3_why: 23.73s, 50 words, credits left 52298
+b4_trap: 22.15s, 49 words, credits left 51624
+b5_admission: 23.36s, 44 words, credits left 51000
+b6_cliff: 16.76s, 39 words, credits left 50509
+b0_hook 20.48s | 2000 orang mau ngomong sama satu petugas Terus kita taruh resepcionis di pintu Yang cuman ngebolehin 100 orang masuk sekaligus 1900 sisanya jadi makin lambat Ternyata nggak Semuanya malah selesai lebih cepat Ini kerjaannya penjaga pintu database
+b1_pooler 22.71s | Penjaga pintunya namanya Connection Puller, yang paling terkenal PG Bouncer untuk Postgrease. Dia duduk di antara port dan database. Di depan, dia nerima 2000 koneksi dari semua port dan tiap koneksi cuma makan sekitar 2 kb te memory. Di belakang, dia cuma buka 100 koneksi asli ke database.
+b2_modes 22.71s | Cara minjeminnya ada 3 modi. Session Pulling, 1 koneksi dipinjam selama pot masih nyambung. Paling aman tapi paling boros. Transaction Pulling, koneksi cuma dipinjam selama 1 transaksi, terus langsung dibalikin buat pot lain. Statement Pulling, dipinjam per satu query aja. Yang paling sering dipakai, Transaction Pulling.
+b3_why 23.73s | Kenapa ngebatahin koneksi malah bikin cepat, inget sesi kemarin? 16 core yang dipaksa ngelayanin 2000 proses, waktunya habis buat ganti giliran. Dengan 100 koneksi, corenya bisa fokus. Query yang tadinya ratusan milih detik, balik lagi jadi 2 milih detik. Request emang nunggu sebentar di pintu, tapi begitu masuk langsung beres.
+b4_trap 22.15s | Tapi Transaction Pulling punya jebakan, tiap transaksi bisa dapet koneksi fisik yang beda. Jadi kalau aplikasi nyimpen setting di koneksi, misalnya Set Time Zone. Transaksi berikutnya bisa dapet koneksi yang settingnya lain. Preparate Statement juga bisa error, di PG Bouncer versi lama atau kalau fiturnya dimatikan. Cek dulu setting ORM kamu.
+b5_admission 23.36s | Prinsipnya namanya Admission Control. Lebih baik request entry beberapa milih detik di pintu daripada databasenya tenggelam terus mati. Buat kamu yang ngetes performa, pantau angka Client Waiting di PG Bouncer. Kalau angka itu naik terus, berarti entreannya sekarang pindah ke pintu dan poolnya perlu diatur ulang.
+b6_cliff 16.76s | jadi koneksi udah aman, tapi coba lihat isi querinya, gimana kalau 95% beban database ternyata cuman orang yang ngecek status, bukan yang ngebah data? kita bahas di sesi 18, membaca jauh lebih sering daripada menulis
+TOTAL with pads 158.9

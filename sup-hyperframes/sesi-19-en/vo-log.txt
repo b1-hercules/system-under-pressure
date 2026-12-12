@@ -1,0 +1,50 @@
+take b0_hook.t2 19.04s
+take b0_hook.t1 18.88s
+take b1_aside.t2 18.40s
+take b0_hook.t0 17.76s
+take b2_ratio.t0 21.92s
+take b1_aside.t0 18.40s
+take b1_aside.t1 17.76s
+take b2_ratio.t1 18.24s
+take b3_stampede.t1 18.72s
+take b2_ratio.t2 21.12s
+take b3_stampede.t0 21.44s
+take b4_hotkey.t1 17.44s
+take b4_hotkey.t0 19.52s
+take b3_stampede.t2 19.52s
+take b6_cliff.t1 13.44s
+take b5_cold.t0 19.68s
+take b6_cliff.t0 12.48s
+take b4_hotkey.t2 20.80s
+take b5_cold.t1 19.52s
+take b6_cliff.t2 12.48s
+take b5_cold.t2 21.12s
+b0_hook [(0.952, 17.76), (0.952, 18.88), (0.952, 19.04)] -> b0_hook.t0.wav
+    0.952 b0_hook.t0.wav | 10,000 people open the same product page in one second. The answer is exactly the same for all of them. If we send every request to the database, it runs the same query 10,000 times. One query would do if we kept the answer in memory. That's what a cache is for. And Redis is back, this time as a cache.
+    0.952 b0_hook.t1.wav | 10,000 people open the same product page in one second. The answer is exactly the same for all of them. If we send every request to the database, it runs the same query 10,000 times. One query would do if we kept the answer in memory. That's what a cache is for. And Redis is back, this time as a cache.
+    0.952 b0_hook.t2.wav | 10,000 people open the same product page in one second. The answer is exactly the same for all of them. If we send every request to the database, it runs the same query 10,000 times. One query would do if we kept the answer in memory. That's what a cache is for. And Redis is back, this time as a cache.
+b1_aside [(0.984, 17.76), (0.984, 18.4), (0.984, 18.4)] -> b1_aside.t1.wav
+    0.984 b1_aside.t1.wav | The pattern is called cache aside. The app checks Redis first. If the data is there, that's a cache hit, and the answer comes back in under a millisecond. If it isn't, that's a cache miss. Only then does the app ask the database, about 50 milliseconds, and it stores the result in Redis with a TTL, an expiry time for the data.
+    0.984 b1_aside.t0.wav | The pattern is called cache aside. The app checks Redis first. If the data is there, that's a cache hit, and the answer comes back in under a millisecond. If it isn't, that's a cache miss. Only then does the app ask the database, about 50 milliseconds, and it stores the result in Redis with a TTL, an expiry time for the data.
+    0.984 b1_aside.t2.wav | The pattern is called cache aside. The app checks Redis first. If the data is there, that's a cache hit, and the answer comes back in under a millisecond. If it isn't, that's a cache miss. Only then does the app ask the database, about 50 milliseconds, and it stores the result in Redis with a TTL, an expiry time for the data.
+b2_ratio [(0.78, 18.24), (0.78, 21.12), (0.763, 21.92)] -> b2_ratio.t1.wav
+    0.78 b2_ratio.t1.wav | Now do the math. Say Redis takes 1 millisecond and the database takes 50. At a 99% hit ratio, the average response is about 1.5 milliseconds and the database sees just 1% of requests. Drop to 80% and the average climbs to almost 11 milliseconds. The database now sees 20%. That's 20 times the load.
+    0.78 b2_ratio.t2.wav | Now do the math. Say Redis takes 1 millisecond and the database takes 50. At a 99% hit ratio, the average response is about 1.5 milliseconds and the database sees just 1% of requests. Drop to 80% and the average climbs to almost 11 milliseconds. The database now sees 20%. That's 20 times the load.
+    0.763 b2_ratio.t0.wav | Now, to the math. Say, Redis takes 1 millisecond and the database takes 50. At a 99% hit ratio, the average response is about 1.5 milliseconds and the database sees just 1% of requests. Drop to 80% and the average climbs to almost 11 milliseconds. The database now sees 20%. That's 20 times the load.
+b3_stampede [(0.919, 21.44), (0.903, 18.72), (0.885, 19.52)] -> b3_stampede.t0.wav
+    0.919 b3_stampede.t0.wav | but a cache can also take a system down. We won the cache stampede. A flash sale price is cached with a 60-second TTL. The moment it expires, 5,000 requests arrive together, all miss, and all send the same query to the database. The fix is a lock. Only one request asks the database, and the rest wait for its answer.
+    0.903 b3_stampede.t1.wav | But a cache can also take a system down. Way1, the cache stampede. A flash sale price is cached with a 60-second TTL. The moment it expires, 5,000 requests are write together, all miss, and all send the same query to the database. The fix is a lock. Only one request asks the database, and the rest wait for its answer.
+    0.885 b3_stampede.t2.wav | But a cache could also take a system down. Way1, the cache stampede. A FlashCell price is cached with a 60-second TTL. The moment it expires, 5,000 requests arrive together. All miss, and all send the same query to the database. The fix is a lock. Only one request asks the database, and the rest wait for its answer.
+b4_hotkey [(0.931, 17.44), (0.931, 20.8), (0.885, 19.52)] -> b4_hotkey.t1.wav
+    0.931 b4_hotkey.t1.wav | Way to, the hotkey. One Vival product gets read hundreds of thousands of times per second. In a Redis cluster, a key lives on exactly one node, and Redis runs commands one at a time. So that one node works alone until its CPU maxes out while the other sit idle. The fix is a small copy in each pod's memory for a few seconds.
+    0.931 b4_hotkey.t2.wav | Wee, too, the hotkey. One viral product gets read hundreds of thousands of times per second. In a Redis cluster, a key lives on exactly one node, and Redis runs commands one at a time, so that one node works alone until its CPU maxes out, while the other sit idle. The fix is a small copy in each pod's memory for a few seconds.
+    0.885 b4_hotkey.t0.wav | Way too the hotkey. When Byro product gets read hundreds of thousands of times per second. In a Redis cluster, a key lives on exactly one node, and Redis ones commands one at a time, so that one node works alone until its CPU maxes out while the other set idle. The fix is a small copy in each pod's memory for a few seconds.
+b5_cold [(0.944, 19.68), (0.944, 21.12), (0.937, 19.52)] -> b5_cold.t0.wav
+    0.944 b5_cold.t0.wav | Way 3. The cold cache. Restores with nothing safe to disk or the cluster is brand new. The hit ratio drops to zero and every request goes straight to the database. The fix is cache warming. Load the most requested data before you open the traffic. During load tests, watch the hit ratio. A sudden drop means the database is getting flooded.
+    0.944 b5_cold.t2.wav | Way3, the cold cache. Readers restarts with nothing safe to disk or the cluster is brand new. The hit ratio drops to zero and every request goes straight to the database. The fix is cache warming. Load the most requested data before you open the traffic. During load tests, watch the hit ratio. A sudden drop means the database is getting flooded.
+    0.937 b5_cold.t1.wav | Way 3, the called cache. Reader's restarts with nothing saved to disk or the cluster is brand new. The hit ratio drops to zero and every request goes straight to the database. The fix is cache warming. Load the most requested data before you open the traffic. During low tests, watch the hit ratio. A sudden drop means the database is getting flooded.
+b6_cliff [(0.974, 12.48), (0.974, 12.48), (0.923, 13.44)] -> b6_cliff.t0.wav
+    0.974 b6_cliff.t0.wav | So now the cache protects the database. But what if the data itself is too big for one server? Billions of rows and a single database can't keep up. That's next in session 20 when one database isn't enough.
+    0.974 b6_cliff.t2.wav | So now the cache protects the database. But what if the data itself is too big for one server? Billions of rows and a single database can't keep up. That's next in session 20 when one database isn't enough.
+    0.923 b6_cliff.t1.wav | So now the cache protects the database, but one of the data itself is too big for one server. Billions of rows, and a single database can't keep up. That's next in session 20 when one database isn't enough.
+TOTAL with pads 131.8

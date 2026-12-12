@@ -104,3 +104,5 @@
 > Jadi ukur dia seperti layanan produksi lain. Berapa CPU dan memorinya saat beban puncak? Berapa lama dia bertahan kalau penyimpanannya mati?
 >
 > Dan buktikan waktunya benar-benar turun — dengan angka, bukan klaim.
+>
+> Level 4 selesai. Sekarang kita masuk ke Level 5: hidup-mati pod di OpenShift. Bagaimana kalau aplikasimu sehat, tapi Kubernetes sendiri yang terus membunuhnya? Lanjut ke **Sesi 35 — Probe yang Membunuh Pod Sehat**.

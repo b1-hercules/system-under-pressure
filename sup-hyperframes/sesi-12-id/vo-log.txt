@@ -1,0 +1,15 @@
+b0_hook: 21.92s, 47 words, credits left 13625
+b1_stateless: 23.36s, 48 words, credits left 13056
+b2_redis: 18.85s, 44 words, credits left 12511
+b3_deploy: 19.04s, 37 words, credits left 12028
+b4_race: 20.43s, 42 words, credits left 11518
+b5_lock: 28.42s, 56 words, credits left 10783
+b6_cliff: 21.27s, 44 words, credits left 10228
+b0_hook 21.92s | Kamu login di Server A, sedetik kemudian kamu klik tombol bayar dan load balancer ngirim request itu ke Server B. Server B bingung kamu siapa? Langsung dibales error 401 kamu ke lockout. Kenapa bisa gitu? Karena aplikasi mu stateful, sesi login kamu ke kunci di RAM Server A.
+b1_stateless 23.36s | Solusinya, bikin aplikasinya stateless. Server aplikasi cuma jadi otak yang ngetung logika. Nggak ada data user yang disimpen di RAM atau disk lokal 0. Jadi server A, B, sama C itu kembar identik. Request kemana aja, hasilnya sama persis. Satu server mati. Tinggal ganti, detik itu juga.
+b2_redis 18.85s | terus data sesi nya disimpen di mana? disini lah, redis dibutuhin bukan cuma buat cache query, tapi jadi tempat nyimpen state bersama semua server baca dan nulis sesi ke satu redis yang sama waktunya dibawah 1 milih detik sesi yang udah ke daluarsah, kehapus, sendiri otomatis
+b3_deploy 19.04s | karena stateless kamu bisa matikan server A, pasang code baru, terus nyala lagi user yang lagi di tengah transaksi gak ngerasain apa-apa request berikutnya langsung dilayani server B pakai sesi dari Redis null user ke lockout, null downtime
+b4_race 20.43s | tapi muncul bahaya baru, user klik tombol bayar 2 kali, hampir barengan request pertama masuk ke server A, request kedua masuk ke server B dua-duanya motong saldo 50 dolar di detik yang sama saldo kepotong 100 dolar, ini namanya race condition
+b5_lock 28.42s | solusinya Distributed Lock di Redis sebelum proses bayar, Server A minta kunci dulu perintahnya set tapi cuman berhasil kalau kuncinya belum ada Server A dapat kuncinya Server B nyoba juga tapi ditolak disuruh nunggu kuncinya juga dikasih batas 10 detik jadi kalau Server A crash, kuncinya lepas sendiri selesai bayar, kunci dihapus saldo cuman kepotong sekali
+b6_cliff 21.27s | Jadi gini, state pool ngikut kamu ke satu mesin, stateless plus readyst bikin kamu bebas nambah server kapan aja. Server bisa digandain sesuka hati, tapi siapa yang ngurus hidup matinya ratusan server sama container itu secara otomatis. Kita bahas di sesi 13, otomasi penggandaan.
+TOTAL with pads 160.3

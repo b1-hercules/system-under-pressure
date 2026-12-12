@@ -1,0 +1,17 @@
+◆  Capturing 8 frames at [0.3s, 17.99s, 46.97s, 71.41s, 93.95s, 123.29s, 148.13s, 164.59s] from sesi-20-id
+[INFO] [Compiler] Fetched 10 font face(s) for "JetBrains Mono" from Google Fonts (cached to C:\Users\home\.cache\hyperframes\fonts\jetbrains-mono)
+[INFO] [Compiler] Injected deterministic @font-face rules for 1 requested font families
+[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Intel)" renderer="ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)")
+
+   Fonts: 1 loaded, 21 unused
+
+◇  8 snapshots saved to D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-20-id\snapshots-v1
+   snapshots-v1\frame-00-at-0.3s.png
+   snapshots-v1\frame-01-at-17.99s.png
+   snapshots-v1\frame-02-at-46.97s.png
+   snapshots-v1\frame-03-at-71.41s.png
+   snapshots-v1\frame-04-at-93.95s.png
+   snapshots-v1\frame-05-at-123.29s.png
+   snapshots-v1\frame-06-at-148.13s.png
+   snapshots-v1\frame-07-at-164.59s.png
+   contact-sheet.jpg (grid view for AI review)

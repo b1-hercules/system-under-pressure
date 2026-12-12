@@ -1,0 +1,6 @@
+◆  Linting sesi-20-en/8 files
+
+  ⚠ [D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-20-en\index.html:70:3] nested_structure_needs_subcomposition [layer-dots]: <div id="layer-dots"> is a timeline element that contains nested <div id="d0">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="layer-dots"> and its contents into a sub-composition file and mount it with data-composition-src.
+
+◇  0 error(s), 1 warning(s)

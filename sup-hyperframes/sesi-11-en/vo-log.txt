@@ -1,0 +1,50 @@
+take b1_slow.t2 18.24s
+take b1_slow.t0 17.28s
+take b0_hook.t2 18.08s
+take b2_reqbuf.t0 16.00s
+take b1_slow.t1 17.12s
+take b0_hook.t1 17.76s
+take b0_hook.t0 16.16s
+take b4_rate.t0 18.24s
+take b3_static.t1 20.16s
+take b2_reqbuf.t2 17.92s
+take b4_rate.t1 19.36s
+take b3_static.t0 20.80s
+take b2_reqbuf.t1 18.08s
+take b3_static.t2 20.48s
+take b4_rate.t2 17.12s
+take b5_circuit.t1 17.44s
+take b5_circuit.t0 16.80s
+take b5_circuit.t2 17.12s
+take b6_cliff.t0 23.04s
+take b6_cliff.t1 22.08s
+take b6_cliff.t2 22.88s
+b0_hook [(0.981, 16.16), (0.981, 17.76), (0.981, 18.08)] -> b0_hook.t0.wav
+    0.981 b0_hook.t0.wav | A load balancer's only job is to spread the load, but there's another role called a reverse proxy. It's the one door that every bit of traffic comes through. It unlocks the encryption, reads the request, holds slow clients, serves static files, limits requests, and keeps the locks, all of it, at one door.
+    0.981 b0_hook.t1.wav | A load balancer's only job is to spread the load, but there's another role called a reverse proxy. It's the one door that every bit of traffic comes through. It unlocks the encryption, reads the request, holds slow clients, serves static files, limits requests, and keeps the locks. All of it at one door.
+    0.981 b0_hook.t2.wav | a load balancer's only job is to spread the load. But there's another rule called a reverse proxy. It's the one door that every bit of traffic comes through. It unlocks the encryption, reads the request, holds slow clients, serves static files, limits requests, and keeps the logs, all of it, at one door.
+b1_slow [(0.975, 17.12), (0.975, 17.28), (0.975, 18.24)] -> b1_slow.t1.wav
+    0.975 b1_slow.t1.wav | Picture a user on a phone with a terrible signal. They send their request at just one byte per second. Without a proxy, one worker on your back end waits for them until they finish. A few hundred users like that and every worker is gone. Your server is completely dead. This kind of attack even has a name. Slowloris.
+    0.975 b1_slow.t0.wav | Picture a user on a phone with a terrible signal. They send their request at just one byte per second. Without a proxy, one worker on your back end waits for them until they finish. A few hundred users like that and every worker is gone. Your server is completely dead. This kind of attack even has a name. Slowloris.
+    0.975 b1_slow.t2.wav | Picture a user on a phone with a terrible signal. They send their request at just one byte per second. Without a proxy, one worker on your back end waits for them until they finish. A few hundred users like that, and every worker is gone. Your server is completely dead. This kind of attack even has a name, Slowloris.
+b2_reqbuf [(0.983, 16.0), (0.983, 17.92), (0.983, 18.08)] -> b2_reqbuf.t0.wav
+    0.983 b2_reqbuf.t0.wav | This is where the reverse proxy saves you. It holds that entire slow request in a buffer. In memory or on disk. Once the request is complete, it sends it to the backend all at once, really fast. The backend only needs 5 milliseconds, and the worker is free again. The backend never even knows the client was slow.
+    0.983 b2_reqbuf.t2.wav | This is where the reverse proxy saves you. It holds that entire slow request in a buffer, in memory, or on disk. Once the request is complete, it sends it to the backend all at once, really fast. The backend only needs 5 milliseconds, and the worker is free again. The backend never even knows the client was slow.
+    0.983 b2_reqbuf.t1.wav | This is where the reverse proxy saves you. It holds that entire slow request in a buffer, in memory or on disk. Once the request is complete, it sends it to the backend all at once, really fast. The backend only needs 5 milliseconds and the worker is free again. The backend never even knows the client was slow.
+b3_static [(0.958, 20.16), (0.958, 20.48), (0.924, 20.8)] -> b3_static.t1.wav
+    0.958 b3_static.t1.wav | It works for the reply, too. The back end sends its response to the proxy as fast as it can, and it's free right away. The proxy feeds it slowly to the slow client, and static files like images and JavaScript don't let your app handle them. The proxy grabs them straight from disk, compresses them, and caches them. On a typical site, more than 90% of requests never touch the app.
+    0.958 b3_static.t2.wav | It works for the reply too. The backend sends its response to the proxy as fast as it can, and it's free right away. The proxy feeds it slowly to the slow client, and static files like images and Java Tripped don't let your app handle them. The proxy grabs them straight from disk, compresses them, and caches them. On a typical site, more than 90% of requests never touch the app.
+    0.924 b3_static.t0.wav | It works for the reply too. The back end sends its response to the proxy as fast as it can, and it's free right away. The proxy feeds it slowly to the slow client. And static files like images and Java Tripped, to let your app handle them, the proxy grabs them straight from disk, compresses them, and caches them. On a typical site, more than 90% of requests never touch the app.
+b4_rate [(0.946, 18.24), (0.938, 17.12), (0.937, 19.36)] -> b4_rate.t0.wav
+    0.946 b4_rate.t0.wav | Then, before a request reaches your expensive business logic, like a database query, limit it at the door. You do it with a token bucket. Every address gets 10 tokens per second. One request, one token. Out of tokens? The proxy answers right away with error 429. Too many requests. Your backend never gets touched.
+    0.938 b4_rate.t2.wav | And then, before a request reaches your expensive business logic like a database query, limit it at the door. You do it with a token bucket. Every address gets 10 tokens per second. One request, one token. Out of tokens, the proxy answers right away with error 429. Too many requests. Your backend never gets touched.
+    0.937 b4_rate.t1.wav | Then, before request reaches your expensive business logic, like a database query, limit it at the door. You do it with a token bucket. Every address gets 10 tokens per second. One request, one token. Out of tokens, the proxy answers right away with error 429. Too many requests. Your backend never gets touched.
+b5_circuit [(0.957, 17.44), (0.93, 16.8), (0.93, 17.12)] -> b5_circuit.t1.wav
+    0.957 b5_circuit.t1.wav | The proxy also protects your back end. If a server fails three times, the circuit breaker opens. Traffic to that server stops right away. After 30 seconds, the proxy sends a single test request. That's the half open state. If it works, the circuit closes again, and traffic goes back to normal. If it fails, it opens again.
+    0.93 b5_circuit.t0.wav | The proxy also protects your back end. If a server fails three times, the circuit breaker opens. Traffic to that server stops right away. After 30 seconds, the proxy sends a single test request. That's the half-open state. If it works, the circuit closes again, and traffic goes back to normal. If it fails, it opens again.
+    0.93 b5_circuit.t2.wav | The proxy also protects your back end. If a server fails three times, the circuit breaker opens. Traffic to that server stops right away. After 30 seconds, the proxy sends a single test request. That's the half-open state. If it works, the circuit closes again, and traffic goes back to normal. If it fails, it opens again.
+b6_cliff [(0.985, 22.08), (0.985, 22.88), (0.985, 23.04)] -> b6_cliff.t1.wav
+    0.985 b6_cliff.t1.wav | So here's the rule. Everything about networking, protocols, and protection goes in the proxy. It's cheap and easy to scale. Your app just handles the business logic. But there's still one problem. A user logs in on server A and their next request lands on B. B has no idea who they are. The fix is shared state. That's next in session 12. Stateless is a must.
+    0.985 b6_cliff.t2.wav | So here's the rule. Everything about networking, protocols, and protection goes in the proxy. It's cheap and easy to scale. Your app just handles the business logic. But there's still one problem. A user logs in on server A, and their next request lands on B. B has no idea who they are. The fix is shared state. That's next in session 12. Stateless is a must.
+    0.985 b6_cliff.t0.wav | So, here's the rule. Everything about networking, protocols, and protection goes in the proxy. It's cheap and easy to scale. Your app just handles the business logic. But there's still one problem. A user logs in on server A, and their next request lands on B. B has no idea who they are. The fix is shared state. That's next in session 12. Stateless is a must.
+TOTAL with pads 134.2

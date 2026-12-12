@@ -1,0 +1,3 @@
+b1_cqrs: 23.82s, 45 words, credits left 31181
+b1_cqrs 23.82s | Solusinya CQRS, Command Query Responsibility Segregation. Command itu perintah yang ngebah data, misalnya transfer uang. Query cuma baca, nggak ngebah apa-apa. Command disimpan di write model yang dinormalisasi supaya datanya nggak dobel. Query baca dari read model dokumen data yang udah siap tampil tanpa join.
+TOTAL with pads 170.5

@@ -1,0 +1,233 @@
+[
+ {
+  "n": 1,
+  "t": "Where Do 1,400 Milliseconds Go?",
+  "date": "Tue 27/10/2026",
+  "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-01-en.mp4",
+  "dur": "1:45",
+  "cap": "Why is your app slow when the server is idle? One user, still 1.4 seconds.\n\nWe follow one request from phone to server and back: DNS, TCP handshake, TLS, database.\n\nSession 1 of 34 in the System Under Pressure series. Tomorrow: Where Does the Time Go?\nWritten notes for every session: roastdc.my.id\n\nWhich app feels slowest for you, even on good Wi-Fi? 👇\n\n#latency #networking #datacenterfrog",
+  "thr": "Why is your app slow when the server is idle? One user, still 1.4 seconds.\n\nWe follow one request from phone to server and back: DNS, TCP handshake, TLS, database.\n\nSession 1/34 · System Under Pressure 🐸",
+  "fix": [
+   [
+    "0:27",
+    "token",
+    "code"
+   ],
+   [
+    "0:28",
+    "won",
+    "run"
+   ]
+  ]
+ },
+ {
+  "n": 2,
+  "t": "Where Does the Time Go?",
+  "date": "Wed 28/10/2026",
+  "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-02-en.mp4",
+  "dur": "2:06",
+  "cap": "Latency vs response time: the query takes 30 ms, the user waits 3 seconds.\n\nLatency vs response time, queue time, and why averages lie (check your P99).\n\nSession 2 of 34 in the System Under Pressure series. Tomorrow: Queues Never Lie.\nWritten notes for every session: roastdc.my.id\n\nDoes your team watch averages or P99? 👇\n\n#latency #observability #datacenterfrog",
+  "thr": "Latency vs response time: the query takes 30 ms, the user waits 3 seconds.\n\nLatency vs response time, queue time, and why averages lie (check your P99).\n\nSession 2/34 · System Under Pressure 🐸",
+  "fix": [
+   [
+    "0:18",
+    "weight",
+    "wait (juga 1:19, 1:25)"
+   ]
+  ]
+ },
+ {
+  "n": 3,
+  "t": "Queues Never Lie",
+  "date": "Thu 29/10/2026",
+  "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-03-en.mp4",
+  "dur": "2:16",
+  "cap": "Why does a server slow down at 80% CPU? Queueing and Little's Law.\n\nA one-doctor clinic explains utilization, queues, and Little's Law.\n\nSession 3 of 34 in the System Under Pressure series. Tomorrow: Three Numbers That Get Mixed Up.\nWritten notes for every session: roastdc.my.id\n\nEver seen an all-green dashboard while users complain? 👇\n\n#performancetesting #systemdesign #datacenterfrog",
+  "thr": "Why does a server slow down at 80% CPU? Queueing and Little's Law.\n\nA one-doctor clinic explains utilization, queues, and Little's Law.\n\nSession 3/34 · System Under Pressure 🐸",
+  "fix": [
+   [
+    "0:21",
+    "Q",
+    "queue (juga 0:51)"
+   ]
+  ]
+ },
+ {
+  "n": 4,
+  "t": "Three Numbers That Get Mixed Up",
+  "date": "Fri 30/10/2026",
+  "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-04-en.mp4",
+  "dur": "2:13",
+  "cap": "Load testing: double the virtual users, TPS stays flat. Why?\n\nThroughput, concurrency, and think time: the three load-test numbers people mix up most.\n\nSession 4 of 34 in the System Under Pressure series. Tomorrow: What Actually Runs Out.\nWritten notes for every session: roastdc.my.id\n\nWhat's your load test tool? JMeter, k6, Locust? 👇\n\n#loadtesting #jmeter #datacenterfrog",
+  "thr": "Load testing: double the virtual users, TPS stays flat. Why?\n\nThroughput, concurrency, and think time: the three load-test numbers people mix up most.\n\nSession 4/34 · System Under Pressure 🐸",
+  "fix": []
+ },
+ {
+  "n": 5,
+  "t": "What Actually Runs Out",
+  "date": "Sat 31/10/2026",
+  "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-05-en.mp4",
+  "dur": "1:56",
+  "cap": "CPU at 15%, thousands of timeouts. The connection pool ran out.\n\nWhat ran out wasn't the CPU: thread pools, connection pools, file descriptors, GC pauses.\n\nSession 5 of 34 in the System Under Pressure series. Tomorrow: The Law That Limits Everything.\nWritten notes for every session: roastdc.my.id\n\nEver hit an exhausted connection pool in prod? 👇\n\n#backend #java #datacenterfrog",
+  "thr": "CPU at 15%, thousands of timeouts. The connection pool ran out.\n\nWhat ran out wasn't the CPU: thread pools, connection pools, file descriptors, GC pauses.\n\nSession 5/34 · System Under Pressure 🐸",
+  "fix": [
+   [
+    "1:06",
+    "weight",
+    "wait"
+   ]
+  ]
+ },
+ {
+  "n": 6,
+  "t": "The Law That Limits Everything",
+  "date": "Sun 01/11/2026",
+  "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-06-en.mp4",
+  "dur": "2:05",
+  "cap": "Why adding servers can make capacity drop: Amdahl's Law.\n\nAmdahl's Law and the Universal Scalability Law: why adding servers has a limit.\n\nSession 6 of 34 in the System Under Pressure series. Tomorrow: The Server You Ordered, Not the One You Got.\nWritten notes for every session: roastdc.my.id\n\nWhat's the hardest part to scale in your system? 👇\n\n#scalability #systemdesign #datacenterfrog",
+  "thr": "Why adding servers can make capacity drop: Amdahl's Law.\n\nAmdahl's Law and the Universal Scalability Law: why adding servers has a limit.\n\nSession 6/34 · System Under Pressure 🐸",
+  "fix": [
+   [
+    "0:48",
+    "sinking",
+    "syncing"
+   ],
+   [
+    "1:05",
+    "cue",
+    "queue"
+   ]
+  ]
+ },
+ {
+  "n": 7,
+  "t": "The Server You Ordered, Not the One You Got",
+  "date": "Mon 02/11/2026",
+  "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-07-en.mp4",
+  "dur": "2:03",
+  "cap": "Is your cloud server slow at random times? Meet the noisy neighbor.\n\nVMs, containers, and noisy neighbors: your cloud server may share a physical CPU. Check CPU steal.\n\nSession 7 of 34 in the System Under Pressure series. Tomorrow: Scale Up or Scale Out.\nWritten notes for every session: roastdc.my.id\n\nWhich cloud are you on? AWS, GCP, Azure? 👇\n\n#cloudcomputing #aws #datacenterfrog",
+  "thr": "Is your cloud server slow at random times? Meet the noisy neighbor.\n\nVMs, containers, and noisy neighbors: your cloud server may share a physical CPU. Check CPU steal.\n\nSession 7/34 · System Under Pressure 🐸",
+  "fix": [
+   [
+    "1:22",
+    "steel",
+    "steal (juga 1:24, 1:29)"
+   ]
+  ]
+ },
+ {
+  "n": 8,
+  "t": "Scale Up or Scale Out",
+  "date": "Tue 03/11/2026",
+  "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-08-en.mp4",
+  "dur": "1:51",
+  "cap": "Scale up vs scale out: how long does a bigger server save you?\n\nVertical vs horizontal scaling, and why giant servers hit a physical limit.\n\nSession 8 of 34 in the System Under Pressure series. Tomorrow: Who Splits the Traffic?\nWritten notes for every session: roastdc.my.id\n\nDoes your team scale up or scale out more? 👇\n\n#systemdesign #cloudcomputing #datacenterfrog",
+  "thr": "Scale up vs scale out: how long does a bigger server save you?\n\nVertical vs horizontal scaling, and why giant servers hit a physical limit.\n\nSession 8/34 · System Under Pressure 🐸",
+  "fix": []
+ },
+ {
+  "n": 9,
+  "t": "Who Splits the Traffic?",
+  "date": "Wed 04/11/2026",
+  "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-09-en.mp4",
+  "dur": "2:05",
+  "cap": "How a load balancer works: which server gets your request?\n\nLoad balancers: round robin, least connection, IP hash, health checks.\n\nSession 9 of 34 in the System Under Pressure series. Tomorrow: Layer 4 vs Layer 7.\nWritten notes for every session: roastdc.my.id\n\nHAProxy, Nginx, or your cloud's load balancer? 👇\n\n#loadbalancer #devops #datacenterfrog",
+  "thr": "How a load balancer works: which server gets your request?\n\nLoad balancers: round robin, least connection, IP hash, health checks.\n\nSession 9/34 · System Under Pressure 🐸",
+  "fix": [
+   [
+    "0:16",
+    ".tokamu",
+    "dot tokomu dot (nama domain)"
+   ]
+  ]
+ },
+ {
+  "n": 10,
+  "t": "Layer 4 vs Layer 7",
+  "date": "Thu 05/11/2026",
+  "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-10-en.mp4",
+  "dur": "2:08",
+  "cap": "Layer 4 vs layer 7 load balancing, explained with a security guard.\n\nLayer 4 vs layer 7 load balancing, TLS termination, and sticky sessions.\n\nSession 10 of 34 in the System Under Pressure series. Tomorrow: One Door for Everything.\nWritten notes for every session: roastdc.my.id\n\nEver been burned by sticky sessions? 👇\n\n#networking #loadbalancer #datacenterfrog",
+  "thr": "Layer 4 vs layer 7 load balancing, explained with a security guard.\n\nLayer 4 vs layer 7 load balancing, TLS termination, and sticky sessions.\n\nSession 10/34 · System Under Pressure 🐸",
+  "fix": [
+   [
+    "0:46",
+    "getter posts",
+    "GET or POST"
+   ]
+  ]
+ },
+ {
+  "n": 11,
+  "t": "One Door for Everything",
+  "date": "Fri 06/11/2026",
+  "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-11-en.mp4",
+  "dur": "2:14",
+  "cap": "What is a reverse proxy? One slow client can hold up a server.\n\nReverse proxies: buffering, caching, compression, rate limiting, and slowloris attacks.\n\nSession 11 of 34 in the System Under Pressure series. Tomorrow: Stateless Is a Must.\nWritten notes for every session: roastdc.my.id\n\nNginx, Caddy, or Traefik? Pick one 👇\n\n#nginx #reverseproxy #datacenterfrog",
+  "thr": "What is a reverse proxy? One slow client can hold up a server.\n\nReverse proxies: buffering, caching, compression, rate limiting, and slowloris attacks.\n\nSession 11/34 · System Under Pressure 🐸",
+  "fix": [
+   [
+    "0:14",
+    "locks",
+    "logs"
+   ]
+  ]
+ },
+ {
+  "n": 12,
+  "t": "Stateless Is a Must",
+  "date": "Sat 07/11/2026",
+  "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-12-en.mp4",
+  "dur": "2:11",
+  "cap": "Stateless vs stateful: why users suddenly get logged out at checkout.\n\nStateless vs stateful apps, Redis session stores, and idempotency.\n\nSession 12 of 34 in the System Under Pressure series. Tomorrow: All Servers Up, System Still Down.\nWritten notes for every session: roastdc.my.id\n\nWhere do you keep sessions? Redis, DB, or JWT? 👇\n\n#backend #redis #datacenterfrog",
+  "thr": "Stateless vs stateful: why users suddenly get logged out at checkout.\n\nStateless vs stateful apps, Redis session stores, and idempotency.\n\nSession 12/34 · System Under Pressure 🐸",
+  "fix": []
+ },
+ {
+  "n": 13,
+  "t": "All Servers Up, System Still Down",
+  "date": "Sun 08/11/2026",
+  "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-13-en.mp4",
+  "dur": "2:09",
+  "cap": "Every server is green, the site is still down: the single point of failure.\n\nSingle points of failure, active-active vs active-passive, split brain, RTO and RPO.\n\nSession 13 of 34 in the System Under Pressure series. Tomorrow: When One Building Isn't Enough.\nWritten notes for every session: roastdc.my.id\n\nWhat's the worst outage you've lived through? 👇\n\n#highavailability #sre #datacenterfrog",
+  "thr": "Every server is green, the site is still down: the single point of failure.\n\nSingle points of failure, active-active vs active-passive, split brain, RTO and RPO.\n\nSession 13/34 · System Under Pressure 🐸",
+  "fix": [
+   [
+    "0:30",
+    "pads",
+    "paths"
+   ],
+   [
+    "1:47",
+    "loss",
+    "lost"
+   ]
+  ]
+ },
+ {
+  "n": 14,
+  "t": "When One Building Isn't Enough",
+  "date": "Mon 09/11/2026",
+  "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-14-en.mp4",
+  "dur": "2:10",
+  "cap": "Disaster recovery: what happens when the whole data center goes dark?\n\nGTM, DNS failover, the TTL trap, anycast, and replication lag between data centers.\n\nSession 14 of 34 in the System Under Pressure series. Tomorrow: The Robot That Keeps Pods Alive.\nWritten notes for every session: roastdc.my.id\n\nMulti data center yet, or still one building? 👇\n\n#disasterrecovery #datacenter #datacenterfrog",
+  "thr": "Disaster recovery: what happens when the whole data center goes dark?\n\nGTM, DNS failover, the TTL trap, anycast, and replication lag between data centers.\n\nSession 14/34 · System Under Pressure 🐸",
+  "fix": []
+ },
+ {
+  "n": 15,
+  "t": "The Robot That Keeps Pods Alive",
+  "date": "Tue 10/11/2026",
+  "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-15-en.mp4",
+  "dur": "1:57",
+  "cap": "Kubernetes for beginners: a pod dies at 3 AM, who replaces it?\n\nKubernetes: control loops, liveness and readiness probes, HPA, requests and limits.\n\nSession 15 of 34 in the System Under Pressure series. Next: Pods Up, Database Down. Coming soon.\nWritten notes for every session: roastdc.my.id\n\nUsing Kubernetes at work yet, or still learning? 👇\n\n#kubernetes #devops #datacenterfrog",
+  "thr": "Kubernetes for beginners: a pod dies at 3 AM, who replaces it?\n\nKubernetes: control loops, liveness and readiness probes, HPA, requests and limits.\n\nSession 15/34 · System Under Pressure 🐸",
+  "fix": [
+   [
+    "1:25",
+    "AutoCailer",
+    "autoscaler"
+   ]
+  ]
+ }
+]

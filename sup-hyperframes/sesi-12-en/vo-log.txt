@@ -1,0 +1,50 @@
+take b1_stateless.t2 17.12s
+take b2_redis.t0 15.20s
+take b0_hook.t0 20.00s
+take b1_stateless.t1 18.56s
+take b0_hook.t2 17.92s
+take b1_stateless.t0 19.52s
+take b2_redis.t1 14.72s
+take b2_redis.t2 16.64s
+take b3_deploy.t2 15.04s
+take b3_deploy.t0 12.96s
+take b3_deploy.t1 14.56s
+take b0_hook.t1 19.84s
+take b4_race.t0 17.76s
+take b4_race.t1 17.76s
+take b4_race.t2 16.32s
+take b5_lock.t0 23.36s
+take b5_lock.t1 22.24s
+take b5_lock.t2 25.44s
+take b6_cliff.t1 17.92s
+take b6_cliff.t0 17.44s
+take b6_cliff.t2 18.40s
+b0_hook [(0.969, 19.84), (0.969, 20.0), (0.916, 17.92)] -> b0_hook.t1.wav
+    0.969 b0_hook.t1.wav | You log in on Server A. A second later, you hit the pay button, and the load balancer sends that request to Server B. Server B is confused. Who are you? It answers with error 401, and you get kicked out of your account. Why does that happen? Because your app keeps state. Your login session is locked in the memory of Server A.
+    0.969 b0_hook.t0.wav | You log in on Server A, a second later you hit the pay button, and the load balancer sends that request to Server B. Server B is confused. Who are you? It answers with error 401 and you get kicked out of your account. Why does that happen? Because your app keeps state. Your login session is locked in the memory of Server A.
+    0.916 b0_hook.t2.wav | You log in on Server A. A second later, you hit the pay button and the load balancer sends that request to Server B. Server B is confused. Who are you? An answer is with error 401 and you can kicked out of your account. Why does that happen? Because your app keeps state. Your login session is locked in the memory of Server A.
+b1_stateless [(0.983, 17.12), (0.983, 18.56), (0.983, 19.52)] -> b1_stateless.t2.wav
+    0.983 b1_stateless.t2.wav | The fix is to make the app stateless. The app server becomes just a brain that runs the logic. No user data is kept in local memory or on local disk. None. So servers A, B, and C are identical twins. Send a request anywhere and the result is exactly the same. Once server dies, just replace it right away.
+    0.983 b1_stateless.t1.wav | The fix is to make the app stateless. The app server becomes just a brain that runs the logic. No user data is kept in local memory or on local disk. None. So servers A, B, and C are identical twins. Send a request anywhere and the result is exactly the same. Once server dies, just replace it right away.
+    0.983 b1_stateless.t0.wav | The fix is to make the app stateless. The app server becomes just a brain that runs the logic. No user data is kept in local memory or on local disk. None. So servers A, B, and C are identical twins. Send a request anywhere and the result is exactly the same. Once server dies, just replace it right away.
+b2_redis [(1.0, 14.72), (1.0, 15.2), (1.0, 16.64)] -> b2_redis.t1.wav
+    1.0 b2_redis.t1.wav | So where does the session data live? This is where Redis comes in, not just as a query cache but as a shared place to keep state. Every server reads and writes sessions to the same Redis in under a millisecond, and sessions that expire get deleted automatically.
+    1.0 b2_redis.t0.wav | So where does the session data live? This is where Redis comes in. Not just as a query cache, but as a shared place to keep state. Every server reads and writes sessions to the same Redis in under a millisecond, and sessions that expire get deleted automatically.
+    1.0 b2_redis.t2.wav | So where does the session data live? This is where Redis comes in. Not just as a query cache, but as a shared place to keep state. Every server reads and writes sessions to the same Redis in under a millisecond, and sessions that expire get deleted automatically.
+b3_deploy [(1.0, 14.56), (0.981, 15.04), (0.942, 12.96)] -> b3_deploy.t1.wav
+    1.0 b3_deploy.t1.wav | Because the app is stateless, you can shut down server A, deploy new code, and start it again. A user in the middle of a payment doesn't notice a thing. Their next request goes straight to server B, using the session from Redis. Not a single user gets kicked out. Zero downtime.
+    0.981 b3_deploy.t2.wav | Because the app is stateless, you can shut down Server A, deploy new code, and start it again. A user in the middle of a payment doesn't notice a thing. Their next request goes straight to Server B, using the session from Redis. Now a single user gets kicked out zero downtime.
+    0.942 b3_deploy.t0.wav | Because the app is stateless, you can shut down Server A to Ploney Code and start it again. A user in the middle of a payment doesn't notice the thing. Their next request goes straight to Server B using the session from Redis. Not a single user gets kicked out. Zero downtime.
+b4_race [(0.937, 16.32), (0.937, 17.76), (0.919, 17.76)] -> b4_race.t2.wav
+    0.937 b4_race.t2.wav | But now there's a new danger. A user clicks the pay button twice, almost at the same time. The first request goes to server A and the second one goes to server B. Both of them take $50 from the balance in the same second. That's $100 gone! This is called a race condition.
+    0.937 b4_race.t0.wav | But now there's a new danger. A user clicks the pay button twice, almost at the same time. The first request goes to server A and the second one goes to server B. Both of them take $50 from the balance in the same second. That's $100 gone. This is called a race condition.
+    0.919 b4_race.t1.wav | But now there's a new danger. The user clicks the pay button twice, almost at the same time. The first request goes to server A, and the second one goes to server B. Both of them take $50 from the balance in the same second. That's $100 gone! This is called a race condition.
+b5_lock [(0.975, 22.24), (0.975, 25.44), (0.956, 23.36)] -> b5_lock.t1.wav
+    0.975 b5_lock.t1.wav | The fix is a distributed lock in Redis. Before the payment runs, server A asks for a lock. The command is set, but it only works if the key doesn't exist yet. Server A gets the lock. Server B tries to, but it's refused and has to wait. The lock also expires after 10 seconds. So if server A crashes, the lock releases itself. When the payment is done, the lock is deleted. The balance is charged only once.
+    0.975 b5_lock.t2.wav | The fix is a distributed lock in Redis. Before the payment runs, server A asks for a lock. The command is set, but it only works if the key doesn't exist yet. Server A gets the lock. Server B tries to, but it's refused and has to wait. The lock also expires after 10 seconds. So if server A crashes, the lock releases itself. When the payment is done, the lock is deleted. The balance is charged only once.
+    0.956 b5_lock.t0.wav | The fix is a distributed lock in a Redis. Before the payment runs, Server A asks for a lock. The command is set, but it only works if the key doesn't exist yet. Server A gets the lock. Server B tries to, but it's refused and has to wait. The lock also expires after 10 seconds. So if Server 8 crashes, the lock releases itself. When the payment is done, the lock is deleted. The balance is charged only once.
+b6_cliff [(0.982, 17.44), (0.982, 18.4), (0.964, 17.92)] -> b6_cliff.t0.wav
+    0.982 b6_cliff.t0.wav | So here's the deal. Keeping state on the server ties you to one machine. Stateless plus Redis lets you add servers whenever you want. You can clone servers as much as you like. But who manages the life and death of hundreds of servers and containers? Automatically. That's next in session 13, Automating the Cloning.
+    0.982 b6_cliff.t2.wav | So here's the deal. Keeping state on the server ties you to one machine. Stateless plus Redis lets you add servers whenever you want. You can clone servers as much as you like. But who manages the life and death of hundreds of servers and containers? Automatically? That's next in Session Thalteen. Automating the cloning.
+    0.964 b6_cliff.t1.wav | So here's the deal. Keeping State on the server ties you to one machine. Statelist plus Redis lets you add servers whenever you want. You can clone servers as much as you like. But who manages the life and death of hundreds of servers and containers? Automatically. That's next in session 13. Automating the cloning.
+TOTAL with pads 129.2

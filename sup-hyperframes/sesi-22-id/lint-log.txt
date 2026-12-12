@@ -1,0 +1,8 @@
+◆  Linting sesi-22-id/8 files
+
+  ⚠ [D:\SYSTEM-UNDER-PRESSURE\sup-hyperframes\sesi-22-id\index.html:70:3] nested_structure_needs_subcomposition [layer-dots]: <div id="layer-dots"> is a timeline element that contains nested <div id="d0">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="layer-dots"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [index.html] audio_file_without_element: Found audio file(s) in project (vo-review-id-v1.mp3, vo-review-id-v2.mp3) but no <audio> element in any composition. The rendered video will be silent.
+    Fix: Add an <audio id="my-audio" src="vo-review-id-v1.mp3" data-start="0" data-duration="__DURATION__" data-track-index="0" data-volume="1"></audio> element inside the composition root. Replace __DURATION__ with the audio length in seconds.
+
+◇  0 error(s), 2 warning(s)

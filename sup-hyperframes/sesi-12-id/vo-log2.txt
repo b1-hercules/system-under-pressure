@@ -1,0 +1,5 @@
+b0_hook: 24.66s, 50 words, credits left 9632
+b3_deploy: 22.11s, 42 words, credits left 9104
+b0_hook 24.66s | Kamu login di Server A, sedetik kemudian kamu klik tombol bayar dan load balancer ngirim request itu ke Server B. Server B bingung, kamu siapa? Langsung dibales error 401 kamu ditendang keluar dari akunmu. Kenapa bisa? Gitu karena aplikasi mu State Pool. Sesi login kamu ke kunci di RAM Server A.
+b3_deploy 22.11s | Karena Stateless, kamu bisa matikan Server A, pasang kode baru, terus nyalain lagi. User yang lagi di tengah transaksi nggak ngerasain apa-apa. Request berikutnya langsung dilayani Server B, pake sesi dari Redis. Nggak ada satu user pun yang keluar paksa. Nol, downtime.
+TOTAL with pads 166.1

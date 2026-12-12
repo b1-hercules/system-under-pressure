@@ -1,0 +1,15 @@
+b0_hook: 20.48s, 47 words, credits left 7948
+b1_ha: 20.34s, 43 words, credits left 7360
+b2_mode: 24.98s, 49 words, credits left 6686
+b3_split: 20.57s, 41 words, credits left 6133
+b4_quorum: 23.27s, 46 words, credits left 5549
+b5_rto: 18.25s, 38 words, credits left 5058
+b6_cliff: 29.30s, 59 words, credits left 4311
+b0_hook 20.48s | Kamu punya 10 web server yang kenceng banget. Semuanya hijau CPU cuma 5%, tapi jutaan user ngeluh web kamu mati total. Kok bisa? Karena di depan 10 server itu ada satu perangkat yang gak punya kembaran. Dia mati, semuanya ikut putus. Namanya Single Point of Failure.
+b1_ha 20.34s | Prinsip High Availability itu simple, nggak boleh ada satupun komponen penting yang berdiri sendirian. Kabel, switch, load balancer, sampai database, semuanya wajib punya pasangan. Dua jalur masuk, dua load balancer, dan semuanya saling nyambung silang. Satu putus, jalur satunya langsung ambil alih.
+b2_mode 24.98s | ada dua cara masangnya yang pertama aktif pasif satu server kerja penuh satunya cuma siaga ngecek detak jantung temennya simple, tapi setengah kapasitas kamu nganggur yang kedua, aktif aktif dua-duanya kerja bareng masing-masing 50% lebih efisien tapi kalau satu tumbang yang sisa harus kuat nanggung 100%
+b3_split 20.57s | Tapi ada musuh yang paling berbahaya, namanya Split Brain. Kabel komunikasi antara dua server putus. Masing-masing ngera temennya udah mati. Akhirnya dua-duanya ngaku jadi master, dan dua-duanya nulis data yang beda ke database. Hasilnya, data kamu rusak dan susah banget di benerin.
+b4_quorum 23.27s | Makanya, jangan pernah bikin cluster isi 2.0d. Pake angka ganjil 3, 5, atau 7. Keputusan baru sah kalau disetujui suara mayoritas namanya quorum. Kalau jaringan kebelah, kubu yang isinya 2.0d menang dan tetep jalan. Kubu yang cuma satu note otomatis mundur berhenti nulis data.
+b5_rto 18.25s | Terus, gimana ngukurnya? Ada dua angka. Berapa lama sistem boleh mati? Itu RTO? Berapa banyak data yang boleh hilang? Itu RPO. Sistem yang beneran tahan banting nargetin RTO beberapa detik dan RPO0 nggak ada transaksi yang hilang.
+b6_cliff 29.3s | Tapi inget, arsitektur di atas kertas itu cuma janji. Failover yang nggak pernah di uji, hampir pasti gagal pas bencana beneran datang. Matiin server utamanya dengan sengaja, terus ukur berapa detik cadangannya ngambil ali. Nah, satu gedung sekarang udah aman. Tapi gimana kalau gedung data centernya yang mati total? Kita bahas di sesi 14 ketika satu gedung tidak cukup.
+TOTAL with pads 164.2

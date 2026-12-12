@@ -1,0 +1,409 @@
+===== SESI 01 · Satu User, Satu Server · Selasa 27/10/2026 19.00 WIB =====
+File: sesi-01-id.mp4 (2:23)
+CAPTION FB + IG:
+Aplikasi lemot padahal server nganggur? Cuma 1 user, tapi respon tetap 1,4 detik.
+
+Kita ikutin satu request dari HP ke server dan balik lagi: DNS, TCP handshake, TLS, sampai database.
+
+Sesi 1 dari 34 seri System Under Pressure. Besok: Ke Mana Waktu Pergi.
+Materi tertulis tiap sesi: roastdc.my.id
+
+Aplikasi apa yang menurut kamu paling lemot pas dibuka? Tulis di sini 👇
+
+#latency #networking #kodokdatacenter
+
+TEKS THREADS:
+Aplikasi lemot padahal server nganggur? Cuma 1 user, tapi respon tetap 1,4 detik.
+
+Kita ikutin satu request dari HP ke server dan balik lagi: DNS, TCP handshake, TLS, sampai database.
+
+Sesi 1/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  0:22  mic / maik  ->  Mike (juga di 1:08, 1:32, 2:02, 2:14)
+  0:54  3 kota  ->  3 kotak
+  0:58  milih detik  ->  milidetik (berulang di seluruh video)
+
+===== SESI 02 · Ke Mana Waktu Pergi · Rabu 28/10/2026 19.00 WIB =====
+File: sesi-02-id.mp4 (2:43)
+CAPTION FB + IG:
+Query 30 ms, tapi user nunggu 3 detik. Ini beda latency dan response time.
+
+Beda latency dan response time, waktu antre, dan kenapa rata-rata sering menipu (lihat P99).
+
+Sesi 2 dari 34 seri System Under Pressure. Besok: Antrean Tidak Pernah Bohong.
+Materi tertulis tiap sesi: roastdc.my.id
+
+Di kantor kamu, yang dipantau rata-rata atau P99? 👇
+
+#latency #observability #kodokdatacenter
+
+TEKS THREADS:
+Query 30 ms, tapi user nunggu 3 detik. Ini beda latency dan response time.
+
+Beda latency dan response time, waktu antre, dan kenapa rata-rata sering menipu (lihat P99).
+
+Sesi 2/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  0:49  EIPM  ->  APM
+  1:43  entreanya  ->  antreannya
+  0:03  milih detik  ->  milidetik (berulang)
+
+===== SESI 03 · Antrean Tidak Pernah Bohong · Kamis 29/10/2026 19.00 WIB =====
+File: sesi-03-id.mp4 (2:55)
+CAPTION FB + IG:
+CPU baru 80% kok udah lemot? Ini rahasia antrean server (Little's Law).
+
+Pakai contoh klinik dengan satu dokter buat ngerti utilization, antrean, dan Little's Law.
+
+Sesi 3 dari 34 seri System Under Pressure. Besok: Tiga Angka yang Sering Tertukar.
+Materi tertulis tiap sesi: roastdc.my.id
+
+Pernah lihat dashboard hijau semua tapi user tetap komplain? 👇
+
+#performancetesting #systemdesign #kodokdatacenter
+
+TEKS THREADS:
+CPU baru 80% kok udah lemot? Ini rahasia antrean server (Little's Law).
+
+Pakai contoh klinik dengan satu dokter buat ngerti utilization, antrean, dan Little's Law.
+
+Sesi 3/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  1:04  anterian  ->  antrean
+  1:27  bakal  ->  buckle
+  1:31  true put  ->  throughput
+  1:34  little slow  ->  Little's Law (juga 2:50)
+  2:38  konkerensi, truput  ->  concurrency, throughput
+  2:41  letensi  ->  latency
+
+===== SESI 04 · Tiga Angka yang Sering Tertukar · Jumat 30/10/2026 19.00 WIB =====
+File: sesi-04-id.mp4 (2:41)
+CAPTION FB + IG:
+Load testing: virtual user dinaikin 2x, TPS nggak naik. Kenapa?
+
+Throughput, concurrency, dan think time: tiga angka load test yang paling sering tertukar.
+
+Sesi 4 dari 34 seri System Under Pressure. Besok: Yang Sebenarnya Habis.
+Materi tertulis tiap sesi: roastdc.my.id
+
+Tool load test favorit kamu apa? JMeter, k6, Locust? 👇
+
+#loadtesting #jmeter #kodokdatacenter
+
+TEKS THREADS:
+Load testing: virtual user dinaikin 2x, TPS nggak naik. Kenapa?
+
+Throughput, concurrency, dan think time: tiga angka load test yang paling sering tertukar.
+
+Sesi 4/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  0:28  Konkerensi  ->  concurrency (juga 0:39)
+  0:43  ting  ->  think (think time, juga 1:33)
+  1:09  malahan jelok  ->  malah anjlok
+  1:51  tpas  ->  TPS (juga 1:59)
+
+===== SESI 05 · Yang Sebenarnya Habis · Sabtu 31/10/2026 19.00 WIB =====
+File: sesi-05-id.mp4 (2:24)
+CAPTION FB + IG:
+CPU cuma 15% tapi ribuan transaksi timeout. Yang habis connection pool.
+
+Yang habis bukan CPU, tapi thread pool, connection pool, file descriptor, atau GC pause.
+
+Sesi 5 dari 34 seri System Under Pressure. Besok: Hukum yang Membatasi Segalanya.
+Materi tertulis tiap sesi: roastdc.my.id
+
+Pernah kena connection pool habis di production? Cerita dong 👇
+
+#backend #java #kodokdatacenter
+
+TEKS THREADS:
+CPU cuma 15% tapi ribuan transaksi timeout. Yang habis connection pool.
+
+Yang habis bukan CPU, tapi thread pool, connection pool, file descriptor, atau GC pause.
+
+Sesi 5/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  0:05  Adam  ->  adem
+  0:20  lachi  ->  laci (berulang)
+  1:02  Trade  ->  thread (juga 1:08)
+  1:22  iOweight  ->  I/O wait
+  1:23  GCPose  ->  GC pause
+  1:34  japa  ->  Java
+
+===== SESI 06 · Hukum yang Membatasi Segalanya · Minggu 01/11/2026 19.00 WIB =====
+File: sesi-06-id.mp4 (2:34)
+CAPTION FB + IG:
+Nambah server kok kapasitas malah turun? Ini Amdahl's Law.
+
+Amdahl's Law dan Universal Scalability Law: kenapa nambah server ada batasnya.
+
+Sesi 6 dari 34 seri System Under Pressure. Besok: Server yang Kamu Pesan, Bukan yang Kamu Dapat.
+Materi tertulis tiap sesi: roastdc.my.id
+
+Di sistem kamu, bagian apa yang paling susah di-scale? 👇
+
+#scalability #systemdesign #kodokdatacenter
+
+TEKS THREADS:
+Nambah server kok kapasitas malah turun? Ini Amdahl's Law.
+
+Amdahl's Law dan Universal Scalability Law: kenapa nambah server ada batasnya.
+
+Sesi 6/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  0:34  databate  ->  database
+  0:59  log  ->  lock
+  1:26  kurpanya  ->  kurvanya (juga 1:30)
+  1:52  maceik  ->  macet
+
+===== SESI 07 · Server yang Kamu Pesan, Bukan yang Kamu Dapat · Senin 02/11/2026 19.00 WIB =====
+File: sesi-07-id.mp4 (2:45)
+CAPTION FB + IG:
+Server cloud lemot di jam tertentu? Bisa jadi noisy neighbor.
+
+VM, container, dan noisy neighbor: server cloud kamu bisa berbagi CPU fisik dengan penyewa lain. Cek metrik CPU steal.
+
+Sesi 7 dari 34 seri System Under Pressure. Besok: Membesarkan atau Memperbanyak.
+Materi tertulis tiap sesi: roastdc.my.id
+
+Kamu pakai cloud apa? AWS, GCP, Azure, atau lokal? 👇
+
+#cloudcomputing #aws #kodokdatacenter
+
+TEKS THREADS:
+Server cloud lemot di jam tertentu? Bisa jadi noisy neighbor.
+
+VM, container, dan noisy neighbor: server cloud kamu bisa berbagi CPU fisik dengan penyewa lain. Cek metrik CPU steal.
+
+Sesi 7/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  0:33  bar  ->  bare (bare metal)
+  0:45  OAS  ->  OS
+  1:25  trade  ->  thread
+  1:28  entregiliran  ->  antre giliran
+  1:47  Steel  ->  steal (CPU steal, juga 1:58, 2:14)
+  2:28  surfer  ->  server (juga 2:35, 2:37)
+
+===== SESI 08 · Membesarkan atau Memperbanyak · Selasa 03/11/2026 19.00 WIB =====
+File: sesi-08-id.mp4 (2:28)
+CAPTION FB + IG:
+Scale up vs scale out: beli server lebih besar bisa nolong sampai kapan?
+
+Vertical vs horizontal scaling, dan kenapa server raksasa punya batas fisik.
+
+Sesi 8 dari 34 seri System Under Pressure. Besok: Kalau Ada Dua Server, Siapa yang Menentukan?
+Materi tertulis tiap sesi: roastdc.my.id
+
+Tim kamu lebih sering scale up atau scale out? 👇
+
+#systemdesign #cloudcomputing #kodokdatacenter
+
+TEKS THREADS:
+Scale up vs scale out: beli server lebih besar bisa nolong sampai kapan?
+
+Vertical vs horizontal scaling, dan kenapa server raksasa punya batas fisik.
+
+Sesi 8/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  1:21  waktu  ->  suatu
+  1:55  bercana  ->  bencana
+
+===== SESI 09 · Kalau Ada Dua Server, Siapa yang Menentukan? · Rabu 04/11/2026 19.00 WIB =====
+File: sesi-09-id.mp4 (2:33)
+CAPTION FB + IG:
+Cara kerja load balancer: request kamu masuk ke server yang mana?
+
+Load balancer: round robin, least connection, IP hash, dan health check.
+
+Sesi 9 dari 34 seri System Under Pressure. Besok: Layer 4 dan Layer 7.
+Materi tertulis tiap sesi: roastdc.my.id
+
+Pakai load balancer apa? HAProxy, Nginx, atau bawaan cloud? 👇
+
+#loadbalancer #devops #kodokdatacenter
+
+TEKS THREADS:
+Cara kerja load balancer: request kamu masuk ke server yang mana?
+
+Load balancer: round robin, least connection, IP hash, dan health check.
+
+Sesi 9/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  0:21  Di NS  ->  DNS
+  1:17  list  ->  least (least connection)
+  1:32  IPHase  ->  IP hash
+  2:07  klart  ->  kelar
+  2:11  diri start  ->  di-restart
+  2:25  TTPS  ->  HTTPS
+
+===== SESI 10 · Layer 4 dan Layer 7 · Kamis 05/11/2026 19.00 WIB =====
+File: sesi-10-id.mp4 (2:51)
+CAPTION FB + IG:
+Load balancer layer 4 vs layer 7, dijelasin pakai analogi satpam.
+
+Load balancer layer 4 vs layer 7, TLS termination, dan sticky session.
+
+Sesi 10 dari 34 seri System Under Pressure. Besok: Satu Pintu untuk Semua.
+Materi tertulis tiap sesi: roastdc.my.id
+
+Pernah kena masalah gara-gara sticky session? 👇
+
+#networking #loadbalancer #kodokdatacenter
+
+TEKS THREADS:
+Load balancer layer 4 vs layer 7, dijelasin pakai analogi satpam.
+
+Load balancer layer 4 vs layer 7, TLS termination, dan sticky session.
+
+Sesi 10/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  0:18  layar  ->  layer (juga 0:19, 0:22)
+  1:15  kepat  ->  ke path
+  1:55  Cres  ->  crash
+  2:14  Solution  ->  Solusi
+  2:43  lemod, ngedot  ->  lemot, nyedot
+
+===== SESI 11 · Satu Pintu untuk Semua · Jumat 06/11/2026 19.00 WIB =====
+File: sesi-11-id.mp4 (2:51)
+CAPTION FB + IG:
+Reverse proxy itu apa? Satu client lambat bisa nahan satu server.
+
+Reverse proxy: buffering, cache, kompresi, rate limiting, dan serangan slowloris.
+
+Sesi 11 dari 34 seri System Under Pressure. Besok: Stateless adalah Syarat.
+Materi tertulis tiap sesi: roastdc.my.id
+
+Nginx, Caddy, atau Traefik? Pilih satu 👇
+
+#nginx #reverseproxy #kodokdatacenter
+
+TEKS THREADS:
+Reverse proxy itu apa? Satu client lambat bisa nahan satu server.
+
+Reverse proxy: buffering, cache, kompresi, rate limiting, dan serangan slowloris.
+
+Sesi 11/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  0:16  status  ->  statis (juga 1:19)
+  0:42  slowlorys  ->  slowloris
+  1:28  catch  ->  cache
+  1:43  bakar  ->  bucket
+
+===== SESI 12 · Stateless adalah Syarat · Sabtu 07/11/2026 19.00 WIB =====
+File: sesi-12-id.mp4 (2:49)
+CAPTION FB + IG:
+Stateless vs stateful: kenapa user tiba-tiba ke-logout pas bayar?
+
+Stateless vs stateful, session store di Redis, dan idempotency.
+
+Sesi 12 dari 34 seri System Under Pressure. Besok: Semua Server Hidup, Sistem Tetap Mati.
+Materi tertulis tiap sesi: roastdc.my.id
+
+Session kamu simpan di mana? Redis, database, atau JWT? 👇
+
+#backend #redis #kodokdatacenter
+
+TEKS THREADS:
+Stateless vs stateful: kenapa user tiba-tiba ke-logout pas bayar?
+
+Stateless vs stateful, session store di Redis, dan idempotency.
+
+Sesi 12/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  0:19  State Pool  ->  stateful
+  1:06  ke daluarsah  ->  kedaluwarsa
+  2:28  ready  ->  Redis
+
+===== SESI 13 · Semua Server Hidup, Sistem Tetap Mati · Minggu 08/11/2026 19.00 WIB =====
+File: sesi-13-id.mp4 (2:44)
+CAPTION FB + IG:
+Semua server hijau tapi situs down. Ini single point of failure.
+
+Single point of failure, active-active vs active-passive, split brain, RTO dan RPO.
+
+Sesi 13 dari 34 seri System Under Pressure. Besok: Ketika Satu Gedung Tidak Cukup.
+Materi tertulis tiap sesi: roastdc.my.id
+
+Ceritain outage paling parah yang pernah kamu alami 👇
+
+#highavailability #sre #kodokdatacenter
+
+TEKS THREADS:
+Semua server hijau tapi situs down. Ini single point of failure.
+
+Single point of failure, active-active vs active-passive, split brain, RTO dan RPO.
+
+Sesi 13/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  1:33  2 .0d  ->  2 node (juga 1:46)
+  1:50  note  ->  node
+  2:09  RPO0  ->  RPO nol
+
+===== SESI 14 · Ketika Satu Gedung Tidak Cukup · Senin 09/11/2026 19.00 WIB =====
+File: sesi-14-id.mp4 (2:42)
+CAPTION FB + IG:
+Disaster recovery: kalau satu data center padam, cadangannya ikut mati?
+
+GTM, failover lewat DNS, jebakan TTL, anycast, dan replication lag antar data center.
+
+Sesi 14 dari 34 seri System Under Pressure. Besok: Robot yang Menjaga Pod Tetap Hidup.
+Materi tertulis tiap sesi: roastdc.my.id
+
+Sistem kamu udah multi data center, atau masih satu gedung? 👇
+
+#disasterrecovery #datacenter #kodokdatacenter
+
+TEKS THREADS:
+Disaster recovery: kalau satu data center padam, cadangannya ikut mati?
+
+GTM, failover lewat DNS, jebakan TTL, anycast, dan replication lag antar data center.
+
+Sesi 14/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  0:18  barangan  ->  barengan
+  1:10  cash  ->  cache
+  1:28  AnyCase  ->  anycast
+  1:51  catch  ->  cache
+  2:40  pot  ->  pod
+
+===== SESI 15 · Robot yang Menjaga Pod Tetap Hidup · Selasa 10/11/2026 19.00 WIB =====
+File: sesi-15-id.mp4 (2:30)
+CAPTION FB + IG:
+Kubernetes untuk pemula: pod mati jam 3 pagi, siapa yang gantiin?
+
+Kubernetes: control loop, liveness dan readiness probe, HPA, requests dan limits.
+
+Sesi 15 dari 34 seri System Under Pressure. Berikutnya: Pods Naik, Database Tumbang. Segera tayang.
+Materi tertulis tiap sesi: roastdc.my.id
+
+Kamu udah pakai Kubernetes di kerjaan, atau masih belajar? 👇
+
+#kubernetes #devops #kodokdatacenter
+
+TEKS THREADS:
+Kubernetes untuk pemula: pod mati jam 3 pagi, siapa yang gantiin?
+
+Kubernetes: control loop, liveness dan readiness probe, HPA, requests dan limits.
+
+Sesi 15/34 · System Under Pressure 🐸
+
+KOREKSI SUBTITLE:
+  0:02  port / pot  ->  pod (berulang: 0:12, 0:29, 0:40, 0:46, 0:51, 0:57, 1:27, 1:32, 1:34, 1:50, 1:54, 2:07, 2:16, 2:21)
+  0:44  kubernetis  ->  Kubernetes
+  1:48  play sale  ->  flash sale
+  1:49  hape A  ->  HPA
+  2:25  POT senaik  ->  pods naik

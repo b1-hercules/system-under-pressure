@@ -1,0 +1,26 @@
+take b1_stateless.t0 19.52s
+take b0_hook.t2 17.92s
+take b1_stateless.t1 18.56s
+take b0_hook.t0 20.00s
+take b0_hook.t1 19.84s
+take b1_stateless.t2 17.12s
+take b2_redis.t0 15.20s
+take b2_redis.t1 14.72s
+take b2_redis.t2 16.64s
+take b3_deploy.t0 12.96s
+take b3_deploy.t1 14.56s
+take b3_deploy.t2 15.04s
+take b4_race.t0 17.76s
+take b4_race.t1 17.76s
+take b4_race.t2 16.32s
+take b5_lock.t0 23.36s
+take b5_lock.t1 22.24s
+take b5_lock.t2 25.44s
+take b6_cliff.t0 20.32s
+take b6_cliff.t2 19.52s
+take b6_cliff.t1 20.48s
+b6_cliff [(0.951, 19.52), (0.951, 20.32), (0.951, 20.48)] -> b6_cliff.t2.wav
+    0.951 b6_cliff.t2.wav | So, here's the deal. Keeping state on the server ties you to one machine. StatesLest plus Redis lets you add servers whenever you want. You can clone servers as much as you like. But what if all 10 of your servers are green and your site is still completely down? That's next, in session 13. All servers up, system still down.
+    0.951 b6_cliff.t0.wav | So here's the deal. Keeping State on the server ties you to one machine. StateLest plus Redis lets you add servers whenever you want. You can clone servers as much as you like. But what if all 10 of your servers are green and your site is still completely down? That's next in session 13. All servers up, system still down.
+    0.951 b6_cliff.t1.wav | So here's the deal. Keeping State on the server ties you to one machine. Stateless plus Redis lets you add servers whenever you want. You can clone servers as much as you like. But one of all ten of your servers are green and your site is still completely down. That's next in session 13. All servers up, system still down.
+TOTAL with pads 131.3

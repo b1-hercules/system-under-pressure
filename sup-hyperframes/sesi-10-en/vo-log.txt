@@ -1,0 +1,50 @@
+take b0_hook.t0 13.60s
+take b0_hook.t2 15.36s
+take b0_hook.t1 18.88s
+take b1_l4.t1 18.72s
+take b1_l4.t2 20.16s
+take b1_l4.t0 18.88s
+take b2_l7.t0 18.56s
+take b3_path.t1 14.72s
+take b3_path.t0 13.76s
+take b4_sticky.t0 14.72s
+take b2_l7.t2 18.40s
+take b3_path.t2 14.08s
+take b2_l7.t1 18.72s
+take b4_sticky.t1 14.72s
+take b4_sticky.t2 15.36s
+take b5_trap.t1 21.76s
+take b6_cliff.t1 20.16s
+take b5_trap.t0 20.96s
+take b6_cliff.t2 21.28s
+take b5_trap.t2 22.88s
+take b6_cliff.t0 20.48s
+b0_hook [(0.962, 13.6), (0.923, 15.36), (0.845, 18.88)] -> b0_hook.t0.wav
+    0.962 b0_hook.t0.wav | Picture two security guards at a building entrance. The first one only checks the ticket number on your jacket and waves you in. The second one opens your bag, reads your permit, and then decides which room you go to. Those two guards are the difference between layer 4 and layer 7.
+    0.923 b0_hook.t2.wav | Pitcher 2 security guards at a building entrance. The first one only checks the ticket number on your jacket and waves you in. The second one opens your bag, reads your permit, and then decides which room you go to. Those two guards are the difference between layer 4 and layer 7.
+    0.845 b0_hook.t1.wav | Pinch your two security guards at a building entrance. The first one only checks the ticket number on your jacket and waves you in. The second one opens your bag, reads your permit, and then decides which room you go to. Those two guards are the difference between Layer 4 and Layer 7. Still got credits? Dears are based. Let's term a little vast.
+b1_l4 [(0.984, 18.88), (0.968, 18.72), (0.961, 20.16)] -> b1_l4.t0.wav
+    0.984 b1_l4.t0.wav | At layer 4, the load balancer only cares about two things. The address and the port number. Is the connection encrypted? Doesn't matter. It never opens it. It never reads the message at all. That's why it's so fast. One machine can forward a million packets per second, using almost no processor power. Databases, Redis, game servers, they can all go through here.
+    0.968 b1_l4.t1.wav | At layer 4, the load balancer only cares about two things, the address and the port number. Is the connection encrypted? Doesn't matter, it never opens it. It never reads the message at all. That's why it's so fast. One machine can forward a million packets per second, using almost no processor power. Databases, Redis, Gain servers, they can all go through here.
+    0.961 b1_l4.t2.wav | At layer 4, the load balance only cares about two things, the address and the port number. Is the connection encrypted? It doesn't matter, it never opens it. It never reads the message at all. That's why it's so fast. One machine can forward a million packets per second, using almost no processor power. Databases, Redis, game servers, they can all go through here.
+b2_l7 [(0.966, 18.56), (0.966, 18.72), (0.94, 18.4)] -> b2_l7.t0.wav
+    0.966 b2_l7.t0.wav | Well, AR7 is a different story. Here, the load balancer holds its own certificate. The user's encryption gets unlocked right at the front door. That's called termination. After that, it can read everything. The method, get or post, the headers, the cookies, even the path. And the bonus? Your backend servers don't have to waste effort on encryption anymore.
+    0.966 b2_l7.t1.wav | Arrayer 7 is a different story. Here, the load balancer holds its own certificate. The user's encryption gets unlocked right at the front door. That's called termination. After that, it can read everything, the method, get or post, the headers, the cookies, even the path. And the bonus? Your backend servers don't have to waste effort on encryption anymore.
+    0.94 b2_l7.t2.wav | Layer 7 is a different story. Here, the load balancer holds its own certificate. The user's encryption gets unlocked right at the front door. That's called termination. After that, it can read everything. The method, getter posts, the headers, the cookies, even the path. And the bonus? Your backend servers don't have to waste effort on encryption anymore.
+b3_path [(0.975, 14.08), (0.878, 13.76), (0.875, 14.72)] -> b3_path.t2.wav
+    0.975 b3_path.t2.wav | Because it understands the request, Layer 7 can route smartly. Requests to the checkout path go to the payment servers. Image requests go to storage. WebSocket connections go to dedicated WebSocket servers. One domain, but lots of microservices behind it.
+    0.878 b3_path.t0.wav | Because it understands the request, Layer 7 can route smartly. Request to the checkout path, go to the payment servers. Image requests go to storage, web socket connections go to dedicated web socket servers. One domain, but lots of microservices behind it.
+    0.875 b3_path.t1.wav | Because it understands the request, Layer 7 can route smartly. Request to the checkout pop go to the payment servers. Image requests go to storage. WebSolkit connections go to dedicated WebSolkit servers. One domain, but lots of microservices behind it.
+b4_sticky [(1.0, 14.72), (0.982, 15.36), (0.927, 14.72)] -> b4_sticky.t1.wav
+    1.0 b4_sticky.t1.wav | Now here's a common case. An older app keeps the user's login in the memory of server A. If the next request lands on server B, the user looks logged out. The quick fix is a sticky session. The load balancer sets a cookie, so the same user always goes back to the same server.
+    0.982 b4_sticky.t2.wav | Now here's a common case. An older app keeps the user's login in the memory of server A. If the next request lands on server B, the user looks logged out. The quick fix is a sticky session. The load dial-inser sets a cookie, so the same user always goes back to the same server.
+    0.927 b4_sticky.t0.wav | In 8-Bare's a common case. An older app keeps the user's login in the memory of server A. If the next request lands on server B, the user looks like doubt. The quick fix is a sticky session. The load balancer sets a cookie, so the same user always goes back to the same server.
+b5_trap [(0.918, 20.96), (0.918, 21.76), (0.918, 22.88)] -> b5_trap.t0.wav
+    0.918 b5_trap.t0.wav | It sounds like a lifesaver, but it's a long-term trap. If server A crashes or restarts, every user stuck to it gets kicked out of their account. A few heavy users pile up on A at 100% while B sits at 5%. And you can't safely shut server A down because users are still stuck to it. The real fix is making the app stateless. We'll cover that in session 12.
+    0.918 b5_trap.t1.wav | It sounds like a lifesaver, but it's a long-term trap. If server A crashes or restarts, every user stuck to it gets kicked out of their account. A few heavy users pile up on A at 100%, while B sits at 5%. And you can't safely shut server A down because users are still stuck to it. The real fix is making the app stateless. We'll cover that in session 12.
+    0.918 b5_trap.t2.wav | It sounds like a lifesaver, but it's a long-term trap! If server A crashes or restarts, every user stuck to it gets kicked out of their account. A few heavy users pile up on A at 100% while B sits at 5%. And you can't safely shut server A down because users are still stuck to it. The real fix is making the app stateless. We'll cover that in session 12.
+b6_cliff [(0.95, 20.16), (0.95, 20.48), (0.95, 21.28)] -> b6_cliff.t1.wav
+    0.95 b6_cliff.t1.wav | So here's the deal. Layer 4 is for raw speed, databases, games, millions of connections. Layer 7 is for the web and microservices, path routing and taking the encryption load off. In the real world, you usually run both together. But what about users on slow connections hogging your back-end workers? That's next in session 11. One door for everything.
+    0.95 b6_cliff.t0.wav | So here's the deal. Layer 4 is for raw speed. Databases, games, millions of connections. Layer 7 is for the web and microservices, path routing and taking the encryption load off. In the real world, you usually run both together. But what about users on slow connections, hogging your back-end workers? That's next in session 11. One door for everything.
+    0.95 b6_cliff.t2.wav | So here's the deal. Layer 4 is for raw speed. Databases, games, millions of connections. Layer 7 is for the web and microservices, path routing and taking the encryption load off. In the real world, you usually run both together. But what about users on slow connections, hogging your back-end workers? That's next in session 11. One door for everything.
+TOTAL with pads 128.0

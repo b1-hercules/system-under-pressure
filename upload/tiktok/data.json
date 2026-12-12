@@ -1,0 +1,768 @@
+[
+ {
+  "n": 1,
+  "date": "Senin 26/10/2026",
+  "t_id": "Satu User, Satu Server",
+  "t_en": "Where Do 1,400 Milliseconds Go?",
+  "id": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-01-id.mp4",
+   "dur": "2:23",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-01-id.jpg",
+   "caption": "Aplikasi lemot padahal server nganggur? Cuma 1 user, tapi respon tetap 1,4 detik.\nKita ikutin satu request dari HP ke server dan balik lagi: DNS, TCP handshake, TLS, sampai database.\nSesi 1 dari 34 · Kodok Data Center 🐸 Berikutnya: Ke Mana Waktu Pergi. Follow biar nggak ketinggalan 👇\n#latency #networking #programmerindonesia #techtok #kodokdatacenter",
+   "pin": "Aplikasi apa yang menurut kamu paling lemot pas dibuka? Tulis di sini 👇",
+   "fix": [
+    [
+     "0:22",
+     "mic / maik",
+     "Mike (juga di 1:08, 1:32, 2:02, 2:14)"
+    ],
+    [
+     "0:54",
+     "3 kota",
+     "3 kotak"
+    ],
+    [
+     "0:58",
+     "milih detik",
+     "milidetik (berulang di seluruh video)"
+    ]
+   ]
+  },
+  "en": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-01-en.mp4",
+   "dur": "1:45",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-01-en.jpg",
+   "caption": "Why is your app slow when the server is idle? One user, still 1.4 seconds.\nWe follow one request from phone to server and back: DNS, TCP handshake, TLS, database.\nSession 1 of 34 · Data Center Frog 🐸 Next: Where Does the Time Go?. Follow so you don't miss it 👇\n#latency #networking #softwareengineering #techtok #datacenterfrog",
+   "pin": "Which app feels slowest for you, even on good Wi-Fi? 👇",
+   "fix": [
+    [
+     "0:27",
+     "token",
+     "code"
+    ],
+    [
+     "0:28",
+     "won",
+     "run"
+    ]
+   ]
+  },
+  "aff": "Kursus dasar jaringan komputer, buku networking"
+ },
+ {
+  "n": 2,
+  "date": "Selasa 27/10/2026",
+  "t_id": "Ke Mana Waktu Pergi",
+  "t_en": "Where Does the Time Go?",
+  "id": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-02-id.mp4",
+   "dur": "2:43",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-02-id.jpg",
+   "caption": "Query 30 ms, tapi user nunggu 3 detik. Ini beda latency dan response time.\nBeda latency dan response time, waktu antre, dan kenapa rata-rata sering menipu (lihat P99).\nSesi 2 dari 34 · Kodok Data Center 🐸 Berikutnya: Antrean Tidak Pernah Bohong. Follow biar nggak ketinggalan 👇\n#latency #observability #programmerindonesia #techtok #kodokdatacenter",
+   "pin": "Di kantor kamu, yang dipantau rata-rata atau P99? 👇",
+   "fix": [
+    [
+     "0:49",
+     "EIPM",
+     "APM"
+    ],
+    [
+     "1:43",
+     "entreanya",
+     "antreannya"
+    ],
+    [
+     "0:03",
+     "milih detik",
+     "milidetik (berulang)"
+    ]
+   ]
+  },
+  "en": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-02-en.mp4",
+   "dur": "2:06",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-02-en.jpg",
+   "caption": "Latency vs response time: the query takes 30 ms, the user waits 3 seconds.\nLatency vs response time, queue time, and why averages lie (check your P99).\nSession 2 of 34 · Data Center Frog 🐸 Next: Queues Never Lie. Follow so you don't miss it 👇\n#latency #observability #softwareengineering #techtok #datacenterfrog",
+   "pin": "Does your team watch averages or P99? 👇",
+   "fix": [
+    [
+     "0:18",
+     "weight",
+     "wait (juga 1:19, 1:25)"
+    ]
+   ]
+  },
+  "aff": "Kursus monitoring/APM, buku Systems Performance"
+ },
+ {
+  "n": 3,
+  "date": "Rabu 28/10/2026",
+  "t_id": "Antrean Tidak Pernah Bohong",
+  "t_en": "Queues Never Lie",
+  "id": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-03-id.mp4",
+   "dur": "2:55",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-03-id.jpg",
+   "caption": "CPU baru 80% kok udah lemot? Ini rahasia antrean server (Little's Law).\nPakai contoh klinik dengan satu dokter buat ngerti utilization, antrean, dan Little's Law.\nSesi 3 dari 34 · Kodok Data Center 🐸 Berikutnya: Tiga Angka yang Sering Tertukar. Follow biar nggak ketinggalan 👇\n#performancetesting #systemdesign #programmerindonesia #techtok #kodokdatacenter",
+   "pin": "Pernah lihat dashboard hijau semua tapi user tetap komplain? 👇",
+   "fix": [
+    [
+     "1:04",
+     "anterian",
+     "antrean"
+    ],
+    [
+     "1:27",
+     "bakal",
+     "buckle"
+    ],
+    [
+     "1:31",
+     "true put",
+     "throughput"
+    ],
+    [
+     "1:34",
+     "little slow",
+     "Little's Law (juga 2:50)"
+    ],
+    [
+     "2:38",
+     "konkerensi, truput",
+     "concurrency, throughput"
+    ],
+    [
+     "2:41",
+     "letensi",
+     "latency"
+    ]
+   ]
+  },
+  "en": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-03-en.mp4",
+   "dur": "2:16",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-03-en.jpg",
+   "caption": "Why does a server slow down at 80% CPU? Queueing and Little's Law.\nA one-doctor clinic explains utilization, queues, and Little's Law.\nSession 3 of 34 · Data Center Frog 🐸 Next: Three Numbers That Get Mixed Up. Follow so you don't miss it 👇\n#performancetesting #systemdesign #softwareengineering #techtok #datacenterfrog",
+   "pin": "Ever seen an all-green dashboard while users complain? 👇",
+   "fix": [
+    [
+     "0:21",
+     "Q",
+     "queue (juga 0:51)"
+    ]
+   ]
+  },
+  "aff": "Kursus/buku performance engineering"
+ },
+ {
+  "n": 4,
+  "date": "Kamis 29/10/2026",
+  "t_id": "Tiga Angka yang Sering Tertukar",
+  "t_en": "Three Numbers That Get Mixed Up",
+  "id": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-04-id.mp4",
+   "dur": "2:41",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-04-id.jpg",
+   "caption": "Load testing: virtual user dinaikin 2x, TPS nggak naik. Kenapa?\nThroughput, concurrency, dan think time: tiga angka load test yang paling sering tertukar.\nSesi 4 dari 34 · Kodok Data Center 🐸 Berikutnya: Yang Sebenarnya Habis. Follow biar nggak ketinggalan 👇\n#loadtesting #jmeter #programmerindonesia #techtok #kodokdatacenter",
+   "pin": "Tool load test favorit kamu apa? JMeter, k6, Locust? 👇",
+   "fix": [
+    [
+     "0:28",
+     "Konkerensi",
+     "concurrency (juga 0:39)"
+    ],
+    [
+     "0:43",
+     "ting",
+     "think (think time, juga 1:33)"
+    ],
+    [
+     "1:09",
+     "malahan jelok",
+     "malah anjlok"
+    ],
+    [
+     "1:51",
+     "tpas",
+     "TPS (juga 1:59)"
+    ]
+   ]
+  },
+  "en": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-04-en.mp4",
+   "dur": "2:13",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-04-en.jpg",
+   "caption": "Load testing: double the virtual users, TPS stays flat. Why?\nThroughput, concurrency, and think time: the three load-test numbers people mix up most.\nSession 4 of 34 · Data Center Frog 🐸 Next: What Actually Runs Out. Follow so you don't miss it 👇\n#loadtesting #jmeter #softwareengineering #techtok #datacenterfrog",
+   "pin": "What's your load test tool? JMeter, k6, Locust? 👇",
+   "fix": []
+  },
+  "aff": "Kursus JMeter atau k6"
+ },
+ {
+  "n": 5,
+  "date": "Jumat 30/10/2026",
+  "t_id": "Yang Sebenarnya Habis",
+  "t_en": "What Actually Runs Out",
+  "id": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-05-id.mp4",
+   "dur": "2:24",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-05-id.jpg",
+   "caption": "CPU cuma 15% tapi ribuan transaksi timeout. Yang habis connection pool.\nYang habis bukan CPU, tapi thread pool, connection pool, file descriptor, atau GC pause.\nSesi 5 dari 34 · Kodok Data Center 🐸 Berikutnya: Hukum yang Membatasi Segalanya. Follow biar nggak ketinggalan 👇\n#backend #java #programmerindonesia #techtok #kodokdatacenter",
+   "pin": "Pernah kena connection pool habis di production? Cerita dong 👇",
+   "fix": [
+    [
+     "0:05",
+     "Adam",
+     "adem"
+    ],
+    [
+     "0:20",
+     "lachi",
+     "laci (berulang)"
+    ],
+    [
+     "1:02",
+     "Trade",
+     "thread (juga 1:08)"
+    ],
+    [
+     "1:22",
+     "iOweight",
+     "I/O wait"
+    ],
+    [
+     "1:23",
+     "GCPose",
+     "GC pause"
+    ],
+    [
+     "1:34",
+     "japa",
+     "Java"
+    ]
+   ]
+  },
+  "en": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-05-en.mp4",
+   "dur": "1:56",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-05-en.jpg",
+   "caption": "CPU at 15%, thousands of timeouts. The connection pool ran out.\nWhat ran out wasn't the CPU: thread pools, connection pools, file descriptors, GC pauses.\nSession 5 of 34 · Data Center Frog 🐸 Next: The Law That Limits Everything. Follow so you don't miss it 👇\n#backend #java #softwareengineering #techtok #datacenterfrog",
+   "pin": "Ever hit an exhausted connection pool in prod? 👇",
+   "fix": [
+    [
+     "1:06",
+     "weight",
+     "wait"
+    ]
+   ]
+  },
+  "aff": "Kursus Java performance / JVM tuning"
+ },
+ {
+  "n": 6,
+  "date": "Sabtu 31/10/2026",
+  "t_id": "Hukum yang Membatasi Segalanya",
+  "t_en": "The Law That Limits Everything",
+  "id": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-06-id.mp4",
+   "dur": "2:34",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-06-id.jpg",
+   "caption": "Nambah server kok kapasitas malah turun? Ini Amdahl's Law.\nAmdahl's Law dan Universal Scalability Law: kenapa nambah server ada batasnya.\nSesi 6 dari 34 · Kodok Data Center 🐸 Berikutnya: Server yang Kamu Pesan, Bukan yang Kamu Dapat. Follow biar nggak ketinggalan 👇\n#scalability #systemdesign #programmerindonesia #techtok #kodokdatacenter",
+   "pin": "Di sistem kamu, bagian apa yang paling susah di-scale? 👇",
+   "fix": [
+    [
+     "0:34",
+     "databate",
+     "database"
+    ],
+    [
+     "0:59",
+     "log",
+     "lock"
+    ],
+    [
+     "1:26",
+     "kurpanya",
+     "kurvanya (juga 1:30)"
+    ],
+    [
+     "1:52",
+     "maceik",
+     "macet"
+    ]
+   ]
+  },
+  "en": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-06-en.mp4",
+   "dur": "2:05",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-06-en.jpg",
+   "caption": "Why adding servers can make capacity drop: Amdahl's Law.\nAmdahl's Law and the Universal Scalability Law: why adding servers has a limit.\nSession 6 of 34 · Data Center Frog 🐸 Next: The Server You Ordered, Not the One You Got. Follow so you don't miss it 👇\n#scalability #systemdesign #softwareengineering #techtok #datacenterfrog",
+   "pin": "What's the hardest part to scale in your system? 👇",
+   "fix": [
+    [
+     "0:48",
+     "sinking",
+     "syncing"
+    ],
+    [
+     "1:05",
+     "cue",
+     "queue"
+    ]
+   ]
+  },
+  "aff": "Buku Designing Data-Intensive Applications"
+ },
+ {
+  "n": 7,
+  "date": "Minggu 01/11/2026",
+  "t_id": "Server yang Kamu Pesan, Bukan yang Kamu Dapat",
+  "t_en": "The Server You Ordered, Not the One You Got",
+  "id": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-07-id.mp4",
+   "dur": "2:45",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-07-id.jpg",
+   "caption": "Server cloud lemot di jam tertentu? Bisa jadi noisy neighbor.\nVM, container, dan noisy neighbor: server cloud kamu bisa berbagi CPU fisik dengan penyewa lain. Cek metrik CPU steal.\nSesi 7 dari 34 · Kodok Data Center 🐸 Berikutnya: Membesarkan atau Memperbanyak. Follow biar nggak ketinggalan 👇\n#cloudcomputing #aws #programmerindonesia #techtok #kodokdatacenter",
+   "pin": "Kamu pakai cloud apa? AWS, GCP, Azure, atau lokal? 👇",
+   "fix": [
+    [
+     "0:33",
+     "bar",
+     "bare (bare metal)"
+    ],
+    [
+     "0:45",
+     "OAS",
+     "OS"
+    ],
+    [
+     "1:25",
+     "trade",
+     "thread"
+    ],
+    [
+     "1:28",
+     "entregiliran",
+     "antre giliran"
+    ],
+    [
+     "1:47",
+     "Steel",
+     "steal (CPU steal, juga 1:58, 2:14)"
+    ],
+    [
+     "2:28",
+     "surfer",
+     "server (juga 2:35, 2:37)"
+    ]
+   ]
+  },
+  "en": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-07-en.mp4",
+   "dur": "2:03",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-07-en.jpg",
+   "caption": "Is your cloud server slow at random times? Meet the noisy neighbor.\nVMs, containers, and noisy neighbors: your cloud server may share a physical CPU. Check CPU steal.\nSession 7 of 34 · Data Center Frog 🐸 Next: Scale Up or Scale Out. Follow so you don't miss it 👇\n#cloudcomputing #aws #softwareengineering #techtok #datacenterfrog",
+   "pin": "Which cloud are you on? AWS, GCP, Azure? 👇",
+   "fix": [
+    [
+     "1:22",
+     "steel",
+     "steal (juga 1:24, 1:29)"
+    ]
+   ]
+  },
+  "aff": "VPS/cloud hosting, kursus AWS"
+ },
+ {
+  "n": 8,
+  "date": "Senin 02/11/2026",
+  "t_id": "Membesarkan atau Memperbanyak",
+  "t_en": "Scale Up or Scale Out",
+  "id": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-08-id.mp4",
+   "dur": "2:28",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-08-id.jpg",
+   "caption": "Scale up vs scale out: beli server lebih besar bisa nolong sampai kapan?\nVertical vs horizontal scaling, dan kenapa server raksasa punya batas fisik.\nSesi 8 dari 34 · Kodok Data Center 🐸 Berikutnya: Kalau Ada Dua Server, Siapa yang Menentukan?. Follow biar nggak ketinggalan 👇\n#systemdesign #cloudcomputing #programmerindonesia #techtok #kodokdatacenter",
+   "pin": "Tim kamu lebih sering scale up atau scale out? 👇",
+   "fix": [
+    [
+     "1:21",
+     "waktu",
+     "suatu"
+    ],
+    [
+     "1:55",
+     "bercana",
+     "bencana"
+    ]
+   ]
+  },
+  "en": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-08-en.mp4",
+   "dur": "1:51",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-08-en.jpg",
+   "caption": "Scale up vs scale out: how long does a bigger server save you?\nVertical vs horizontal scaling, and why giant servers hit a physical limit.\nSession 8 of 34 · Data Center Frog 🐸 Next: Who Splits the Traffic?. Follow so you don't miss it 👇\n#systemdesign #cloudcomputing #softwareengineering #techtok #datacenterfrog",
+   "pin": "Does your team scale up or scale out more? 👇",
+   "fix": []
+  },
+  "aff": "Kursus system design"
+ },
+ {
+  "n": 9,
+  "date": "Selasa 03/11/2026",
+  "t_id": "Kalau Ada Dua Server, Siapa yang Menentukan?",
+  "t_en": "Who Splits the Traffic?",
+  "id": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-09-id.mp4",
+   "dur": "2:33",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-09-id.jpg",
+   "caption": "Cara kerja load balancer: request kamu masuk ke server yang mana?\nLoad balancer: round robin, least connection, IP hash, dan health check.\nSesi 9 dari 34 · Kodok Data Center 🐸 Berikutnya: Layer 4 dan Layer 7. Follow biar nggak ketinggalan 👇\n#loadbalancer #devops #programmerindonesia #techtok #kodokdatacenter",
+   "pin": "Pakai load balancer apa? HAProxy, Nginx, atau bawaan cloud? 👇",
+   "fix": [
+    [
+     "0:21",
+     "Di NS",
+     "DNS"
+    ],
+    [
+     "1:17",
+     "list",
+     "least (least connection)"
+    ],
+    [
+     "1:32",
+     "IPHase",
+     "IP hash"
+    ],
+    [
+     "2:07",
+     "klart",
+     "kelar"
+    ],
+    [
+     "2:11",
+     "diri start",
+     "di-restart"
+    ],
+    [
+     "2:25",
+     "TTPS",
+     "HTTPS"
+    ]
+   ]
+  },
+  "en": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-09-en.mp4",
+   "dur": "2:05",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-09-en.jpg",
+   "caption": "How a load balancer works: which server gets your request?\nLoad balancers: round robin, least connection, IP hash, health checks.\nSession 9 of 34 · Data Center Frog 🐸 Next: Layer 4 vs Layer 7. Follow so you don't miss it 👇\n#loadbalancer #devops #softwareengineering #techtok #datacenterfrog",
+   "pin": "HAProxy, Nginx, or your cloud's load balancer? 👇",
+   "fix": [
+    [
+     "0:16",
+     ".tokamu",
+     "dot tokomu dot (nama domain)"
+    ]
+   ]
+  },
+  "aff": "Kursus Nginx / HAProxy"
+ },
+ {
+  "n": 10,
+  "date": "Rabu 04/11/2026",
+  "t_id": "Layer 4 dan Layer 7",
+  "t_en": "Layer 4 vs Layer 7",
+  "id": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-10-id.mp4",
+   "dur": "2:51",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-10-id.jpg",
+   "caption": "Load balancer layer 4 vs layer 7, dijelasin pakai analogi satpam.\nLoad balancer layer 4 vs layer 7, TLS termination, dan sticky session.\nSesi 10 dari 34 · Kodok Data Center 🐸 Berikutnya: Satu Pintu untuk Semua. Follow biar nggak ketinggalan 👇\n#networking #loadbalancer #programmerindonesia #techtok #kodokdatacenter",
+   "pin": "Pernah kena masalah gara-gara sticky session? 👇",
+   "fix": [
+    [
+     "0:18",
+     "layar",
+     "layer (juga 0:19, 0:22)"
+    ],
+    [
+     "1:15",
+     "kepat",
+     "ke path"
+    ],
+    [
+     "1:55",
+     "Cres",
+     "crash"
+    ],
+    [
+     "2:14",
+     "Solution",
+     "Solusi"
+    ],
+    [
+     "2:43",
+     "lemod, ngedot",
+     "lemot, nyedot"
+    ]
+   ]
+  },
+  "en": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-10-en.mp4",
+   "dur": "2:08",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-10-en.jpg",
+   "caption": "Layer 4 vs layer 7 load balancing, explained with a security guard.\nLayer 4 vs layer 7 load balancing, TLS termination, and sticky sessions.\nSession 10 of 34 · Data Center Frog 🐸 Next: One Door for Everything. Follow so you don't miss it 👇\n#networking #loadbalancer #softwareengineering #techtok #datacenterfrog",
+   "pin": "Ever been burned by sticky sessions? 👇",
+   "fix": [
+    [
+     "0:46",
+     "getter posts",
+     "GET or POST"
+    ]
+   ]
+  },
+  "aff": "Kursus networking / CCNA"
+ },
+ {
+  "n": 11,
+  "date": "Kamis 05/11/2026",
+  "t_id": "Satu Pintu untuk Semua",
+  "t_en": "One Door for Everything",
+  "id": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-11-id.mp4",
+   "dur": "2:51",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-11-id.jpg",
+   "caption": "Reverse proxy itu apa? Satu client lambat bisa nahan satu server.\nReverse proxy: buffering, cache, kompresi, rate limiting, dan serangan slowloris.\nSesi 11 dari 34 · Kodok Data Center 🐸 Berikutnya: Stateless adalah Syarat. Follow biar nggak ketinggalan 👇\n#nginx #reverseproxy #programmerindonesia #techtok #kodokdatacenter",
+   "pin": "Nginx, Caddy, atau Traefik? Pilih satu 👇",
+   "fix": [
+    [
+     "0:16",
+     "status",
+     "statis (juga 1:19)"
+    ],
+    [
+     "0:42",
+     "slowlorys",
+     "slowloris"
+    ],
+    [
+     "1:28",
+     "catch",
+     "cache"
+    ],
+    [
+     "1:43",
+     "bakar",
+     "bucket"
+    ]
+   ]
+  },
+  "en": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-11-en.mp4",
+   "dur": "2:14",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-11-en.jpg",
+   "caption": "What is a reverse proxy? One slow client can hold up a server.\nReverse proxies: buffering, caching, compression, rate limiting, and slowloris attacks.\nSession 11 of 34 · Data Center Frog 🐸 Next: Stateless Is a Must. Follow so you don't miss it 👇\n#nginx #reverseproxy #softwareengineering #techtok #datacenterfrog",
+   "pin": "Nginx, Caddy, or Traefik? Pick one 👇",
+   "fix": [
+    [
+     "0:14",
+     "locks",
+     "logs"
+    ]
+   ]
+  },
+  "aff": "Kursus Nginx / web security"
+ },
+ {
+  "n": 12,
+  "date": "Jumat 06/11/2026",
+  "t_id": "Stateless adalah Syarat",
+  "t_en": "Stateless Is a Must",
+  "id": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-12-id.mp4",
+   "dur": "2:49",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-12-id.jpg",
+   "caption": "Stateless vs stateful: kenapa user tiba-tiba ke-logout pas bayar?\nStateless vs stateful, session store di Redis, dan idempotency.\nSesi 12 dari 34 · Kodok Data Center 🐸 Berikutnya: Semua Server Hidup, Sistem Tetap Mati. Follow biar nggak ketinggalan 👇\n#backend #redis #programmerindonesia #techtok #kodokdatacenter",
+   "pin": "Session kamu simpan di mana? Redis, database, atau JWT? 👇",
+   "fix": [
+    [
+     "0:19",
+     "State Pool",
+     "stateful"
+    ],
+    [
+     "1:06",
+     "ke daluarsah",
+     "kedaluwarsa"
+    ],
+    [
+     "2:28",
+     "ready",
+     "Redis"
+    ]
+   ]
+  },
+  "en": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-12-en.mp4",
+   "dur": "2:11",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-12-en.jpg",
+   "caption": "Stateless vs stateful: why users suddenly get logged out at checkout.\nStateless vs stateful apps, Redis session stores, and idempotency.\nSession 12 of 34 · Data Center Frog 🐸 Next: All Servers Up, System Still Down. Follow so you don't miss it 👇\n#backend #redis #softwareengineering #techtok #datacenterfrog",
+   "pin": "Where do you keep sessions? Redis, DB, or JWT? 👇",
+   "fix": []
+  },
+  "aff": "Kursus Redis / backend"
+ },
+ {
+  "n": 13,
+  "date": "Sabtu 07/11/2026",
+  "t_id": "Semua Server Hidup, Sistem Tetap Mati",
+  "t_en": "All Servers Up, System Still Down",
+  "id": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-13-id.mp4",
+   "dur": "2:44",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-13-id.jpg",
+   "caption": "Semua server hijau tapi situs down. Ini single point of failure.\nSingle point of failure, active-active vs active-passive, split brain, RTO dan RPO.\nSesi 13 dari 34 · Kodok Data Center 🐸 Berikutnya: Ketika Satu Gedung Tidak Cukup. Follow biar nggak ketinggalan 👇\n#highavailability #sre #programmerindonesia #techtok #kodokdatacenter",
+   "pin": "Ceritain outage paling parah yang pernah kamu alami 👇",
+   "fix": [
+    [
+     "1:33",
+     "2 .0d",
+     "2 node (juga 1:46)"
+    ],
+    [
+     "1:50",
+     "note",
+     "node"
+    ],
+    [
+     "2:09",
+     "RPO0",
+     "RPO nol"
+    ]
+   ]
+  },
+  "en": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-13-en.mp4",
+   "dur": "2:09",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-13-en.jpg",
+   "caption": "Every server is green, the site is still down: the single point of failure.\nSingle points of failure, active-active vs active-passive, split brain, RTO and RPO.\nSession 13 of 34 · Data Center Frog 🐸 Next: When One Building Isn't Enough. Follow so you don't miss it 👇\n#highavailability #sre #softwareengineering #techtok #datacenterfrog",
+   "pin": "What's the worst outage you've lived through? 👇",
+   "fix": [
+    [
+     "0:30",
+     "pads",
+     "paths"
+    ],
+    [
+     "1:47",
+     "loss",
+     "lost"
+    ]
+   ]
+  },
+  "aff": "Buku SRE / kursus high availability"
+ },
+ {
+  "n": 14,
+  "date": "Minggu 08/11/2026",
+  "t_id": "Ketika Satu Gedung Tidak Cukup",
+  "t_en": "When One Building Isn't Enough",
+  "id": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-14-id.mp4",
+   "dur": "2:42",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-14-id.jpg",
+   "caption": "Disaster recovery: kalau satu data center padam, cadangannya ikut mati?\nGTM, failover lewat DNS, jebakan TTL, anycast, dan replication lag antar data center.\nSesi 14 dari 34 · Kodok Data Center 🐸 Berikutnya: Robot yang Menjaga Pod Tetap Hidup. Follow biar nggak ketinggalan 👇\n#disasterrecovery #datacenter #programmerindonesia #techtok #kodokdatacenter",
+   "pin": "Sistem kamu udah multi data center, atau masih satu gedung? 👇",
+   "fix": [
+    [
+     "0:18",
+     "barangan",
+     "barengan"
+    ],
+    [
+     "1:10",
+     "cash",
+     "cache"
+    ],
+    [
+     "1:28",
+     "AnyCase",
+     "anycast"
+    ],
+    [
+     "1:51",
+     "catch",
+     "cache"
+    ],
+    [
+     "2:40",
+     "pot",
+     "pod"
+    ]
+   ]
+  },
+  "en": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-14-en.mp4",
+   "dur": "2:10",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-14-en.jpg",
+   "caption": "Disaster recovery: what happens when the whole data center goes dark?\nGTM, DNS failover, the TTL trap, anycast, and replication lag between data centers.\nSession 14 of 34 · Data Center Frog 🐸 Next: The Robot That Keeps Pods Alive. Follow so you don't miss it 👇\n#disasterrecovery #datacenter #softwareengineering #techtok #datacenterfrog",
+   "pin": "Multi data center yet, or still one building? 👇",
+   "fix": []
+  },
+  "aff": "Kursus cloud architect (mis. AWS Solutions Architect)"
+ },
+ {
+  "n": 15,
+  "date": "Senin 09/11/2026",
+  "t_id": "Robot yang Menjaga Pod Tetap Hidup",
+  "t_en": "The Robot That Keeps Pods Alive",
+  "id": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-15-id.mp4",
+   "dur": "2:30",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-15-id.jpg",
+   "caption": "Kubernetes untuk pemula: pod mati jam 3 pagi, siapa yang gantiin?\nKubernetes: control loop, liveness dan readiness probe, HPA, requests dan limits.\nSesi 15 dari 34 · Kodok Data Center 🐸 Berikutnya: Pods Naik, Database Tumbang. Follow biar nggak ketinggalan 👇\n#kubernetes #devops #programmerindonesia #techtok #kodokdatacenter",
+   "pin": "Kamu udah pakai Kubernetes di kerjaan, atau masih belajar? 👇",
+   "fix": [
+    [
+     "0:02",
+     "port / pot",
+     "pod (berulang: 0:12, 0:29, 0:40, 0:46, 0:51, 0:57, 1:27, 1:32, 1:34, 1:50, 1:54, 2:07, 2:16, 2:21)"
+    ],
+    [
+     "0:44",
+     "kubernetis",
+     "Kubernetes"
+    ],
+    [
+     "1:48",
+     "play sale",
+     "flash sale"
+    ],
+    [
+     "1:49",
+     "hape A",
+     "HPA"
+    ],
+    [
+     "2:25",
+     "POT senaik",
+     "pods naik"
+    ]
+   ]
+  },
+  "en": {
+   "video": "D:\\SYSTEM-UNDER-PRESSURE\\sup-hyperframes\\renders\\APPROVED\\sesi-15-en.mp4",
+   "dur": "1:57",
+   "cover": "D:\\SYSTEM-UNDER-PRESSURE\\upload\\tiktok\\covers\\sesi-15-en.jpg",
+   "caption": "Kubernetes for beginners: a pod dies at 3 AM, who replaces it?\nKubernetes: control loops, liveness and readiness probes, HPA, requests and limits.\nSession 15 of 34 · Data Center Frog 🐸 Next: Pods Up, Database Down. Follow so you don't miss it 👇\n#kubernetes #devops #softwareengineering #techtok #datacenterfrog",
+   "pin": "Using Kubernetes at work yet, or still learning? 👇",
+   "fix": [
+    [
+     "1:25",
+     "AutoCailer",
+     "autoscaler"
+    ]
+   ]
+  },
+  "aff": "Kursus Kubernetes / sertifikasi CKA"
+ }
+]

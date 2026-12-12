@@ -1,0 +1,3 @@
+b5_trap: 31.67s, 63 words, credits left 18556
+b5_trap 31.67s | kedengerannya nyalamatin, tapi ini jebakan jangka panjang. Kalau Server A, Cres atau di restart, semua user yang nempel di sana langsung keluar paksa dari akunnya. Beberapa user berat numpuk di A, CPU nya 100%, sementara B cuma 5%. Dan Server A, gak bisa dimatiin dengan aman karena masih ada user yang lengket. Solution aslinya, bikin aplikasinya stateless. Kita bahas di sesi 12.
+TOTAL with pads 170.7

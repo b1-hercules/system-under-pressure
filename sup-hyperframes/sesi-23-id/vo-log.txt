@@ -1,0 +1,15 @@
+b0_hook: 26.80s, 56 words, credits left 24321
+b1_rest: 25.26s, 53 words, credits left 23602
+b2_grpc: 25.87s, 54 words, credits left 22934
+b3_graphql: 25.31s, 47 words, credits left 22285
+b4_combo: 22.01s, 45 words, credits left 21650
+b5_test: 24.61s, 49 words, credits left 20985
+b6_cliff: 23.59s, 48 words, credits left 20385
+b0_hook 26.8s | Di sesi lalu, John tahu 1 klik memicu 30 panggilan jaringan, sekarang masalah berikutnya. Format datanya, layanan John cuma butuh 1 angka yaitu tier pelanggan. Tapi layanan user malah ngirim seluruh profil lengkap termasuk alamat dan 40 field lain. Bandwidth habis, waktu parsing naik, dan 39 field langsung dibuang ke tempat sampah.
+b1_rest 25.26s | REST, ngobrol, pake HTTP dan resource. Gampang banget dibaca manusia dan langsung jalan di browser. Tapi REST, ngirim satu baris data utuh. Kamu cuma butuh tier, tapi dapat satu kelurahan. Ini namanya overfetching. Masalah sebaliknya, kalau endpointnya kurang lengkap, kamu harus manggil berulang kali. Ini yang bikin underfetching dan masalah nplus 1.
+b2_grpc 25.87s | Lalu ada grpc, di sini kamu bikin kontrak schema dulu lewat file proto. Datanya di kemas biner, bukan text jison, dan dikirim lewat HTTP2. Ukurannya bisa 3.5 kali lebih kecil dan jauh lebih kencang. Tapi format biner nggak bisa dibaca mata manusia di browser dan butuh proksi tambahan kalau mau diakses dari web.
+b3_graphql 25.31s | GraphQL membalik aturannya. Klien yang nentuin bentuk jawabannya. Cukup tulis query, persis apa yang kamu mau, jawabannya datang pas tanpa over fetching. Tapi ada jebakannya. Semua query masuk ke fungsi resolver. Kalau resolver nggak dioptimasi, satu query bersarang dari klien bisa diam-diam memicu ribuan panggilan ke database.
+b4_combo 22.01s | Di arsitektur nyata, ketiganya nggak bersaing, tapi kerja bareng. Res dipasang di API publik luar karena semua sistem paham. GRPC dipakai di jaringan internal antar microservices biar latensinya super tipis. Sedangkan GraphQL ditaruh di layer BFF buat melayani aplikasi mobil yang butuh data fleksibel.
+b5_test 24.61s | Sebagai performance tester, ada 3 hal yang wajib di audit. Pertama, ukur payload ratio, berapa byte yang dipakai dibanding yang dibuang. Kedua, check connection pool untuk GRPC biar nggak kena connection storm. Ketiga, di GraphQL, pasang batasan kedalaman query biar klien nakal nggak bisa nge-crashe server pake query bersarang.
+b6_cliff 23.59s | Format percakapan nentuin ukuran byte, jumlah putaran jaringan, dan di mana titik macet pertama bakal muncul. Tapi waktu layanan-layanan ini saling ngobrol, siapa yang jaga lalu lintas biar kalau satu layanan lambat yang lain gak ikut terseret? Kita bahas di sesi 24 Envoy dan Service Mesh.
+TOTAL with pads 180.5

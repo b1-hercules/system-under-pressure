@@ -21,3 +21,7 @@ CLAUDE.md
 # Build junk
 __pycache__/
 **/.hyperframes/
+
+# Backup clutter (kept on disk, out of git)
+*.bak-*
+_backup-*/

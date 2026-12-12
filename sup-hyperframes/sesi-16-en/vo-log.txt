@@ -1,0 +1,50 @@
+take b0_hook.t0 15.36s
+take b1_math.t0 19.04s
+take b2_memory.t0 19.84s
+take b0_hook.t2 15.20s
+take b1_math.t1 17.28s
+take b0_hook.t1 13.92s
+take b1_math.t2 17.60s
+take b2_memory.t1 19.68s
+take b3_contention.t1 20.32s
+take b3_contention.t0 18.72s
+take b2_memory.t2 18.40s
+take b3_contention.t2 18.72s
+take b4_trap.t1 18.08s
+take b4_trap.t0 17.44s
+take b4_trap.t2 16.96s
+take b5_shift.t0 16.64s
+take b5_shift.t1 16.80s
+take b5_shift.t2 17.60s
+take b6_cliff.t0 16.00s
+take b6_cliff.t1 16.80s
+take b6_cliff.t2 16.32s
+b0_hook [(0.916, 13.92), (0.916, 15.36), (0.892, 15.2)] -> b0_hook.t1.wav
+    0.916 b0_hook.t1.wav | A flash sale starts and traffic jumps five times. Kubernetes reacts fast and scales from 10 pods to 100. That should make things faster, right? The opposite happens. Response time gets 10 times slower than before the pods were added. How?
+    0.916 b0_hook.t0.wav | A flash sale starts and traffic jumps five times. Kubernetes reacts fast and scales from 10 pods to 100. That should make things faster, right? The opposite happens. Response time gets 10 times slower than before the pods were added. How?
+    0.892 b0_hook.t2.wav | A flash sale starts and traffic jumps five times. Kubernetes reacts fast and scales from 10 pods to 100. That shouldn't make things faster, right? The opposite happens. Response time gets 10 times slower than before the pods were added. How?
+b1_math [(0.755, 17.28), (0.755, 17.6), (0.755, 19.04)] -> b1_math.t1.wav
+    0.755 b1_math.t1.wav | Let's do the math. Each pod has a connection pool of 20 database connections. 10 pods means 200 connections. That's fine, because the database allows a max of 300. But 100 pods times 20 is 2000 connections. 2000. Hitting a database that can only handle 300?
+    0.755 b1_math.t2.wav | Let's do the math. Each pod has a connection pool of 20 database connections. 10 pods means 200 connections. That's fine, because the database allows a max of 300. But 100 pods times 20 is 2,000 connections. 2,000 hitting a database that can only handle 300.
+    0.755 b1_math.t0.wav | Let's do the math. Each pod has a connection pool of 20 database connections. 10 pods means 200 connections. That's fine because the database allows a max of 300, but 100 pods times 20 is 2000 connections. 2000 hitting a database that can only handle 300.
+b2_memory [(0.976, 18.4), (0.96, 19.68), (0.96, 19.84)] -> b2_memory.t2.wav
+    0.976 b2_memory.t2.wav | And in Postgres, a connection isn't free. Every connection is its own process, and each one eats a few megabytes of memory. With 2,000 connections, the RAM goes into just managing connections. That squeezes out the buffer pool, where the database keeps its data cache. Data that used to come from RAM now has to come from disk, which is much slower.
+    0.96 b2_memory.t1.wav | And in Postgres, a connection isn't free. Every connection is its own process, and each one is a few megabytes of memory. With 2,000 connections, the RAM goes into just managing connections. That squeezes out the buffer pool where the database keeps its data cache. Data that used to come from RAM now has to come from disk, which is much slower.
+    0.96 b2_memory.t0.wav | And in Postgres, a connection isn't free. Every connection is its own process, and each one eats a few megabytes of memory. With 2,000 connections, the RAM goes into just managing connections. That squeezes out the buffer pool, where the database keeps its data cache. Data that used to come from RAM, no has to come from disk, which is much slower.
+b3_contention [(0.959, 18.72), (0.959, 18.72), (0.943, 20.32)] -> b3_contention.t0.wav
+    0.959 b3_contention.t0.wav | It gets worse. The database has 16 CPU cores, but they have to take turns serving 2,000 processes. The time goes into switching between them, not into running queries. On top of that, thousands of transactions fight to lock the same rows, like the stock count of a flash sale item. One transaction holds the lock, and hundreds wait behind it.
+    0.959 b3_contention.t2.wav | It gets worse. The database has 16 CPU cores, but they have to take turns serving 2,000 processes. The time goes into switching between them, not into running queries. On top of that, thousands of transactions fight to lock the same rows, like the stock count of a Flash Sale item. One transaction holds the lock, and hundreds wait behind it.
+    0.943 b3_contention.t1.wav | gets just worse. The database has 16 CPU cores, but they have to take turns serving 2000 processes. The time goes into switching between them, not into running queries. On top of that, thousands of transactions fight to lock the same rows, like the stock count of a flash sale item. One transaction holds the lock and hundreds wait behind it.
+b4_trap [(0.972, 16.96), (0.972, 17.44), (0.972, 18.08)] -> b4_trap.t2.wav
+    0.972 b4_trap.t2.wav | The obvious fix is to raise max connections to 5,000. But that number adds no cores, no RAM, and no disk speed. Before, the database just refused the extra connections. Now, it accepts all of them, runs out of memory, and the operating system kills it. Every user gets hit, not just some.
+    0.972 b4_trap.t0.wav | The obvious fix is to raise max connections to 5,000. But that number adds no cores, no RAM, and no disk speed. Before, the database just refused the extra connections. Now, it accepts all of them, runs out of memory, and the operating system kills it. Every user gets hit, not just some.
+    0.972 b4_trap.t1.wav | The obvious fix is to raise max connections to 5,000. But that number adds no cores, no RAM, and no disk speed. Before, the database just refused the extra connections. Now, it accepts all of them, runs out of memory, and the operating system kills it. Every user gets hit, not just some.
+b5_shift [(0.982, 16.64), (0.982, 17.6), (0.946, 16.8)] -> b5_shift.t0.wav
+    0.982 b5_shift.t0.wav | This is called bottleneck shifting. You widen the pipe at the app layer and the water jams at the narrower database pipe. Worse, if Kubernetes adds pods whenever response time goes up, every new pod brings 20 more connections. The database slows down, more pods get added, and the loop keeps going until everything falls over.
+    0.982 b5_shift.t2.wav | This is called bottleneck shifting. You widen the pipe at the app layer and the water jams at the narrower database pipe. Worse, if Kubernetes adds pods whenever response time goes up, every new pod brings 20 more connections. The database slows down, more pods get added, and the loop keeps going until everything falls over.
+    0.946 b5_shift.t1.wav | This is called bottleneck shifting. You widen the pike at the app layer and the water jams at the narrower database pike. Worse, if Kubernetes adds pods whenever response time goes up, every new pod brings 20 more connections. The database slows down, more pods get added, and the loop keeps going until everything falls over.
+b6_cliff [(0.926, 16.0), (0.926, 16.32), (0.926, 16.8)] -> b6_cliff.t0.wav
+    0.926 b6_cliff.t0.wav | So the database has to be protected, not stormed. Imagine 2,000 people who want to talk to one clerk, and we put a receptionist at the door who only lets 100 in at a time. Do the rest get slower, or does everyone get faster? That's next in Session 17, The Database Gatekeeper.
+    0.926 b6_cliff.t2.wav | So the database has to be protected, not stormed. Imagine 2,000 people who want to talk to one clerk, and we put a receptionist at the door who only lets 100 in at a time. Do the rest get slower, or does everyone get faster? That's next. In Session 17, The Database Gatekeeper.
+    0.926 b6_cliff.t1.wav | So the database has to be protected, not stormed. Imagine 2,000 people who want to talk to one clerk, and we put a receptionist at the door who only lets 100 in at a time. Do the rest get slower, or does everyone get faster? That's next. In Session 17, the database gatekeeper.
+TOTAL with pads 124.9

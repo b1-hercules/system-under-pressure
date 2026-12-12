@@ -1,0 +1,50 @@
+take b1_pooler.t2 17.92s
+take b0_hook.t2 12.80s
+take b0_hook.t1 15.84s
+take b2_modes.t0 18.72s
+take b1_pooler.t0 16.96s
+take b0_hook.t0 13.60s
+take b1_pooler.t1 17.28s
+take b2_modes.t1 17.76s
+take b4_trap.t0 19.52s
+take b3_why.t0 18.56s
+take b3_why.t2 18.56s
+take b2_modes.t2 20.16s
+take b3_why.t1 19.84s
+take b4_trap.t1 20.00s
+take b4_trap.t2 19.84s
+take b5_admission.t1 15.68s
+take b5_admission.t2 15.04s
+take b6_cliff.t0 13.76s
+take b5_admission.t0 15.36s
+take b6_cliff.t1 14.72s
+take b6_cliff.t2 15.68s
+b0_hook [(0.93, 13.6), (0.894, 12.8), (0.894, 15.84)] -> b0_hook.t0.wav
+    0.93 b0_hook.t0.wav | 2,000 people want to talk to one clerk, so we put a receptionist at the door who only lets a hundred in at a time. Do the other 1,900 get slower? No! Everyone finishes faster! That's the job of the database gatekeeper.
+    0.894 b0_hook.t2.wav | 2,000 people want to talk to one clerk, so we put a receptionist at the door who only lets 100 in at a time. Do the other 1,900 get slower? No, everyone finishes faster. That's the job of the database gatekeeper.
+    0.894 b0_hook.t1.wav | 2,000 people want to talk to one clerk. So we put a receptionist at the door who only lets 100 in at a time. Do the other 1,900 get slower? No, everyone finishes faster. That's the job of the database gatekeeper.
+b1_pooler [(0.949, 16.96), (0.932, 17.28), (0.915, 17.92)] -> b1_pooler.t0.wav
+    0.949 b1_pooler.t0.wav | The gatekeeper is called a connection pooler. The best known one is PG Bouncer for Postgres. It sits between the pods and the database. On the front side, it accepts 2,000 connections from the pods, and each one costs only about two kilobytes of memory. On the back side, it opens just 100 real connections to the database.
+    0.932 b1_pooler.t1.wav | The gatekeeper is called a connection pooler. The best known one is PG Bouncer for Postgres. It sits between the pods and the database. On the front side, it accepts 2,000 connections from the pods, and each one costs only about 2 kilobytes of memory. On the back side, it opens just 100 real connections to the database.
+    0.915 b1_pooler.t2.wav | The gatekeeper is called a connection polar. The best known one is PG Bouncer for Postgres. It sits between the pods and the database. On the front side, it accepts 2,000 connections from the pods, and each one costs only about 2 kilobytes of memory. On the back side, it opens just 100 real connections to the database.
+b2_modes [(1.0, 17.76), (1.0, 18.72), (1.0, 20.16)] -> b2_modes.t1.wav
+    1.0 b2_modes.t1.wav | It lends those connections out in three modes. Session pooling lends a connection for as long as the pod stays connected. It's the safest but the most wasteful. Transaction pooling lends it for one transaction, then hands it straight to another pod. Statement pooling lends it for a single query. The one most teams use is transaction pooling.
+    1.0 b2_modes.t0.wav | It lends those connections out in three modes. Session pooling lends a connection for as long as the pod stays connected. It's the safest but the most wasteful. Transaction pooling lends it for one transaction, then hands it straight to another pod. Statement pooling lends it for a single query. The one most teams use is transaction pooling.
+    1.0 b2_modes.t2.wav | It lends those connections out in three modes. Session pooling lends a connection for as long as the pod stays connected. It's the safest, but the most wasteful. Transaction pooling lends it for one transaction, then hands it straight to another pod. Statement pooling lends it for a single query. The one most teams use is transaction pooling.
+b3_why [(0.911, 18.56), (0.911, 19.84), (0.875, 18.56)] -> b3_why.t0.wav
+    0.911 b3_why.t0.wav | So why does limiting connections make things faster? Remember last session, 16 cores forced to serve 2,000 processes spend their time switching turns. With 100 connections, the cores can focus. A query that took hundreds of milliseconds drops back to 2. Requests wait a moment at the door, but once they're in, they're done fast.
+    0.911 b3_why.t1.wav | So why does limiting connections make things faster? Remember last session, 16 cores forced to serve 2,000 processes spend their time switching turns. With 100 connections, the cores can focus, a query that took hundreds of milliseconds drops back to 2. Requests wait a moment at the door, but once they're in, they're done fast.
+    0.875 b3_why.t2.wav | So why does limiting connections make things faster? Remember last session, 16 cores forced to serve 2,000 processes spend their time switching turns. With 100 connections, the cores can focus. A query that took hundreds of milliseconds dropped back to 2. Request wait a moment at the door, but once they're in, they're done fast.
+b4_trap [(1.0, 19.52), (1.0, 20.0), (0.984, 19.84)] -> b4_trap.t0.wav
+    1.0 b4_trap.t0.wav | But transaction pooling has a trap. Each transaction can land on a different physical connection. So if the app stores a setting on the connection, like set time zone, the next transaction may get a connection with a different setting. Prepared statements can break too on older PG Bouncer versions, or when that feature is switched off. Check your ORM settings first.
+    1.0 b4_trap.t1.wav | But transaction pooling has a trap. Each transaction can land on a different physical connection. So if the app stores a setting on the connection, like set time zone, the next transaction may get a connection with a different setting. Prepared statements can break too on older PG Bouncer versions or when that feature is switched off. Check your ORM settings first.
+    0.984 b4_trap.t2.wav | But, transaction pooling has a trap. Each transaction can land on a different physical connection. So, if the app stores a setting on the connection, like Set Time Zone, the next transaction may get a connection with a different setting. Prepared statements can break too, on older PG Bouncer versions, or when that feature is switched off. Check your ORRM settings first.
+b5_admission [(0.964, 15.04), (0.945, 15.36), (0.945, 15.68)] -> b5_admission.t2.wav
+    0.964 b5_admission.t2.wav | The principle is called Admission Control. It's better for requests to wait a few milliseconds at the door than to let the database drown and die. If you want performance tests, watch the client's waiting number in PG Bouncer. If it keeps climbing, the queue has moved to the door and the pool needs tuning.
+    0.945 b5_admission.t0.wav | The principle is called Admission Control. It's better for requests to wait a few milliseconds at the doors than to let the database drown and die. If you write performance tests, watch the client waiting number in PG Bouncer. If it keeps climbing, the queue is moved to the door and the pool needs tuning.
+    0.945 b5_admission.t1.wav | the principle is called Admission Control. It's better for requests to wait a few milliseconds at the door than to let the database drown and die. If you want performance tests, watch the client waiting number in PG Bouncer. If it keeps climbing, the queue is moved to the door, and the pull needs tuning.
+b6_cliff [(0.929, 13.76), (0.929, 14.72), (0.844, 15.68)] -> b6_cliff.t0.wav
+    0.929 b6_cliff.t0.wav | So, the connections are safe now, but look at what the queries actually do. What if 95% of the database load is just people checking a status, not changing any data? That's next, in session 18, reading far more than writing.
+    0.929 b6_cliff.t1.wav | So the connections are safe now, but look at what the queries actually do. What if 95% of the database load is just people checking a status, not changing any data? That's next in session 18, reading far more than writing.
+    0.844 b6_cliff.t2.wav | So, the connections are safe now, but look at what the queries actually do. What if 95% of the database load is just people checking a status, not changing any data? That's next in session 18. Weeding, far more than writing. Just just watching it about it.
+TOTAL with pads 122.2

@@ -1,0 +1,15 @@
+b0_hook: 21.32s, 45 words, credits left 30602
+b1_net: 23.13s, 52 words, credits left 29939
+b2_tail: 26.19s, 53 words, credits left 29208
+b3_bff: 27.63s, 52 words, credits left 28471
+b4_degrade: 28.33s, 50 words, credits left 27748
+b5_test: 28.24s, 62 words, credits left 26945
+b6_cliff: 27.07s, 55 words, credits left 26230
+b0_hook 21.32s | Di sesi lalu, satu tim nggak bisa rilis karena harus nunggu 11 tim lain. Jadi aplikasinya dipecah jadi 30 microservisies tiap tim pegang satu. Kedengarannya beres. Sampai John buka halaman dashboard dan satu klik itu, diam-diam memicu 30 panggilan jaringan di belakang layar.
+b1_net 23.13s | Di monolith, ngecek stock cuma menggil fungsi di memory. Waktunya sekitar 100 nano detik dan gak pernah hilang di jalan. Di microservisis, panggilan yang sama dikirim lewat jaringan ke server lain. Di dalam satu data center pun, butuh sekitar 1 mili detik. Itu 10 ribu kali lebih lambat dan panggilannya bisa telat atau hilang.
+b2_tail 26.19s | Sekarang, hitungannya, misalnya tiap service cuman lambat 1 kali dari 100 panggilan. Halaman John, nunggu jawaban dari 30 service, jadi halaman nya baru cepat kalau semuanya cepat. Peluangnya 0,9,9 pangkat 30, cuman 74 persen, artinya 26 persen pengunjung kena lambat, ini namanya Tail Latency Amplification.
+b3_bff 27.63s | Lapis pertama, pasang API Gateway atau back end for front end disingkat BFF. Aplikasi John cukup kirim satu request, BFF yang manggil 30 service, lalu gabungin jawabannya jadi 1 paket kecil. Panggilnya harus parallel. Kalau tiap service butuh 10 mddb berurutan jadi 300 mdb, kalau parallel cuma selama service yang paling lambat.
+b4_degrade 28.33s | Lapis kedua, Grayspool degradation. Kalau service rekomendasi lambat jangan bikin seluruh halaman gagal. Kasih timeout misalnya 100 milih detik. Lewat dari itu, BFF tetap kirim halamannya. Profil, keranjang, dan promo tampil normal, tapi bagian rekomendasi diganti daftar produk populer. John tetap bisa belanja dan kemungkinan besar gak sadar ada yang rusak.
+b5_test 28.24s | Buat performance tester, ukur fan out faktornya, 1000 request per detik dari luar berarti 30.000 request per detik di dalam. Bandingin P50 dan P99 karena yang naik duluan biasanya ekornya. Terus matiin 3 service yang nggak penting. BFF harus tetap jawab sukses, cuman isinya berkurang. Kalau 1 service mati bikin seluruh halaman error, itu bug Arsitektur.
+b6_cliff 27.07s | Jadi microservices bikin tiap tim bisa rilis sendiri, tapi tiap panggilan sekarang lewat jaringan. Batasi fan out, panggil parallel, pasang time out, dan siapin fallback. Tapi 30 service itu ngobrol pakai bahasa apa? Kadang yang dikirim 40 kolom, padahal yang dibutuhin cuma 1. Kita bahas di sesi 23, REST, GRPC, dan GraphQL.
+TOTAL with pads 188.9

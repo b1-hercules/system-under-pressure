@@ -1,0 +1,15 @@
+b0_hook: 20.71s, 42 words, credits left 62130
+b1_loop: 20.85s, 42 words, credits left 61579
+b2_probe: 19.97s, 50 words, credits left 60946
+b3_hpa: 21.08s, 37 words, credits left 60463
+b4_limit: 17.41s, 40 words, credits left 59976
+b5_storm: 20.25s, 43 words, credits left 59435
+b6_cliff: 22.24s, 44 words, credits left 58878
+b0_hook 20.71s | Jam 3 pagi, satu port di server kamu crash, kehabisan memori. Dulu, alarm bunyi, engineer dibangunin, login sambil setengah tidur. Sekarang, port penggantinya udah nyalah dan ngelayanin user dalam hitungan detik. Gak ada satu orang pun yang kebangun, siapa yang ngerjain itu?
+b1_loop 20.85s | Jawabannya Kubernetes, lewat yang namanya Control Loop. Kamu cuma nulis satu angka, aku mau sepuluh pot, itu Desired State. Kubernetes terus ngecek, yang hidup sekarang ada berapa. Kalau cuma sembilan, replikaset langsung nyuruh scheduler bikin satu pot baru. Balik lagi ke sepuluh.
+b2_probe 19.97s | tapi gimana kubernetis tau satu pot itu sehat ada dua penjaga liveness probe nanya kamu masih hidup kalau gak jawab potnya di restart readiness probe nanya kamu udah siap terima trafik kalau masih loading potnya gak dibunuh cuma dikeluarin dulu dari load balancer jadi user gak kena error 502
+b3_hpa 21.08s | Terus pas trafik tiba-tiba naik ada HPA, horizontal pod autoscaler. Dia baca pemakaian CPU, semua pod. Begitu rata-ratanya lewat 70%, jumlah pod ditambah otomatis. Dari empat, jadi 20. Nggak ada yang perlu mencet tombol.
+b4_limit 17.41s | Setiap port juga punya kontrak, Request itu jatah minimum yang dijamin node buat port kamu, Limits itu batas mati. Kalau memory port nembus limit, kernel Linux langsung matiin paksa. Statusnya, Out of Memory Killed, Exit Code 137.
+b5_storm 20.25s | Nah, di sini lah banyak tim kejebak, ada play sale, terus hape A diset sampai 200 port. Kedengarannya aman. Tapi kalau tiap port buka 20 koneksi database, itu 4000 koneksi yang nyerebu 1 database barengan. Database nya ke kunci, dan seluruh sistem ikut tumbang.
+b6_cliff 22.24s | jadi, nambah POT itu nggak ngilangin bottleneck, cuma mindahin dari aplikasi ke database. Dan di sini, level 1 selesai. Kalau nambah POT semudah ganti satu angka, kenapa sistem justru makin lambat setelah POTnya ditambah? Kita bahas di sesi 16, POT senaik database tumbang.
+TOTAL with pads 149.5

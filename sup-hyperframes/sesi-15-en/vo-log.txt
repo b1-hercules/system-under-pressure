@@ -1,0 +1,50 @@
+take b1_loop.t2 16.64s
+take b0_hook.t2 15.52s
+take b2_probe.t0 18.24s
+take b1_loop.t1 14.56s
+take b1_loop.t0 15.68s
+take b0_hook.t1 15.20s
+take b0_hook.t0 16.80s
+take b3_hpa.t1 14.24s
+take b3_hpa.t0 14.72s
+take b4_limit.t1 13.76s
+take b3_hpa.t2 12.48s
+take b2_probe.t1 19.84s
+take b4_limit.t0 17.44s
+take b2_probe.t2 19.36s
+take b4_limit.t2 15.04s
+take b5_storm.t0 16.96s
+take b5_storm.t1 17.28s
+take b6_cliff.t0 17.28s
+take b5_storm.t2 17.44s
+take b6_cliff.t1 18.40s
+take b6_cliff.t2 16.80s
+b0_hook [(1.0, 15.52), (0.981, 15.2), (0.971, 16.8)] -> b0_hook.t2.wav
+    1.0 b0_hook.t2.wav | Three in the morning, one pod on your server crashes. It ran out of memory. In the old days, an alarm goes off, an engineer gets woken up and logs in half asleep. Now, the replacement pod is already up and serving users within seconds. Nobody wakes up. So, who's doing that?
+    0.981 b0_hook.t1.wav | 3 in the morning, one pod on your server crashes. It ran out of memory. In the old days, an alarm goes off, an engineer gets woken up and logs in half asleep. Now, the replacement pod is already up and serving users within seconds. Nobody wakes up. So, who's doing that?
+    0.971 b0_hook.t0.wav | And here in the morning, one pod on your server crashes. It ran out of memory. In the old days, an alarm goes off, an engineer gets woken up and logs in half asleep. Now, the replacement pod is already up and serving users within seconds. Nobody wakes up. So who's doing that?
+b1_loop [(0.929, 14.56), (0.909, 15.68), (0.909, 16.64)] -> b1_loop.t1.wav
+    0.929 b1_loop.t1.wav | The answer is Kubernetes, through something called a control loop. You write down one number. I want 10 pods. That's the desired state. Kubernetes keeps checking. How many are alive right now? If it's only nine, the replica set tells the scheduler to create one new pod. Back to 10.
+    0.909 b1_loop.t0.wav | The answer is Kubernetes. There's something called a control loop. You write down one number, I want 10 pods, that's the desired state. Kubernetes keeps checking. How many are alive right now? If it's only nine, the replica set tells the scheduler to create one new pod. Back to 10.
+    0.909 b1_loop.t2.wav | The answer is Kubernetes! There's something called a control loop. You write down one number. I want 10 pods. That's the desired state. Kubernetes keeps checking. How many are alive right now? If it's only nine, the replica set tells the scheduler to create one new pod. Back to 10.
+b2_probe [(0.969, 18.24), (0.953, 19.36), (0.898, 19.84)] -> b2_probe.t0.wav
+    0.969 b2_probe.t0.wav | But how does Kubernetes know a pod is healthy? There are two guards. The liveness probe asks, are you still alive? If there's no answer, the pod gets restarted. The readiness probe asks, are you ready for traffic? If it's still loading, the pod isn't killed. It's just pulled out of the load balancer for now. So users never hit a 502 error.
+    0.953 b2_probe.t2.wav | But how does Kubernetes know a pod is healthy? There are two guards. The LiveNAS probe asks, are you still alive? If there's no answer, the pod gets restarted. The Readiness probe asks, are you ready for traffic? If it's still loading, the pod isn't killed. It's just pulled out of the load balancer for now. So users never hit a 502 error.
+    0.898 b2_probe.t1.wav | But how does Kubernetes know a pod is healthy? There are two guards. The live is pro-basques, are you still alive? If there's no answer, the pod gets restarted. The readiness pro-basques, are you ready for traffic? If it's still loading, the pod isn't killed. It's just pulled out of the load balancer for now. So users never hit a 502 error.
+b3_hpa [(0.911, 14.24), (0.886, 14.72), (0.875, 12.48)] -> b3_hpa.t1.wav
+    0.911 b3_hpa.t1.wav | Then when traffic suddenly spikes, there's the horizontal pod autoscaler. It reads the processor usage across all pods. Once the average goes past 70%, more pods get added automatically. From 4 to 20, nobody has to press a button.
+    0.886 b3_hpa.t0.wav | Then, when traffic suddenly spikes, there's the horizontal pod auto-caler. It reads the processor usage across all pods. Once the average goes past 70%, more pods get added automatically, from 4 to 20. Nobody has to press a button.
+    0.875 b3_hpa.t2.wav | And then, when traffic suddenly spikes, there's the horizontal pod auto-caler. It reads the processor usage across all pods. Once the average goes past 70%, more pods get added automatically. From 4 to 20. Nobody has to press a button.
+b4_limit [(0.958, 13.76), (0.926, 15.04), (0.86, 17.44)] -> b4_limit.t1.wav
+    0.958 b4_limit.t1.wav | Every pod also has a contract. Requests are the minimum the node guarantees for your pod. Limits are the hard ceiling. If a pod's memory breaks through its limit, the Linux kernel kills it on the spot. The status reads, out of memory killed, exit code 137.
+    0.926 b4_limit.t2.wav | Every pod also has a contract. Requests are the minimum the node guarantees for your pod. Limits are the hard ceiling. If a pod's memory breaks through its limit, the Linux kernel kills it on the spot. The status reads, out of memory killed, Exocode 137.
+    0.86 b4_limit.t0.wav | Every pod also has a contract. Requests are the minimum the node guarantees for your pod. Limits are the hard ceiling. If a pod's memory breaks through its limit, the Linux kernel kills it on the spot. The status reads, out of memory killed, exit code 137. Am I gonna keep your contract on our outcrips out there?
+b5_storm [(0.909, 16.96), (0.909, 17.28), (0.909, 17.44)] -> b5_storm.t0.wav
+    0.909 b5_storm.t0.wav | and this is where a lot of teams get trapped. There's a flash sale, so the AutoCailer is set to 200 pods. Sounds safe, but if every pod opens 20 database connections, that's 4,000 connections hitting one database at the same time. The database locks up, and the whole system goes down with it.
+    0.909 b5_storm.t1.wav | And this is where a lot of teams get trapped. There's a flash sale, so the auto-caler is set to 200 pods. Sounds safe! But if every pod opens 20 database connections, that's 4,000 connections, hitting one database at the same time. The database locks up, and the whole system goes down with it.
+    0.909 b5_storm.t2.wav | And this is where a lot of teams get trapped. There's a flash sale, so the Auto-Kailer is set to 200 pods. Sounds safe, but if every pod opens 20 database connections, that's 4,000 connections, hitting one database at the same time. The database locks up and the whole system goes down with it.
+b6_cliff [(0.981, 16.8), (0.981, 18.4), (0.962, 17.28)] -> b6_cliff.t2.wav
+    0.981 b6_cliff.t2.wav | So adding pods doesn't remove the bottleneck, it just moves it from the app to the database. And with that, level one is done. If adding pods is as easy as changing one number, why does the system get slower after you add them? That's next in session 16. Pods up, database down.
+    0.981 b6_cliff.t1.wav | So, adding pods doesn't remove the bottleneck, it just moves it from the app to the database. And with that, level one is done. If adding pods is as easy as changing one number, why does the system get slower after you add them? That's next in session 16. Pods up, database down.
+    0.962 b6_cliff.t0.wav | So, adding pods doesn't remove the bottleneck, it just moves it from the app to the database. And with that, level 1 is done. If adding pods is as easy as changing one number, why does the system get slower after you add them? That's next in session 16, Pods Up, Database Down.
+TOTAL with pads 117.1

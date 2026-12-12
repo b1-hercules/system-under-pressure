@@ -1,0 +1,50 @@
+take b1_key.t0 17.12s
+take b2_hot.t0 17.28s
+take b0_hook.t1 17.12s
+take b1_key.t1 18.72s
+take b0_hook.t0 17.28s
+take b0_hook.t2 16.64s
+take b1_key.t2 17.92s
+take b2_hot.t1 18.56s
+take b3_scatter.t0 19.36s
+take b2_hot.t2 16.32s
+take b3_scatter.t2 19.52s
+take b3_scatter.t1 19.04s
+take b4_saga.t0 23.20s
+take b4_saga.t1 23.52s
+take b5_dsql.t2 18.88s
+take b5_dsql.t0 18.72s
+take b4_saga.t2 22.08s
+take b5_dsql.t1 18.56s
+take b6_cliff.t0 13.28s
+take b6_cliff.t1 13.44s
+take b6_cliff.t2 12.48s
+b0_hook [(1.0, 16.64), (0.981, 17.28), (0.971, 17.12)] -> b0_hook.t2.wav
+    1.0 b0_hook.t2.wav | The transaction data is now tens of terabytes and every write queues on one server. Read replicas don't help because each replica holds a full copy and every write still goes through the primary. Once even the biggest server maxes out, the data has to be split across several servers. That's sharding.
+    0.981 b0_hook.t0.wav | The transaction data is now tens of terabytes and every write queues on one server. Rave replicas don't help because each replica holds a full copy and every write still goes through the primary. Once even the biggest server maxes out, the data has to be split across several servers. That's sharding.
+    0.971 b0_hook.t1.wav | The transaction data is now tens of terabytes and every write queues on one server. Read replicas don't help because each replica holds a full copy and every write still goes through the primary. Once even the biggest server max is out, the data has to be split across several servers. That's sharding.
+b1_key [(0.931, 17.92), (0.914, 18.72), (0.904, 17.12)] -> b1_key.t2.wav
+    0.931 b1_key.t2.wav | If a table is cut into pieces but stays on one server, that's partitioning. If the pieces are spread across many servers, that's sharding. What decides which shard a row goes to is the shard key. For example, hash the user 429, divide by 4, and keep the remainder. The result, 0 to 3, is the shard number.
+    0.914 b1_key.t1.wav | If a table is cut into pieces but stays on one server, that's partitioning. If the pieces are spread across many servers, that's sharding. What decides which shard a row goes to is the shard key. For example, hash the user 499, divide by 4, and keep the remainder. The results, 0 to 3, is the shard number.
+    0.904 b1_key.t0.wav | If a table is cut into pieces but stays on one server, that's partitioning. If the pieces are spread across many servers, that's sharding. What decides which sharder row goes to is the shard key. For example, hash the user 499, divide by 4, and keep the remainder. The result, 0 to 3, is the shard number.
+b2_hot [(0.904, 17.28), (0.887, 16.32), (0.87, 18.56)] -> b2_hot.t0.wav
+    0.904 b2_hot.t0.wav | But pick the wrong shard key, say country, and if 85% of your users are in the US, the US shard carries 85% of the load. The other three shards get 5% each. That's a hot shard. A date as the shard key is just as risky. Every write from today piles onto one shard.
+    0.887 b2_hot.t2.wav | But pick the wrong shard key, say country. And if 85% of your users are in the US, the US shard carries 85% of the load. The other three shards get 5% each. That's a hot shard. A date as the shard key is just as risky. Every right from today piles onto one shard.
+    0.87 b2_hot.t1.wav | But pick the wrong shard key, say country, and if 85% of your users are in the US, the US shard carries 85% of the load. The other three shards get 5% each. That's a hot shard. A date is the shard key is just as risky. Every right from today piles onto one shard.
+b3_scatter [(0.903, 19.04), (0.903, 19.52), (0.878, 19.36)] -> b3_scatter.t1.wav
+    0.903 b3_scatter.t1.wav | A query that includes the shard key goes straight to one shard. A query without it, like every pending order, goes to every shard and the results get merged. That's scatter gather. The query waits for the slowest shard. Three shards answer in five milliseconds. The fort is busy and takes 120, so the whole query takes 120 milliseconds.
+    0.903 b3_scatter.t2.wav | A query that includes the shard key goes straight to one shard. A query without it, like every pending order, goes to every shard, and the results get merged. That's scatter gather. The query waits for the slowest shard. Three shards answer in 5 milliseconds. The fourth is busy and takes 120, so the whole query takes 120 milliseconds.
+    0.878 b3_scatter.t0.wav | A query that includes the shard key goes straight to one shard. A query without it, like every pending order, goes to every shard and the results get merged. That's ScatterGather. The query waits for the slowest shard. Three shards answer in 5 milliseconds. The fourth is busy and takes 120. So the whole query takes 120 milliseconds.
+b4_saga [(0.978, 23.2), (0.971, 23.52), (0.943, 22.08)] -> b4_saga.t0.wav
+    0.978 b4_saga.t0.wav | money transfers are harder. John's balance is on shard one, Mike's is on shard three. Two-phase commit makes both shards commit together, but it holds locks while waiting on the network, and if the coordinator dies halfway, the rows stay locked until it recovers. The saga pattern works differently. Subtract from John, then add to Mike. If the second step fails, a compensating transaction gives John his money back.
+    0.971 b4_saga.t1.wav | But money transfers are harder. John's balance is on shard one, Mike's is on shard three. Two-face commit makes both shards commit together, but it holds locks while waiting on the network. And if the coordinator dies halfway, the rows stay locked until it recovers. The saga pattern works differently. Subtract from John, then add to Mike. If the second step fails, a compensating transaction gives John his money back.
+    0.943 b4_saga.t2.wav | The money transfers are harder. John's balance is on shard one, Mike's is on shard three, two-phase commit makes both shards commit together, but it holds locks while waiting on the network, and if the coordinator dies halfway, the row stays locked until it recovers. The saga pattern works differently. Subtract from John, then add to Mike. If the second step fails, a compensating transaction gives John his money back.
+b5_dsql [(0.935, 18.56), (0.935, 18.72), (0.887, 18.88)] -> b5_dsql.t1.wav
+    0.935 b5_dsql.t1.wav | Some databases handle sharding for you, like CockroachDB and TIDB. They cut the data into small ranges. Copy each range to three nodes using RAFT, then split and move ranges automatically. If you run performance tests, check the load on each shard, not just the cluster average. If one shard is far busier than the rest, that's a hot shard.
+    0.935 b5_dsql.t0.wav | Some databases handle sharding for you like CockroachDB and TIDB. They cut the data into small ranges, copy each range to three nodes using RAFT, then split and move ranges automatically. If you run performance tests, check the load on each shard, not just the cluster average. If one shard is far busier than the rest, that's a hot shard.
+    0.887 b5_dsql.t2.wav | Some databases handle sharding for you, like CockroachDB and TIDB. They cut the data into small ranges, copy each range to three nodes using RAVT, then split and move ranges automatically. If you read performance tests, check the load on each shard, not just the cluster average. If one chart is far busier than the rest, that's a hot shard.
+b6_cliff [(0.963, 12.48), (0.963, 13.28), (0.963, 13.44)] -> b6_cliff.t2.wav
+    0.963 b6_cliff.t2.wav | So, the data is now spread across many servers, but what if the shape that's best for storing transactions is the worst shape for showing transaction history? That's next in session 21, separating the read path and the write path.
+    0.963 b6_cliff.t0.wav | So, the data is now spread across many servers, but what if the shape that's best for storing transactions is the worst shape for showing transaction history? That's next in session 21, separating the read path and the write path.
+    0.963 b6_cliff.t1.wav | So, the data is now spread across many servers. But what if the shape that's best for storing transactions is the worst shape for showing transaction history? That's next in session 21, separating the read path and the write path.
+TOTAL with pads 132.1

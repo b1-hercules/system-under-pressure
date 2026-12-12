@@ -1,0 +1,5 @@
+b2_hot: 20.53s, 46 words, credits left 36987
+b4_saga: 27.68s, 57 words, credits left 36260
+b2_hot 20.53s | Tapi kalau Shardki nya salah, misalnya negara dan 85% pengguna dari Amerika, Shard Amerika nanggung 85% beban. Tiga Shard lain masing-masing cuma 5%, ini hot shard. Shardki tanggal sama bahayanya, semua tulisan hari ini numpuk di satu shard.
+b4_saga 27.68s | transfer uang lebih ribet saldo jon di shard 1 mic di shard 3 2 pace commit bikin 2 shard commit barengan tapi gemboknya ditahan selama nunggu jaringan dan kalau koordinatornya mati di tengah datanya ke kunci sampai dia pulih pola saga beda kurangi saldo jon lalu tambah saldo mic kalau langkah kedua gagal transaksi kompensasi balikin saldo jon
+TOTAL with pads 167.2

@@ -107,7 +107,7 @@
 
 ## BEAT 7 — LEVEL GATEWAY (2:20–2:30)
 **Narasi:**
-> "Aplikasi sudah stateless, server bisa digandakan sesuka hati. Tapi siapa yang mengurus hidup-matinya ratusan server dan container secara otomatis? Lanjut: **Sesi 13 — Otomasi Penggandaan (Container Orchestration)**."
+> "Aplikasi sudah stateless, server bisa digandakan sesuka hati. Tapi bagaimana kalau sepuluh server kamu hijau semua, dan web-mu tetap mati total? Lanjut: **Sesi 13 — Semua Server Hidup, Sistem Tetap Mati (SPOF, HA, & Split Brain)**."
 
 **Visual:**
 - Kotak bergaris tebal (Level 1 Roadmap):

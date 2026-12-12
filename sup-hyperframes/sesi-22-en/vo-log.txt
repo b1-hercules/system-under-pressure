@@ -1,0 +1,50 @@
+take b0_hook.t2 16.48s
+take b1_net.t1 20.16s
+take b1_net.t0 19.20s
+take b0_hook.t1 18.72s
+take b0_hook.t0 17.12s
+take b1_net.t2 19.52s
+take b2_tail.t0 23.68s
+take b4_degrade.t0 17.92s
+take b2_tail.t1 23.68s
+take b2_tail.t2 22.88s
+take b3_bff.t2 23.68s
+take b4_degrade.t1 17.44s
+take b3_bff.t0 22.40s
+take b3_bff.t1 23.36s
+take b6_cliff.t0 19.68s
+take b5_test.t0 19.36s
+take b5_test.t1 17.92s
+take b6_cliff.t1 20.48s
+take b5_test.t2 18.08s
+take b4_degrade.t2 17.12s
+take b6_cliff.t2 22.40s
+b0_hook [(0.929, 16.48), (0.918, 18.72), (0.909, 17.12)] -> b0_hook.t2.wav
+    0.929 b0_hook.t2.wav | Last session, one team couldn't release because they were blocked, waiting for each each other teams, so the monolith got split into 30 microservices, one for each team. It sounded solved until John opens his dashboard page, and that single click secretly triggers 30 internal network calls behind the scenes.
+    0.918 b0_hook.t1.wav | Last session, one team couldn't release because they were blocked waiting for 11 other teams. So the monolith got split into 30 microservices. One for each team, it sounded soft until John opens his dashboard page and that single click secretly triggers 30 internal network calls behind the scenes.
+    0.909 b0_hook.t0.wav | Last session, one team couldn't release because they were blocked waiting for 11 other teams. So the Model Lift got split into 30 microservices, one for each team. It sounded solved until John opens his dashboard page, and that single click secretly triggers 30 internal network calls behind the scenes.
+b1_net [(0.947, 19.52), (0.93, 19.2), (0.93, 20.16)] -> b1_net.t2.wav
+    0.947 b1_net.t2.wav | In a monolith, checking inventory is just an in-memory function call. It takes about 100 nanoseconds and never gets lost. In microservices, that same call travels over the network to another server. Even inside the same data center, it takes about one millisecond. That is 10,000 times slower, and network packets can be delayed or dropped.
+    0.93 b1_net.t0.wav | In a monolith, checking inventory is just an in-memory function call. It takes about 100 nanoseconds and never gets lost. In microservices, that same call travels over the network to another server. Even inside the same data center, it takes about 1 millisecond. That is 10,000 times slower, and network packets can be delayed or dropped.
+    0.93 b1_net.t1.wav | In a monolith, checking inventory is just an in-memory function call. It takes about 100 nanoseconds and never gets lost. In microservices, that same call travels over the network to another server. Even inside the same data center, it takes about 1 millisecond. That is 10,000 times slower. And network packets can be delayed or dropped.
+b2_tail [(0.87, 22.88), (0.87, 23.68), (0.87, 23.68)] -> b2_tail.t2.wav
+    0.87 b2_tail.t2.wav | Now, do the math. Suppose each service is slow, only one out of every 100 calls. John's page waits for all 30 services, so the page is only fast if every single one is fast. The probability is 0.99 to the power of 30, which is only 74%. That means 26% of your users get a slow page. This is tail latency amplification.
+    0.87 b2_tail.t0.wav | Now do the math. Suppose each service is slow, only one out of every 100 calls. John's page waits for all 30 services, so the page is only fast if every single one is fast. The probability is 0.99 to the power of 30, which is only 74%. That means 26% of your users get a slow page. This is tail latency amplification.
+    0.87 b2_tail.t1.wav | Now, do the math. Suppose each service is slow only one out of every 100 calls. John's page waits for all 30 services, so the page is only fast if every single one is fast. The probability is 0.99 to the power of 30, which is only 74%. That means 26% of your users get a slow page. This is tail latency amplification.
+b3_bff [(0.859, 23.36), (0.837, 23.68), (0.835, 22.4)] -> b3_bff.t1.wav
+    0.859 b3_bff.t1.wav | Layer 1. Put in an API gateway or backend for frontend, or BFFtons app sends just one request. The BFF calls all 30 services, then merges the responses into one small payload, and those calls must be parallel. If each service takes 10 milliseconds, sequential execution takes 300 milliseconds. In parallel, it only takes as long as the single slowest service.
+    0.837 b3_bff.t2.wav | Layer 1. Put it an API gateway or backend for friendend, or BFF. John's app sends just one request. The BFF calls all 30 services, then merges the responses into one small payload. And those calls must be parallel. If each service takes 10 milliseconds, sequential execution takes 300 milliseconds. In parallel, it only takes as long as the single slowest service.
+    0.835 b3_bff.t0.wav | Layer 1, put in an API gateway, or back-end-for-front-end, or BFF, John's app sends just one request. The BFF calls all 30 services, then merges the responses into one small payload, and those calls must be parallel. If each service takes 10 milliseconds, sequential execution takes 300 milliseconds. In parallel, it only takes as long as the single slowest service.
+b4_degrade [(0.911, 17.44), (0.891, 17.12), (0.863, 17.92)] -> b4_degrade.t1.wav
+    0.911 b4_degrade.t1.wav | Layer 2, graceful degradation. If the recommendation service is slow, don't crash the entire page. Set a 100 millisecond timeout. Once that triggers, the BFF still serves the page but replaces recommendations with a static list of popular items. John can still check out, completely unaware that anything broke.
+    0.891 b4_degrade.t2.wav | Layer 2, Graceful Degredation. If the recommendation service is slow, don't crash the entire page. Set a 100 millisecond timeout. Once that triggers, the BFS still serves the page but replaces recommendations with a static list of popular items. John can still check out, completely unaware that anything broke.
+    0.863 b4_degrade.t0.wav | Layer 2. Graceful degradation. If the recommendation service is slow, don't crash the entire page, set to 100 millisecond time out. Once that triggers, the BFF still serves the page, but replaces recommendations with a static list of popular items. John can still check out, completely unaware that anything broke.
+b5_test [(0.875, 17.92), (0.875, 19.36), (0.854, 18.08)] -> b5_test.t1.wav
+    0.875 b5_test.t1.wav | For performance testers, measure your fan-out factor. 1000 requests per second from users turns into 30,000 internal calls. Compare P50 against P99, because the tail always spikes first. Then, kill three non-critical services under load. If the entire page errors out, that is an architectural bug.
+    0.875 b5_test.t0.wav | For performance testers, measure your fan-out factor. 1000 requests per second from users turns into 30,000 internal calls. Compare P50 against P99, because the tail always spikes first. Then, kill three non-critical services under load. If the entire page errors out, that is an architectural bug.
+    0.854 b5_test.t2.wav | For performance testers, measure your fan-out factor. 1,000 requests per second from users turns into 30,000 internal calls. Compare P50 against P99 because the tail always spikes first. Then, kill three non-critical services under load. If the entire page airs out, that is an architectural bug.
+b6_cliff [(0.911, 19.68), (0.911, 20.48), (0.911, 22.4)] -> b6_cliff.t0.wav
+    0.911 b6_cliff.t0.wav | So, microservices let teams ship independently, but every call now pays the network tax. Limit your fan-out depth, make calls parallel, set strict timeouts, and always design a fallback. But how should those 30 services talk to each other? Sometimes 40 columns get sent when the caller only needs one. We'll cover that in session 23. Rest, GRPC, and GraphQL.
+    0.911 b6_cliff.t1.wav | So, microservices let teams ship independently, but every call now pays the network tax. Limit your fan-out depth, make calls parallel, set strict timeouts, and always design a fallback. But how should those 30 services talk to each other? Sometimes 40 columns get sent when the caller only needs one. We'll cover that in session 23, REST, GRPC, and GraphQL.
+    0.911 b6_cliff.t2.wav | So microservices let teams ship independently, but every call now pays the network tax. Limit your fan-out depth, make calls parallel, set strict timeouts, and always design a fallback. But how should those 30 services talk to each other? Sometimes 40 columns get sent when the caller only needs one. We'll cover that in session 23, REST, GRPC, and GraphQL.
+TOTAL with pads 144.3

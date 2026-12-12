@@ -1,0 +1,15 @@
+b0_hook: 20.29s, 44 words, credits left 23083
+b1_l4: 23.82s, 51 words, credits left 22428
+b2_l7: 23.03s, 44 words, credits left 21840
+b3_path: 16.76s, 36 words, credits left 21349
+b4_sticky: 20.71s, 43 words, credits left 20804
+b5_trap: 29.95s, 61 words, credits left 20018
+b6_cliff: 27.40s, 50 words, credits left 19361
+b0_hook 20.29s | Bayangin ada 2 satpam di pintu gedung. Satpam pertama cuma lihat nomor tiket di jaket tamu, terus langsung nyuruh masuk. Satpam kedua buka tasnya, baca surat izinnya, baru nentuin tamu itu ke ruangan mana. 2 satpam ini itulah bedanya layar 4 sama layar 7.
+b1_l4 23.82s | Di layar 4, Load Balancer cuma peduli 2 hal. Alamat IP sama nomor port. Koneksinya terenkrepsi? Biarin aja, gak dibuka. Isi pesannya juga gak dibaca sama sekali. Makanya cepet banget. 1 mesin bisa nerusin 1 juta paket per detik dengan CPU yang kecil banget. Database, Redis, Game Server semuanya bisa lewat sini.
+b2_l7 23.03s | Beda cerita di layer 7. Di sini load balancer megang sertifikatnya sendiri. Encrypsi dari user dibuka di depan namanya TLS termination. Habis itu dia bisa baca semuanya. Method get atau post, header, cookie, sampai path nya. Bonus nya, server backend gak perlu capek ngurusin encrypsi lagi.
+b3_path 16.76s | Karena ngerti isi request, layer 7 bisa routing yang pinter. Request kepat checkout di lempar ke server payment. Request gambar ke server storage. Koneksi web socket ke server khusus web socket. Satu domain, tapi di belakangnya banyak microservice.
+b4_sticky 20.71s | Terus ada kasus begini. Aplikasi lama nyimpen data login user di memory server A. Kalau request berikutnya njasar ke server B, usernya dianggap belum login. Solusi cepetnya, sticky session. Load balancer nempelin cookie jadi user yang sama selalu dibalikin ke server yang sama.
+b5_trap 29.95s | kedengerannya nyalamatin, tapi ini jebakan jangka panjang. Kalau Server A crash atau di restart, semua user yang nempel di sana langsung ke lock out paksa. Beberapa user berat numpuk di A, CPU nya 100% sementara B cuma 5% dan Server A nggak bisa dimatiin dengan aman. Karena masih ada user yang lengket, solusi aslinya bikin aplikasinya stateless kita bahas di sesi 12. Terima kasih.
+b6_cliff 27.4s | Jadi gini, layer 4 buat kecepatan murni, database, game, jutaan koneksi, layer 7 buat web dan microservice, path routing sama TLS offload. Di dunia nyata, dua-duanya biasanya dipakai bareng. Tapi gimana kalau ada user dengan koneksi lemod yang ngedot worker backend kamu? Jawabannya di sesi 11, satu pintu untuk semua.
+TOTAL with pads 169.0

@@ -1,0 +1,65 @@
+[
+ {
+  "id": "b0",
+  "src": "b0-hook.html",
+  "wav": "b0_hook",
+  "start": 0.0,
+  "dur": 14.92,
+  "vo": 13.92,
+  "last_cue": 12.95
+ },
+ {
+  "id": "b1",
+  "src": "b1-math.html",
+  "wav": "b1_math",
+  "start": 14.92,
+  "dur": 18.28,
+  "vo": 17.28,
+  "last_cue": 15.75
+ },
+ {
+  "id": "b2",
+  "src": "b2-memory.html",
+  "wav": "b2_memory",
+  "start": 33.2,
+  "dur": 19.4,
+  "vo": 18.4,
+  "last_cue": 17.33
+ },
+ {
+  "id": "b3",
+  "src": "b3-contention.html",
+  "wav": "b3_contention",
+  "start": 52.6,
+  "dur": 19.72,
+  "vo": 18.72,
+  "last_cue": 17.57
+ },
+ {
+  "id": "b4",
+  "src": "b4-trap.html",
+  "wav": "b4_trap",
+  "start": 72.32,
+  "dur": 17.96,
+  "vo": 16.96,
+  "last_cue": 14.81
+ },
+ {
+  "id": "b5",
+  "src": "b5-shift.html",
+  "wav": "b5_shift",
+  "start": 90.28,
+  "dur": 17.64,
+  "vo": 16.64,
+  "last_cue": 15.37
+ },
+ {
+  "id": "b6",
+  "src": "b6-cliff.html",
+  "wav": "b6_cliff",
+  "start": 107.92,
+  "dur": 17.0,
+  "vo": 16.0,
+  "last_cue": 14.83
+ }
+]

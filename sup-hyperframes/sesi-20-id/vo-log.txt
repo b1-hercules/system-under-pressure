@@ -1,0 +1,15 @@
+b0_hook: 18.72s, 44 words, credits left 41402
+b1_key: 30.28s, 58 words, credits left 40630
+b2_hot: 21.92s, 46 words, credits left 40038
+b3_scatter: 22.52s, 48 words, credits left 39422
+b4_saga: 27.26s, 57 words, credits left 38685
+b5_dsql: 23.82s, 50 words, credits left 38040
+b6_cliff: 16.67s, 38 words, credits left 37571
+b0_hook 18.72s | Data transaksinya udah puluhan terabyte dan semua tulisan entre di satu server. Read replica nggak nolong karena tiap replica nyimpen salinan lengkap dan semua tulisan tetap lewat primary. Kalau server paling gede pun udah mentok, datanya harus dibagi ke beberapa server. Ini namanya Sharding.
+b1_key 30.28s | Kalau tabel dipotong-potong tapi tetap di satu server itu partitioning. Kalau potongannya disebar ke banyak server itu sharding. Yang nentuin satu baris masuk shard mana namanya shard key. Misalnya user AID di house. Di bagi 4 diambil sisanya. Jadi nomor shard 0 sampai 3. Masalahnya, kalau server ditambah dan rumusnya jadi di bagi 5, 80% data harus pindah shard.
+b2_hot 21.92s | Tapi kalau shard key nya salah, misalnya negara dan 85% pengguna dari Indonesia shard indonesia nanggung 85% beban 3 shard lain, masing-masing cuma 5% ini hot shard shard key, tanggal sama bahayanya semua tulisan hari ini numpuk di 1 shard
+b3_scatter 22.52s | query yang bawa chart key langsung ke satu chart query tanpa chart key misalnya semua pesanan pending dikirim ke semua chart lalu digabung ini scatter gather query nya nunggu chart paling lambat 3 chart jawab 5 milih detik yang keempat sibuk 120 totalnya jadi 120 milih detik
+b4_saga 27.26s | Transfer uang lebih ribet, saldo budi di shard 1, zainal di shard 4. 2 pace commit bikin 2 shard commit barengan, tapi gemboknya ditahan selama nunggu jaringan. Dan kalau koordinatornya mati di tengah, datanya ke kunci sampai dia pulih. Pola saga beda, kurangi saldo budi lalu tambah saldo zainal. Kalau langkah kedua gagal transaksi kompensasi balikin saldo budi.
+b5_dsql 23.82s | Ada juga database yang ngurus sarding sendiri, misalnya CockroachDB dan TDB. Datanya dipotong kecil, tiap potongan disalin ke 3 node pake RAP, lalu dipecah dan dipindah otomatis. Buat kamu yang ngetest performa, lihat beban tiap sard. Jangan cuman rata-rata cluster, kalau satu sard jauh lebih sibuk, itu hotshark.
+b6_cliff 16.67s | jadi datanya sudah kebagi ke banyak server tapi gimana kalau bentuk data yang paling enak buat nyimpen transaksi ternyata paling enggak enak buat nampilin riwayatnya kita bahas di sesi 21, memisahkan jalur baca dan jalur tulis
+TOTAL with pads 168.2

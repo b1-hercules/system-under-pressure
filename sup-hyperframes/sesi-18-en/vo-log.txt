@@ -1,0 +1,50 @@
+take b0_hook.t2 14.24s
+take b1_replica.t2 16.80s
+take b1_replica.t0 19.20s
+take b0_hook.t0 14.88s
+take b0_hook.t1 15.36s
+take b1_replica.t1 19.20s
+take b2_lag.t0 21.12s
+take b2_lag.t2 21.12s
+take b3_ryow.t1 20.96s
+take b3_ryow.t0 20.00s
+take b2_lag.t1 22.08s
+take b4_sticky.t1 20.16s
+take b4_sticky.t0 20.32s
+take b3_ryow.t2 20.16s
+take b6_cliff.t0 13.44s
+take b4_sticky.t2 18.88s
+take b6_cliff.t1 13.44s
+take b5_sync.t1 17.76s
+take b5_sync.t2 20.48s
+take b5_sync.t0 19.20s
+take b6_cliff.t2 13.92s
+b0_hook [(0.907, 14.24), (0.907, 14.88), (0.907, 15.36)] -> b0_hook.t2.wav
+    0.907 b0_hook.t2.wav | peak at the queries hitting an online store's database. 95% are people checking a balance, browsing the catalog, or checking an order status. Only 5% actually change any data, but they all queue on the same single server. So why should the readers wait behind the writers?
+    0.907 b0_hook.t0.wav | peak at the queries hitting an online store's database. 95% are people checking a balance, browsing the catalog, or checking an order status. Only 5% actually change any data, but they all queue on the same single server. So why should the readers wait behind the writers?
+    0.907 b0_hook.t1.wav | peak at the queries hitting an online store's database. 95% are people checking a balance, browsing the catalog, or checking an order status. Only 5% actually change any data, but they all queue on the same single server. So why should the readers wait behind the writers?
+b1_replica [(1.0, 19.2), (1.0, 19.2), (0.974, 16.8)] -> b1_replica.t0.wav
+    1.0 b1_replica.t0.wav | The fix is to split the read path from the write path. One primary database takes every write, inserts, updates, deletes. Every change is recorded in a log, and that log streams non-stop to a few read replicas. The replicas only serve read queries, so the read load is spread across three servers, and the primary only handles writes.
+    1.0 b1_replica.t1.wav | The fix is to split the read path from the write path. One primary database takes every write, inserts, updates, deletes. Every change is recorded in a log, and that log streams nonstop to a few read replicas. The replicas only serve read queries, so the read load is spread across three servers, and the primary only handles writes.
+    0.974 b1_replica.t2.wav | The fix is to split the read path from the write path. One primary database takes every write, inserts, updates, deletes. Every change is recorded in a log and that log streams nonstop to a few read replicas. The replicas only serve read queries, so the reload is spread across three servers and the primary only handles writes.
+b2_lag [(0.984, 21.12), (0.984, 22.08), (0.959, 21.12)] -> b2_lag.t0.wav
+    0.984 b2_lag.t0.wav | But there's a price. Replication is asynchronous. The primary doesn't wait for the replicas, which keeps writes fast. The catch is that the replicas are always a little behind, usually just tens of milliseconds. But when the primary gets hammered with heavy writes, like a big data import or a table migration, that gap can grow past 10 seconds. That's replication lag.
+    0.984 b2_lag.t1.wav | but there's a price. Replication is asynchronous. The primary doesn't wait for the replicas, which keeps writes fast. The catch is that the replicas are always a little behind, usually just tens of milliseconds. But when the primary gets hammered with heavy writes, like a big data import or a table migration, that gap can grow past 10 seconds. That's replication lag.
+    0.959 b2_lag.t2.wav | But there's a price. Replication is asynchronous. The primary doesn't wait for the replicas, which keeps writes fast. The catch is that the replicas are always a little behind, usually just tens of milliseconds. But when the primary gets hammered with heavy writes, like a big data import or a table migration, that gap can grow past 10 seconds. That's replication-like.
+b3_ryow [(1.0, 20.16), (1.0, 20.96), (0.976, 20.0)] -> b3_ryow.t2.wav
+    1.0 b3_ryow.t2.wav | Here's the trap. A user changes their profile photo. The write lands on the primary, success. The page refreshes, but the read gets sent to a replica that's still two seconds behind. The old photo shows up. The user thinks it failed and uploads again five times. That's the read your own write problem. The data isn't lost. It just hasn't arrived yet.
+    1.0 b3_ryow.t1.wav | Here's the trap. A user changes their profile photo. The write lands on the primary. Success. The page refreshes, but the read gets sent to a replica that's still two seconds behind. The old photo shows up. The user thinks it failed and uploads again five times. That's the read your own write problem. The data isn't lost, it just hasn't arrived yet.
+    0.976 b3_ryow.t0.wav | Here's the trap. A user changes their profile photo. The write lands on the primary. Success. The page refreshes, but the read gets sent to a replica that's still two seconds behind. The old photo shows up. The user thinks it failed and uploads again five times. That's the read during write problem. The data isn't lost. It just hasn't arrived yet.
+b4_sticky [(0.986, 20.16), (0.986, 20.32), (0.972, 18.88)] -> b4_sticky.t1.wav
+    0.986 b4_sticky.t1.wav | The most common fix is a sticky primary. After a user writes, every read from that user goes to the primary for a few seconds. Rails, for example, defaults to two seconds. A more precise fix saves the log position of the user's last write and only reads from a replica once it is caught up to that position. Any replica that falls too far behind gets pulled out of the pool.
+    0.986 b4_sticky.t0.wav | The most common fix is a sticky primary. After a user writes, every read from that user goes to the primary for a few seconds. Rails, for example, defaults to two seconds. A more precise fix saves the log position of the user's last write and only reads from a replica once it is caught up to that position. Any replica that falls too far behind gets pulled out of the pool.
+    0.972 b4_sticky.t2.wav | The most common fix is a sticky primary. After a user writes, every read from that user goes to the primary for a few seconds. Rails, for example, defaults to two seconds. A more precise fix saves the log position of the user's last write and only reads from a replica once it is caught up to that position. Any replica that falls too far behind gets pulled out of the pole.
+b5_sync [(0.949, 19.2), (0.932, 17.76), (0.917, 20.48)] -> b5_sync.t0.wav
+    0.949 b5_sync.t0.wav | So, why not make replication synchronous? Because in synchronous mode, every commit on the primary has to wait until a replica confirms it received the change. The moment that replica slows down, every right slows down with it. If you want performance tests, watch replay lag at peak right load. If it keeps climbing, the replicas can't keep up.
+    0.932 b5_sync.t1.wav | So why not make replication synchronous? Because in synchronous mode, every commit on the primary has to wait until a replica confirms that received the change. The moment that replica slows down, every right slows down with it. If you run performance tests, watch replay lag at peak right load. If it keeps climbing, the replicas can keep up.
+    0.917 b5_sync.t2.wav | So why not make replication synchronous? Because in synchronous mode, every commit on the primary has to wait until a replica confers it received the change. The moment that replica slows down, every right slows down with it. If you run performance tests, watch where you play lag at peak right load. If it keeps climbing, the replicas can't keep up.
+b6_cliff [(0.905, 13.44), (0.905, 13.44), (0.843, 13.92)] -> b6_cliff.t0.wav
+    0.905 b6_cliff.t0.wav | So the read load is spread out now. But what if 10,000 people ask for the exact same thing in one second? Do we really ask the database 10,000 times? That's next in session 19, holding questions back from the database.
+    0.905 b6_cliff.t1.wav | So the read load is spread out now. But what if 10,000 people ask for the exact same thing in one second? Do we really ask the database 10,000 times? That's next in session 19, holding questions back from the database.
+    0.843 b6_cliff.t2.wav | So, the reload is spread out now, but what if 10,000 people ask for the exact same thing in one second? Do we really ask the database 10,000 times? That's next to session 19, holding questions back from the database.
+TOTAL with pads 134.5

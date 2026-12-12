@@ -103,4 +103,4 @@
 >
 > Tapi satu catatan: query yang sembarangan bisa membebani seluruh cluster log untuk semua orang.
 >
-> Lalu, ada yang memilih membeli semuanya. Kita bahas di Sesi Tiga Puluh Satu.
+> Lalu, ada yang memilih membeli semuanya. Kita bahas di Sesi Tiga Puluh Empat: Beli Mata atau Rakit Sendiri.

@@ -1,0 +1,1774 @@
+{
+  "b0_hook": [
+    {
+      "word": "di",
+      "raw": " Di",
+      "start": 0.0,
+      "end": 0.2
+    },
+    {
+      "word": "sesi",
+      "raw": " sesi",
+      "start": 0.2,
+      "end": 0.42
+    },
+    {
+      "word": "lalu",
+      "raw": " lalu,",
+      "start": 0.42,
+      "end": 0.92
+    },
+    {
+      "word": "circuit",
+      "raw": " Circuit",
+      "start": 1.26,
+      "end": 1.58
+    },
+    {
+      "word": "breaker",
+      "raw": " Breaker",
+      "start": 1.58,
+      "end": 2.18
+    },
+    {
+      "word": "berhasil",
+      "raw": " berhasil",
+      "start": 2.18,
+      "end": 2.72
+    },
+    {
+      "word": "memutus",
+      "raw": " memutus",
+      "start": 2.72,
+      "end": 3.16
+    },
+    {
+      "word": "rantai",
+      "raw": " rantai",
+      "start": 3.16,
+      "end": 3.62
+    },
+    {
+      "word": "kegagalan",
+      "raw": " kegagalan.",
+      "start": 3.62,
+      "end": 4.26
+    },
+    {
+      "word": "tapi",
+      "raw": " Tapi",
+      "start": 4.74,
+      "end": 5.08
+    },
+    {
+      "word": "bayangkan",
+      "raw": " bayangkan",
+      "start": 5.08,
+      "end": 5.72
+    },
+    {
+      "word": "saat",
+      "raw": " saat",
+      "start": 5.72,
+      "end": 6.04
+    },
+    {
+      "word": "circuit",
+      "raw": " Circuit",
+      "start": 6.04,
+      "end": 6.52
+    },
+    {
+      "word": "baru",
+      "raw": " baru",
+      "start": 6.52,
+      "end": 6.92
+    },
+    {
+      "word": "saja",
+      "raw": " saja",
+      "start": 6.92,
+      "end": 7.24
+    },
+    {
+      "word": "menutup",
+      "raw": " menutup",
+      "start": 7.24,
+      "end": 7.76
+    },
+    {
+      "word": "kembali",
+      "raw": " kembali,",
+      "start": 7.76,
+      "end": 8.2
+    },
+    {
+      "word": "10",
+      "raw": " 10",
+      "start": 8.68,
+      "end": 9.0
+    },
+    {
+      "word": "ribu",
+      "raw": " ribu",
+      "start": 9.0,
+      "end": 9.54
+    },
+    {
+      "word": "aplikasi",
+      "raw": " aplikasi",
+      "start": 9.54,
+      "end": 10.14
+    },
+    {
+      "word": "serentak",
+      "raw": " serentak",
+      "start": 10.14,
+      "end": 10.76
+    },
+    {
+      "word": "menekan",
+      "raw": " menekan",
+      "start": 10.76,
+      "end": 11.36
+    },
+    {
+      "word": "tombol",
+      "raw": " tombol",
+      "start": 11.36,
+      "end": 11.76
+    },
+    {
+      "word": "coba",
+      "raw": " coba",
+      "start": 11.76,
+      "end": 12.28
+    },
+    {
+      "word": "lagi",
+      "raw": " lagi",
+      "start": 12.28,
+      "end": 12.64
+    },
+    {
+      "word": "didetik",
+      "raw": " didetik",
+      "start": 12.64,
+      "end": 13.18
+    },
+    {
+      "word": "yang",
+      "raw": " yang",
+      "start": 13.18,
+      "end": 13.32
+    },
+    {
+      "word": "sama",
+      "raw": " sama.",
+      "start": 13.32,
+      "end": 13.66
+    },
+    {
+      "word": "server",
+      "raw": " Server",
+      "start": 14.44,
+      "end": 14.82
+    },
+    {
+      "word": "yang",
+      "raw": " yang",
+      "start": 14.82,
+      "end": 15.16
+    },
+    {
+      "word": "baru",
+      "raw": " baru",
+      "start": 15.16,
+      "end": 15.4
+    },
+    {
+      "word": "hidup",
+      "raw": " hidup",
+      "start": 15.4,
+      "end": 15.86
+    },
+    {
+      "word": "langsung",
+      "raw": " langsung",
+      "start": 15.86,
+      "end": 16.42
+    },
+    {
+      "word": "tumbang",
+      "raw": " tumbang",
+      "start": 16.42,
+      "end": 16.88
+    },
+    {
+      "word": "lagi",
+      "raw": " lagi.",
+      "start": 16.88,
+      "end": 17.26
+    },
+    {
+      "word": "inilah",
+      "raw": " Inilah",
+      "start": 17.96,
+      "end": 18.4
+    },
+    {
+      "word": "retrystorm",
+      "raw": " RetryStorm.",
+      "start": 18.4,
+      "end": 19.54
+    }
+  ],
+  "b1_blind": [
+    {
+      "word": "anatominya",
+      "raw": " Anatominya",
+      "start": 0.0,
+      "end": 0.76
+    },
+    {
+      "word": "dimulai",
+      "raw": " dimulai",
+      "start": 0.76,
+      "end": 1.2
+    },
+    {
+      "word": "dari",
+      "raw": " dari",
+      "start": 1.2,
+      "end": 1.44
+    },
+    {
+      "word": "retri",
+      "raw": " Retri",
+      "start": 1.44,
+      "end": 2.0
+    },
+    {
+      "word": "buta",
+      "raw": " Buta,",
+      "start": 2.0,
+      "end": 2.54
+    },
+    {
+      "word": "5",
+      "raw": " 5",
+      "start": 2.74,
+      "end": 3.2
+    },
+    {
+      "word": "000",
+      "raw": ".000",
+      "start": 3.2,
+      "end": 3.54
+    },
+    {
+      "word": "klien",
+      "raw": " klien",
+      "start": 3.54,
+      "end": 3.9
+    },
+    {
+      "word": "gagal",
+      "raw": " gagal",
+      "start": 3.9,
+      "end": 4.38
+    },
+    {
+      "word": "di",
+      "raw": " di",
+      "start": 4.38,
+      "end": 4.52
+    },
+    {
+      "word": "detik",
+      "raw": " Detik",
+      "start": 4.52,
+      "end": 4.84
+    },
+    {
+      "word": "nol",
+      "raw": " Nol.",
+      "start": 4.84,
+      "end": 5.24
+    },
+    {
+      "word": "tanpa",
+      "raw": " Tanpa",
+      "start": 5.7,
+      "end": 6.4
+    },
+    {
+      "word": "strategi",
+      "raw": " strategi,",
+      "start": 6.4,
+      "end": 7.1
+    },
+    {
+      "word": "5",
+      "raw": " 5",
+      "start": 7.48,
+      "end": 7.7
+    },
+    {
+      "word": "000",
+      "raw": ".000",
+      "start": 7.7,
+      "end": 8.0
+    },
+    {
+      "word": "retri",
+      "raw": " Retri",
+      "start": 8.0,
+      "end": 8.38
+    },
+    {
+      "word": "langsung",
+      "raw": " langsung",
+      "start": 8.38,
+      "end": 8.9
+    },
+    {
+      "word": "berangkat",
+      "raw": " berangkat",
+      "start": 8.9,
+      "end": 9.38
+    },
+    {
+      "word": "di",
+      "raw": " di",
+      "start": 9.38,
+      "end": 9.54
+    },
+    {
+      "word": "detik",
+      "raw": " Detik",
+      "start": 9.54,
+      "end": 9.9
+    },
+    {
+      "word": "nol",
+      "raw": " Nol",
+      "start": 9.9,
+      "end": 10.18
+    },
+    {
+      "word": "1",
+      "raw": ".1.",
+      "start": 10.18,
+      "end": 10.92
+    },
+    {
+      "word": "beban",
+      "raw": " Beban",
+      "start": 11.72,
+      "end": 12.56
+    },
+    {
+      "word": "server",
+      "raw": " server",
+      "start": 12.56,
+      "end": 12.9
+    },
+    {
+      "word": "melonjak",
+      "raw": " melonjak",
+      "start": 12.9,
+      "end": 13.48
+    },
+    {
+      "word": "2x",
+      "raw": " 2x",
+      "start": 13.48,
+      "end": 13.98
+    },
+    {
+      "word": "lipat",
+      "raw": " lipat",
+      "start": 13.98,
+      "end": 14.4
+    },
+    {
+      "word": "jadi",
+      "raw": " jadi",
+      "start": 14.4,
+      "end": 14.7
+    },
+    {
+      "word": "10",
+      "raw": " 10",
+      "start": 14.7,
+      "end": 15.08
+    },
+    {
+      "word": "000",
+      "raw": ".000",
+      "start": 15.08,
+      "end": 15.54
+    },
+    {
+      "word": "qps",
+      "raw": " QPS,",
+      "start": 15.54,
+      "end": 16.22
+    },
+    {
+      "word": "tepat",
+      "raw": " tepat",
+      "start": 16.54,
+      "end": 17.06
+    },
+    {
+      "word": "saat",
+      "raw": " saat",
+      "start": 17.06,
+      "end": 17.28
+    },
+    {
+      "word": "server",
+      "raw": " server",
+      "start": 17.28,
+      "end": 17.8
+    },
+    {
+      "word": "sedang",
+      "raw": " sedang",
+      "start": 17.8,
+      "end": 18.22
+    },
+    {
+      "word": "megap",
+      "raw": " megap",
+      "start": 18.22,
+      "end": 18.64
+    },
+    {
+      "word": "megap",
+      "raw": "-megap",
+      "start": 18.64,
+      "end": 19.04
+    },
+    {
+      "word": "bangkit",
+      "raw": " bangkit.",
+      "start": 19.04,
+      "end": 19.62
+    }
+  ],
+  "b2_backoff": [
+    {
+      "word": "senjata",
+      "raw": " Senjata",
+      "start": 0.0,
+      "end": 0.54
+    },
+    {
+      "word": "pertama",
+      "raw": " pertama",
+      "start": 0.54,
+      "end": 1.0
+    },
+    {
+      "word": "adalah",
+      "raw": " adalah",
+      "start": 1.0,
+      "end": 1.42
+    },
+    {
+      "word": "exponential",
+      "raw": " Exponential",
+      "start": 1.42,
+      "end": 2.38
+    },
+    {
+      "word": "back",
+      "raw": " Back",
+      "start": 2.38,
+      "end": 2.7
+    },
+    {
+      "word": "off",
+      "raw": " Off.",
+      "start": 2.7,
+      "end": 3.06
+    },
+    {
+      "word": "gandakan",
+      "raw": " Gandakan",
+      "start": 3.38,
+      "end": 4.26
+    },
+    {
+      "word": "waktu",
+      "raw": " waktu",
+      "start": 4.26,
+      "end": 4.94
+    },
+    {
+      "word": "tunggu",
+      "raw": " tunggu",
+      "start": 4.94,
+      "end": 5.46
+    },
+    {
+      "word": "setiap",
+      "raw": " setiap",
+      "start": 5.46,
+      "end": 5.88
+    },
+    {
+      "word": "kegagalan",
+      "raw": " kegagalan.",
+      "start": 5.88,
+      "end": 6.46
+    },
+    {
+      "word": "100",
+      "raw": " 100",
+      "start": 7.2,
+      "end": 7.72
+    },
+    {
+      "word": "ml",
+      "raw": " ml",
+      "start": 7.72,
+      "end": 8.04
+    },
+    {
+      "word": "detik",
+      "raw": " detik",
+      "start": 8.04,
+      "end": 8.5
+    },
+    {
+      "word": "200",
+      "raw": " 200",
+      "start": 8.5,
+      "end": 8.96
+    },
+    {
+      "word": "400",
+      "raw": "-400",
+      "start": 8.96,
+      "end": 10.1
+    },
+    {
+      "word": "800",
+      "raw": "-800.",
+      "start": 10.1,
+      "end": 10.94
+    },
+    {
+      "word": "rumusnya",
+      "raw": " Rumusnya,",
+      "start": 11.68,
+      "end": 12.52
+    },
+    {
+      "word": "basi",
+      "raw": " basi",
+      "start": 13.04,
+      "end": 13.5
+    },
+    {
+      "word": "sekali",
+      "raw": " sekali",
+      "start": 13.5,
+      "end": 13.92
+    },
+    {
+      "word": "2",
+      "raw": " 2",
+      "start": 13.92,
+      "end": 14.16
+    },
+    {
+      "word": "pangkat",
+      "raw": " pangkat",
+      "start": 14.16,
+      "end": 14.62
+    },
+    {
+      "word": "jumlah",
+      "raw": " jumlah",
+      "start": 14.62,
+      "end": 15.02
+    },
+    {
+      "word": "percobaan",
+      "raw": " percobaan.",
+      "start": 15.02,
+      "end": 15.82
+    },
+    {
+      "word": "jedah",
+      "raw": " Jedah",
+      "start": 16.22,
+      "end": 16.68
+    },
+    {
+      "word": "makin",
+      "raw": " makin",
+      "start": 16.68,
+      "end": 17.06
+    },
+    {
+      "word": "lebar",
+      "raw": " lebar,",
+      "start": 17.06,
+      "end": 17.44
+    },
+    {
+      "word": "tekanan",
+      "raw": " tekanan",
+      "start": 17.96,
+      "end": 18.44
+    },
+    {
+      "word": "turun",
+      "raw": " turun",
+      "start": 18.44,
+      "end": 18.82
+    },
+    {
+      "word": "bertahap",
+      "raw": " bertahap.",
+      "start": 18.82,
+      "end": 19.5
+    }
+  ],
+  "b3_jitter": [
+    {
+      "word": "tapi",
+      "raw": " tapi",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "word": "back",
+      "raw": " back",
+      "start": 0.34,
+      "end": 0.54
+    },
+    {
+      "word": "off",
+      "raw": " off",
+      "start": 0.54,
+      "end": 0.74
+    },
+    {
+      "word": "saja",
+      "raw": " saja",
+      "start": 0.74,
+      "end": 0.98
+    },
+    {
+      "word": "punya",
+      "raw": " punya",
+      "start": 0.98,
+      "end": 1.24
+    },
+    {
+      "word": "jebakan",
+      "raw": " jebakan",
+      "start": 1.24,
+      "end": 1.72
+    },
+    {
+      "word": "jika",
+      "raw": " jika",
+      "start": 1.72,
+      "end": 2.64
+    },
+    {
+      "word": "ribuan",
+      "raw": " ribuan",
+      "start": 2.64,
+      "end": 3.02
+    },
+    {
+      "word": "klien",
+      "raw": " klien",
+      "start": 3.02,
+      "end": 3.44
+    },
+    {
+      "word": "gagal",
+      "raw": " gagal",
+      "start": 3.44,
+      "end": 3.86
+    },
+    {
+      "word": "bersamaan",
+      "raw": " bersamaan",
+      "start": 3.86,
+      "end": 4.42
+    },
+    {
+      "word": "mereka",
+      "raw": " mereka",
+      "start": 4.42,
+      "end": 5.08
+    },
+    {
+      "word": "semua",
+      "raw": " semua",
+      "start": 5.08,
+      "end": 5.6
+    },
+    {
+      "word": "retry",
+      "raw": " retry",
+      "start": 5.6,
+      "end": 6.06
+    },
+    {
+      "word": "di",
+      "raw": " di",
+      "start": 6.06,
+      "end": 6.28
+    },
+    {
+      "word": "titik",
+      "raw": " titik",
+      "start": 6.28,
+      "end": 6.58
+    },
+    {
+      "word": "waktu",
+      "raw": " waktu",
+      "start": 6.58,
+      "end": 6.78
+    },
+    {
+      "word": "yang",
+      "raw": " yang",
+      "start": 6.78,
+      "end": 7.02
+    },
+    {
+      "word": "sama",
+      "raw": " sama",
+      "start": 7.02,
+      "end": 7.28
+    },
+    {
+      "word": "persis",
+      "raw": " persis",
+      "start": 7.28,
+      "end": 8.1
+    },
+    {
+      "word": "gelombang",
+      "raw": " gelombang",
+      "start": 8.1,
+      "end": 9.18
+    },
+    {
+      "word": "kejut",
+      "raw": " kejut",
+      "start": 9.18,
+      "end": 9.48
+    },
+    {
+      "word": "hanya",
+      "raw": " hanya",
+      "start": 9.48,
+      "end": 9.74
+    },
+    {
+      "word": "bergeser",
+      "raw": " bergeser",
+      "start": 9.74,
+      "end": 10.3
+    },
+    {
+      "word": "tetap",
+      "raw": " tetap",
+      "start": 10.3,
+      "end": 10.74
+    },
+    {
+      "word": "menghantam",
+      "raw": " menghantam",
+      "start": 10.74,
+      "end": 11.2
+    },
+    {
+      "word": "periodik",
+      "raw": " periodik",
+      "start": 11.2,
+      "end": 11.86
+    },
+    {
+      "word": "solusinya",
+      "raw": " solusinya",
+      "start": 11.86,
+      "end": 12.82
+    },
+    {
+      "word": "full",
+      "raw": " full",
+      "start": 12.82,
+      "end": 13.62
+    },
+    {
+      "word": "jitter",
+      "raw": " jitter",
+      "start": 13.62,
+      "end": 14.4
+    },
+    {
+      "word": "acak",
+      "raw": " acak",
+      "start": 14.4,
+      "end": 15.08
+    },
+    {
+      "word": "total",
+      "raw": " total",
+      "start": 15.08,
+      "end": 15.44
+    },
+    {
+      "word": "waktu",
+      "raw": " waktu",
+      "start": 15.44,
+      "end": 15.8
+    },
+    {
+      "word": "tunggu",
+      "raw": " tunggu",
+      "start": 15.8,
+      "end": 16.3
+    },
+    {
+      "word": "antara",
+      "raw": " antara",
+      "start": 16.3,
+      "end": 16.74
+    },
+    {
+      "word": "0",
+      "raw": " 0",
+      "start": 16.74,
+      "end": 17.04
+    },
+    {
+      "word": "sampai",
+      "raw": " sampai",
+      "start": 17.04,
+      "end": 17.46
+    },
+    {
+      "word": "batas",
+      "raw": " batas",
+      "start": 17.46,
+      "end": 18.02
+    },
+    {
+      "word": "maksimal",
+      "raw": " maksimal",
+      "start": 18.02,
+      "end": 18.78
+    },
+    {
+      "word": "trafik",
+      "raw": " trafik",
+      "start": 18.78,
+      "end": 19.58
+    },
+    {
+      "word": "padat",
+      "raw": " padat",
+      "start": 19.58,
+      "end": 19.92
+    },
+    {
+      "word": "seketika",
+      "raw": " seketika",
+      "start": 19.92,
+      "end": 20.48
+    },
+    {
+      "word": "terurai",
+      "raw": " terurai",
+      "start": 20.48,
+      "end": 20.96
+    },
+    {
+      "word": "menyebar",
+      "raw": " menyebar",
+      "start": 20.96,
+      "end": 21.34
+    },
+    {
+      "word": "rata",
+      "raw": " rata",
+      "start": 21.34,
+      "end": 21.72
+    }
+  ],
+  "b4_idem": [
+    {
+      "word": "retripe",
+      "raw": " Retripe",
+      "start": 0.0,
+      "end": 0.68
+    },
+    {
+      "word": "punya",
+      "raw": " punya",
+      "start": 0.68,
+      "end": 0.86
+    },
+    {
+      "word": "jebakan",
+      "raw": " jebakan",
+      "start": 0.86,
+      "end": 1.26
+    },
+    {
+      "word": "kedua",
+      "raw": " kedua,",
+      "start": 1.26,
+      "end": 1.7
+    },
+    {
+      "word": "duplikasi",
+      "raw": " duplikasi",
+      "start": 2.14,
+      "end": 2.74
+    },
+    {
+      "word": "transaksi",
+      "raw": " transaksi.",
+      "start": 2.74,
+      "end": 3.34
+    },
+    {
+      "word": "klien",
+      "raw": " Klien",
+      "start": 3.94,
+      "end": 4.34
+    },
+    {
+      "word": "mengirim",
+      "raw": " mengirim",
+      "start": 4.34,
+      "end": 4.72
+    },
+    {
+      "word": "3",
+      "raw": " 3",
+      "start": 4.72,
+      "end": 5.08
+    },
+    {
+      "word": "kali",
+      "raw": " kali",
+      "start": 5.08,
+      "end": 5.4
+    },
+    {
+      "word": "permintaan",
+      "raw": " permintaan",
+      "start": 5.4,
+      "end": 6.02
+    },
+    {
+      "word": "bayar",
+      "raw": " bayar",
+      "start": 6.02,
+      "end": 6.42
+    },
+    {
+      "word": "karena",
+      "raw": " karena",
+      "start": 6.42,
+      "end": 6.78
+    },
+    {
+      "word": "jaringan",
+      "raw": " jaringan",
+      "start": 6.78,
+      "end": 7.34
+    },
+    {
+      "word": "time",
+      "raw": " time",
+      "start": 7.34,
+      "end": 7.56
+    },
+    {
+      "word": "out",
+      "raw": " out.",
+      "start": 7.56,
+      "end": 7.9
+    },
+    {
+      "word": "saldo",
+      "raw": " Saldo",
+      "start": 8.3,
+      "end": 8.78
+    },
+    {
+      "word": "pengguna",
+      "raw": " pengguna",
+      "start": 8.78,
+      "end": 9.24
+    },
+    {
+      "word": "terpotong",
+      "raw": " terpotong",
+      "start": 9.24,
+      "end": 9.82
+    },
+    {
+      "word": "3",
+      "raw": " 3",
+      "start": 9.82,
+      "end": 10.08
+    },
+    {
+      "word": "kali",
+      "raw": " kali.",
+      "start": 10.08,
+      "end": 10.4
+    },
+    {
+      "word": "penangkalnya",
+      "raw": " Penangkalnya,",
+      "start": 11.6,
+      "end": 12.42
+    },
+    {
+      "word": "idem",
+      "raw": " idem",
+      "start": 12.86,
+      "end": 13.18
+    },
+    {
+      "word": "potensiki",
+      "raw": " potensiki.",
+      "start": 13.18,
+      "end": 13.98
+    },
+    {
+      "word": "setiap",
+      "raw": " Setiap",
+      "start": 14.62,
+      "end": 15.04
+    },
+    {
+      "word": "request",
+      "raw": " request",
+      "start": 15.04,
+      "end": 15.4
+    },
+    {
+      "word": "membawa",
+      "raw": " membawa",
+      "start": 15.4,
+      "end": 16.12
+    },
+    {
+      "word": "kode",
+      "raw": " kode",
+      "start": 16.12,
+      "end": 16.52
+    },
+    {
+      "word": "unik",
+      "raw": " unik",
+      "start": 16.52,
+      "end": 16.86
+    },
+    {
+      "word": "uuid",
+      "raw": " UUID.",
+      "start": 16.86,
+      "end": 18.34
+    },
+    {
+      "word": "server",
+      "raw": " Server",
+      "start": 19.28,
+      "end": 19.96
+    },
+    {
+      "word": "mengenali",
+      "raw": " mengenali",
+      "start": 19.96,
+      "end": 20.64
+    },
+    {
+      "word": "transaksi",
+      "raw": " transaksi",
+      "start": 20.64,
+      "end": 21.24
+    },
+    {
+      "word": "yang",
+      "raw": " yang",
+      "start": 21.24,
+      "end": 21.4
+    },
+    {
+      "word": "sama",
+      "raw": " sama,",
+      "start": 21.4,
+      "end": 21.72
+    },
+    {
+      "word": "memproses",
+      "raw": " memproses",
+      "start": 21.96,
+      "end": 22.46
+    },
+    {
+      "word": "sekali",
+      "raw": " sekali",
+      "start": 22.46,
+      "end": 22.82
+    },
+    {
+      "word": "dan",
+      "raw": " dan",
+      "start": 22.82,
+      "end": 23.3
+    },
+    {
+      "word": "membalas",
+      "raw": " membalas",
+      "start": 23.3,
+      "end": 23.82
+    },
+    {
+      "word": "hasil",
+      "raw": " hasil",
+      "start": 23.82,
+      "end": 24.14
+    },
+    {
+      "word": "identik",
+      "raw": " identik",
+      "start": 24.14,
+      "end": 24.7
+    },
+    {
+      "word": "untuk",
+      "raw": " untuk",
+      "start": 24.7,
+      "end": 24.96
+    },
+    {
+      "word": "retripe",
+      "raw": " retripe",
+      "start": 24.96,
+      "end": 25.62
+    },
+    {
+      "word": "berikutnya",
+      "raw": " berikutnya.",
+      "start": 25.62,
+      "end": 26.14
+    }
+  ],
+  "b5_budget": [
+    {
+      "word": "pertahanan",
+      "raw": " Pertahanan",
+      "start": 0.0,
+      "end": 0.64
+    },
+    {
+      "word": "terakhir",
+      "raw": " terakhir",
+      "start": 0.64,
+      "end": 1.06
+    },
+    {
+      "word": "adalah",
+      "raw": " adalah",
+      "start": 1.06,
+      "end": 1.4
+    },
+    {
+      "word": "retry",
+      "raw": " Retry",
+      "start": 1.4,
+      "end": 1.98
+    },
+    {
+      "word": "budget",
+      "raw": " Budget",
+      "start": 1.98,
+      "end": 2.36
+    },
+    {
+      "word": "di",
+      "raw": " di",
+      "start": 2.36,
+      "end": 2.76
+    },
+    {
+      "word": "level",
+      "raw": " level",
+      "start": 2.76,
+      "end": 3.04
+    },
+    {
+      "word": "gateway",
+      "raw": " Gateway.",
+      "start": 3.04,
+      "end": 3.56
+    },
+    {
+      "word": "maksimal",
+      "raw": " Maksimal",
+      "start": 4.06,
+      "end": 4.86
+    },
+    {
+      "word": "hanya",
+      "raw": " hanya",
+      "start": 4.86,
+      "end": 5.3
+    },
+    {
+      "word": "10",
+      "raw": " 10",
+      "start": 5.3,
+      "end": 5.62
+    },
+    {
+      "word": "trafik",
+      "raw": " trafik",
+      "start": 5.96,
+      "end": 6.42
+    },
+    {
+      "word": "yang",
+      "raw": " yang",
+      "start": 6.42,
+      "end": 6.62
+    },
+    {
+      "word": "boleh",
+      "raw": " boleh",
+      "start": 6.62,
+      "end": 6.9
+    },
+    {
+      "word": "berupa",
+      "raw": " berupa",
+      "start": 6.9,
+      "end": 7.24
+    },
+    {
+      "word": "retry",
+      "raw": " retry.",
+      "start": 7.24,
+      "end": 7.68
+    },
+    {
+      "word": "quota",
+      "raw": " Quota",
+      "start": 8.32,
+      "end": 8.72
+    },
+    {
+      "word": "habis",
+      "raw": " habis,",
+      "start": 8.72,
+      "end": 9.16
+    },
+    {
+      "word": "request",
+      "raw": " Request",
+      "start": 9.6,
+      "end": 10.0
+    },
+    {
+      "word": "langsung",
+      "raw": " langsung",
+      "start": 10.0,
+      "end": 10.7
+    },
+    {
+      "word": "ditolak",
+      "raw": " ditolak",
+      "start": 10.7,
+      "end": 11.1
+    },
+    {
+      "word": "cepat",
+      "raw": " cepat.",
+      "start": 11.1,
+      "end": 11.52
+    },
+    {
+      "word": "bagi",
+      "raw": " Bagi",
+      "start": 12.0,
+      "end": 12.28
+    },
+    {
+      "word": "performance",
+      "raw": " Performance",
+      "start": 12.28,
+      "end": 12.76
+    },
+    {
+      "word": "tester",
+      "raw": " Tester",
+      "start": 12.76,
+      "end": 13.36
+    },
+    {
+      "word": "ada",
+      "raw": " ada",
+      "start": 13.36,
+      "end": 13.68
+    },
+    {
+      "word": "3",
+      "raw": " 3",
+      "start": 13.68,
+      "end": 14.0
+    },
+    {
+      "word": "checklist",
+      "raw": " checklist.",
+      "start": 14.0,
+      "end": 14.42
+    },
+    {
+      "word": "satu",
+      "raw": " Satu,",
+      "start": 15.26,
+      "end": 15.72
+    },
+    {
+      "word": "bandingkan",
+      "raw": " Bandingkan",
+      "start": 16.22,
+      "end": 16.76
+    },
+    {
+      "word": "grafik",
+      "raw": " grafik",
+      "start": 16.76,
+      "end": 17.14
+    },
+    {
+      "word": "qps",
+      "raw": " QPS,",
+      "start": 17.14,
+      "end": 17.74
+    },
+    {
+      "word": "puncak",
+      "raw": " Puncak,",
+      "start": 18.16,
+      "end": 18.56
+    },
+    {
+      "word": "antara",
+      "raw": " Antara",
+      "start": 18.84,
+      "end": 19.12
+    },
+    {
+      "word": "fix",
+      "raw": " Fix,",
+      "start": 19.12,
+      "end": 19.4
+    },
+    {
+      "word": "delay",
+      "raw": " Delay,",
+      "start": 19.62,
+      "end": 20.02
+    },
+    {
+      "word": "dan",
+      "raw": " dan",
+      "start": 20.44,
+      "end": 20.5
+    },
+    {
+      "word": "full",
+      "raw": " Full",
+      "start": 20.5,
+      "end": 20.8
+    },
+    {
+      "word": "jitter",
+      "raw": " Jitter.",
+      "start": 20.8,
+      "end": 21.18
+    },
+    {
+      "word": "dua",
+      "raw": " Dua,",
+      "start": 22.32,
+      "end": 23.12
+    },
+    {
+      "word": "kirim",
+      "raw": " Kirim",
+      "start": 23.74,
+      "end": 23.96
+    },
+    {
+      "word": "10",
+      "raw": " 10",
+      "start": 23.96,
+      "end": 24.24
+    },
+    {
+      "word": "request",
+      "raw": " Request",
+      "start": 24.24,
+      "end": 24.9
+    },
+    {
+      "word": "bayar",
+      "raw": " bayar",
+      "start": 24.9,
+      "end": 25.4
+    },
+    {
+      "word": "parallel",
+      "raw": " parallel",
+      "start": 25.4,
+      "end": 25.78
+    },
+    {
+      "word": "dengan",
+      "raw": " dengan",
+      "start": 25.78,
+      "end": 26.18
+    },
+    {
+      "word": "idem",
+      "raw": " idem",
+      "start": 26.18,
+      "end": 26.58
+    },
+    {
+      "word": "potensi",
+      "raw": " potensi",
+      "start": 26.58,
+      "end": 27.16
+    },
+    {
+      "word": "key",
+      "raw": " Key",
+      "start": 27.16,
+      "end": 27.42
+    },
+    {
+      "word": "identic",
+      "raw": " Identic.",
+      "start": 27.42,
+      "end": 28.08
+    },
+    {
+      "word": "pastikan",
+      "raw": " Pastikan",
+      "start": 28.08,
+      "end": 28.92
+    },
+    {
+      "word": "hanya",
+      "raw": " hanya",
+      "start": 28.92,
+      "end": 29.18
+    },
+    {
+      "word": "1",
+      "raw": " 1",
+      "start": 29.18,
+      "end": 29.5
+    },
+    {
+      "word": "mutasi",
+      "raw": " mutasi",
+      "start": 29.5,
+      "end": 29.9
+    },
+    {
+      "word": "tercatat",
+      "raw": " tercatat.",
+      "start": 29.9,
+      "end": 30.58
+    },
+    {
+      "word": "tiga",
+      "raw": " Tiga,",
+      "start": 31.0,
+      "end": 31.46
+    },
+    {
+      "word": "verifikasi",
+      "raw": " Verifikasi",
+      "start": 31.94,
+      "end": 32.56
+    },
+    {
+      "word": "retry",
+      "raw": " Retry",
+      "start": 32.56,
+      "end": 32.94
+    },
+    {
+      "word": "berhenti",
+      "raw": " berhenti",
+      "start": 32.94,
+      "end": 33.4
+    },
+    {
+      "word": "dibatas",
+      "raw": " dibatas",
+      "start": 33.4,
+      "end": 33.92
+    },
+    {
+      "word": "10",
+      "raw": " 10",
+      "start": 33.92,
+      "end": 34.44
+    },
+    {
+      "word": "saat",
+      "raw": " saat",
+      "start": 34.94,
+      "end": 35.3
+    },
+    {
+      "word": "downstream",
+      "raw": " downstream",
+      "start": 35.3,
+      "end": 35.94
+    },
+    {
+      "word": "mati",
+      "raw": " mati",
+      "start": 35.94,
+      "end": 36.5
+    },
+    {
+      "word": "total",
+      "raw": " total.",
+      "start": 36.5,
+      "end": 36.76
+    }
+  ],
+  "b6_cliff": [
+    {
+      "word": "retry",
+      "raw": " Retry",
+      "start": 0.0,
+      "end": 0.46
+    },
+    {
+      "word": "storm",
+      "raw": " storm",
+      "start": 0.46,
+      "end": 0.84
+    },
+    {
+      "word": "sudah",
+      "raw": " sudah",
+      "start": 0.84,
+      "end": 1.28
+    },
+    {
+      "word": "dijinakan",
+      "raw": " dijinakan,",
+      "start": 1.28,
+      "end": 2.06
+    },
+    {
+      "word": "tapi",
+      "raw": " tapi",
+      "start": 2.42,
+      "end": 2.7
+    },
+    {
+      "word": "saat",
+      "raw": " saat",
+      "start": 2.7,
+      "end": 2.94
+    },
+    {
+      "word": "jutaan",
+      "raw": " jutaan",
+      "start": 2.94,
+      "end": 3.44
+    },
+    {
+      "word": "transaksi",
+      "raw": " transaksi",
+      "start": 3.44,
+      "end": 3.96
+    },
+    {
+      "word": "terus",
+      "raw": " terus",
+      "start": 3.96,
+      "end": 4.2
+    },
+    {
+      "word": "mengalir",
+      "raw": " mengalir",
+      "start": 4.2,
+      "end": 4.86
+    },
+    {
+      "word": "dan",
+      "raw": " dan",
+      "start": 4.86,
+      "end": 5.26
+    },
+    {
+      "word": "setiap",
+      "raw": " setiap",
+      "start": 5.26,
+      "end": 5.76
+    },
+    {
+      "word": "layanan",
+      "raw": " layanan",
+      "start": 5.76,
+      "end": 6.12
+    },
+    {
+      "word": "harus",
+      "raw": " harus",
+      "start": 6.12,
+      "end": 6.38
+    },
+    {
+      "word": "berkomunikasi",
+      "raw": " berkomunikasi",
+      "start": 6.38,
+      "end": 7.32
+    },
+    {
+      "word": "tanpa",
+      "raw": " tanpa",
+      "start": 7.32,
+      "end": 7.78
+    },
+    {
+      "word": "saling",
+      "raw": " saling",
+      "start": 7.78,
+      "end": 8.06
+    },
+    {
+      "word": "menunggu",
+      "raw": " menunggu,",
+      "start": 8.06,
+      "end": 8.6
+    },
+    {
+      "word": "arsitektur",
+      "raw": " arsitektur",
+      "start": 8.86,
+      "end": 9.78
+    },
+    {
+      "word": "apa",
+      "raw": " apa",
+      "start": 9.78,
+      "end": 10.06
+    },
+    {
+      "word": "yang",
+      "raw": " yang",
+      "start": 10.06,
+      "end": 10.3
+    },
+    {
+      "word": "menyerap",
+      "raw": " menyerap",
+      "start": 10.3,
+      "end": 10.74
+    },
+    {
+      "word": "semua",
+      "raw": " semua",
+      "start": 10.74,
+      "end": 10.94
+    },
+    {
+      "word": "itu",
+      "raw": " itu.",
+      "start": 10.94,
+      "end": 11.36
+    },
+    {
+      "word": "kita",
+      "raw": " Kita",
+      "start": 12.36,
+      "end": 12.76
+    },
+    {
+      "word": "bedah",
+      "raw": " bedah",
+      "start": 12.76,
+      "end": 13.16
+    },
+    {
+      "word": "antrean",
+      "raw": " Antrean",
+      "start": 13.16,
+      "end": 13.84
+    },
+    {
+      "word": "sebagai",
+      "raw": " sebagai",
+      "start": 13.84,
+      "end": 14.28
+    },
+    {
+      "word": "peredam",
+      "raw": " peredam",
+      "start": 14.28,
+      "end": 14.94
+    },
+    {
+      "word": "kejut",
+      "raw": " kejut",
+      "start": 14.94,
+      "end": 15.28
+    },
+    {
+      "word": "di",
+      "raw": " di",
+      "start": 15.28,
+      "end": 15.62
+    },
+    {
+      "word": "sesi",
+      "raw": " sesi",
+      "start": 15.62,
+      "end": 15.82
+    },
+    {
+      "word": "27",
+      "raw": " 27.",
+      "start": 15.82,
+      "end": 16.4
+    }
+  ]
+}

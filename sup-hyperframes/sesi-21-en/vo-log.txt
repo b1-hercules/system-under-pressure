@@ -1,0 +1,50 @@
+take b0_hook.t1 15.20s
+take b0_hook.t2 15.68s
+take b2_proj.t0 17.44s
+take b1_cqrs.t2 18.24s
+take b1_cqrs.t0 19.68s
+take b0_hook.t0 17.28s
+take b1_cqrs.t1 18.72s
+take b2_proj.t2 17.92s
+take b2_proj.t1 18.40s
+take b3_matview.t1 15.84s
+take b4_lag.t1 18.40s
+take b3_matview.t0 16.32s
+take b3_matview.t2 17.28s
+take b4_lag.t0 21.12s
+take b4_lag.t2 20.80s
+take b6_cliff.t1 14.72s
+take b6_cliff.t0 14.56s
+take b5_when.t2 21.28s
+take b5_when.t0 22.24s
+take b5_when.t1 20.16s
+take b6_cliff.t2 17.44s
+b0_hook [(0.959, 15.2), (0.959, 15.68), (0.959, 17.28)] -> b0_hook.t1.wav
+    0.959 b0_hook.t1.wav | Saving one new transaction takes just one millisecond, but when John opens his transaction history page, the database has to join eight tables, and the page only shows up after 450 milliseconds. The shape of data that's fastest to write turns out to be the slowest to read.
+    0.959 b0_hook.t2.wav | Saving one new transaction takes just one millisecond. But when John opens his transaction history page, the database has to join eight tables. And the page only shows up after 450 milliseconds. The shape of data that's fastest to write turns out to be the slowest to read.
+    0.959 b0_hook.t0.wav | Saving one new transaction takes just one millisecond. But when John opens his transaction history page, the database has to join eight tables, and the page only shows up after 450 milliseconds. The shape of data that's fastest to write turns out to be the slowest to read.
+b1_cqrs [(0.954, 18.72), (0.954, 19.68), (0.936, 18.24)] -> b1_cqrs.t1.wav
+    0.954 b1_cqrs.t1.wav | The fix is CQRS, Command Query Responsibility Segregation. A command changes data, like a money transfer. A query only reads and changes nothing. Commands are stored in a write model that's normalized, so no data is duplicated. Queries read from a read model, a flat document that's ready to show, with zero joins.
+    0.954 b1_cqrs.t0.wav | The fix is CQRS, Command Query Responsibility Segregation. A command changes data, like a money transfer. A query only reads and changes nothing. Commands are stored in a write model that's normalized, so no data is duplicated. Queries read from a read model, a flat document that's ready to show, with zero joins.
+    0.936 b1_cqrs.t2.wav | The fix is CQRS, Command Query Responsibility Segregation. A command changes data, like a money transfer. A query only reads and changes nothing. Commands are stored in a right model that's normalized, so no data is duplicated. Queries read from a read model, a flat document that's ready to show, with zero joins.
+b2_proj [(0.915, 17.92), (0.915, 18.4), (0.881, 17.44)] -> b2_proj.t2.wav
+    0.915 b2_proj.t2.wav | The two models are connected by a projection. Every time the right model saves a transaction, it sends an event to a message bus. The projector picks up that event, builds one JSON document for the history page, then saves it to the read model, like Alasistart. The page reads just one document. 450 milliseconds becomes 3 milliseconds.
+    0.915 b2_proj.t1.wav | The two models are connected by a projection. Every time the right model saves a transaction, it sends an event to a message bus. The projector picks up that event, builds one JSON document for the history page, then saves it to the read model, like Elastasearch. The page reads just one document. 450 milliseconds becomes 3 milliseconds.
+    0.881 b2_proj.t0.wav | The two models are connected by a projection. Every time the right model saves a transaction, it sends an event to a message bus. The projector picks up that event, builds one JSON document for the history page, then saves it to the read model, like Alas, Lester's. The pageweeds just one document. 450 milliseconds becomes 3 milliseconds.
+b3_matview [(1.0, 16.32), (0.962, 17.28), (0.943, 15.84)] -> b3_matview.t0.wav
+    1.0 b3_matview.t0.wav | The simplest version doesn't need a second database. Postgres has materialized views. The result of a heavy query is stored as a real table, then refreshed on a schedule. With Refresh concurrently, readers aren't blocked. But if it refreshes every five minutes, the data on screen can be up to five minutes late.
+    0.962 b3_matview.t2.wav | The simplest version doesn't need a second database. Postgres has materialized views. The result of a heavy query is stored as a real table, then refreshed on a schedule. With Refreshkin currently, readers aren't blocked. But if it refreshes every five minutes, the data on screen can be up to five minutes late.
+    0.943 b3_matview.t1.wav | The simplest version doesn't need a second database. Postgres has materialized views. The result of a heavy query is stored as a real table, then refreshed on a schedule. With refreshed concurrently, readers are blocked. But if it refreshes every five minutes, the day on screen can be up to five minutes late.
+b4_lag [(0.977, 18.4), (0.946, 20.8), (0.899, 21.12)] -> b4_lag.t1.wav
+    0.977 b4_lag.t1.wav | The price you pay is called eventual consistency. The read model is always a little behind the write model. That's projection lag. If the lag is 500 milliseconds, John pays, opens his history, and the payment isn't there yet. He might think it failed. And pay again. The fix? Right after a write, show data from the write model. That's read your own writes.
+    0.946 b4_lag.t2.wav | The price you pay is called eventual consistency. The READ model is always a little behind the WRITE model. That's Projection Lag. If the lag is 500 milliseconds, John Payes opens his history and the payment isn't there yet. He might think it failed and pay again. The fix? Right after a write? Show data from the WRITE model. That's read your own rights!
+    0.899 b4_lag.t0.wav | The price you pay is called eventual consistency. The rate model is always a little behind the right model. That's projection lag. If the lag is 500 milliseconds, John Payes opens his history and the payment isn't there yet. He might think it failed and pay again. The fix? Right after a write, show data from the right model. That's read your own rights.
+b5_when [(0.874, 21.28), (0.874, 22.24), (0.859, 20.16)] -> b5_when.t2.wav
+    0.874 b5_when.t2.wav | So don't use CQRS for a simple crud app. The team has to run two databases plus a projector that survives crashes and duplicate events. To test it, kill the projector for five minutes while 3,000 writes per second come in. 900,000 events pile up, a projector that handles 4,000 per second while new writes keep coming in needs 15 minutes to catch up.
+    0.874 b5_when.t0.wav | So don't use CQRS for a simple crud app. The team has to run two databases plus a projector that survives crashes and duplicate events. To test it, kill the projector for five minutes while 3,000 writes per second come in. 900,000 events pile up. A projector that handles 4,000 per second while new writes keep coming in needs 15 minutes to catch up.
+    0.859 b5_when.t1.wav | So don't use CQRS for a simple crawd app. The team has to run two databases plus a projector that survives crashes and duplicate events. To test it, kill the projector for five minutes while 3,000 writes per second come in, 900,000 events pile up, a projector that handles 4,000 per second while new writes keep coming in, needs 15 minutes to catch up.
+b6_cliff [(0.949, 14.56), (0.949, 17.44), (0.929, 14.72)] -> b6_cliff.t0.wav
+    0.949 b6_cliff.t0.wav | That's level two done! Our database now has a connection pool, read replicas, a cache, sharding, and a separate read path. But what if one team can't ship because it has to wait for 11 other teams to finish? We'll cover that in session 22 when services get split.
+    0.949 b6_cliff.t2.wav | That's level two done. Our database now has a connection pool, read replicas, a cache, sharding, and a separate read path. But what if one team can't ship? Because it has to wait for 11 other teams to finish? We'll cover that in session 22 when services get split.
+    0.929 b6_cliff.t1.wav | That's level 2 done! Our database now has a connection pool, read replicas, a cache, sharding, and a separate read path. But what if one team can't ship? Because it has to wait for 11 other teams to finish. We'll cover that in session 22 when services get split.
+TOTAL with pads 129.4

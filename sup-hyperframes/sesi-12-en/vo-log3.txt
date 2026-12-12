@@ -1,0 +1,26 @@
+take b0_hook.t0 20.00s
+take b1_stateless.t1 18.56s
+take b1_stateless.t0 19.52s
+take b0_hook.t1 19.84s
+take b0_hook.t2 17.92s
+take b2_redis.t0 15.20s
+take b1_stateless.t2 17.12s
+take b2_redis.t1 14.72s
+take b2_redis.t2 16.64s
+take b3_deploy.t0 12.96s
+take b3_deploy.t1 14.56s
+take b3_deploy.t2 15.04s
+take b4_race.t0 17.76s
+take b4_race.t1 17.76s
+take b4_race.t2 16.32s
+take b5_lock.t1 22.24s
+take b5_lock.t0 23.36s
+take b5_lock.t2 25.44s
+take b6_cliff.t0 18.88s
+take b6_cliff.t2 19.68s
+take b6_cliff.t1 20.80s
+b6_cliff [(0.969, 19.68), (0.953, 18.88), (0.827, 20.8)] -> b6_cliff.t2.wav
+    0.969 b6_cliff.t2.wav | So here's the deal, keeping state on the server ties you to one machine. Move that state into Redis and you can add servers whenever you want. You can clone servers as much as you like. But what if all 10 of your servers are green and your site is still completely down? That's next in session 13. All servers up, system still down.
+    0.953 b6_cliff.t0.wav | So, here's the deal. Keeping state on the server ties you to one machine. Move that state into Redis and you can add servers whenever you want. You can clone servers as much as you like. But what if all 10 of your servers are green and your site is still completely down? That's next in session 13. All servers up, systems still down.
+    0.827 b6_cliff.t1.wav | So here's the deal. Keeping state on the server ties you to one machine. Move that state into Redis and you can add servers whenever you want. You can clone servers as much as you like. But what if all 10 of your servers are green and you're looking at the tastes? They're not a context on session? That's next in session 13. All servers up, systems still down.
+TOTAL with pads 131.5

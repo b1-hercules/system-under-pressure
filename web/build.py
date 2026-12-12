@@ -2,7 +2,7 @@
 SYSTEM UNDER PRESSURE — static site generator.
 
 Reads  content/id/sesi-NN.md  and  content/en/sesi-NN.md
-Writes dist/  (upload the CONTENTS of dist/ to the web root of iqbalsugandhi.my.id)
+Writes dist/  (upload the CONTENTS of dist/ to the web root of roastdc.my.id)
 
     python build.py
 
@@ -23,7 +23,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(ROOT, "content")
 ASSETS = os.path.join(ROOT, "assets")
 DIST = os.path.join(ROOT, "dist")
-SITE_URL = "https://iqbalsugandhi.my.id"
+SITE_URL = "https://roastdc.my.id"
 TOTAL = 38
 LANGS = ("id", "en")
 
@@ -173,7 +173,7 @@ COPY = {
         "sup_btn": "Buka seri",
         "stat_sessions": "sesi", "stat_levels": "level", "stat_video": "video ID & EN",
         "contact_tag": "Kontak", "contact_h": "Ceritakan sistem kamu",
-        "contact_lead": "Kirim gambaran arsitektur dan target trafik. Kami balas dengan usulan skenario pengujian.",
+        "contact_lead": "Kirim DM lewat TikTok atau Facebook: ceritakan arsitektur dan target trafik kamu. Kami balas dengan usulan skenario pengujian.",
         "footer": "Performance testing & analisa infrastruktur.",
     },
     "en": {
@@ -209,7 +209,7 @@ COPY = {
         "sup_btn": "Open the series",
         "stat_sessions": "sessions", "stat_levels": "levels", "stat_video": "videos ID & EN",
         "contact_tag": "Contact", "contact_h": "Tell us about your system",
-        "contact_lead": "Send an outline of your architecture and traffic target. We reply with a proposed test scenario.",
+        "contact_lead": "Send us a DM on TikTok or Facebook with your architecture and traffic target. We reply with a proposed test scenario.",
         "footer": "Performance testing & infrastructure analysis.",
     },
 }
@@ -220,8 +220,8 @@ def _asset_v(name):
 ASSET_V = {"css": _asset_v("style.css"), "js": _asset_v("app.js")}
 
 CFG = json.load(open(os.path.join(ROOT, "site.json"), encoding="utf-8"))
-COMPANY = CFG.get("company", {}).get("name", "Iqbal Sugandhi")
-MARK = CFG.get("company", {}).get("mark", "IQS //")
+COMPANY = CFG.get("company", {}).get("name", "Data Center Frog")
+MARK = CFG.get("company", {}).get("mark", "DCF //")
 
 ICONS = {
     "tiktok": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.4 1.4V6.7a4.6 4.6 0 0 1-4.4-4.7z"/></svg>',
@@ -253,12 +253,24 @@ def social_links(urls, lang):
 
 
 def contact_rows(lang):
-    email = (CFG.get("contact", {}).get("email") or "").strip()
-    if "@" in email:
-        val = f'<a href="mailto:{esc(email)}">{esc(email)}</a>'
-    else:
-        val = f'<span class="soc-soon">{esc(UI[lang]["soon"])}</span>'
-    return f'<li><span class="ct-label">Email</span>{val}</li>'
+    """Contact = DM on TikTok / Facebook (no email). One card per platform."""
+    urls = CFG.get("social", {}).get(lang, {})
+    dm = "Kirim DM" if lang == "id" else "Send a DM"
+    rows = []
+    for key, name in (("tiktok", "TikTok"), ("facebook", "Facebook")):
+        url = safe_url(urls.get(key))
+        handle = url.rstrip("/").split("/")[-1] if url else ""
+        if handle and key == "facebook":
+            handle = "fb/" + handle
+        inner = (f'<span class="ct-ico">{ICONS[key]}</span>'
+                 f'<span class="ct-txt"><span class="ct-label">{name} &middot; {dm}</span>'
+                 f'<span class="ct-handle">{esc(handle) if handle else esc(UI[lang]["soon"])}</span></span>')
+        if url:
+            rows.append(f'<li><a class="ct-card" href="{esc(url)}" target="_blank" rel="noopener">{inner}'
+                        f'<span class="ct-go" aria-hidden="true">&rarr;</span></a></li>')
+        else:
+            rows.append(f'<li><span class="ct-card is-soon">{inner}</span></li>')
+    return "".join(rows)
 
 
 NUM_PREFIX = re.compile(r"^\d+\.\s*")
@@ -746,31 +758,31 @@ NOT_FOUND = """<!doctype html>
 """
 
 
-NGINX_CONF = """# System Under Pressure — nginx server block for iqbalsugandhi.my.id
-# Paste into the site's config (e.g. /etc/nginx/sites-available/iqbalsugandhi.my.id),
+NGINX_CONF = """# System Under Pressure — nginx server block for roastdc.my.id
+# Paste into the site's config (e.g. /etc/nginx/sites-available/roastdc.my.id),
 # set `root` to wherever you extracted dist/, then:  nginx -t && systemctl reload nginx
 # TLS lines assume certbot; adjust paths if your panel manages certificates.
 
 server {
     listen 80;
     listen [::]:80;
-    server_name iqbalsugandhi.my.id www.iqbalsugandhi.my.id;
-    return 301 https://iqbalsugandhi.my.id$request_uri;
+    server_name roastdc.my.id www.roastdc.my.id;
+    return 301 https://roastdc.my.id$request_uri;
 }
 
 server {
     listen 443 ssl http2;
     listen [::]:443 ssl http2;
-    server_name iqbalsugandhi.my.id www.iqbalsugandhi.my.id;
+    server_name roastdc.my.id www.roastdc.my.id;
 
-    ssl_certificate     /etc/letsencrypt/live/iqbalsugandhi.my.id/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/iqbalsugandhi.my.id/privkey.pem;
+    ssl_certificate     /etc/letsencrypt/live/roastdc.my.id/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/roastdc.my.id/privkey.pem;
 
-    if ($host = www.iqbalsugandhi.my.id) {
-        return 301 https://iqbalsugandhi.my.id$request_uri;
+    if ($host = www.roastdc.my.id) {
+        return 301 https://roastdc.my.id$request_uri;
     }
 
-    root  /var/www/iqbalsugandhi.my.id;
+    root  /var/www/roastdc.my.id;
     index index.html;
     charset utf-8;
 
@@ -864,7 +876,7 @@ def build():
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
 
-    open(os.path.join(ROOT, "nginx-iqbalsugandhi.conf"), "w", encoding="utf-8").write(NGINX_CONF)
+    open(os.path.join(ROOT, "nginx-roastdc.conf"), "w", encoding="utf-8").write(NGINX_CONF)
 
     n_files = sum(len(f) for _, _, f in os.walk(DIST))
     report["files"] = n_files

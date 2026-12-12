@@ -1,0 +1,3 @@
+b6_cliff: 23.68s, 49 words, credits left 8525
+b6_cliff 23.68s | Jadi gini, stateful ngikut kamu ke satu mesin, stateless plus ready bikin kamu bebas nambah server kapan aja. Server bisa digandain sesuka hati, tapi gimana kalau 10 server kamu hijau semua dan web kamu tetap mati total? Kita bahas di sesi 13, semua server hidup, sistem tetap mati.
+TOTAL with pads 168.5

@@ -1,11 +1,8 @@
 {
   "_cara_isi": "Isi URL lengkap (https://...). Kosong = tampil 'Segera'. Platform: tiktok, youtube, facebook. Setelah edit: python build.py, lalu upload dist/.",
   "company": {
-    "name": "Iqbal Sugandhi",
-    "mark": "IQS //"
-  },
-  "contact": {
-    "email": "contact@iqbalsugandhi.my.id"
+    "name": "Data Center Frog",
+    "mark": "DCF //"
   },
   "handles": {
     "id": "kodok_data_center",

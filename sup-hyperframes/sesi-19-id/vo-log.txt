@@ -1,0 +1,15 @@
+b0_hook: 23.96s, 50 words, credits left 45598
+b1_aside: 23.55s, 44 words, credits left 45021
+b2_ratio: 22.57s, 49 words, credits left 44337
+b3_stampede: 23.92s, 49 words, credits left 43690
+b4_hotkey: 24.66s, 52 words, credits left 43068
+b5_cold: 25.08s, 47 words, credits left 42429
+b6_cliff: 16.35s, 35 words, credits left 41979
+b0_hook 23.96s | 10.000 orang buka halaman produk yang sama dalam 1 detik. Jawabannya sama persis buat semuanya. Kalau tiap request kita lempar ke database, database ngerjain query yang sama 10.000 kali. Padahal cukup sekali, terus jawabannya disimpan di memory. Ini kerjaannya cache. Dan ready sebalik lagi, kali ini sebagai cache.
+b1_aside 23.55s | Polanya namanya Catch aside. Aplikasi ngecek redis dulu. Kalau datanya ada, itu catch hit, jawabannya balik di bawah 1 milih detik. Kalau nggak ada, itu catch miss. Baru aplikasi nanya database. Sekitar 50 milih detik, terus hasilnya disimpan di redis. Dengan TTL, batas umur datanya.
+b2_ratio 22.57s | Sekarang hitung, Anggap Redis 1mddd database 50 Dengan hit ratio 90-99%, rata-rata response cuman 1.5mddd dan database cuman ke bagian 1% request Turun ke 80%, rata-ratanya jadi hampir 11mdd, database ke bagian 20%, 20 kali lebih berat
+b3_stampede 23.92s | Tapi cache juga bisa bikin sistem tumbang. Cara pertama, cache stampede. Harga produk flash sale punya TTL 60 detik. Begitu kedal warisah, 5000 request yang datang barengan semuanya miss dan semuanya nanya query yang sama ke database. Solusinya lock. Cuma satu request yang nanya database. Sisanya nunggu hasilnya.
+b4_hotkey 24.66s | Cara kedua, hotkey. Satu produk viral dibaca ratusan ribu kali per detik. Di Radis Cluster, satu key cuma tinggal di satu node dan Radis ngejalanin perintah satu per satu. Node itu kerja sendirian sampai CPU-nya mentok node lain santai. Solusinya, simpan salinan kecil di memory tiap port selama beberapa detik.
+b5_cold 25.08s | Cara ketiga, cache dingin. Redis diristar tanpa data tersimpan atau clusternya baru. Heat ratio langsung nol, semua request nembus ke database. Solusinya cache warming, isi dulu data yang paling dicari sebelum trafik dibuka. Buat kamu yang ngetes performa, pantau heat ratio. Kalau tiba-tiba anjlog database lagi kebanjiran.
+b6_cliff 16.35s | jadi database udah dilindungi cache tapi gimana kalau datanya sendiri udah kebanyakan buat 1 server? tabelnya miliaran baris dan 1 database udah nggak sanggup kita bahas di sesi 20 kalau 1 database tidak cukup
+TOTAL with pads 167.1

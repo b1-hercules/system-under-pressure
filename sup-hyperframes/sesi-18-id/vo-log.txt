@@ -1,0 +1,15 @@
+b0_hook: 18.72s, 48 words, credits left 49936
+b1_replica: 23.59s, 48 words, credits left 49326
+b2_lag: 23.41s, 45 words, credits left 48654
+b3_ryow: 24.29s, 50 words, credits left 48023
+b4_sticky: 25.08s, 52 words, credits left 47341
+b5_sync: 24.24s, 51 words, credits left 46675
+b6_cliff: 15.56s, 36 words, credits left 46239
+b0_hook 18.72s | Coba intip isiquari di database toko online. 95% cuma orang yang ngecek saldo, lihat katalog atau ngecek status pesanan. Yang beneran ngebah data cuma 5%, tapi semuanya antre di satu server yang sama. Kenapa yang cuma baca harus nunggu di belakang yang nulis?
+b1_replica 23.59s | solusinya, pisahin jalur baca dan tulis. Satu database primary khusus nerima semua tulisan, insert, update, delete. Tiap perubahan dicatat di log dan log itu terus dikirim ke beberapa read replica. Replica cuman ngelayainin kuri baca, jadi beban baca dibagi ke 3 server dan primary tinggal ngurus yang nulis.
+b2_lag 23.41s | tapi ada harganya, pengirimannya asingkron, primary nggak nunggu replica makanya tulisan tetap cepat akibatnya replica selalu sedikit ketinggalan biasanya cuma puluhan milih detik tapi kalau primary lagi dihajar tulisan berat misalnya import data besar atau migrasi tabel ketinggalannya bisa jadi belasan detik ini namanya replication lag
+b3_ryow 24.29s | Di sini jebakannya, user ganti foto profile, tulisannya, masuk ke primary, sukses, halaman refresh, tapi request bacanya dilempar ke replica yang masih ketinggalan 2 detik. Yang muncul foto lama, user ngeragagal, terus upload lagi sampai 5 kali. Ini masalah read your own write, datanya gak hilang, cuman belum nyampe.
+b4_sticky 25.08s | cara paling umum, sticky primary habis user nulis, semua bacaan dari user itu di arahin ke primary dulu, selama beberapa detik Rails misalnya defaultnya 2 detik cara yang lebih presisi, simpan posisi log tulisan terakhir terus baru baca dari replica kalau replica nya sudah nyampe posisi itu replica yang lagnya kelewatan, keluarin dari pool
+b5_sync 24.24s | Terus kenapa gak bikin replikasinya synchron aja? Karena di mode synchron, tiap commit di primary harus nunggu replica bilang udah terima. Begitu replica yang ditunggu lambat, semua tulisan ikut lambat. Buat kamu yang ngetes performa, pantau replay lag waktu beban tulis lagi puncak. Kalau angkanya terus naik, replikanya gak bisa ngejar.
+b6_cliff 15.56s | jadi beban baca udah dibagi tapi gimana kalau 10 ribu orang nanyain hal yang sama persis dalam 1 detik masa kita tanya data bus 10 ribu kali kita bahas di sesi 19 menunda pertanyaan ke database
+TOTAL with pads 161.9

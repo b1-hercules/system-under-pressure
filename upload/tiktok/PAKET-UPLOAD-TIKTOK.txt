@@ -1,0 +1,363 @@
+===== SESI 01 · Satu User, Satu Server · Senin 26/10/2026 19.00 WIB =====
+--- Kodok Data Center · sesi-01-id.mp4 (2:23)
+CAPTION:
+Aplikasi lemot padahal server nganggur? Cuma 1 user, tapi respon tetap 1,4 detik.
+Kita ikutin satu request dari HP ke server dan balik lagi: DNS, TCP handshake, TLS, sampai database.
+Sesi 1 dari 34 · Kodok Data Center 🐸 Berikutnya: Ke Mana Waktu Pergi. Follow biar nggak ketinggalan 👇
+#latency #networking #programmerindonesia #techtok #kodokdatacenter
+PIN KOMENTAR: Aplikasi apa yang menurut kamu paling lemot pas dibuka? Tulis di sini 👇
+KOREKSI SUBTITLE:
+  0:22  mic / maik  ->  Mike (juga di 1:08, 1:32, 2:02, 2:14)
+  0:54  3 kota  ->  3 kotak
+  0:58  milih detik  ->  milidetik (berulang di seluruh video)
+
+--- Data Center Frog · sesi-01-en.mp4 (1:45)
+CAPTION:
+Why is your app slow when the server is idle? One user, still 1.4 seconds.
+We follow one request from phone to server and back: DNS, TCP handshake, TLS, database.
+Session 1 of 34 · Data Center Frog 🐸 Next: Where Does the Time Go?. Follow so you don't miss it 👇
+#latency #networking #softwareengineering #techtok #datacenterfrog
+PIN KOMENTAR: Which app feels slowest for you, even on good Wi-Fi? 👇
+KOREKSI SUBTITLE:
+  0:27  token  ->  code
+  0:28  won  ->  run
+
+===== SESI 02 · Ke Mana Waktu Pergi · Selasa 27/10/2026 19.00 WIB =====
+--- Kodok Data Center · sesi-02-id.mp4 (2:43)
+CAPTION:
+Query 30 ms, tapi user nunggu 3 detik. Ini beda latency dan response time.
+Beda latency dan response time, waktu antre, dan kenapa rata-rata sering menipu (lihat P99).
+Sesi 2 dari 34 · Kodok Data Center 🐸 Berikutnya: Antrean Tidak Pernah Bohong. Follow biar nggak ketinggalan 👇
+#latency #observability #programmerindonesia #techtok #kodokdatacenter
+PIN KOMENTAR: Di kantor kamu, yang dipantau rata-rata atau P99? 👇
+KOREKSI SUBTITLE:
+  0:49  EIPM  ->  APM
+  1:43  entreanya  ->  antreannya
+  0:03  milih detik  ->  milidetik (berulang)
+
+--- Data Center Frog · sesi-02-en.mp4 (2:06)
+CAPTION:
+Latency vs response time: the query takes 30 ms, the user waits 3 seconds.
+Latency vs response time, queue time, and why averages lie (check your P99).
+Session 2 of 34 · Data Center Frog 🐸 Next: Queues Never Lie. Follow so you don't miss it 👇
+#latency #observability #softwareengineering #techtok #datacenterfrog
+PIN KOMENTAR: Does your team watch averages or P99? 👇
+KOREKSI SUBTITLE:
+  0:18  weight  ->  wait (juga 1:19, 1:25)
+
+===== SESI 03 · Antrean Tidak Pernah Bohong · Rabu 28/10/2026 19.00 WIB =====
+--- Kodok Data Center · sesi-03-id.mp4 (2:55)
+CAPTION:
+CPU baru 80% kok udah lemot? Ini rahasia antrean server (Little's Law).
+Pakai contoh klinik dengan satu dokter buat ngerti utilization, antrean, dan Little's Law.
+Sesi 3 dari 34 · Kodok Data Center 🐸 Berikutnya: Tiga Angka yang Sering Tertukar. Follow biar nggak ketinggalan 👇
+#performancetesting #systemdesign #programmerindonesia #techtok #kodokdatacenter
+PIN KOMENTAR: Pernah lihat dashboard hijau semua tapi user tetap komplain? 👇
+KOREKSI SUBTITLE:
+  1:04  anterian  ->  antrean
+  1:27  bakal  ->  buckle
+  1:31  true put  ->  throughput
+  1:34  little slow  ->  Little's Law (juga 2:50)
+  2:38  konkerensi, truput  ->  concurrency, throughput
+  2:41  letensi  ->  latency
+
+--- Data Center Frog · sesi-03-en.mp4 (2:16)
+CAPTION:
+Why does a server slow down at 80% CPU? Queueing and Little's Law.
+A one-doctor clinic explains utilization, queues, and Little's Law.
+Session 3 of 34 · Data Center Frog 🐸 Next: Three Numbers That Get Mixed Up. Follow so you don't miss it 👇
+#performancetesting #systemdesign #softwareengineering #techtok #datacenterfrog
+PIN KOMENTAR: Ever seen an all-green dashboard while users complain? 👇
+KOREKSI SUBTITLE:
+  0:21  Q  ->  queue (juga 0:51)
+
+===== SESI 04 · Tiga Angka yang Sering Tertukar · Kamis 29/10/2026 19.00 WIB =====
+--- Kodok Data Center · sesi-04-id.mp4 (2:41)
+CAPTION:
+Load testing: virtual user dinaikin 2x, TPS nggak naik. Kenapa?
+Throughput, concurrency, dan think time: tiga angka load test yang paling sering tertukar.
+Sesi 4 dari 34 · Kodok Data Center 🐸 Berikutnya: Yang Sebenarnya Habis. Follow biar nggak ketinggalan 👇
+#loadtesting #jmeter #programmerindonesia #techtok #kodokdatacenter
+PIN KOMENTAR: Tool load test favorit kamu apa? JMeter, k6, Locust? 👇
+KOREKSI SUBTITLE:
+  0:28  Konkerensi  ->  concurrency (juga 0:39)
+  0:43  ting  ->  think (think time, juga 1:33)
+  1:09  malahan jelok  ->  malah anjlok
+  1:51  tpas  ->  TPS (juga 1:59)
+
+--- Data Center Frog · sesi-04-en.mp4 (2:13)
+CAPTION:
+Load testing: double the virtual users, TPS stays flat. Why?
+Throughput, concurrency, and think time: the three load-test numbers people mix up most.
+Session 4 of 34 · Data Center Frog 🐸 Next: What Actually Runs Out. Follow so you don't miss it 👇
+#loadtesting #jmeter #softwareengineering #techtok #datacenterfrog
+PIN KOMENTAR: What's your load test tool? JMeter, k6, Locust? 👇
+KOREKSI SUBTITLE:
+
+===== SESI 05 · Yang Sebenarnya Habis · Jumat 30/10/2026 19.00 WIB =====
+--- Kodok Data Center · sesi-05-id.mp4 (2:24)
+CAPTION:
+CPU cuma 15% tapi ribuan transaksi timeout. Yang habis connection pool.
+Yang habis bukan CPU, tapi thread pool, connection pool, file descriptor, atau GC pause.
+Sesi 5 dari 34 · Kodok Data Center 🐸 Berikutnya: Hukum yang Membatasi Segalanya. Follow biar nggak ketinggalan 👇
+#backend #java #programmerindonesia #techtok #kodokdatacenter
+PIN KOMENTAR: Pernah kena connection pool habis di production? Cerita dong 👇
+KOREKSI SUBTITLE:
+  0:05  Adam  ->  adem
+  0:20  lachi  ->  laci (berulang)
+  1:02  Trade  ->  thread (juga 1:08)
+  1:22  iOweight  ->  I/O wait
+  1:23  GCPose  ->  GC pause
+  1:34  japa  ->  Java
+
+--- Data Center Frog · sesi-05-en.mp4 (1:56)
+CAPTION:
+CPU at 15%, thousands of timeouts. The connection pool ran out.
+What ran out wasn't the CPU: thread pools, connection pools, file descriptors, GC pauses.
+Session 5 of 34 · Data Center Frog 🐸 Next: The Law That Limits Everything. Follow so you don't miss it 👇
+#backend #java #softwareengineering #techtok #datacenterfrog
+PIN KOMENTAR: Ever hit an exhausted connection pool in prod? 👇
+KOREKSI SUBTITLE:
+  1:06  weight  ->  wait
+
+===== SESI 06 · Hukum yang Membatasi Segalanya · Sabtu 31/10/2026 19.00 WIB =====
+--- Kodok Data Center · sesi-06-id.mp4 (2:34)
+CAPTION:
+Nambah server kok kapasitas malah turun? Ini Amdahl's Law.
+Amdahl's Law dan Universal Scalability Law: kenapa nambah server ada batasnya.
+Sesi 6 dari 34 · Kodok Data Center 🐸 Berikutnya: Server yang Kamu Pesan, Bukan yang Kamu Dapat. Follow biar nggak ketinggalan 👇
+#scalability #systemdesign #programmerindonesia #techtok #kodokdatacenter
+PIN KOMENTAR: Di sistem kamu, bagian apa yang paling susah di-scale? 👇
+KOREKSI SUBTITLE:
+  0:34  databate  ->  database
+  0:59  log  ->  lock
+  1:26  kurpanya  ->  kurvanya (juga 1:30)
+  1:52  maceik  ->  macet
+
+--- Data Center Frog · sesi-06-en.mp4 (2:05)
+CAPTION:
+Why adding servers can make capacity drop: Amdahl's Law.
+Amdahl's Law and the Universal Scalability Law: why adding servers has a limit.
+Session 6 of 34 · Data Center Frog 🐸 Next: The Server You Ordered, Not the One You Got. Follow so you don't miss it 👇
+#scalability #systemdesign #softwareengineering #techtok #datacenterfrog
+PIN KOMENTAR: What's the hardest part to scale in your system? 👇
+KOREKSI SUBTITLE:
+  0:48  sinking  ->  syncing
+  1:05  cue  ->  queue
+
+===== SESI 07 · Server yang Kamu Pesan, Bukan yang Kamu Dapat · Minggu 01/11/2026 19.00 WIB =====
+--- Kodok Data Center · sesi-07-id.mp4 (2:45)
+CAPTION:
+Server cloud lemot di jam tertentu? Bisa jadi noisy neighbor.
+VM, container, dan noisy neighbor: server cloud kamu bisa berbagi CPU fisik dengan penyewa lain. Cek metrik CPU steal.
+Sesi 7 dari 34 · Kodok Data Center 🐸 Berikutnya: Membesarkan atau Memperbanyak. Follow biar nggak ketinggalan 👇
+#cloudcomputing #aws #programmerindonesia #techtok #kodokdatacenter
+PIN KOMENTAR: Kamu pakai cloud apa? AWS, GCP, Azure, atau lokal? 👇
+KOREKSI SUBTITLE:
+  0:33  bar  ->  bare (bare metal)
+  0:45  OAS  ->  OS
+  1:25  trade  ->  thread
+  1:28  entregiliran  ->  antre giliran
+  1:47  Steel  ->  steal (CPU steal, juga 1:58, 2:14)
+  2:28  surfer  ->  server (juga 2:35, 2:37)
+
+--- Data Center Frog · sesi-07-en.mp4 (2:03)
+CAPTION:
+Is your cloud server slow at random times? Meet the noisy neighbor.
+VMs, containers, and noisy neighbors: your cloud server may share a physical CPU. Check CPU steal.
+Session 7 of 34 · Data Center Frog 🐸 Next: Scale Up or Scale Out. Follow so you don't miss it 👇
+#cloudcomputing #aws #softwareengineering #techtok #datacenterfrog
+PIN KOMENTAR: Which cloud are you on? AWS, GCP, Azure? 👇
+KOREKSI SUBTITLE:
+  1:22  steel  ->  steal (juga 1:24, 1:29)
+
+===== SESI 08 · Membesarkan atau Memperbanyak · Senin 02/11/2026 19.00 WIB =====
+--- Kodok Data Center · sesi-08-id.mp4 (2:28)
+CAPTION:
+Scale up vs scale out: beli server lebih besar bisa nolong sampai kapan?
+Vertical vs horizontal scaling, dan kenapa server raksasa punya batas fisik.
+Sesi 8 dari 34 · Kodok Data Center 🐸 Berikutnya: Kalau Ada Dua Server, Siapa yang Menentukan?. Follow biar nggak ketinggalan 👇
+#systemdesign #cloudcomputing #programmerindonesia #techtok #kodokdatacenter
+PIN KOMENTAR: Tim kamu lebih sering scale up atau scale out? 👇
+KOREKSI SUBTITLE:
+  1:21  waktu  ->  suatu
+  1:55  bercana  ->  bencana
+
+--- Data Center Frog · sesi-08-en.mp4 (1:51)
+CAPTION:
+Scale up vs scale out: how long does a bigger server save you?
+Vertical vs horizontal scaling, and why giant servers hit a physical limit.
+Session 8 of 34 · Data Center Frog 🐸 Next: Who Splits the Traffic?. Follow so you don't miss it 👇
+#systemdesign #cloudcomputing #softwareengineering #techtok #datacenterfrog
+PIN KOMENTAR: Does your team scale up or scale out more? 👇
+KOREKSI SUBTITLE:
+
+===== SESI 09 · Kalau Ada Dua Server, Siapa yang Menentukan? · Selasa 03/11/2026 19.00 WIB =====
+--- Kodok Data Center · sesi-09-id.mp4 (2:33)
+CAPTION:
+Cara kerja load balancer: request kamu masuk ke server yang mana?
+Load balancer: round robin, least connection, IP hash, dan health check.
+Sesi 9 dari 34 · Kodok Data Center 🐸 Berikutnya: Layer 4 dan Layer 7. Follow biar nggak ketinggalan 👇
+#loadbalancer #devops #programmerindonesia #techtok #kodokdatacenter
+PIN KOMENTAR: Pakai load balancer apa? HAProxy, Nginx, atau bawaan cloud? 👇
+KOREKSI SUBTITLE:
+  0:21  Di NS  ->  DNS
+  1:17  list  ->  least (least connection)
+  1:32  IPHase  ->  IP hash
+  2:07  klart  ->  kelar
+  2:11  diri start  ->  di-restart
+  2:25  TTPS  ->  HTTPS
+
+--- Data Center Frog · sesi-09-en.mp4 (2:05)
+CAPTION:
+How a load balancer works: which server gets your request?
+Load balancers: round robin, least connection, IP hash, health checks.
+Session 9 of 34 · Data Center Frog 🐸 Next: Layer 4 vs Layer 7. Follow so you don't miss it 👇
+#loadbalancer #devops #softwareengineering #techtok #datacenterfrog
+PIN KOMENTAR: HAProxy, Nginx, or your cloud's load balancer? 👇
+KOREKSI SUBTITLE:
+  0:16  .tokamu  ->  dot tokomu dot (nama domain)
+
+===== SESI 10 · Layer 4 dan Layer 7 · Rabu 04/11/2026 19.00 WIB =====
+--- Kodok Data Center · sesi-10-id.mp4 (2:51)
+CAPTION:
+Load balancer layer 4 vs layer 7, dijelasin pakai analogi satpam.
+Load balancer layer 4 vs layer 7, TLS termination, dan sticky session.
+Sesi 10 dari 34 · Kodok Data Center 🐸 Berikutnya: Satu Pintu untuk Semua. Follow biar nggak ketinggalan 👇
+#networking #loadbalancer #programmerindonesia #techtok #kodokdatacenter
+PIN KOMENTAR: Pernah kena masalah gara-gara sticky session? 👇
+KOREKSI SUBTITLE:
+  0:18  layar  ->  layer (juga 0:19, 0:22)
+  1:15  kepat  ->  ke path
+  1:55  Cres  ->  crash
+  2:14  Solution  ->  Solusi
+  2:43  lemod, ngedot  ->  lemot, nyedot
+
+--- Data Center Frog · sesi-10-en.mp4 (2:08)
+CAPTION:
+Layer 4 vs layer 7 load balancing, explained with a security guard.
+Layer 4 vs layer 7 load balancing, TLS termination, and sticky sessions.
+Session 10 of 34 · Data Center Frog 🐸 Next: One Door for Everything. Follow so you don't miss it 👇
+#networking #loadbalancer #softwareengineering #techtok #datacenterfrog
+PIN KOMENTAR: Ever been burned by sticky sessions? 👇
+KOREKSI SUBTITLE:
+  0:46  getter posts  ->  GET or POST
+
+===== SESI 11 · Satu Pintu untuk Semua · Kamis 05/11/2026 19.00 WIB =====
+--- Kodok Data Center · sesi-11-id.mp4 (2:51)
+CAPTION:
+Reverse proxy itu apa? Satu client lambat bisa nahan satu server.
+Reverse proxy: buffering, cache, kompresi, rate limiting, dan serangan slowloris.
+Sesi 11 dari 34 · Kodok Data Center 🐸 Berikutnya: Stateless adalah Syarat. Follow biar nggak ketinggalan 👇
+#nginx #reverseproxy #programmerindonesia #techtok #kodokdatacenter
+PIN KOMENTAR: Nginx, Caddy, atau Traefik? Pilih satu 👇
+KOREKSI SUBTITLE:
+  0:16  status  ->  statis (juga 1:19)
+  0:42  slowlorys  ->  slowloris
+  1:28  catch  ->  cache
+  1:43  bakar  ->  bucket
+
+--- Data Center Frog · sesi-11-en.mp4 (2:14)
+CAPTION:
+What is a reverse proxy? One slow client can hold up a server.
+Reverse proxies: buffering, caching, compression, rate limiting, and slowloris attacks.
+Session 11 of 34 · Data Center Frog 🐸 Next: Stateless Is a Must. Follow so you don't miss it 👇
+#nginx #reverseproxy #softwareengineering #techtok #datacenterfrog
+PIN KOMENTAR: Nginx, Caddy, or Traefik? Pick one 👇
+KOREKSI SUBTITLE:
+  0:14  locks  ->  logs
+
+===== SESI 12 · Stateless adalah Syarat · Jumat 06/11/2026 19.00 WIB =====
+--- Kodok Data Center · sesi-12-id.mp4 (2:49)
+CAPTION:
+Stateless vs stateful: kenapa user tiba-tiba ke-logout pas bayar?
+Stateless vs stateful, session store di Redis, dan idempotency.
+Sesi 12 dari 34 · Kodok Data Center 🐸 Berikutnya: Semua Server Hidup, Sistem Tetap Mati. Follow biar nggak ketinggalan 👇
+#backend #redis #programmerindonesia #techtok #kodokdatacenter
+PIN KOMENTAR: Session kamu simpan di mana? Redis, database, atau JWT? 👇
+KOREKSI SUBTITLE:
+  0:19  State Pool  ->  stateful
+  1:06  ke daluarsah  ->  kedaluwarsa
+  2:28  ready  ->  Redis
+
+--- Data Center Frog · sesi-12-en.mp4 (2:11)
+CAPTION:
+Stateless vs stateful: why users suddenly get logged out at checkout.
+Stateless vs stateful apps, Redis session stores, and idempotency.
+Session 12 of 34 · Data Center Frog 🐸 Next: All Servers Up, System Still Down. Follow so you don't miss it 👇
+#backend #redis #softwareengineering #techtok #datacenterfrog
+PIN KOMENTAR: Where do you keep sessions? Redis, DB, or JWT? 👇
+KOREKSI SUBTITLE:
+
+===== SESI 13 · Semua Server Hidup, Sistem Tetap Mati · Sabtu 07/11/2026 19.00 WIB =====
+--- Kodok Data Center · sesi-13-id.mp4 (2:44)
+CAPTION:
+Semua server hijau tapi situs down. Ini single point of failure.
+Single point of failure, active-active vs active-passive, split brain, RTO dan RPO.
+Sesi 13 dari 34 · Kodok Data Center 🐸 Berikutnya: Ketika Satu Gedung Tidak Cukup. Follow biar nggak ketinggalan 👇
+#highavailability #sre #programmerindonesia #techtok #kodokdatacenter
+PIN KOMENTAR: Ceritain outage paling parah yang pernah kamu alami 👇
+KOREKSI SUBTITLE:
+  1:33  2 .0d  ->  2 node (juga 1:46)
+  1:50  note  ->  node
+  2:09  RPO0  ->  RPO nol
+
+--- Data Center Frog · sesi-13-en.mp4 (2:09)
+CAPTION:
+Every server is green, the site is still down: the single point of failure.
+Single points of failure, active-active vs active-passive, split brain, RTO and RPO.
+Session 13 of 34 · Data Center Frog 🐸 Next: When One Building Isn't Enough. Follow so you don't miss it 👇
+#highavailability #sre #softwareengineering #techtok #datacenterfrog
+PIN KOMENTAR: What's the worst outage you've lived through? 👇
+KOREKSI SUBTITLE:
+  0:30  pads  ->  paths
+  1:47  loss  ->  lost
+
+===== SESI 14 · Ketika Satu Gedung Tidak Cukup · Minggu 08/11/2026 19.00 WIB =====
+--- Kodok Data Center · sesi-14-id.mp4 (2:42)
+CAPTION:
+Disaster recovery: kalau satu data center padam, cadangannya ikut mati?
+GTM, failover lewat DNS, jebakan TTL, anycast, dan replication lag antar data center.
+Sesi 14 dari 34 · Kodok Data Center 🐸 Berikutnya: Robot yang Menjaga Pod Tetap Hidup. Follow biar nggak ketinggalan 👇
+#disasterrecovery #datacenter #programmerindonesia #techtok #kodokdatacenter
+PIN KOMENTAR: Sistem kamu udah multi data center, atau masih satu gedung? 👇
+KOREKSI SUBTITLE:
+  0:18  barangan  ->  barengan
+  1:10  cash  ->  cache
+  1:28  AnyCase  ->  anycast
+  1:51  catch  ->  cache
+  2:40  pot  ->  pod
+
+--- Data Center Frog · sesi-14-en.mp4 (2:10)
+CAPTION:
+Disaster recovery: what happens when the whole data center goes dark?
+GTM, DNS failover, the TTL trap, anycast, and replication lag between data centers.
+Session 14 of 34 · Data Center Frog 🐸 Next: The Robot That Keeps Pods Alive. Follow so you don't miss it 👇
+#disasterrecovery #datacenter #softwareengineering #techtok #datacenterfrog
+PIN KOMENTAR: Multi data center yet, or still one building? 👇
+KOREKSI SUBTITLE:
+
+===== SESI 15 · Robot yang Menjaga Pod Tetap Hidup · Senin 09/11/2026 19.00 WIB =====
+--- Kodok Data Center · sesi-15-id.mp4 (2:30)
+CAPTION:
+Kubernetes untuk pemula: pod mati jam 3 pagi, siapa yang gantiin?
+Kubernetes: control loop, liveness dan readiness probe, HPA, requests dan limits.
+Sesi 15 dari 34 · Kodok Data Center 🐸 Berikutnya: Pods Naik, Database Tumbang. Follow biar nggak ketinggalan 👇
+#kubernetes #devops #programmerindonesia #techtok #kodokdatacenter
+PIN KOMENTAR: Kamu udah pakai Kubernetes di kerjaan, atau masih belajar? 👇
+KOREKSI SUBTITLE:
+  0:02  port / pot  ->  pod (berulang: 0:12, 0:29, 0:40, 0:46, 0:51, 0:57, 1:27, 1:32, 1:34, 1:50, 1:54, 2:07, 2:16, 2:21)
+  0:44  kubernetis  ->  Kubernetes
+  1:48  play sale  ->  flash sale
+  1:49  hape A  ->  HPA
+  2:25  POT senaik  ->  pods naik
+
+--- Data Center Frog · sesi-15-en.mp4 (1:57)
+CAPTION:
+Kubernetes for beginners: a pod dies at 3 AM, who replaces it?
+Kubernetes: control loops, liveness and readiness probes, HPA, requests and limits.
+Session 15 of 34 · Data Center Frog 🐸 Next: Pods Up, Database Down. Follow so you don't miss it 👇
+#kubernetes #devops #softwareengineering #techtok #datacenterfrog
+PIN KOMENTAR: Using Kubernetes at work yet, or still learning? 👇
+KOREKSI SUBTITLE:
+  1:25  AutoCailer  ->  autoscaler

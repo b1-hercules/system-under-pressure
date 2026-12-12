@@ -1,0 +1,15 @@
+b0_hook: 22.85s, 42 words, credits left 18001
+b1_slow: 19.18s, 45 words, credits left 17446
+b2_reqbuf: 22.71s, 45 words, credits left 16860
+b3_static: 25.82s, 54 words, credits left 16121
+b4_rate: 23.68s, 48 words, credits left 15492
+b5_circuit: 24.75s, 45 words, credits left 14845
+b6_cliff: 24.75s, 52 words, credits left 14184
+b0_hook 22.85s | Load balancer itu tugasnya cuma bagi-bagi beban, tapi ada satu peran lagi, namanya reverse proxy. Dia satu-satunya pintu masuk buat semua trafik. Buka enkripsi, baca request, nampung klien yang lemot, nyajiin file status, ngebatasin request, sampai nyatet log. Semuanya di satu pintu.
+b1_slow 19.18s | Bayangin user di HP sinyalnya jelek banget. Dia ngirim request cuma 1 byte per detik tanpa proksi, 1 worker di back end kamu nungguin dia sampai selesai. Cukup beberapa ratus user kayak gini, semua worker habis, server kamu mati total. Serangan kayak gini punya nama, slowlorys.
+b2_reqbuf 22.71s | disini lah reverse proxy nolong dia nampung seluruh request yang lambat itu di buffer, di memory atau di disk begitu requestnya utuh baru dikirim ke back end sekaligus, cepet banget back end cuma butuh 5 mili detik, terus worker nya langsung bebas lagi back end gak pernah tau kliennya lemot
+b3_static 25.82s | ini juga berlaku buat balasannya. back-end ngirim response secepat mungkin ke proxy terus langsung bebas. Proxy yang nyuapkan pelan-pelan ke klien yang lambat, terus file status kayak gambar sama javascript, jangan biarin aplikasi yang ngurus. Proxy langsung ngambil dari disk, di compress, dikasih catch. Lebih dari 90% request bisa beres tanpa nyentuh aplikasi.
+b4_rate 23.68s | Terus, sebelum request nyampe ke logika bisnis yang mahal, kaya query database, batasi di pintu, caranya pake token bakar, tiap alamat dapet 10 token per detik, satu request, satu token. Tokennya habis, proxy langsung bales error 4.2.9, terlalu banyak request, back end kamu ga kesentuh sama sekali.
+b5_circuit 24.75s | Proxy juga ngejagain back-end. Kalau satu server balesin error 3 kali berturut-turut, circuit breaker-nya kebuka. Trafik ke server itu langsung di-stop. Setelah 30 detik, proxy nyoba kirim satu request percobaan, kondisinya setengah terbuka. Kalau sukses, circuitnya ditutup lagi. Trafik normal. Kalau gagal, balik kebuka.
+b6_cliff 24.75s | Jadi aturannya gini, semua urusan jaringan protokol sama proteksi taruh di proksi, murah, gampang di scale. Aplikasi cukup ngurus logika bisnis, tapi masih ada satu masalah. User login di server A, terus request berikutnya nyesar ke B. B nggak kenal dia. Solusinya, state terpusat. Kita bahas di sesi 12. Stateless adalah syarat.
+TOTAL with pads 170.7

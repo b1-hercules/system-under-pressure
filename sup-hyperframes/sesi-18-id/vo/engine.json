@@ -1,0 +1,10 @@
+{
+ "engine": "Sonna Labs",
+ "ttsModel": "eleven-multilingual-v2",
+ "voice": "RWiGLY9uXI70QL540WNd",
+ "voice_name": "Putra",
+ "stability": 0.5,
+ "similarity_boost": 0.75,
+ "style_exaggeration": 0.3,
+ "speed": 1.0
+}

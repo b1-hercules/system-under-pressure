@@ -1,0 +1,5 @@
+b4_degrade: 22.52s, 41 words, credits left 25648
+b5_test: 20.11s, 47 words, credits left 25054
+b4_degrade 22.52s | Lapis kedua, graceful degradation. Kalau servis rekomendasi lambat jangan bikin seluruh halaman gagal. Kasih timeout 100 milih detik. Lewat dari itu BFF tetap kirim halamannya. Tapi bagian rekomendasi diganti daftar produk populer. John tetap bisa belanja dan gak sadar ada yang rusak.
+b5_test 20.11s | Buat performance tester, ukur fan out faktornya, 1000 request per detik dari luar jadi 30 ribu di dalam. Bandingin P50 dan P99 karena yang naik duluan ekornya. Terus matiin 3 service yang nggak penting. Kalau seluruh halaman ikut error itu bug, arsitektur.
+TOTAL with pads 175.0

@@ -1,0 +1,50 @@
+take b1_rest.t0 19.68s
+take b1_rest.t2 22.88s
+take b0_hook.t1 20.32s
+take b0_hook.t0 20.32s
+take b1_rest.t1 20.00s
+take b0_hook.t2 20.00s
+take b2_grpc.t0 18.88s
+take b3_graphql.t1 19.20s
+take b3_graphql.t0 20.00s
+take b3_graphql.t2 18.88s
+take b2_grpc.t2 18.88s
+take b4_combo.t0 18.40s
+take b2_grpc.t1 18.88s
+take b4_combo.t1 17.28s
+take b5_test.t2 14.88s
+take b4_combo.t2 18.40s
+take b5_test.t1 18.08s
+take b5_test.t0 16.00s
+take b6_cliff.t2 12.96s
+take b6_cliff.t0 15.36s
+take b6_cliff.t1 14.72s
+b0_hook [(0.95, 20.0), (0.95, 20.32), (0.917, 20.32)] -> b0_hook.t2.wav
+    0.95 b0_hook.t2.wav | Last session, John learned that one click triggers 30 network calls. Now the next problem is the data format. John's service needs just one value, the customer's loyalty tier. But the user service sends back the whole profile, including the address and 40 other fields, bandwidth gets burned, parsing time goes up, and 39 fields go straight into the trash.
+    0.95 b0_hook.t0.wav | Last session, John learned that one click triggers 30 network calls. Now the next problem is the data format. John's service needs just one value, the customer's loyalty tier. But the user service sends back the whole profile, including the address and 40 other fields. Bandwidth gets burned, parsing time goes up, and 39 fields go straight into the trash.
+    0.917 b0_hook.t1.wav | Last session, John learned that one click triggers 30 network calls. Now the next problem is the data format. John's service needs just one value, the customer's loyalty tier. But the user service sends back the whole profile, including the address and 40 other fields. BAMWIFT gets BIRD, parsing time goes up, and 39 fields go straight into the trash.
+b1_rest [(0.986, 19.68), (0.986, 22.88), (0.978, 20.0)] -> b1_rest.t0.wav
+    0.986 b1_rest.t0.wav | REST talks in HTTP and resources. It is easy for humans to read and works right in the browser. But REST sends back the whole record. You only meet the tier and you get the entire neighborhood. That is called overfetching. The opposite problem. If an endpoint is missing data, you have to call it again and again. That is underfetching, and it leads to the N plus one problem.
+    0.986 b1_rest.t2.wav | REST talks in HTTP and resources. It is easy for humans to read and works right in the browser. But REST sends back the whole record. You only need the tier and you get the entire neighborhood. That is called over-fetching. The opposite problem? If an endpoint is missing data, you have to call it again and again. That is under-fetching, and it leads to the N plus 1 problem.
+    0.978 b1_rest.t1.wav | Restalks in HTTP and resources. It is easy for humans to read and works right in the browser. But Rest sends back the whole record. You only need the tier and you get the entire neighborhood. That is called overfetching. The opposite problem, if an endpoint is missing data, you have to call it again and again. That is underfetching and it leads to the N plus one problem.
+b2_grpc [(0.938, 18.88), (0.899, 18.88), (0.868, 18.88)] -> b2_grpc.t0.wav
+    0.938 b2_grpc.t0.wav | Then there is GRPC. Here you write a schema contract first in a proto file. The data is packed as binary, not JSON text, and sent over HTTP2. The payload can be three and a half times smaller and much faster. But binary cannot be read by humans in a browser, and you need an extra proxy to call it from the web.
+    0.899 b2_grpc.t2.wav | Then there is GRPC. Here you write a schema contract first and a prototype. The data is packed as binary, not JSON text, and sent over HTTP2. The payload can be three and a half times smaller and much faster. But binary cannot be read by humans in a browser and you need an extra proxy to call it from the web.
+    0.868 b2_grpc.t1.wav | Then there is GRPC. Here you've had a schema contract first in a prototype. The data is packed is binary, not JSON text, and sent over HTTP2. The payload can be three and a half times smaller and much faster. But binary cannot be read by humans in a browser, and you need an extra proxy to call it from the web.
+b3_graphql [(0.975, 20.0), (0.967, 18.88), (0.967, 19.2)] -> b3_graphql.t0.wav
+    0.975 b3_graphql.t0.wav | A GraphQL flips the rules. The client decides the shape of the answer. Write a query for exactly what you want, and the response comes back with zero over-etching. But there is a trap. Every query runs through resolver functions. If a resolver is not optimized, one nested query from the client can quietly trigger thousands of calls to the database.
+    0.967 b3_graphql.t2.wav | GrackeyLL flips the rules. The client decides the shape of the answer. Write a query for exactly what you want and the response comes back with zero overratching. But there is a trap. Every query runs through resolver functions. If a resolver is not optimized, one nested query from the client can quietly trigger thousands of calls to the database.
+    0.967 b3_graphql.t1.wav | GrackeyKill flips the rules. The client decides the shape of the answer, write a query for exactly what you want, and the response comes back with zero over-etching. But there is a trap. Every query runs through resolver functions. If a resolver is not optimized, one nested query from the client can quietly trigger thousands of calls to the database.
+b4_combo [(0.911, 17.28), (0.891, 18.4), (0.871, 18.4)] -> b4_combo.t1.wav
+    0.911 b4_combo.t1.wav | In real architecture, these three don't compete. They work together. REST sits at the public API because every system understands it. GRPC runs on the internal network between microservices to keep latency razor thin. And GraphQL sits in the BFF layer, serving mobile apps that need flexible data.
+    0.891 b4_combo.t2.wav | In real architecture, these three don't compete, they work together. REST sits at the public API because every system understands it. GRPC runs on the internal network between microservices to keep latency razor thin. And Graph2L sits in the BFF layer, serving mobile apps that need flexible data.
+    0.871 b4_combo.t0.wav | In real architecture, these three don't compete, they work together. REST sits at the Publin API because every system understands it. GRPC runs on the internal network between microservices to keep latency reaser thin, and GraphQL sits in the BFF layer, serving mobile apps that need flexible data.
+b5_test [(0.957, 16.0), (0.94, 14.88), (0.931, 18.08)] -> b5_test.t0.wav
+    0.957 b5_test.t0.wav | For performance testers, there are three things to audit. First, measure the payload ratio. How many bytes get used versus thrown away? Second, check the connection pool for GRPC so you don't hit a connection storm. Third, in GraphQL, set a query depth limit so a bad client can't crash the server with a deeply nested query.
+    0.94 b5_test.t2.wav | For performance testers, there are three things to audit. First, measure the payload ratio, how many bytes get used versus thrown away. Second, check the connection pool for GRPC so you don't hit a connection storm. Third, in Grackwil, set a query depth limit so a bad client can't crash the server with a deeply nested query.
+    0.931 b5_test.t1.wav | For performance testers, there are three things to audit. First, measure the payload ratio, how many bytes get used versus thrown away. Second, check the connection pool for GRPC so you don't hit a connection storm. Third, in GraphQL, set a query depth limit so a backline can't crash the server with a deeply nested query.
+b6_cliff [(0.961, 12.96), (0.961, 14.72), (0.941, 15.36)] -> b6_cliff.t2.wav
+    0.961 b6_cliff.t2.wav | The protocol format decides your bite size, your network round trips, and where the first bottleneck shows up. But when all these services talk to each other, who manages the traffic so one slow service doesn't drag the others down? We'll cover that in session 24, Envoy and the service mesh.
+    0.961 b6_cliff.t1.wav | The protocol format decides your bite size, your network round trips, and where the first bottleneck shows up. But when all these services talk to each other, who manages the traffic so one slow service doesn't drag the others down? We'll cover that in session 24. Envoy and the service mesh.
+    0.941 b6_cliff.t0.wav | The protocol format decides your bite size, your network round trips, and where the first bottleneck shows up. But when all these services talk to each other, who manages the traffic? So one slow service doesn't drag the others down. We'll cover that in session 24, Unboy and the Service Mesh.
+TOTAL with pads 131.8

@@ -1,0 +1,52 @@
+Synthesizing takes concurrently...
+take b0_hook.t1 17.12s
+take b0_hook.t2 14.72s
+take b0_hook.t0 17.44s
+take b1_envoy.t1 20.80s
+take b2_features.t0 16.64s
+take b1_envoy.t0 23.04s
+take b1_envoy.t2 21.60s
+take b2_features.t1 16.64s
+take b3_mesh.t1 16.80s
+take b4_breaker.t0 15.84s
+take b2_features.t2 17.44s
+take b3_mesh.t0 17.12s
+take b3_mesh.t2 17.92s
+take b4_breaker.t1 15.04s
+take b4_breaker.t2 15.20s
+take b6_cliff.t0 14.72s
+take b5_test.t1 16.32s
+take b5_test.t0 16.64s
+take b6_cliff.t2 12.16s
+take b6_cliff.t1 12.16s
+take b5_test.t2 17.92s
+Loading Whisper model...
+b0_hook [(0.953, 14.72), (0.953, 17.44), (0.907, 17.12)] -> b0_hook.t2.wav
+    0.953 b0_hook.t2.wav | In the last session, we covered data protocols. Now imagine 30 microservices calling each other. Suddenly, the inventory service starts timing out. Without a traffic guard, every caller waits, thread pulls drain, and the whole system crashes simultaneously. That is a cascading failure.
+    0.953 b0_hook.t0.wav | In the last session, we covered data protocols. Now imagine 30 microservices calling each other. Suddenly, the inventory service starts timing out. Without a traffic guard, every caller waits, thread pulls drain, and the whole system crashes simultaneously. That is a cascading failure.
+    0.907 b0_hook.t1.wav | In the last session, we covered data protocols. Now, imagine 30 microservices calling each other. Suddenly, the inventory service starts timing out. Without a traffic guard, every color waits, thread pulls train, and the whole system crashes simultaneously. That is a cascading failure.
+b1_envoy [(0.964, 21.6), (0.964, 23.04), (0.912, 20.8)] -> b1_envoy.t2.wav
+    0.964 b1_envoy.t2.wav | This is where Envoy comes in. Envoy is an L7 proxy operating in East-West traffic, guarding inter-service communication. In Kubernetes, Envoy runs as a sidecar, a companion container inside the same pod. Your app simply speaks standard HTTP to localhost, while Envoy handles HTTP slash 2, GRPC, and telemetry without changing a single line of application code.
+    0.964 b1_envoy.t0.wav | This is where Envoy comes in. Envoy is an L7 proxy operating in East-West traffic, guarding inter-service communication. In Kubernetes, Envoy runs as a sidecar, a companion container inside the same pod. Your app simply speaks standard HTTP to localhost, while Envoy handles HTTP slash 2, GRPC, and telemetry without changing a single line of application code.
+    0.912 b1_envoy.t1.wav | This is where Envoy comes in. Envoy is an L7 proxy operating in east-west traffic, guarding inner service communication. In Kubernetes, Envoy runs as a sidecar, a companion container inside the same pod. Your app simply speaks standard HTTP to local host, while Envoy handles HTTP slash 2, GRPC, and telemetry without changing a single line of application code.
+b2_features [(1.0, 16.64), (0.977, 17.44), (0.943, 16.64)] -> b2_features.t1.wav
+    1.0 b2_features.t1.wav | Envoy handles four heavy duties behind the scenes. First, smart retries with strict budgets. Second, hierarchical timeouts before memory exhausts. Third, circuit breakers to cut traffic when upstream health drops. And fourth, automatic MTLS so every packet between pods is encrypted with zero trust.
+    0.977 b2_features.t2.wav | NOA handles four heavy duties behind the scenes. First, smart retries with strict budgets. Second, hierarchical timeouts before memory exhausts. Third, circuit breakers to cut traffic when upstream health drops. And fourth, automatic MTLS, so every packet between pods is encrypted with zero trust.
+    0.943 b2_features.t0.wav | Envoy handles four heavy duties behind the scenes. First, smart retries with strict gadgets. Second, hierarchical timeouts before memory exhausts. Third, circuit breakers to cut traffic when upstream health drops. And fourth, automatic NETLs. So every packet between pods encrypted with zero trust.
+b3_mesh [(1.0, 16.8), (0.957, 17.12), (0.946, 17.92)] -> b3_mesh.t1.wav
+    1.0 b3_mesh.t1.wav | In a service mesh architecture, Envoy acts as the data plane, the muscle that moves packets. But who commands it? That is the control plane, like Istio'd. You set one centralized YAML configuration and Istio'd automatically distributes routing policies and security certificates across thousands of sidecars.
+    0.957 b3_mesh.t0.wav | In a service mesh architecture, Envoy acts as the data plane, the muscle that moves packets. But who commands it? That is the control plane, like Istioat. You set one centralized YAML configuration and Istioat automatically distributes routing policies and security certificates across thousands of sidecars.
+    0.946 b3_mesh.t2.wav | In a service mesh architecture, Envoy acts as the data plane, the muscle that moves the packets. But who commands it? That is the control plane, like Istioad. You set one centralized YAML configuration and Istioad automatically distributes routing policies and security certificates across thousands of sidecars.
+b4_breaker [(0.976, 15.04), (0.976, 15.2), (0.976, 15.84)] -> b4_breaker.t1.wav
+    0.976 b4_breaker.t1.wav | Let's examine the circuit breaker during an incident. When inventory fails three consecutive times, Envoy instantly trips open the circuit and returns 503 without waiting. Calling services remain healthy. The team receives alerts within 10 seconds, and inventory recovers in two minutes.
+    0.976 b4_breaker.t2.wav | Let's examine the circuit breaker during an incident. When inventory fails three consecutive times, Envoy instantly trips open the circuit and returns 503 without waiting. Calling services remain healthy, the team receives alerts within 10 seconds, and inventory recovers in two minutes.
+    0.976 b4_breaker.t0.wav | Let's examine the circuit breaker during an incident. When inventory fails three consecutive times, Envoy instantly trips open the circuit and returns 503 without waiting. Calling services remain healthy, the team receives alerts within 10 seconds, and inventory recovers in two minutes.
+b5_test [(0.907, 16.64), (0.907, 17.92), (0.851, 16.32)] -> b5_test.t0.wav
+    0.907 b5_test.t0.wav | For performance testers, audit four critical envoy settings before any load test. One, per call timeout strictly below downstream SLOs. Two, retry budgets capped at 20%. Three, error thresholds for circuit breaking, and four, explicit CPU and RAM limits on every sidecar container.
+    0.907 b5_test.t2.wav | For performance testers, audit four critical Envoy settings before any load test. One, per call timeout strictly below downstream SLOs. Two, retry budgets capped at 20%. Three, error thresholds for circuit breaking, and four, explicit CPU and RAM limits on every sidecar container.
+    0.851 b5_test.t1.wav | For performance testers, audit four critical Envoy settings before any low test. One per call timeout, strictly below downstream SLOs. Two, retry budgets capped at 20%. Three, error thresholds for circuit breaking, and four explicit CPU and RAM limits on every side guard container.
+b6_cliff [(0.971, 12.16), (0.943, 14.72), (0.93, 12.16)] -> b6_cliff.t2.wav
+    0.971 b6_cliff.t2.wav | the circuit breaker saved the cluster from total collapse. But what happens when hundreds of clients retry simultaneously the exact second the circuit closes? We break down retry storms and cascading failure in session 25.
+    0.943 b6_cliff.t0.wav | The circuit breakers saved the cluster from total collapse. But what happens when hundreds of clients retry simultaneously, the exact second the circuit closes? We break down retry storms and cascading failure in session 25.
+    0.93 b6_cliff.t1.wav | But the circuit breakers saved the cluster from total collapse. But what happens when hundreds of clients retry simultaneously the exact second the circuit closes? We break down retry storms and cascading failure in session 25.
+TOTAL with pads 117.1

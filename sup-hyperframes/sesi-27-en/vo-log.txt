@@ -1,0 +1,59 @@
+Synthesizing takes concurrently...
+take b1_broker.t1 14.40s
+take b0_hook.t1 12.16s
+take b0_hook.t2 12.96s
+take b0_hook.t0 12.16s
+take b2_lag.t0 15.68s
+take b1_broker.t0 14.72s
+take b1_broker.t2 14.56s
+take b3_backpressure.t0 10.72s
+take b3_backpressure.t1 10.72s
+take b2_lag.t1 16.00s
+take b4_dlq.t1 13.76s
+take b2_lag.t2 16.32s
+take b3_backpressure.t2 11.52s
+take b4_dlq.t0 14.56s
+take b4_dlq.t2 12.64s
+take b5_rules.t0 12.96s
+take b6_teaser.t0 13.76s
+take b5_rules.t2 12.16s
+take b5_rules.t1 12.32s
+take b6_teaser.t1 16.48s
+take b6_teaser.t2 14.08s
+Loading Whisper model...
+b0_hook [(0.949, 12.16), (0.923, 12.16), (0.886, 12.96)] -> b0_hook.t0.wav
+    0.949 b0_hook.t0.wav | A user hits the pay button. Do not make them wait 15 seconds while the server builds a PDF, cuts stock across four warehouses, and sends three emails. Separate the synchronous path from asynchronous work. Respond in 20 milliseconds.
+    0.923 b0_hook.t1.wav | A user hits the pay button. Do not make them wait 15 seconds while the server builds a PDF, cut stock across four warehouses, and sends three emails. Separate the synchronous path from asynchronous work. Respond in 20 milliseconds.
+    0.886 b0_hook.t2.wav | A user hits the pay button. Do not make them wait 15 seconds while the server builds a PDF, cut stock across four warehouses, and sends three emails. Separate the synchronous path from a synchronous work. Respond in 20 milliseconds.
+b1_broker [(0.94, 14.72), (0.878, 14.56), (0.867, 14.4)] -> b1_broker.t0.wav
+    0.94 b1_broker.t0.wav | two broker kings exist. Ravimam Q. Messages enter a queue, a worker takes one, and it is deleted after acknowledgement. Perfect for task distribution. Kafka, events live as a permanent append-only log on disk. Many consumer groups can replay from any offset.
+    0.878 b1_broker.t2.wav | two broker kings exist. Rabi MQ. Messages enter a queue, a worker takes one, and it is deleted after acknowledgement. Perfect for task distribution. Kafka. Events live as a permanent, depend-only log-on disk. Many consumer groups can replay from any offset.
+    0.867 b1_broker.t1.wav | Number 2. Broker Kings Exist RapidMQ. Messages enter at Q. A worker takes one and it is deleted after acknowledgement. Perfect for task distribution. Kafka. Events live as a permanent, append-only log on disk. Many consumer groups can replay from any offset.
+b2_lag [(0.886, 15.68), (0.886, 16.0), (0.886, 16.32)] -> b2_lag.t0.wav
+    0.886 b2_lag.t0.wav | The most honest metric in async systems is consumer lag. The gap between messages arriving and messages processed. The producer pushes 5,000 per second, the consumer handles 1,000, lag piles up to 40,000. Your system is being buried.
+    0.886 b2_lag.t1.wav | The most honest metric in async systems is consumer lag. The gap between messages arriving and messages processed. The producer pushes 5,000 per second. The consumer handles 1,000. Lag piles up to 40,000. Your system is being buried.
+    0.886 b2_lag.t2.wav | The most honest metric in Async Systems is consumer lag. The gap between messages arriving and messages processed. The producer pushes 5,000 per second. The consumer handles 1,000. Lag piles up to 40,000. Your system is being buried.
+b3_backpressure [(0.921, 10.72), (0.921, 10.72), (0.889, 11.52)] -> b3_backpressure.t0.wav
+    0.921 b3_backpressure.t0.wav | Apply back pressure. When the downstream consumer starts gasping, it sends a brake signal upstream to the producer. The data flow rate slows automatically. A producer must never flawed an overwhelmed consumer.
+    0.921 b3_backpressure.t1.wav | applied back pressure. When the downstream consumer starts gasping, it sends a brake signal upstream to the producer. The data flow rate slows automatically. A producer must never flood an overwhelmed consumer.
+    0.889 b3_backpressure.t2.wav | Apply back pressure. When the downstream consumer starts gasping, it sends a break signal upstream to the producer. The data flow rate slows automatically. A producer must never flood an overweld consumer.
+b4_dlq [(0.974, 14.56), (0.949, 13.76), (0.923, 12.64)] -> b4_dlq.t0.wav
+    0.974 b4_dlq.t0.wav | Beware the poison pill. One malformed payload can crash a worker in an infinite loop. After three failed retries, the message moves to the dead letter queue. The main queue stays healthy while engineers inspect the poison message manually.
+    0.949 b4_dlq.t1.wav | Beware the poison pill. One malpharned payload can crash a worker in an infinite loop. After three failed retries, the message moves to the dead letter queue. The main queue stays healthy while engineers inspect the poison message manually.
+    0.923 b4_dlq.t2.wav | Beware the poison pill. One malformed payload can crash a worker in an infinite loop. After three failed retries, the message moves to the dead letter Q. The main Q stays healthy while engineers inspect the poison message manually.
+b5_rules [(0.892, 12.96), (0.877, 12.16), (0.838, 12.32)] -> b5_rules.t0.wav
+    0.892 b5_rules.t0.wav | Three roles of safe async. First, consumers must be 8-up in it. The same message process twice yields one result. Second, monitor consumer lag in real time. Third, the DLQ gets its own alert channel for engineer inspection.
+    0.877 b5_rules.t2.wav | 3 rules of safe face sink. First, consumers must be IDEPINTED. The same message process twice yields one result. Second, monitor consumer lag in real time. Third, the DLQ gets its own alert channel for engineer inspection.
+    0.838 b5_rules.t1.wav | The real rules of safe async. First, consumers must be idementant. The same message process twice yields one result. Second, monitor consumer lag in real time. Third, the DMQ gets its own alert channel for injured human inspection.
+b6_teaser [(0.978, 16.48), (0.945, 13.76), (0.911, 14.08)] -> b6_teaser.t1.wav
+    0.978 b6_teaser.t1.wav | The Message Queue is the best shock absorber in distributed systems. It absorbs traffic spikes without ever freezing the user's screen. But how do you fend off millions of malicious bot scraper requests at the front gate? Session 28, Rate Limiting and the Token Bucket.
+    0.945 b6_teaser.t0.wav | The Message Queue is the best shock absorber in distributed systems. It absorbs traffic spikes without ever freezing the user's screen. But how do you fend off the millions of malicious boss scraper requests at the front gate? Session 28, Rate Limiting and the Token Bucket
+    0.911 b6_teaser.t2.wav | The message queue is the best shock absorber in distributed systems. It absorbs traffic spikes without ever freezing the user's screen. But how do you send off millions of malicious bots' craper requests at the front gate? Session 28, Rate Limiting and the Token Bucket
+Generated timing.json (total: 100.78s)
+  b0: start=0.0s dur=12.66s vo=12.16s wav=b0_hook
+  b1: start=12.66s dur=15.22s vo=14.72s wav=b1_broker
+  b2: start=27.88s dur=16.18s vo=15.68s wav=b2_lag
+  b3: start=44.06s dur=11.22s vo=10.72s wav=b3_backpressure
+  b4: start=55.28s dur=15.06s vo=14.56s wav=b4_dlq
+  b5: start=70.34s dur=13.46s vo=12.96s wav=b5_rules
+  b6: start=83.8s dur=16.98s vo=16.48s wav=b6_teaser

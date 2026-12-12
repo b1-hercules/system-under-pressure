@@ -1,0 +1,26 @@
+take b0_hook.t1 17.12s
+take b0_hook.t0 17.28s
+take b2_hot.t0 17.28s
+take b0_hook.t2 16.64s
+take b3_scatter.t0 19.36s
+take b2_hot.t2 16.32s
+take b2_hot.t1 18.56s
+take b3_scatter.t1 19.04s
+take b3_scatter.t2 19.52s
+take b4_saga.t0 23.20s
+take b4_saga.t1 23.52s
+take b4_saga.t2 22.08s
+take b5_dsql.t0 18.72s
+take b5_dsql.t2 18.88s
+take b5_dsql.t1 18.56s
+take b6_cliff.t0 13.28s
+take b6_cliff.t1 13.44s
+take b6_cliff.t2 12.48s
+take b1_key.t0 25.44s
+take b1_key.t2 24.16s
+take b1_key.t1 27.20s
+b1_key [(0.923, 25.44), (0.923, 27.2), (0.899, 24.16)] -> b1_key.t0.wav
+    0.923 b1_key.t0.wav | If a table is cut into pieces but stays on one server, that's partitioning. If the pieces are spread across many servers, that's sharding. What decides which shard a row goes to is the shard key. For example, hash the user 499, divide by 4, and keep the remainder. The result, 0 to 3, is the shard number. The problem is, add one more server and the formula becomes divide by 5, and 80% of the data has to move to a different shard.
+    0.923 b1_key.t1.wav | If a table is cut into pieces but stays on one server, that's partitioning. If the pieces are spread across many servers, that's sharding. What decides which shard a row goes to is the shard key. For example, hash the user 499, divide by 4, and keep the remainder. The result, 0 to 3, is the shard number. The problem is, add one more server and the formula becomes divide by 5, and 80% of the data has to move to a different shard.
+    0.899 b1_key.t2.wav | If a table is cutting to pieces but stays on one server, that's partitioning. If the pieces are spread across many servers, that's sharding. What decides which shard a row goes to is the shard key. For example, hash the user 499, divide by 4, and keep the remainder. The result, 0 to 3, is the shard number. The problem is, add one more server and the formula becomes divide by 5, and 80% of the data has to move to a different shard.
+TOTAL with pads 139.6
